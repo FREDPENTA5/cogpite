@@ -52,8 +52,8 @@ export default function LandingPage() {
             "@type": "Organization",
             "@id": "https://cogpite.com/#organization",
             "name": "Cogpite",
-            "url": "https://cogpite.com",
-            "logo": "https://cogpite.com/logo-stacked.svg",
+            "url": "https://cogpite.com/",
+            "logo": "https://cogpite.com/cogpite-logo-1000px.png",
             "description": "AI-powered procurement intelligence platform helping East African ICT firms discover, track, and win government tenders from PPDA Uganda, PPOA Kenya, RPPA Rwanda, and PPRA Tanzania.",
             "foundingDate": "2024",
             "sameAs": [
@@ -85,7 +85,8 @@ export default function LandingPage() {
         }}
       />
 
-      {/* WebSite Schema with SearchAction and Site Name specification */}
+      {/* WebSite Schema: tells Google the site name is "Cogpite". Don't list
+          the domain as an alternateName, or Google may show it instead. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -94,20 +95,13 @@ export default function LandingPage() {
             "@type": "WebSite",
             "@id": "https://cogpite.com/#website",
             "name": "Cogpite",
-            "alternateName": ["Cogpite", "cogpite.com", "Cogpite Platform"],
+            "alternateName": ["Cogpite Platform"],
             "url": "https://cogpite.com/",
+            "inLanguage": "en",
             "publisher": {
               "@id": "https://cogpite.com/#organization"
             },
-            "description": "AI-powered procurement intelligence for East African ICT firms",
-            "potentialAction": {
-              "@type": "SearchAction",
-              "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://cogpite.com/dashboard?q={search_term_string}"
-              },
-              "query-input": "required name=search_term_string"
-            }
+            "description": "AI-powered procurement intelligence for East African ICT firms"
           })
         }}
       />
