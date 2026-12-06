@@ -3,8 +3,8 @@ title: "PPDA Local Content Requirements for ICT Companies"
 description: "PPDA local content requirements for ICT firms explained: the 15%, 7% and 4% preference margins, who counts as Ugandan, and how reservation schemes work."
 author: "Fred Mutabazi"
 keyword: "ppda local content requirements"
-published: "2026-12-05"
-updated: "2026-12-05"
+published: "2026-10-10"
+updated: "2026-10-10"
 ---
 
 *Last verified: 10 October 2026. This guide summarises public sources and is not legal advice. The notice and bidding document for each tender govern.*
@@ -125,7 +125,7 @@ Yes. Section 63 allows reservation for registered associations of these groups. 
 
 ## How Cogpite fits
 
-Whether a margin or a reservation applies is buried in each bidding document, so qualifying a tender takes time you may not have. Cogpite is an AI-powered procurement intelligence platform built in Kampala for East African ICT firms. It monitors more than 15 official procurement portals across Uganda, Kenya, Rwanda and Tanzania, reads the tender documents, extracts scope, budget tier, tech-stack requirements and deadlines, scores each tender against your company profile, and sends real-time alerts for strong matches. The free Local Scout plan includes basic tender search for one country. [Start free on Local Scout](/signup) or [see pricing](/pricing).
+Whether a margin or a reservation applies is buried in each bidding document, so qualifying a tender takes time you may not have. Cogpite is an AI-powered procurement intelligence platform built in Kampala for East African ICT firms. It monitors more than 15 official procurement portals across Uganda, Kenya, Rwanda and Tanzania, reads the tender documents, extracts scope, budget tier, tech-stack requirements and deadlines, scores each tender against your company profile, and sends real-time alerts for strong matches. Local Scout covers one country from $99 per month. [Book a demo](/demo) or [see pricing](/pricing).
 
 ## Related guides
 

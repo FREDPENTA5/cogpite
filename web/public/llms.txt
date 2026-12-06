@@ -1,47 +1,53 @@
 # Cogpite
 
-> Cogpite is an AI-powered procurement intelligence platform that helps East African ICT firms discover, track, and win government tenders. It scrapes 15+ official procurement portals across Uganda (PPDA), Kenya (PPRA), Rwanda (RPPA), and Tanzania (PPRA) and delivers AI-matched RFPs to subscribers.
+> Cogpite is an AI-powered procurement intelligence platform built in Kampala, Uganda for East African ICT firms. It monitors official government and donor procurement portals in Uganda, Kenya, Rwanda and Tanzania, reads the tender documents, extracts scope, budget tier, tech stack requirements and deadlines, scores each tender against a company profile and sends alerts for strong matches.
 
-## Key Facts
-- Founded: 2024
+## Key facts
+
 - Headquarters: Kampala, Uganda
 - Coverage: Uganda, Kenya, Rwanda, Tanzania
-- Portals Scraped: 15+ government procurement portals
-- Update Frequency: Multiple times daily
-- Free Tier: Available (Local Scout plan)
+- Sources: more than 15 official procurement portals, plus donor-funded notices
+- Plans: Local Scout at $99 per month (one country) and Enterprise Hunter at $499 per month (all four countries, AI extraction, real-time alerts, API)
+- Contact: hello@cogpite.com
 
-## What Cogpite Does
-Cogpite automates the entire government tender discovery process for ICT companies in East Africa. Instead of manually checking PPDA, PPRA, RPPA, and dozens of district-level procurement websites, Cogpite's AI engine:
-1. Scrapes all major procurement portals every few hours
-2. Downloads and parses tender documents (PDFs, DOCs, web pages)
-3. Extracts scope, budget tier, tech stack requirements, and deadlines
-4. Scores each tender against your company's profile for relevance
-5. Delivers real-time alerts for high-confidence matches
+## Product
 
-## Features
-- Real-time RFP monitoring from 15+ East African procurement portals
-- AI-powered document parsing and tech stack extraction
-- Match confidence scoring against company profiles
-- Custom alert rules (by keyword, budget, sector, country)
-- Deadline tracking and pipeline management
-- Team collaboration and bid assignment
-- Email and webhook notifications
+- [Home](https://cogpite.com/): what Cogpite does and who it is for
+- [Features](https://cogpite.com/features): tender monitoring, AI extraction, match scoring, alerts and pipeline tracking
+- [Pricing](https://cogpite.com/pricing): Local Scout and Enterprise Hunter plans, with limits and an FAQ
+- [Book a demo](https://cogpite.com/demo): request a walkthrough
+- [About](https://cogpite.com/about): the company and the people behind it
+- [Contact](https://cogpite.com/contact): hello@cogpite.com
 
-## Countries & Portals Covered
-- **Uganda**: PPDA (Public Procurement and Disposal of Public Assets Authority), district local governments
-- **Kenya**: PPRA (Public Procurement Regulatory Authority), county governments
-- **Rwanda**: RPPA (Rwanda Public Procurement Authority)
-- **Tanzania**: PPRA (Public Procurement Regulatory Authority)
-- **International**: DevEx, ReliefWeb (donor-funded ICT projects)
+## Tender guides by country
 
-## Pricing Plans
-- **Local Scout** (Free): Basic RFP search, 1 country, standard filters
-- **Enterprise Hunter** (Paid): All countries, AI extraction, real-time alerts, team seats, webhook integrations
+- [Uganda tenders hub](https://cogpite.com/uganda-tenders): how Ugandan government and donor ICT tenders are published, with links to every guide
+- [Kenya tenders](https://cogpite.com/kenya-tenders): e-GP, PPRA and the AGPO reservation scheme for ICT suppliers
+- [Rwanda tenders](https://cogpite.com/rwanda-tenders): Umucyo, RPPA and Law No. 031/2022 for ICT suppliers
+- [Tanzania tenders](https://cogpite.com/tanzania-tenders): NeST, PPRA and the 30 percent special groups rule for ICT suppliers
 
-## Links
-- Website: https://cogpite.com
-- Sign Up: https://cogpite.com/signup
-- Login: https://cogpite.com/login
-- Blog: https://cogpite.com/blog
-- Twitter: https://twitter.com/cogpite
-- LinkedIn: https://linkedin.com/company/cogpite
+## Guides on Ugandan public procurement
+
+- [ICT Tenders in Uganda: How to Find and Win Government & Donor Contracts](https://cogpite.com/blog/ict-tenders-in-uganda): ICT tenders in Uganda: where government and donor tenders are published, what you can bid on, what to file first and how to qualify a bid fast.
+- [Common Reasons Government Tenders Are Rejected in Uganda](https://cogpite.com/blog/why-government-tenders-are-rejected-uganda): Why tenders are rejected Uganda-wide: the pass or fail eligibility and compliance checks, material deviations, Tribunal rulings and the mistakes to avoid.
+- [Government ICT Procurement in Uganda: What Companies Can Bid For](https://cogpite.com/blog/government-ict-procurement-uganda): Government ICT procurement in Uganda: what companies can bid for across supplies, services, consultancy, IT systems and works, with value bands and buyers.
+- [Government Tender Evaluation in Uganda: What Happens After Submission](https://cogpite.com/blog/government-tender-evaluation-uganda): Uganda tender evaluation step by step: preliminary checks, technical and financial evaluation, the best evaluated bidder notice, standstill and complaints.
+- [How Bid Security Works in Uganda Government Tenders](https://cogpite.com/blog/bid-security-uganda): The bid security Uganda government tenders ask for: guarantee or declaration, the 28-day validity rule, amounts in recent notices, forfeiture and release.
+- [How to Bid for Government Tenders in Uganda](https://cogpite.com/blog/how-to-bid-for-government-tenders-in-uganda): How to bid for government tenders in Uganda: eight steps from eGP registration to bid opening, with bidding periods, fees, security and review clocks.
+- [How to Find ICT Tenders in Uganda](https://cogpite.com/blog/how-to-find-ict-tenders-in-uganda): How to find ICT tenders in Uganda: search eGP 2.0 across three tabs, watch entity sites, add donor channels and read procurement plans for a head start.
+- [How to Qualify a Government Tender in 30 Minutes](https://cogpite.com/blog/qualify-a-government-tender-in-30-minutes): How to qualify a government tender in 30 minutes: read the notice, check eligibility and reservation, size the cash, then score six factors to decide.
+- [NITA-U N7 Approval: What ICT Suppliers Need to Know](https://cogpite.com/blog/nita-u-n7-approval): NITA-U N7 approval explained for ICT suppliers: what needs it, who applies, the five-step process, review times and what to ask the buyer before you bid.
+- [PPDA Local Content Requirements for ICT Companies](https://cogpite.com/blog/ppda-local-content-requirements): PPDA local content requirements for ICT firms explained: the 15%, 7% and 4% preference margins, who counts as Ugandan, and how reservation schemes work.
+- [PPDA Tenders Uganda: Where to Find Government Contracts](https://cogpite.com/blog/ppda-tenders-uganda): PPDA tenders Uganda explained: PPDA regulates, entities buy. Where to find notices on eGP, the guidelines ICT bidders need and how to read a notice.
+- [Uganda eGP vs PPDA GPP: What's the Difference?](https://cogpite.com/blog/egp-vs-ppda-gpp-uganda): eGP vs GPP Uganda explained: which portal handles supplier registration and e-bidding, which holds past contract data, and what is still unconfirmed.
+- [World Bank ICT Tenders in Uganda](https://cogpite.com/blog/world-bank-ict-tenders-uganda): World Bank ICT tenders Uganda firms can bid for: who issues them, where notices appear, bid security amounts and how they differ from national tenders.
+- [eGP 2.0 Uganda: Complete Supplier Registration Guide](https://cogpite.com/blog/egp-2-0-supplier-registration-uganda): eGP Uganda registration for suppliers: the documents you need, ten steps for a local company, how fees and the PPDA certificate work, and common errors.
+
+## Optional
+
+- [Blog index](https://cogpite.com/blog)
+- [RSS feed](https://cogpite.com/blog/rss.xml)
+- [Privacy policy](https://cogpite.com/privacy)
+- [Terms of service](https://cogpite.com/terms)
+- [X (Twitter)](https://twitter.com/cogpite)
+- [LinkedIn](https://linkedin.com/company/cogpite)
