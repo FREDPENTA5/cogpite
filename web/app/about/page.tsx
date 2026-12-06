@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Page, { JsonLd } from '@/components/site/Page'
 
 export const metadata: Metadata = {
-  title: 'About Cogpite: AI Procurement Intelligence for East Africa',
+  title: 'About Cogpite: AI Tender Intelligence for East Africa',
   description: 'Learn about Cogpite, the AI-powered procurement intelligence platform helping East African ICT firms discover and win government tenders from PPDA, PPRA, RPPA.',
   openGraph: {
     title: 'About Cogpite',

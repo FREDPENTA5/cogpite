@@ -3,8 +3,8 @@ title: "Common Reasons Government Tenders Are Rejected in Uganda"
 description: "Why tenders are rejected Uganda-wide: the pass or fail eligibility and compliance checks, material deviations, Tribunal rulings and the mistakes to avoid."
 author: "Fred Mutabazi"
 keyword: "why tenders are rejected uganda"
-published: "2026-12-05"
-updated: "2026-12-05"
+published: "2026-10-10"
+updated: "2026-10-10"
 ---
 
 *Last verified: 10 October 2026. This guide summarises public sources and is not legal advice. The notice and bidding document for each tender govern.*
@@ -128,7 +128,7 @@ Meeting your tax and social security obligations in Uganda is an eligibility con
 
 ## How Cogpite fits
 
-Most avoidable rejections come from paperwork discovered late. Cogpite is an AI-powered procurement intelligence platform built in Kampala for East African ICT firms. It monitors more than 15 official procurement portals across Uganda, Kenya, Rwanda and Tanzania, reads the tender documents, extracts scope, budget tier, tech-stack requirements and deadlines, scores each tender against your company profile, and sends real-time alerts for strong matches. The free Local Scout plan includes basic tender search for one country. [Start free on Local Scout](/signup) or [see pricing](/pricing).
+Most avoidable rejections come from paperwork discovered late. Cogpite is an AI-powered procurement intelligence platform built in Kampala for East African ICT firms. It monitors more than 15 official procurement portals across Uganda, Kenya, Rwanda and Tanzania, reads the tender documents, extracts scope, budget tier, tech-stack requirements and deadlines, scores each tender against your company profile, and sends real-time alerts for strong matches. Local Scout covers one country from $99 per month. [Book a demo](/demo) or [see pricing](/pricing).
 
 ## Related guides
 
