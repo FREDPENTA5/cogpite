@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Page, { JsonLd, CtaBox } from '@/components/site/Page'
 import { getCountry } from '@/lib/countries'
-import { formatDate } from '@/lib/blog'
+import { formatDate, getPost } from '@/lib/blog'
 import { SITE } from '@/lib/site'
 
 export function countryMetadata(slug: string): Metadata {
@@ -19,6 +19,7 @@ export function countryMetadata(slug: string): Metadata {
 export default function CountryPage({ slug }: { slug: string }) {
   const c = getCountry(slug)
   const path = `/${c.slug}-tenders`
+  const guides = c.guides.map(getPost).filter(Boolean)
   return (
     <Page crumbs={[{ name: 'Home', href: '/' }, { name: `${c.name} tenders`, href: path }]}>
       <JsonLd
@@ -81,6 +82,22 @@ export default function CountryPage({ slug }: { slug: string }) {
           </ul>
         </div>
       </article>
+
+      {guides.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-[20px] font-semibold tracking-tight mb-4">In-depth {c.name} tender guides</h2>
+          <ul className="space-y-3 text-[15px]">
+            {guides.map((g) => (
+              <li key={g!.slug}>
+                <Link href={`/blog/${g!.slug}`} className="text-[#477a56] hover:underline font-medium">
+                  {g!.title}
+                </Link>
+                <p className="text-[13px] text-slate-600 mt-0.5">{g!.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <CtaBox />
 

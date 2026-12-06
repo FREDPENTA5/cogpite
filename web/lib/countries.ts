@@ -8,6 +8,7 @@ export type Country = {
   title: string
   description: string
   intro: string
+  guides: string[]
   facts: [string, string][]
   sections: { heading: string; paragraphs: string[]; bullets?: string[] }[]
   sources: { label: string; url: string }[]
@@ -23,6 +24,7 @@ export const COUNTRIES: Country[] = [
       'Kenya tenders for ICT firms: how the e-GP system works since July 2025, supplier registration, the AGPO 30% reservation and where to find government contracts.',
     intro:
       'Since 1 July 2025, Kenyan national and county government procurement runs through one system: the electronic Government Procurement (e-GP) portal. If you want government work in Kenya, registering there comes first.',
+    guides: ['ict-tenders-in-kenya'],
     facts: [
       ['Regulator', 'Public Procurement Regulatory Authority (PPRA)'],
       ['Main law', 'Public Procurement and Asset Disposal Act, 2015 and its 2020 Regulations'],
@@ -88,6 +90,7 @@ export const COUNTRIES: Country[] = [
       'Rwanda tenders for ICT firms: how Umucyo e-procurement works, registering as a local or foreign bidder, the 2022 procurement law and local preference rules.',
     intro:
       'Rwanda was early to e-procurement: public tenders are advertised, submitted and signed on Umucyo, the national e-procurement system. Local and foreign firms register on the same platform.',
+    guides: ['ict-tenders-in-rwanda'],
     facts: [
       ['Regulator', 'Rwanda Public Procurement Authority (RPPA)'],
       ['Main law', 'Law No. 031/2022 of 21 November 2022 governing public procurement'],
@@ -149,6 +152,7 @@ export const COUNTRIES: Country[] = [
       'Tanzania tenders for ICT firms: how NeST replaced TANePS, registering to bid, the Public Procurement Act 2023 and the 30% allocation for special groups.',
     intro:
       'Tanzanian public procurement moved to a new home-grown platform in 2023: NeST, the National e-Procurement System of Tanzania. It replaced TANePS, and every procuring entity now runs its tenders there.',
+    guides: ['ict-tenders-in-tanzania'],
     facts: [
       ['Regulator', 'Public Procurement Regulatory Authority (PPRA)'],
       ['Main law', 'Public Procurement Act, 2023'],
