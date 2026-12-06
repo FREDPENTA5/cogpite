@@ -536,7 +536,7 @@ export default function LandingPage() {
           </div>
           
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto items-center">
-            {/* Free Tier */}
+            {/* Local Scout */}
             <div className="bg-white rounded-3xl p-6 md:p-10 flex flex-col shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-shadow duration-300 ring-1 ring-slate-900/5">
               <h3 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">Local Scout</h3>
               <p className="text-slate-500 text-sm mb-8">For small firms getting started.</p>

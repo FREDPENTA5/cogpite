@@ -3,8 +3,8 @@ title: "How to Qualify a Government Tender in 30 Minutes"
 description: "How to qualify a government tender in 30 minutes: read the notice, check eligibility and reservation, size the cash, then score six factors to decide."
 author: "Fred Mutabazi"
 keyword: "qualify a government tender"
-published: "2026-12-05"
-updated: "2026-12-05"
+published: "2026-10-10"
+updated: "2026-10-10"
 ---
 
 *Last verified: 10 October 2026. This guide summarises public sources and is not legal advice. The notice and bidding document for each tender govern. The scorecard is our own rule of thumb, not a legal test.*
@@ -137,7 +137,7 @@ A bid that is not substantially responsive is rejected at detailed evaluation (r
 
 ## How Cogpite fits
 
-The first pass of a screen like this is where a procurement platform helps most. Cogpite is an AI-powered procurement intelligence platform built in Kampala for East African ICT firms. It monitors more than 15 official procurement portals across Uganda, Kenya, Rwanda and Tanzania, reads the tender documents, extracts scope, budget tier, tech-stack requirements and deadlines, scores each tender against your company profile, and sends real-time alerts for strong matches. The free Local Scout plan includes basic tender search for one country. [Start free on Local Scout](/signup) or [see pricing](/pricing).
+The first pass of a screen like this is where a procurement platform helps most. Cogpite is an AI-powered procurement intelligence platform built in Kampala for East African ICT firms. It monitors more than 15 official procurement portals across Uganda, Kenya, Rwanda and Tanzania, reads the tender documents, extracts scope, budget tier, tech-stack requirements and deadlines, scores each tender against your company profile, and sends real-time alerts for strong matches. Local Scout covers one country from $99 per month. [Book a demo](/demo) or [see pricing](/pricing).
 
 ## Related guides
 

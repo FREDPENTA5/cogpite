@@ -3,8 +3,8 @@ title: "Uganda eGP vs PPDA GPP: What's the Difference?"
 description: "eGP vs GPP Uganda explained: which portal handles supplier registration and e-bidding, which holds past contract data, and what is still unconfirmed."
 author: "Fred Mutabazi"
 keyword: "egp vs gpp uganda"
-published: "2026-12-05"
-updated: "2026-12-05"
+published: "2026-10-10"
+updated: "2026-10-10"
 ---
 
 *Last verified: 10 October 2026. This guide summarises public sources and is not legal advice. The notice and bidding document for each tender govern.*
@@ -110,7 +110,7 @@ PPDA says eGP 2.0 rolls out nationally from 1 July 2026, with entities onboarded
 
 ## How Cogpite fits
 
-With two government portals, entity websites and donor channels all publishing notices, no single place is complete. Cogpite is an AI-powered procurement intelligence platform built in Kampala for East African ICT firms. It monitors more than 15 official procurement portals across Uganda, Kenya, Rwanda and Tanzania, reads the tender documents, extracts scope, budget tier, tech-stack requirements and deadlines, scores each tender against your company profile, and sends real-time alerts for strong matches. The free Local Scout plan includes basic tender search for one country. [Start free on Local Scout](/signup) or [see pricing](/pricing).
+With two government portals, entity websites and donor channels all publishing notices, no single place is complete. Cogpite is an AI-powered procurement intelligence platform built in Kampala for East African ICT firms. It monitors more than 15 official procurement portals across Uganda, Kenya, Rwanda and Tanzania, reads the tender documents, extracts scope, budget tier, tech-stack requirements and deadlines, scores each tender against your company profile, and sends real-time alerts for strong matches. Local Scout covers one country from $99 per month. [Book a demo](/demo) or [see pricing](/pricing).
 
 ## Related guides
 

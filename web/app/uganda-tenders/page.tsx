@@ -6,6 +6,9 @@ import { GUIDE_GROUPS, LANDINGS, PILLAR_SLUG, openTenders } from '@/lib/uganda'
 import { getPost } from '@/lib/blog'
 import { SITE } from '@/lib/site'
 
+// Re-check hourly so closed tenders drop off the list.
+export const revalidate = 3600
+
 export const metadata: Metadata = {
   title: 'Uganda Tenders: ICT Tender Opportunities and Guides',
   description:

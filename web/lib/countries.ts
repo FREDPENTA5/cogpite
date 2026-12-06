@@ -18,7 +18,7 @@ export const COUNTRIES: Country[] = [
   {
     slug: 'kenya',
     name: 'Kenya',
-    title: 'Kenya Tenders: How to Find and Bid for Government Contracts',
+    title: 'Kenya Tenders: Find and Bid for Government Contracts',
     description:
       'Kenya tenders for ICT firms: how the e-GP system works since July 2025, supplier registration, the AGPO 30% reservation and where to find government contracts.',
     intro:
@@ -83,7 +83,7 @@ export const COUNTRIES: Country[] = [
   {
     slug: 'rwanda',
     name: 'Rwanda',
-    title: 'Rwanda Tenders: How to Find and Bid for Government Contracts',
+    title: 'Rwanda Tenders: Find and Bid for Government Contracts',
     description:
       'Rwanda tenders for ICT firms: how Umucyo e-procurement works, registering as a local or foreign bidder, the 2022 procurement law and local preference rules.',
     intro:
@@ -144,7 +144,7 @@ export const COUNTRIES: Country[] = [
   {
     slug: 'tanzania',
     name: 'Tanzania',
-    title: 'Tanzania Tenders: How to Find and Bid for Government Contracts',
+    title: 'Tanzania Tenders: Find and Bid for Government Contracts',
     description:
       'Tanzania tenders for ICT firms: how NeST replaced TANePS, registering to bid, the Public Procurement Act 2023 and the 30% allocation for special groups.',
     intro:
