@@ -8,6 +8,9 @@ import { getPost } from '@/lib/blog'
 import { SITE } from '@/lib/site'
 
 export const dynamicParams = false
+// Re-check hourly so tenders that close drop off the page, and the page
+// flips between noindex and indexable as the live count changes.
+export const revalidate = 3600
 
 export function generateStaticParams() {
   return LANDINGS.map((l) => ({ topic: l.slug }))

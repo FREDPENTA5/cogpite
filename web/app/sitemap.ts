@@ -3,6 +3,9 @@ import { getAllPosts } from '@/lib/blog'
 import { LANDINGS, isIndexable } from '@/lib/uganda'
 import { COUNTRY_SLUGS } from '@/lib/countries'
 
+// Rebuilt hourly: landing pages join the sitemap once they have enough live tenders.
+export const revalidate = 3600
+
 // Every URL here must return 200 and be indexable. Pages are added from
 // their registries (blog files, landing pages, countries), so a new post
 // or country page appears here automatically.
