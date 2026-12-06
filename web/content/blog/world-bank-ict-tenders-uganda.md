@@ -3,8 +3,8 @@ title: "World Bank ICT Tenders in Uganda"
 description: "World Bank ICT tenders Uganda firms can bid for: who issues them, where notices appear, bid security amounts and how they differ from national tenders."
 author: "Fred Mutabazi"
 keyword: "world bank ict tenders uganda"
-published: "2026-12-05"
-updated: "2026-12-05"
+published: "2026-10-10"
+updated: "2026-10-10"
 ---
 
 *Last verified: 10 October 2026. This guide summarises public sources and is not legal advice. The notice and bidding document for each tender govern.*
@@ -114,7 +114,7 @@ The two Bank-financed notices we reviewed did not allow electronic bidding and d
 
 ## How Cogpite fits
 
-Donor-funded notices sit on implementing agencies' sites and in Bank channels, next to national tenders with different rules. Cogpite is an AI-powered procurement intelligence platform built in Kampala for East African ICT firms. It monitors more than 15 official procurement portals across Uganda, Kenya, Rwanda and Tanzania, reads the tender documents, extracts scope, budget tier, tech-stack requirements and deadlines, scores each tender against your company profile, and sends real-time alerts for strong matches. The free Local Scout plan includes basic tender search for one country. [Start free on Local Scout](/signup) or [see pricing](/pricing).
+Donor-funded notices sit on implementing agencies' sites and in Bank channels, next to national tenders with different rules. Cogpite is an AI-powered procurement intelligence platform built in Kampala for East African ICT firms. It monitors more than 15 official procurement portals across Uganda, Kenya, Rwanda and Tanzania, reads the tender documents, extracts scope, budget tier, tech-stack requirements and deadlines, scores each tender against your company profile, and sends real-time alerts for strong matches. Local Scout covers one country from $99 per month. [Book a demo](/demo) or [see pricing](/pricing).
 
 ## Related guides
 

@@ -5,7 +5,7 @@ import Page, { JsonLd, CtaBox } from '@/components/site/Page'
 import { PLANS, SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Pricing: Local Scout $99 and Enterprise Hunter $499 a month',
+  title: 'Pricing: Local Scout $99 and Hunter $499 a month',
   description:
     'Cogpite pricing for tender alerts in East Africa. Local Scout is $99 a month for one country; Enterprise Hunter is $499 a month for all four markets and AI extraction.',
   alternates: { canonical: '/pricing' },
