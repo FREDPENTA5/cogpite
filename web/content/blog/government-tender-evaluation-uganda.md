@@ -1,5 +1,5 @@
 ---
-title: "Government Tender Evaluation in Uganda: What Happens After Submission"
+title: "Government Tender Evaluation in Uganda Explained"
 description: "Uganda tender evaluation step by step: preliminary checks, technical and financial evaluation, the best evaluated bidder notice, standstill and complaints."
 author: "Fred Mutabazi"
 keyword: "uganda tender evaluation"

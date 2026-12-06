@@ -1,5 +1,5 @@
 ---
-title: "Government ICT Procurement in Uganda: What Companies Can Bid For"
+title: "Government ICT Procurement in Uganda: Bid Guide"
 description: "Government ICT procurement in Uganda: what companies can bid for across supplies, services, consultancy, IT systems and works, with value bands and buyers."
 keyword: "government ict procurement uganda"
 author: "Fred Mutabazi"

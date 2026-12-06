@@ -31,7 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/about', 'monthly', 0.6),
     page('/demo', 'monthly', 0.6),
     page('/contact', 'yearly', 0.5),
-    page('/signup', 'yearly', 0.5),
     page('/privacy', 'yearly', 0.3),
     page('/terms', 'yearly', 0.3),
   ]

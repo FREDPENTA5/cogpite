@@ -7,7 +7,7 @@ import { PLANS, SITE } from '@/lib/site'
 export const metadata: Metadata = {
   title: 'Pricing: Local Scout $99 and Hunter $499 a month',
   description:
-    'Cogpite pricing for tender alerts in East Africa. Local Scout is $99 a month for one country; Enterprise Hunter is $499 a month for all four markets and AI extraction.',
+    'Cogpite pricing for East Africa tender alerts: Local Scout ($99/mo, 1 country) and Enterprise Hunter ($499/mo, all 4 markets with AI extraction).',
   alternates: { canonical: '/pricing' },
   openGraph: { url: '/pricing', title: 'Cogpite pricing', description: 'Local Scout $99/month. Enterprise Hunter $499/month.' },
 }

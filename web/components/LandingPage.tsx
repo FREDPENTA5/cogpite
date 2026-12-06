@@ -482,7 +482,7 @@ export default function LandingPage() {
             
             <div className="rounded-2xl bg-white p-2 shadow-[0_8px_30px_rgb(0,0,0,0.06)] ring-1 ring-black/[0.03]">
                <div className="rounded-xl overflow-hidden bg-[#fafafa]">
-                 <img src="/screenshots/dashboard-detail.png" alt="Cogpite Details" className="w-full block" />
+                 <img src="/screenshots/dashboard-detail.png" alt="Cogpite AI tender dashboard showing extracted budget, tech stack, and match score" className="w-full block" loading="lazy" />
                </div>
             </div>
           </div>
@@ -513,7 +513,7 @@ export default function LandingPage() {
             
             <div className="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow hover:shadow-[0_20px_40px_rgb(0,0,0,0.06)]">
               <p className="text-base text-slate-700 mb-8 leading-relaxed font-medium">
-                "The AI extraction is magic. Instead of downloading a 100-page PPOA tender document just to find out the budget is too small for us, Cogpite tells us instantly that it's a Tier 1 budget with Java backend requirements. Unbelievable time saver."
+                "The AI extraction is magic. Instead of downloading a 100-page PPRA tender document just to find out the budget is too small for us, Cogpite tells us instantly that it's a Tier 1 budget with Java backend requirements. Unbelievable time saver."
               </p>
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-white rounded-full shadow-[0_4px_14px_rgb(0,0,0,0.06)] ring-1 ring-slate-900/5 flex items-center justify-center text-slate-900 font-bold text-sm tracking-tight">SK</div>

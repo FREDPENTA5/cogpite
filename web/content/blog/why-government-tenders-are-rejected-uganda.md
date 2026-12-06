@@ -1,5 +1,5 @@
 ---
-title: "Common Reasons Government Tenders Are Rejected in Uganda"
+title: "Why Government Tenders Are Rejected in Uganda"
 description: "Why tenders are rejected Uganda-wide: the pass or fail eligibility and compliance checks, material deviations, Tribunal rulings and the mistakes to avoid."
 author: "Fred Mutabazi"
 keyword: "why tenders are rejected uganda"

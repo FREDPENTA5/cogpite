@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Cogpite — AI Procurement Intelligence',
     short_name: 'Cogpite',
-    description: 'AI-powered RFP intelligence platform for East African ICT firms. Track government tenders from PPDA, PPOA, RPPA.',
+    description: 'AI-powered RFP intelligence platform for East African ICT firms. Track government tenders from PPDA, PPRA, RPPA.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0a0f1a',

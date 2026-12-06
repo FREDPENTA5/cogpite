@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   applicationName: 'Cogpite',
   title: { default: "Cogpite | AI Procurement & RFP Intelligence for East Africa", template: "%s | Cogpite" },
   description: "Cogpite is an AI-powered RFP intelligence platform for East African ICT firms. Discover, track, and win government tenders across Uganda, Kenya, Rwanda, and Tanzania.",
-  keywords: ["government tenders Uganda", "RFP alerts Kenya", "procurement opportunities East Africa", "tender management software", "AI procurement intelligence Africa", "PPDA tenders", "PPOA tenders", "ICT bids Africa"],
+  keywords: ["government tenders Uganda", "RFP alerts Kenya", "procurement opportunities East Africa", "tender management software", "AI procurement intelligence Africa", "PPDA tenders", "PPRA tenders", "ICT bids Africa"],
   authors: [{ name: 'Cogpite' }],
   creator: 'Cogpite',
   publisher: 'Cogpite',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     url: 'https://cogpite.com',
     siteName: 'Cogpite',
     title: 'Cogpite — Win More Government ICT Tenders in East Africa',
-    description: 'Never miss another RFP. AI-powered procurement intelligence scraping portals like PPDA, PPOA, and RPPA to deliver matching tenders to your inbox.',
+    description: 'Never miss another RFP. AI-powered procurement intelligence scraping portals like PPDA, PPRA, and RPPA to deliver matching tenders to your inbox.',
     images: [
       {
         url: '/og-image.png',
@@ -69,7 +69,6 @@ export const viewport = {
   themeColor: '#0a0f1a',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
 };
 
 import { ToastProvider } from "@/components/ui/Toast";

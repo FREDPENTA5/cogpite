@@ -1,5 +1,5 @@
 ---
-title: "ICT Tenders in Uganda: How to Find and Win Government & Donor Contracts"
+title: "ICT Tenders in Uganda: Find & Win Gov Contracts"
 description: "ICT tenders in Uganda: where government and donor tenders are published, what you can bid on, what to file first and how to qualify a bid fast."
 keyword: "ict tenders uganda"
 author: "Fred Mutabazi"
