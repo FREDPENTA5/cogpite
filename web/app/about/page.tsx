@@ -1,9 +1,9 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
-import { BreadcrumbJsonLd } from '@/components/JsonLd'
+import Page, { JsonLd } from '@/components/site/Page'
 
 export const metadata: Metadata = {
-  title: 'About Cogpite — AI Procurement Intelligence for East Africa',
+  title: 'About Cogpite: AI Procurement Intelligence for East Africa',
   description: 'Learn about Cogpite, the AI-powered procurement intelligence platform helping East African ICT firms discover and win government tenders from PPDA, PPRA, RPPA.',
   openGraph: {
     title: 'About Cogpite',
@@ -15,30 +15,20 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-white">
-      <BreadcrumbJsonLd items={[
-        { name: 'Home', url: 'https://cogpite.com' },
-        { name: 'About', url: 'https://cogpite.com/about' },
-      ]} />
-      
-      {/* Navigation */}
-      <header className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 h-[72px] flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <img src="/cogpite-icon.png" alt="" className="h-6 w-6" />
-            <span className="text-[17px] font-medium text-[#111] tracking-tight">Cogpite</span>
-          </Link>
-          <nav className="hidden md:flex items-center gap-8">
-            <Link href="/#platform" className="text-[14px] font-normal text-[#444] hover:text-black transition-colors">Platform</Link>
-            <Link href="/#pricing" className="text-[14px] font-normal text-[#444] hover:text-black transition-colors">Pricing</Link>
-            <Link href="/about" className="text-[14px] font-semibold text-black">About</Link>
-            <Link href="/login" className="text-[14px] font-normal text-[#444] hover:text-black transition-colors">Sign In</Link>
-          </nav>
-        </div>
-      </header>
-
-      <main className="pt-[120px] pb-24">
-        <div className="max-w-3xl mx-auto px-6">
+    <Page crumbs={[{ name: 'Home', href: '/' }, { name: 'About', href: '/about' }]}>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          url: 'https://cogpite.com/about',
+          mainEntity: {
+            '@id': 'https://cogpite.com/#organization',
+            '@type': 'Organization',
+            name: 'Cogpite',
+            founder: { '@type': 'Person', name: 'Fred Mutabazi', jobTitle: 'Founder and CEO' },
+          },
+        }}
+      />
           <h1 className="text-[42px] md:text-[56px] font-light text-[#111] leading-[1.08] tracking-[-0.02em] mb-8">
             Built for East Africa's{' '}
             <span className="text-[#6b8f71]">boldest</span> tech firms.
@@ -59,32 +49,29 @@ export default function AboutPage() {
 
             <h2 className="text-[28px] font-normal text-[#111] mt-16 mb-6 tracking-tight">Our Solution</h2>
             <p className="text-[15px] text-[#888] leading-[1.8] font-light mb-6">
-              Cogpite automates the entire tender discovery and qualification process. Our AI engine scrapes 15+ procurement portals multiple times daily, parses every tender document, extracts key requirements (tech stack, budget, scope, deadline), and scores each opportunity against your company's profile. You get notified the moment a high-confidence match appears — before your competitors even know it exists.
+              Cogpite automates the entire tender discovery and qualification process. Our AI engine scrapes 15+ procurement portals multiple times daily, parses every tender document, extracts key requirements (tech stack, budget, scope, deadline), and scores each opportunity against your company's profile. You get notified the moment a high-confidence match appears, before your competitors even know it exists.
+            </p>
+
+            <h2 className="text-[28px] font-normal text-[#111] mt-16 mb-6 tracking-tight">Who we are</h2>
+            <p className="text-[15px] text-[#888] leading-[1.8] font-light mb-6">
+              Cogpite is built in Kampala, Uganda, by founder and CEO Fred Mutabazi, a software engineer who works with data and systems every day. Our{' '}
+              <Link href="/uganda-tenders" className="underline">tender guides</Link> come from the same research we use to build the product.
             </p>
 
             <h2 className="text-[28px] font-normal text-[#111] mt-16 mb-6 tracking-tight">Our Mission</h2>
             <p className="text-[15px] text-[#888] leading-[1.8] font-light mb-8">
-              We believe every capable ICT firm in East Africa — regardless of size — should have equal access to procurement opportunities. By democratizing tender intelligence through AI, we're leveling the playing field and helping the region's most innovative tech companies win the contracts they deserve.
+              We believe every capable ICT firm in East Africa, regardless of size, should have equal access to procurement opportunities. By democratizing tender intelligence through AI, we're leveling the playing field and helping the region's most innovative tech companies win the contracts they deserve.
             </p>
 
             <div className="mt-16 flex items-center gap-4">
               <Link href="/signup" className="bg-[#111] text-white font-normal text-[14px] px-6 py-[11px] rounded-[10px] hover:bg-black transition-colors">
-                Start Your Free Trial
+                Create your account
               </Link>
               <Link href="/" className="text-[14px] font-normal text-[#444] hover:text-black transition-colors">
                 ← Back to Home
               </Link>
             </div>
           </div>
-        </div>
-      </main>
-
-      <footer className="bg-white border-t border-slate-100/50 py-8">
-        <div className="max-w-[1200px] mx-auto px-6 flex items-center justify-between">
-          <p className="text-sm text-slate-400">© {new Date().getFullYear()} Cogpite. All rights reserved.</p>
-          <Link href="/" className="text-sm text-slate-400 hover:text-slate-900">Home</Link>
-        </div>
-      </footer>
-    </div>
+    </Page>
   )
 }

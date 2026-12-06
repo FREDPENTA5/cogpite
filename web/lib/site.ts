@@ -1,0 +1,56 @@
+// One place for the business details every page and every piece of
+// structured data uses. Keep them identical everywhere: search engines
+// trust a site name and address more when every page agrees.
+export const SITE = {
+  name: 'Cogpite',
+  url: 'https://cogpite.com',
+  email: 'hello@cogpite.com',
+  city: 'Kampala',
+  country: 'Uganda',
+  countryCode: 'UG',
+  twitter: 'https://twitter.com/cogpite',
+  twitterHandle: '@cogpite',
+  linkedin: 'https://linkedin.com/company/cogpite',
+  logo: 'https://cogpite.com/cogpite-logo-1000px.png',
+  ogImage: '/og-image.png',
+  description:
+    'AI-powered procurement intelligence for East African ICT firms. Discover, qualify and win government and donor tenders in Uganda, Kenya, Rwanda and Tanzania.',
+} as const
+
+export const PLANS = [
+  {
+    id: 'LOCAL_SCOUT',
+    name: 'Local Scout',
+    price: 99,
+    blurb: 'For small firms bidding in one market.',
+    cta: 'Start with Local Scout',
+    href: '/signup?plan=local',
+    features: [
+      'Tender search with standard filters (budget and deadline)',
+      'One country of coverage, for example Uganda',
+      '3 alert rules',
+      '2 team seats',
+      'Save up to 50 tenders',
+      'Deadline tracking',
+    ],
+  },
+  {
+    id: 'ENTERPRISE_HUNTER',
+    name: 'Enterprise Hunter',
+    price: 499,
+    blurb: 'For firms chasing contracts across East Africa.',
+    cta: 'Upgrade to Hunter',
+    href: '/signup?plan=enterprise',
+    features: [
+      'Everything in Local Scout',
+      'All East African portals: Uganda, Kenya, Rwanda, Tanzania',
+      'AI extraction of tech stack, budget tier and complexity',
+      'Real-time email and webhook alerts',
+      'Unlimited alert rules, team seats and saved tenders',
+      'API access',
+      'Priority support',
+    ],
+  },
+] as const
+
+export const abs = (path: string) => (path.startsWith('http') ? path : `${SITE.url}${path}`)

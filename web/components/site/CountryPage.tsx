@@ -1,0 +1,95 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import Page, { JsonLd, CtaBox } from '@/components/site/Page'
+import { getCountry } from '@/lib/countries'
+import { formatDate } from '@/lib/blog'
+import { SITE } from '@/lib/site'
+
+export function countryMetadata(slug: string): Metadata {
+  const c = getCountry(slug)
+  const url = `/${c.slug}-tenders`
+  return {
+    title: c.title,
+    description: c.description,
+    alternates: { canonical: url },
+    openGraph: { url, title: c.title, description: c.description },
+  }
+}
+
+export default function CountryPage({ slug }: { slug: string }) {
+  const c = getCountry(slug)
+  const path = `/${c.slug}-tenders`
+  return (
+    <Page crumbs={[{ name: 'Home', href: '/' }, { name: `${c.name} tenders`, href: path }]}>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: c.title,
+          description: c.description,
+          url: `${SITE.url}${path}`,
+          dateModified: c.checked,
+          author: { '@type': 'Person', name: 'Fred Mutabazi', worksFor: { '@id': `${SITE.url}/#organization` } },
+          publisher: { '@id': `${SITE.url}/#organization` },
+          about: { '@type': 'Country', name: c.name },
+        }}
+      />
+      <article>
+        <h1 className="text-[30px] md:text-[44px] font-normal text-[#111] leading-[1.15] tracking-[-0.02em] mb-5">{c.title}</h1>
+        <p className="text-[14px] text-slate-500 mb-8">
+          Last checked <time dateTime={c.checked}>{formatDate(c.checked)}</time>. Summarises public sources; the tender document governs each bid.
+        </p>
+        <p className="text-[17px] text-slate-700 leading-relaxed mb-8">{c.intro}</p>
+
+        <div className="table-wrap mb-12">
+          <table className="compare">
+            <caption className="sr-only">Key facts about public procurement in {c.name}</caption>
+            <tbody>
+              {c.facts.map(([k, v]) => (
+                <tr key={k}>
+                  <th scope="row">{k}</th>
+                  <td>{v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="article">
+          {c.sections.map((s) => (
+            <section key={s.heading}>
+              <h2>{s.heading}</h2>
+              {s.paragraphs.map((p) => (
+                <p key={p.slice(0, 40)}>{p}</p>
+              ))}
+              {s.bullets && (
+                <ul>
+                  {s.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+          <h2>Sources</h2>
+          <ul>
+            {c.sources.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} target="_blank" rel="noopener">{s.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+
+      <CtaBox />
+
+      <p className="mt-10 text-[15px] text-slate-600">
+        Bidding in Uganda too? See <Link href="/uganda-tenders" className="underline">Uganda tenders and guides</Link>
+        {c.slug !== 'kenya' && <>, <Link href="/kenya-tenders" className="underline">Kenya</Link></>}
+        {c.slug !== 'rwanda' && <>, <Link href="/rwanda-tenders" className="underline">Rwanda</Link></>}
+        {c.slug !== 'tanzania' && <>, <Link href="/tanzania-tenders" className="underline">Tanzania</Link></>}.
+      </p>
+    </Page>
+  )
+}
