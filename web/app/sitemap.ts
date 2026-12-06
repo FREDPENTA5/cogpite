@@ -1,104 +1,35 @@
 import { MetadataRoute } from 'next'
+import { getAllPosts } from '@/lib/blog'
+import { LANDINGS, isIndexable } from '@/lib/uganda'
+import { COUNTRY_SLUGS } from '@/lib/countries'
 
+// Every URL here must return 200 and be indexable. Pages are added from
+// their registries (blog files, landing pages, countries), so a new post
+// or country page appears here automatically.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://cogpite.com'
-  
+  const base = 'https://cogpite.com'
+  const now = new Date()
+  const page = (path: string, changeFrequency: 'daily' | 'weekly' | 'monthly' | 'yearly', priority: number, lastModified: Date = now) => ({
+    url: `${base}${path}`,
+    lastModified,
+    changeFrequency,
+    priority,
+  })
+
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/features`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/pricing`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/government-tenders-uganda-guide`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/blog/ppda-procurement-process-explained`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/blog/ai-procurement-intelligence-africa`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/blog/rfp-tracking-tools-comparison`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/blog/tender-management-best-practices`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/tenders/uganda`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/tenders/kenya`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/tenders/rwanda`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/tenders/tanzania`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/login`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/signup`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.5,
-    },
+    page('/', 'weekly', 1),
+    page('/features', 'monthly', 0.9),
+    page('/pricing', 'monthly', 0.9),
+    page('/uganda-tenders', 'daily', 0.9),
+    ...COUNTRY_SLUGS.map((c) => page(`/${c}-tenders`, 'weekly', 0.8)),
+    ...LANDINGS.filter((l) => isIndexable(l.slug)).map((l) => page(`/uganda-tenders/${l.slug}`, 'daily', 0.8)),
+    page('/blog', 'weekly', 0.8),
+    ...getAllPosts().map((p) => page(`/blog/${p.slug}`, 'monthly', p.slug === 'ict-tenders-in-uganda' ? 0.9 : 0.7, new Date(`${p.updated}T00:00:00Z`))),
+    page('/about', 'monthly', 0.6),
+    page('/demo', 'monthly', 0.6),
+    page('/contact', 'yearly', 0.5),
+    page('/signup', 'yearly', 0.5),
+    page('/privacy', 'yearly', 0.3),
+    page('/terms', 'yearly', 0.3),
   ]
 }

@@ -1,0 +1,130 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import Page, { JsonLd, CtaBox } from '@/components/site/Page'
+import { getAllPosts, getPost, formatDate } from '@/lib/blog'
+import { SITE } from '@/lib/site'
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return getAllPosts().map((p) => ({ slug: p.slug }))
+}
+
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  const post = getPost(params.slug)
+  if (!post) return {}
+  const url = `/blog/${post.slug}`
+  return {
+    title: post.title,
+    description: post.description,
+    authors: [{ name: post.author }],
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'article',
+      url,
+      title: post.title,
+      description: post.description,
+      publishedTime: post.published,
+      modifiedTime: post.updated,
+      authors: [post.author],
+    },
+    twitter: { card: 'summary_large_image', title: post.title, description: post.description },
+  }
+}
+
+const PILLAR = 'ict-tenders-in-uganda'
+
+export default function PostPage({ params }: { params: { slug: string } }) {
+  const post = getPost(params.slug)
+  if (!post) notFound()
+  const all = getAllPosts()
+  const pillar = all.find((p) => p.slug === PILLAR)
+  const related = all.filter((p) => p.slug !== post.slug && p.slug !== PILLAR).slice(0, 4)
+  const url = `${SITE.url}/blog/${post.slug}`
+
+  return (
+    <Page
+      crumbs={[
+        { name: 'Home', href: '/' },
+        { name: 'Guides', href: '/blog' },
+        { name: post.title, href: `/blog/${post.slug}` },
+      ]}
+    >
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          '@id': `${url}#article`,
+          headline: post.title,
+          description: post.description,
+          url,
+          mainEntityOfPage: url,
+          datePublished: post.published,
+          dateModified: post.updated,
+          inLanguage: 'en',
+          keywords: post.keyword,
+          image: `${SITE.url}${SITE.ogImage}`,
+          author: { '@type': 'Person', name: post.author, jobTitle: 'Founder and CEO', worksFor: { '@id': `${SITE.url}/#organization` } },
+          publisher: { '@id': `${SITE.url}/#organization` },
+          isPartOf: { '@id': `${SITE.url}/#website` },
+          about: { '@type': 'Thing', name: 'Public procurement in Uganda' },
+        }}
+      />
+      {post.faqs.length > 0 && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: post.faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+          }}
+        />
+      )}
+
+      <article>
+        <header className="mb-10">
+          <h1 className="text-[30px] md:text-[44px] font-normal text-[#111] leading-[1.15] tracking-[-0.02em] mb-5">{post.title}</h1>
+          <p className="text-[14px] text-slate-500">
+            By {post.author} · Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time> · {post.minutes} min read
+          </p>
+        </header>
+
+        {post.headings.length > 3 && (
+          <nav aria-label="On this page" className="mb-10 rounded-xl bg-[#f6f6f6] p-5">
+            <h2 className="text-[13px] font-semibold text-slate-500 mb-3">On this page</h2>
+            <ol className="space-y-1.5 text-[14px] list-decimal pl-5">
+              {post.headings.map((h) => (
+                <li key={h.id}>
+                  <a href={`#${h.id}`} className="text-slate-700 hover:text-black hover:underline">{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        <div className="article" dangerouslySetInnerHTML={{ __html: post.html }} />
+      </article>
+
+      <CtaBox />
+
+      {(pillar || related.length > 0) && (
+        <section className="mt-14">
+          <h2 className="text-[20px] font-semibold tracking-tight mb-5">Keep reading</h2>
+          <ul className="grid sm:grid-cols-2 gap-4">
+            {[...(pillar && pillar.slug !== post.slug ? [pillar] : []), ...related].slice(0, 4).map((p) => (
+              <li key={p.slug}>
+                <Link href={`/blog/${p.slug}`} className="block h-full rounded-xl ring-1 ring-slate-200 p-5 hover:ring-slate-400 transition">
+                  <span className="block text-[15px] font-semibold text-slate-900 mb-1.5">{p.title}</span>
+                  <span className="block text-[13px] text-slate-500 leading-relaxed">{p.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[14px]">
+            <Link href="/uganda-tenders" className="text-[#477a56] hover:underline">All Uganda tender guides and open tenders</Link>
+          </p>
+        </section>
+      )}
+    </Page>
+  )
+}

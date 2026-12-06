@@ -1,0 +1,196 @@
+// Country guides for Kenya, Rwanda and Tanzania. Uganda has its own,
+// larger cluster under /uganda-tenders. Facts were checked against the
+// linked sources on the date in `checked`; recheck them when rules change.
+
+export type Country = {
+  slug: 'kenya' | 'rwanda' | 'tanzania'
+  name: string
+  title: string
+  description: string
+  intro: string
+  facts: [string, string][]
+  sections: { heading: string; paragraphs: string[]; bullets?: string[] }[]
+  sources: { label: string; url: string }[]
+  checked: string
+}
+
+export const COUNTRIES: Country[] = [
+  {
+    slug: 'kenya',
+    name: 'Kenya',
+    title: 'Kenya Tenders: How to Find and Bid for Government Contracts',
+    description:
+      'Kenya tenders for ICT firms: how the e-GP system works since July 2025, supplier registration, the AGPO 30% reservation and where to find government contracts.',
+    intro:
+      'Since 1 July 2025, Kenyan national and county government procurement runs through one system: the electronic Government Procurement (e-GP) portal. If you want government work in Kenya, registering there comes first.',
+    facts: [
+      ['Regulator', 'Public Procurement Regulatory Authority (PPRA)'],
+      ['Main law', 'Public Procurement and Asset Disposal Act, 2015 and its 2020 Regulations'],
+      ['Where tenders run', 'e-GP portal (egpkenya.go.ke), mandatory for national and county entities from 1 July 2025'],
+      ['Reserved share', 'At least 30% of procurement spend for youth, women and persons with disabilities (AGPO)'],
+      ['Tax rule', 'Only tax-compliant firms can be awarded contracts'],
+    ],
+    sections: [
+      {
+        heading: 'Where to find government tenders in Kenya',
+        paragraphs: [
+          'The National Treasury announced that from 1 July 2025 all procurement by national and county government entities would be conducted exclusively on the e-GP system at egpkenya.go.ke. Regulation 54 of the Public Procurement and Asset Disposal Regulations, 2020 requires the Treasury to make sure every procuring entity is registered on it.',
+          'Adoption grew quickly on the supplier side: by October 2025, 16,045 suppliers and 1,464 procuring entities had registered, according to The Star. Many entities also keep posting notices on their own websites, so firms that bid across several agencies still end up checking a lot of places.',
+        ],
+      },
+      {
+        heading: 'Registering as a supplier on e-GP',
+        paragraphs: [
+          'Suppliers, contractors and consultants self-register on the e-GP portal. The Treasury publishes a supplier registration manual on the portal, runs supplier training sessions and offers help desks at the Treasury Building in Nairobi and at Huduma Centres.',
+          'Keep your tax affairs current before you bid. The Treasury has said only tax-compliant firms can be awarded contracts, and the e-GP system is designed to let the Kenya Revenue Authority check compliance.',
+        ],
+      },
+      {
+        heading: 'AGPO: the 30% reservation for youth, women and persons with disabilities',
+        paragraphs: [
+          'Under Access to Government Procurement Opportunities (AGPO), every procuring entity must allocate at least 30% of its procurement spend to enterprises owned by youth, women and persons with disabilities, and report on it quarterly.',
+          'To qualify, an enterprise must be a registered legal entity with at least 70% of its membership from the target group and leadership drawn 100% from it. Youth means people aged 18 to 34. Registration on agpo.go.ke asks for:',
+        ],
+        bullets: [
+          'National ID card or Kenyan passport',
+          'Business registration certificate or certificate of incorporation',
+          'CR12 for limited companies, and a partnership deed for partnerships',
+          'Tax compliance certificate',
+          'For persons with disabilities: registration with the National Council for Persons with Disabilities',
+        ],
+      },
+      {
+        heading: 'If something goes wrong',
+        paragraphs: [
+          'Complaints about a procurement decision go to the Public Procurement Administrative Review Board, established under the 2015 Act. Time limits are short (counted in days from notification), so read the review provisions of the Act and your tender document as soon as you suspect a problem.',
+        ],
+      },
+      {
+        heading: 'How Cogpite helps with Kenyan tenders',
+        paragraphs: [
+          'Cogpite brings Kenyan tenders into the same feed as Uganda, Rwanda and Tanzania, reads the tender documents and flags the ones that match your services. Kenya is included in Enterprise Hunter, or as the single country on Local Scout.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'Kenya Law Reform Commission: e-GP system roll out by 1 July 2025', url: 'https://klrc.go.ke/index.php/media-center/738-e-government-procurement-e-gp-system-roll-out-by-july-1-2025' },
+      { label: 'The Star (2 October 2025): How e-GP will transform the procurement system', url: 'https://www.the-star.co.ke/news/2025-10-02-how-e-gp-will-transform-procurement-system' },
+      { label: 'AGPO: registration requirements', url: 'https://agpo.go.ke/pages/agpo-registration-requirements' },
+      { label: 'Public Procurement Regulatory Authority', url: 'https://ppra.go.ke' },
+    ],
+    checked: '2026-12-06',
+  },
+  {
+    slug: 'rwanda',
+    name: 'Rwanda',
+    title: 'Rwanda Tenders: How to Find and Bid for Government Contracts',
+    description:
+      'Rwanda tenders for ICT firms: how Umucyo e-procurement works, registering as a local or foreign bidder, the 2022 procurement law and local preference rules.',
+    intro:
+      'Rwanda was early to e-procurement: public tenders are advertised, submitted and signed on Umucyo, the national e-procurement system. Local and foreign firms register on the same platform.',
+    facts: [
+      ['Regulator', 'Rwanda Public Procurement Authority (RPPA)'],
+      ['Main law', 'Law No. 031/2022 of 21 November 2022 governing public procurement'],
+      ['Where tenders run', 'Umucyo e-procurement (umucyo.gov.rw), piloted in 2016 and rolled out nationally from July 2017'],
+      ['Who can bid', 'National and foreign bidders; registration is checked against Rwanda Development Board records'],
+      ['Preference', 'Exclusive and local preference under Article 73 of the 2022 law'],
+    ],
+    sections: [
+      {
+        heading: 'Where to find government tenders in Rwanda',
+        paragraphs: [
+          'Umucyo is the single online portal for Rwandan public procurement. The government piloted it in July 2016 with eight ministries, agencies and districts and rolled it out nationwide from July 2017, according to the World Bank. Bidders find tender documents there, submit bids through the e-bidding module and sign contracts electronically when they win.',
+        ],
+      },
+      {
+        heading: 'Registering on Umucyo',
+        paragraphs: [
+          'Umucyo is open to Rwandan and foreign bidders. During registration the system checks the Rwanda Development Board databases to confirm the company is in good standing, so make sure your RDB record and tax position are up to date before you start.',
+        ],
+      },
+      {
+        heading: 'The 2022 procurement law',
+        paragraphs: [
+          'Parliament passed a revised procurement law in November 2022, published as Law No. 031/2022 governing public procurement. The changes that matter most to bidders:',
+        ],
+        bullets: [
+          'Bidders must disclose beneficial ownership during bidding',
+          'New methods, including reverse auctions, design and build, turnkey contracts, pre-financing for complex works and procurement for innovation',
+          'Contract amendments are capped at 5% of the contract, down from 20%',
+        ],
+      },
+      {
+        heading: 'Local preference and small firms',
+        paragraphs: [
+          'Article 73 of the 2022 law provides for exclusive and local preference when buying goods, services and works, and the implementing ministerial order applies it to tenders according to thresholds. The same order exempts small and medium companies from experience requirements, which lowers the bar for younger ICT firms. In April 2026 lawmakers called for a further overhaul of procurement rules, so check the current order before you price a bid.',
+        ],
+      },
+      {
+        heading: 'How Cogpite helps with Rwandan tenders',
+        paragraphs: [
+          'Cogpite tracks Rwandan tenders alongside Uganda, Kenya and Tanzania, extracts the scope, deadline and requirements from each document and alerts you when one fits your firm. Rwanda is included in Enterprise Hunter, or as the single country on Local Scout.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'World Bank: How Rwanda became the first African country with an electronic procurement system', url: 'https://www.worldbank.org/en/news/feature/2018/09/05/how-rwanda-became-the-first-african-country-with-an-electronic-procurement-system' },
+      { label: 'RPPA: Promotion of local products in public procurement', url: 'https://www.rppa.gov.rw/1/promotion-of-local-products-for-sustainable-development-in-public-procurement' },
+      { label: 'KT Press (November 2022): Rwanda passes new public procurement bill', url: 'https://www.ktpress.rw/2022/11/rwanda-passes-new-public-procurement-bill/' },
+      { label: 'FAOLEX: Law No. 031/2022 governing public procurement', url: 'https://leap.unep.org/en/countries/rw/national-legislation/law-ndeg-0312022-governing-public-procurement' },
+      { label: 'AllAfrica (April 2026): Lawmakers demand swift overhaul of procurement rules', url: 'https://allafrica.com/stories/202604030280.html' },
+    ],
+    checked: '2026-12-06',
+  },
+  {
+    slug: 'tanzania',
+    name: 'Tanzania',
+    title: 'Tanzania Tenders: How to Find and Bid for Government Contracts',
+    description:
+      'Tanzania tenders for ICT firms: how NeST replaced TANePS, registering to bid, the Public Procurement Act 2023 and the 30% allocation for special groups.',
+    intro:
+      'Tanzanian public procurement moved to a new home-grown platform in 2023: NeST, the National e-Procurement System of Tanzania. It replaced TANePS, and every procuring entity now runs its tenders there.',
+    facts: [
+      ['Regulator', 'Public Procurement Regulatory Authority (PPRA)'],
+      ['Main law', 'Public Procurement Act, 2023'],
+      ['Where tenders run', 'NeST (nest.go.tz), used by all procuring entities from 31 October 2023; TANePS closed on 31 December 2023'],
+      ['Special groups', '30% of each entity\'s annual procurement budget for youth, women, persons with disabilities and the elderly'],
+      ['Appeals', 'Public Procurement Appeals Authority (PPAA)'],
+    ],
+    sections: [
+      {
+        heading: 'Where to find government tenders in Tanzania',
+        paragraphs: [
+          'NeST was built locally, with construction starting on 18 July 2022. A first group of 101 procuring entities moved onto it from July 2023, the government said all procuring entities would use it after 31 October 2023, and TANePS was switched off on 31 December 2023. Tenders, registration and contracts are all handled on nest.go.tz.',
+        ],
+      },
+      {
+        heading: 'Registering to bid',
+        paragraphs: [
+          'Companies register on NeST before they can bid. PPRA publishes registration guides on its website, including a guide for bidders of common-use items and services. Have your business registration and tax records ready before you start.',
+        ],
+      },
+      {
+        heading: 'The 30% allocation for special groups',
+        paragraphs: [
+          'Under the Public Procurement Act, 2023, procuring entities must set aside 30% of their annual procurement budget for special groups: youth, women, persons with disabilities and the elderly (aged 60 and above), according to the Daily News.',
+          'Special groups qualify as clusters of 5 to 20 members registered by an enabling institution such as a local government authority or VETA. Once listed on PPRA\'s register of special groups, the cluster completes registration on NeST and can apply for tenders, sign contracts and receive payment electronically. Uptake is still low: about 1,000 groups were registered at the time of reporting, against a target of 20,000 for 2025/26.',
+        ],
+      },
+      {
+        heading: 'How Cogpite helps with Tanzanian tenders',
+        paragraphs: [
+          'Cogpite tracks Tanzanian tenders alongside Uganda, Kenya and Rwanda, pulls the key requirements out of each document and alerts you when a tender matches your firm. Tanzania is included in Enterprise Hunter, or as the single country on Local Scout.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'PPRA: New e-procurement system operational, government urges stakeholders to register', url: 'https://www.ppra.go.tz/news/new-e-procurement-system-operational-govt-urges-stakeholders-to-register' },
+      { label: 'Daily News: PPRA steps up drive to empower special groups in public procurement', url: 'https://dailynews.co.tz/ppra-steps-up-drive-to-empower-special-groups-in-public-procurement/' },
+      { label: 'Public Procurement Regulatory Authority', url: 'https://www.ppra.go.tz' },
+    ],
+    checked: '2026-12-06',
+  },
+]
+
+export const COUNTRY_SLUGS = COUNTRIES.map((c) => c.slug)
+export const getCountry = (slug: string) => COUNTRIES.find((c) => c.slug === slug)!
