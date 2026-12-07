@@ -140,6 +140,35 @@ export function buildFeed(releases, now = Date.now()) {
   return [...byId.values()].sort((a, b) => a.deadline.localeCompare(b.deadline)).slice(0, MAX_TENDERS)
 }
 
+// Counts how many releases survive each filter, so a run that finds nothing
+// says where the data stopped matching (printed in the Actions log).
+export function funnel(releases, now = Date.now()) {
+  const count = (obj, key) => { obj[key] = (obj[key] ?? 0) + 1 }
+  const f = { releases: releases.length, withTender: 0, withTitle: 0, withEndDate: 0, endDateParses: 0, deadlineInFuture: 0, notEnded: 0, ictMatch: 0, releaseTags: {}, statuses: {}, endDateSamples: [], tenderKeys: [], futureTitles: [] }
+  for (const r of releases) {
+    for (const tag of Array.isArray(r.tag) ? r.tag : ['(none)']) count(f.releaseTags, tag)
+    const t = r.tender
+    if (!t) continue
+    f.withTender++
+    count(f.statuses, t.status ?? '(none)')
+    if (f.tenderKeys.length === 0) f.tenderKeys = Object.keys(t)
+    if (t.title && t.title.trim()) f.withTitle++
+    const end = t.tenderPeriod?.endDate
+    if (!end) continue
+    f.withEndDate++
+    if (f.endDateSamples.length < 5) f.endDateSamples.push(end)
+    if (Number.isNaN(Date.parse(end))) continue
+    f.endDateParses++
+    if (Date.parse(end) <= now) continue
+    f.deadlineInFuture++
+    if (ENDED.test(t.status ?? '')) continue
+    f.notEnded++
+    if (f.futureTitles.length < 8) f.futureTitles.push((t.title ?? '').slice(0, 80))
+    if (toTender(r, now)) f.ictMatch++
+  }
+  return f
+}
+
 async function main() {
   const fileArg = process.argv.indexOf('--file')
   let releases = []
@@ -155,6 +184,7 @@ async function main() {
   if (releases.length === 0) throw new Error('No releases in the PPDA data; keeping the existing feed')
   if (!releases.some((r) => r.tender?.title)) throw new Error('Releases have no tender titles, so the data format is not what this script expects; keeping the existing feed')
 
+  console.log('Filter funnel: ' + JSON.stringify(funnel(releases)))
   const tenders = buildFeed(releases)
   const prev = JSON.parse(readFileSync(OUT, 'utf8'))
   const same = JSON.stringify(prev.tenders) === JSON.stringify(tenders)
