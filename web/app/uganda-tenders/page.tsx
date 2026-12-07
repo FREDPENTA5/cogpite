@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Page, { JsonLd, CtaBox } from '@/components/site/Page'
+import FavoriteLink from '@/components/site/FavoriteLink'
 import TenderList from '@/components/site/TenderList'
 import { GUIDE_GROUPS, LANDINGS, PILLAR_SLUG, openTenders } from '@/lib/uganda'
 import { getPost } from '@/lib/blog'
@@ -95,6 +96,7 @@ export default function UgandaHub() {
 
       <div className="max-w-3xl">
         <CtaBox />
+        <FavoriteLink className="mt-6" />
       </div>
     </Page>
   )

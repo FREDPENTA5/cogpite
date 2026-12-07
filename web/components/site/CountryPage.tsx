@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Page, { JsonLd, CtaBox } from '@/components/site/Page'
+import FavoriteLink from '@/components/site/FavoriteLink'
 import { getCountry } from '@/lib/countries'
 import { formatDate, getPost } from '@/lib/blog'
 import { SITE } from '@/lib/site'
@@ -100,6 +101,8 @@ export default function CountryPage({ slug }: { slug: string }) {
       )}
 
       <CtaBox />
+
+      <FavoriteLink className="mt-6" />
 
       <p className="mt-10 text-[15px] text-slate-600">
         Bidding in Uganda too? See <Link href="/uganda-tenders" className="underline">Uganda tenders and guides</Link>

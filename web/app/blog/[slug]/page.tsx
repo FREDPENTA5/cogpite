@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Page, { JsonLd, CtaBox } from '@/components/site/Page'
+import FavoriteLink from '@/components/site/FavoriteLink'
 import { getAllPosts, getPost, formatDate } from '@/lib/blog'
 import { SITE } from '@/lib/site'
 
@@ -106,6 +107,8 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       </article>
 
       <CtaBox />
+
+      <FavoriteLink className="mt-6" />
 
       {(pillar || related.length > 0) && (
         <section className="mt-14">
