@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:feed": "node --test scripts/uganda-feed/feed.test.mjs"
   },
   "dependencies": {
     "date-fns": "^3.6.0",
