@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { SITE } from '@/lib/site'
+import { track } from '@/lib/analytics'
 
 // Opens the visitor's email app with the request filled in, addressed to
 // the Cogpite inbox. Works without a backend; swap for an API call later.
@@ -20,6 +21,9 @@ export default function RequestForm({ subject, button }: { subject: string; butt
       '',
       f.message,
     ].join('\n')
+    // Counts a request when the form is sent. The email itself leaves from the
+    // visitor's own mail app, so this is the intent to enquire, not a delivery.
+    track('generate_lead', { form: subject, market: f.country, method: 'mailto' })
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`${subject}: ${f.company || f.name}`)}&body=${encodeURIComponent(body)}`
   }
 

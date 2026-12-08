@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       path="/privacy"
-      updated="2026-12-06"
+      updated="2026-12-08"
       intro={`This policy explains how Cogpite ("we", "us") handles personal data when you visit cogpite.com or use the Cogpite platform. We are based in ${SITE.city}, ${SITE.country}, and we process personal data in line with the Data Protection and Privacy Act, 2019 of Uganda and its regulations.`}
       sections={[
         {
@@ -29,6 +29,7 @@ export default function PrivacyPage() {
               'Billing details: your plan and payment status. Card payments are processed by Stripe; we do not receive or store full card numbers.',
               'Messages: what you send us by email, including demo requests.',
               'Technical data: IP address, browser, device and server logs recorded by our hosting providers for security and troubleshooting.',
+              'Website usage: the pages you view, your approximate location and your device and browser type, collected by Google Analytics to understand how the site is used.',
             ],
             'Tender information on Cogpite comes from public procurement notices. Some notices name contact officers at public bodies; we show that information only as it was published.',
           ],
@@ -36,7 +37,8 @@ export default function PrivacyPage() {
         {
           heading: 'Cookies',
           body: [
-            'We use a session cookie to keep you signed in to your workspace. It expires after 30 days or when you sign out. We do not use advertising cookies.',
+            'We use a session cookie to keep you signed in to your workspace. It expires after 30 days or when you sign out.',
+            'Our website also uses Google Analytics cookies to count visits and see which pages are read. They do not identify you by name. You can block them in your browser settings or with Google\'s opt-out browser add-on. We do not use advertising cookies.',
           ],
         },
         {
@@ -58,6 +60,7 @@ export default function PrivacyPage() {
             'We do not sell personal data. We share it only with service providers that help us run Cogpite, under contracts that limit their use of it:',
             [
               'Vercel (website hosting)',
+              'Google (website analytics)',
               'Render (application servers)',
               'Supabase (database hosting)',
               'Stripe (payments)',

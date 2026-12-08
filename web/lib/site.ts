@@ -10,6 +10,11 @@ export const SITE = {
   favoritesUrl: 'https://www.google.com/preferences/favorites?q=cogpite.com',
   email: 'hello@cogpite.com',
   city: 'Kampala',
+  // Google Analytics 4 measurement ID. Until Cogpite has its own data stream this
+  // is kewicare.com's ID, so both sites are read together and reports tell them
+  // apart by Hostname. Set NEXT_PUBLIC_GA_ID in Vercel to switch to a stream of
+  // its own without a code change.
+  gaId: process.env.NEXT_PUBLIC_GA_ID || 'G-98FLEWZEX5',
   country: 'Uganda',
   countryCode: 'UG',
   twitter: 'https://twitter.com/cogpite',
