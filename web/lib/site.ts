@@ -6,6 +6,9 @@ export const SITE = {
   url: 'https://cogpite.com',
   email: 'hello@cogpite.com',
   city: 'Kampala',
+  // Google Analytics 4 measurement ID. Shared with kewicare.com, so both sites
+  // are read in one property; reports tell them apart by Hostname.
+  gaId: 'G-98FLEWZEX5',
   country: 'Uganda',
   countryCode: 'UG',
   twitter: 'https://twitter.com/cogpite',
