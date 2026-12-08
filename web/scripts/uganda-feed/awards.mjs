@@ -8,7 +8,7 @@ const DAY = 86_400_000
 
 const tidy = (s) => String(s ?? '').replace(/\s+/g, ' ').trim()
 const nameOf = (s) => {
-  const n = tidy(s)
+  const n = tidy(s).replace(/^(?:m\/s\.?|messrs\.?)\s+/i, '')
   // Shouty all-caps names read better in sentence case, but keep short acronyms.
   return n.length > 5 && n === n.toUpperCase() ? n.toLowerCase().replace(/(^|[\s(/&-])([a-z])/g, (_, a, b) => a + b.toUpperCase()) : n
 }

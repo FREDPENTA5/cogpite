@@ -19,6 +19,13 @@ test('ICT classifier keeps ICT work and drops look-alikes', () => {
   assert.deepEqual(tagsFor({ title: 'Supply of toner and staple finishers for a printer' }), [])
   assert.ok(tagsFor({ title: 'Supply of computers, toner and cartridges' }).includes('hardware'))
   assert.deepEqual(tagsFor({ title: 'Environmental and Social Impact Assessments for 47 Biogas Plants' }), [])
+  assert.deepEqual(tagsFor({ title: 'PUBLICATION OF BID NOTICE FOR DATABASE ACTIVITY MONITORING SOLUTION' }), [])
+  assert.deepEqual(tagsFor({ title: 'Printer cartridges - Admin' }), [])
+  assert.deepEqual(tagsFor({ title: 'Supply and Delivery of Motor Vehicles (Double Cabin Pick Ups)' }), [])
+  assert.ok(tagsFor({ title: 'Support and Maintenance of UPS Systems for the Data Centre' }).includes('ict'))
+  assert.deepEqual(tagsFor({ title: 'Provision of service and maintenance of a baggage scanner' }), [])
+  assert.ok(!tagsFor({ title: 'Supply of firewall licences', category: 'Non Consultancy Services' }).includes('ict-consultancy'))
+  assert.ok(tagsFor({ title: 'Independent audit of the enterprise ICT governance', category: 'Consultancy Services' }).includes('ict-consultancy'))
 })
 
 const egpRow = {
@@ -89,6 +96,7 @@ test('awards are grouped per process, titled from the contract, and filtered', (
   assert.equal(out[0].id, 'a1/1')
   assert.equal(out[0].title, 'Penetration testing contract')
   assert.deepEqual(out[0].suppliers, ['Elaab Limited'])
+  assert.equal(buildAwards([{ ocid: 'z', buyer: { name: 'X' }, awards: [{ id: '1', date: '2026-11-01T00:00:00Z', title: 'Supply of laptops', value: { amount: 1000, currency: 'UGX' }, suppliers: [{ name: 'M/s Limsue Global Investments Ltd' }] }] }], NOW)[0].suppliers[0], 'Limsue Global Investments Ltd')
   assert.equal(out[0].amount, 967988317)
   assert.equal(out[0].buyer, 'Uganda Revenue Authority')
 })

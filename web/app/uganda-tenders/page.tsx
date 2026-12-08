@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Page, { JsonLd, CtaBox } from '@/components/site/Page'
 import TenderList from '@/components/site/TenderList'
+import AwardList from '@/components/site/AwardList'
+import { allAwards } from '@/lib/awards'
 import { GUIDE_GROUPS, LANDINGS, PILLAR_SLUG, openTenders } from '@/lib/uganda'
 import { getPost } from '@/lib/blog'
 import { SITE } from '@/lib/site'
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
 export default function UgandaHub() {
   const pillar = getPost(PILLAR_SLUG)
   const latest = openTenders('ict').slice(0, 8)
+  const awarded = allAwards().slice(0, 3)
   return (
     <Page wide crumbs={[{ name: 'Home', href: '/' }, { name: 'Uganda tenders', href: '/uganda-tenders' }]}>
       <JsonLd
@@ -71,6 +74,16 @@ export default function UgandaHub() {
           <TenderList tenders={latest} emptyText="" />
           <p className="mt-4 text-[14px]">
             <Link href="/uganda-tenders/ict" className="text-[#477a56] hover:underline">See all open ICT tenders in Uganda</Link>
+          </p>
+        </section>
+      )}
+
+      {awarded.length > 0 && (
+        <section className="mb-16 max-w-3xl">
+          <h2 className="text-[24px] md:text-[30px] font-normal tracking-tight mb-6">Recently awarded ICT contracts</h2>
+          <AwardList awards={awarded} emptyText="" />
+          <p className="mt-4 text-[14px]">
+            <Link href="/uganda-tenders/awarded" className="text-[#477a56] hover:underline">See who won recent ICT contracts in Uganda</Link>
           </p>
         </section>
       )}

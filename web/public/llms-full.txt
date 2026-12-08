@@ -51,6 +51,7 @@ Billing is monthly in US dollars through Stripe. Current details are on https://
 ### Country guides
 
 - [Uganda tenders hub](https://cogpite.com/uganda-tenders)
+- [Awarded ICT contracts in Uganda](https://cogpite.com/uganda-tenders/awarded)
 - [Kenya tenders](https://cogpite.com/kenya-tenders)
 - [Rwanda tenders](https://cogpite.com/rwanda-tenders)
 - [Tanzania tenders](https://cogpite.com/tanzania-tenders)

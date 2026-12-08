@@ -3,7 +3,8 @@ import data from '@/data/uganda-tenders.json'
 // The Uganda content cluster: the hub (/uganda-tenders), the pillar guide,
 // the supporting guides and the open-tender landing pages. The landing
 // pages read web/data/uganda-tenders.json, which the "Uganda tenders"
-// GitHub Action refreshes daily from PPDA's open contracting data.
+// GitHub Action refreshes daily from the e-GP portal, World Bank notices and
+// PPDA's open contracting data.
 
 export const PILLAR_SLUG = 'ict-tenders-in-uganda'
 
@@ -26,6 +27,23 @@ export type Tender = {
   currency?: string
   url: string
   tags: string[]
+  source?: TenderSource
+}
+
+export type TenderSource = 'egp' | 'wb' | 'ppda'
+
+export const SOURCE_LABELS: Record<TenderSource, string> = {
+  egp: 'Uganda e-GP portal',
+  wb: 'World Bank notices',
+  ppda: 'PPDA open data',
+}
+
+// "Uganda e-GP portal and World Bank notices", from the sources actually present.
+export function sourcesLabel(tenders: Tender[]): string {
+  const used = (Object.keys(SOURCE_LABELS) as TenderSource[]).filter((s) => tenders.some((t) => t.source === s))
+  const list = used.length ? used : (['egp', 'wb'] as TenderSource[])
+  const names = list.map((s) => SOURCE_LABELS[s])
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]
 }
 
 export type Landing = {
@@ -42,7 +60,7 @@ export const LANDINGS: Landing[] = [
     slug: 'ict',
     title: 'Open ICT Tenders in Uganda',
     keyword: 'open ict tenders uganda',
-    description: 'Open ICT tenders in Uganda from government entities, updated daily from PPDA data: software, networks, hardware, cybersecurity and ICT consultancy.',
+    description: 'Open ICT tenders in Uganda from government entities, updated daily from the e-GP portal and donor notices: software, networks, hardware, cybersecurity and ICT consultancy.',
     intro: 'Every open government tender in Uganda with an ICT element: software and systems, networks, computers and equipment, cybersecurity and ICT consultancy. Check the deadline, then open the notice on the official portal for the bidding document.',
     guides: ['how-to-find-ict-tenders-in-uganda', 'egp-2-0-supplier-registration-uganda', 'how-to-bid-for-government-tenders-in-uganda'],
   },
@@ -90,7 +108,7 @@ export const LANDINGS: Landing[] = [
     slug: 'kampala',
     title: 'Tenders in Kampala',
     keyword: 'kampala tenders',
-    description: 'Open tenders from Kampala Capital City Authority and other Kampala-based entities, updated daily from PPDA data, with deadlines and buyers.',
+    description: 'Open tenders from Kampala Capital City Authority and other Kampala-based entities, updated daily, with deadlines and buyers.',
     intro: 'Open tenders from Kampala Capital City Authority and other procuring entities based in Kampala.',
     guides: ['ppda-tenders-uganda', 'how-to-bid-for-government-tenders-in-uganda', 'why-government-tenders-are-rejected-uganda'],
   },

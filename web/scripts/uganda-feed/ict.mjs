@@ -25,6 +25,11 @@ const NOT_ICT = [
   /\bhardware\s+(?:stores?|shops?)\b/gi,
   /\b(?:desk|desktop|wall|table|office)\s+(?:&\s*|and\s+)?(?:desk|desktop|wall)?\s*(?:calendars?|diar(?:y|ies)|organi[sz]ers?)\b/gi,
   /\b(?:toner|cartridges?|ink|staple\w*)\b[^.;]{0,60}?\b(?:printers?|photocopiers?|copiers?|scanners?)\b/gi,
+  /\b(?:printers?|photocopiers?|copiers?)\s+(?:toners?|cartridges?|ink)\b/gi,
+  /\b(?:baggage|luggage|body|x-?ray|metal)\s+(?:scanners?|detectors?)\b/gi,
+  /\b(?:pick|follow|set|start|clean|check|make|top)[\s-]+ups?\b/gi,
+  // A newspaper advert for a bid notice is not the ICT work the notice is about.
+  /\bpublication\s+of\s+(?:a\s+|the\s+)?(?:bid|tender|procurement)\s+notices?\b.*$/gi,
   /\b(?:calendars?|diar(?:y|ies)|stationery|toner|cartridges?|staple\w*|photocopy|photocopying|printing paper)\b/gi,
 ]
 
@@ -38,7 +43,7 @@ export function tagsFor({ title, description, buyer, category }) {
   for (const [tag, words] of Object.entries(RULES)) if (has(text, words)) tags.add(tag)
   if (/nita-?u|national information technology authority/i.test(buyer ?? '')) tags.add('nita-u')
   if (/kampala|kcca/i.test(`${buyer ?? ''} ${title ?? ''}`)) tags.add('kampala')
-  if (/consult/i.test(text) && (tags.has('ict') || tags.size > 0)) tags.add('ict-consultancy')
+  if (/consult/i.test(text.replace(/non[-\s]?consult\w*/g, ' ')) && tags.size > 0) tags.add('ict-consultancy')
   // "world-bank" or "kampala" alone is not ICT, so require a real ICT signal.
   const ictSignal = ['ict', 'software-development', 'cybersecurity', 'networking', 'hardware', 'e-government', 'nita-u'].some((t) => tags.has(t))
   if (!ictSignal) return []
