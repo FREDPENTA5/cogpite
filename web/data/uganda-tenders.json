@@ -1,5 +1,109 @@
 {
-  "updatedAt": "2026-12-07T14:45:13.817Z",
-  "source": "PPDA Government Procurement Portal, open contracting data (ODC-By)",
-  "tenders": []
+  "updatedAt": "2026-12-08T05:00:14.433Z",
+  "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
+  "sources": {
+    "egp": {
+      "ok": true,
+      "count": 6
+    },
+    "wb": {
+      "ok": true,
+      "count": 0
+    },
+    "ppda": {
+      "ok": true,
+      "count": 0
+    }
+  },
+  "tenders": [
+    {
+      "id": "egp:210191",
+      "title": "Software Licences (Oracle BI, power BI, ) - Microsoft Office 365",
+      "buyer": "Uganda National Bureau of Standards",
+      "category": "Non Consultancy Services",
+      "deadline": "2026-12-11T20:59:59.000Z",
+      "published": "2026-11-19T06:49:52.000Z",
+      "url": "https://egpuganda.go.ug/index/425846966_egp",
+      "tags": [
+        "ict",
+        "software-development",
+        "ict-consultancy"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:209999",
+      "title": "Subscriptions - Next-Generation Firewall License & Renewal",
+      "buyer": "Uganda National Bureau of Standards",
+      "category": "Non Consultancy Services",
+      "deadline": "2026-12-11T20:59:59.000Z",
+      "published": "2026-11-19T08:24:54.000Z",
+      "url": "https://egpuganda.go.ug/index/425457974_egp",
+      "tags": [
+        "cybersecurity",
+        "ict-consultancy",
+        "ict"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:210243",
+      "title": "Computer Equipment for the Parliamentary Service",
+      "buyer": "Parliament of Uganda",
+      "category": "Supplies",
+      "deadline": "2026-12-17T20:59:59.000Z",
+      "published": "2026-12-03T13:51:27.000Z",
+      "url": "https://egpuganda.go.ug/index/425952318_egp",
+      "tags": [
+        "ict",
+        "hardware"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:210473",
+      "title": "Other - Professional Services - Hybrid Cloud-Based Workforce Time & Attendance System",
+      "buyer": "Uganda National Bureau of Standards",
+      "category": "Non Consultancy Services",
+      "deadline": "2026-12-18T20:59:59.000Z",
+      "published": "2026-11-27T13:23:23.000Z",
+      "url": "https://egpuganda.go.ug/index/426418298_egp",
+      "tags": [
+        "ict",
+        "ict-consultancy"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:211458",
+      "title": "ICT Hardware and Software Solutions - Annual Bag Message license and support",
+      "buyer": "Uganda Civil Aviation Authority",
+      "category": "Non Consultancy Services",
+      "deadline": "2026-12-21T20:59:59.000Z",
+      "published": "2026-12-01T06:55:22.000Z",
+      "url": "https://egpuganda.go.ug/index/428413908_egp",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware",
+        "ict-consultancy"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:212823",
+      "title": "ICT Hardware and Software Solutions - Deploy & maintain CCTV &access Control system",
+      "buyer": "Uganda Civil Aviation Authority",
+      "category": "Supplies",
+      "deadline": "2026-12-22T20:59:59.000Z",
+      "published": "2026-12-04T05:50:56.000Z",
+      "url": "https://egpuganda.go.ug/index/431179398_egp",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware"
+      ],
+      "source": "egp"
+    }
+  ]
 }
