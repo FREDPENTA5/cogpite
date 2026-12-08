@@ -27,6 +27,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Probe tender sources (temporary)
+        run: node web/scripts/probe-sources.mjs
+
       - name: Fetch and filter PPDA open data
         run: node web/scripts/update-uganda-tenders.mjs
 
