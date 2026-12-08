@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T10:40:57.005Z",
+  "updatedAt": "2026-12-08T15:13:21.691Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
@@ -11,7 +11,7 @@
       "count": 0
     },
     "ppda": {
-      "ok": true,
+      "ok": false,
       "count": 0
     }
   },
