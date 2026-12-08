@@ -2,7 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Page, { JsonLd, CtaBox } from '@/components/site/Page'
 import FavoriteLink from '@/components/site/FavoriteLink'
+import TenderList from '@/components/site/TenderList'
+import DigestBox from '@/components/site/DigestBox'
 import { getCountry } from '@/lib/countries'
+import { countryOpenTenders, countryFeedUpdatedAt, countrySourcesLabel } from '@/lib/east-africa'
 import { formatDate, getPost } from '@/lib/blog'
 import { SITE } from '@/lib/site'
 
@@ -21,6 +24,9 @@ export default function CountryPage({ slug }: { slug: string }) {
   const c = getCountry(slug)
   const path = `/${c.slug}-tenders`
   const guides = c.guides.map(getPost).filter(Boolean)
+  const openTenders = countryOpenTenders(c.slug)
+  const updatedAt = countryFeedUpdatedAt(c.slug)
+  const shownTenders = openTenders.slice(0, 20)
   return (
     <Page crumbs={[{ name: 'Home', href: '/' }, { name: `${c.name} tenders`, href: path }]}>
       <JsonLd
@@ -36,6 +42,18 @@ export default function CountryPage({ slug }: { slug: string }) {
           about: { '@type': 'Country', name: c.name },
         }}
       />
+      {shownTenders.length > 0 && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: `Open ICT tenders in ${c.name}`,
+            url: `${SITE.url}${path}#open-tenders`,
+            numberOfItems: openTenders.length,
+            itemListElement: shownTenders.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: t.url })),
+          }}
+        />
+      )}
       <article>
         <h1 className="text-[30px] md:text-[44px] font-normal text-[#111] leading-[1.15] tracking-[-0.02em] mb-5">{c.title}</h1>
         <p className="text-[14px] text-slate-500 mb-8">
@@ -56,6 +74,30 @@ export default function CountryPage({ slug }: { slug: string }) {
             </tbody>
           </table>
         </div>
+
+        {openTenders.length > 0 && (
+          <section id="open-tenders" className="mb-12">
+            <h2 className="text-[22px] md:text-[26px] font-normal tracking-tight mb-2">Open ICT tenders in {c.name}</h2>
+            <p className="text-[13px] text-slate-500 mb-5">
+              {openTenders.length} open {openTenders.length === 1 ? 'tender' : 'tenders'}
+              {updatedAt && (
+                <>
+                  {' '}· updated{' '}
+                  <time dateTime={updatedAt}>
+                    {new Date(updatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Kampala' })}
+                  </time>
+                </>
+              )}{' '}
+              · Sources: {countrySourcesLabel(c.slug, openTenders)}
+            </p>
+            <TenderList tenders={shownTenders} country={c.name} emptyText="" />
+            {openTenders.length > shownTenders.length && (
+              <p className="mt-3 text-[13px] text-slate-500">
+                Showing the {shownTenders.length} earliest-closing notices of {openTenders.length} open ICT tenders.
+              </p>
+            )}
+          </section>
+        )}
 
         <div className="article">
           {c.sections.map((s) => (
@@ -99,6 +141,8 @@ export default function CountryPage({ slug }: { slug: string }) {
           </ul>
         </section>
       )}
+
+      <DigestBox market={c.name} />
 
       <CtaBox />
 

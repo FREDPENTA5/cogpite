@@ -30,12 +30,13 @@ export type Tender = {
   source?: TenderSource
 }
 
-export type TenderSource = 'egp' | 'wb' | 'ppda'
+export type TenderSource = 'egp' | 'wb' | 'ppda' | 'ppip'
 
 export const SOURCE_LABELS: Record<TenderSource, string> = {
   egp: 'Uganda e-GP portal',
   wb: 'World Bank notices',
   ppda: 'PPDA open data',
+  ppip: 'Kenya PPIP (tenders.go.ke)',
 }
 
 // "Uganda e-GP portal and World Bank notices", from the sources actually present.

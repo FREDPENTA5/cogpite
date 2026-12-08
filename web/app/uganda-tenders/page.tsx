@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Page, { JsonLd, CtaBox } from '@/components/site/Page'
 import FavoriteLink from '@/components/site/FavoriteLink'
+import DigestBox from '@/components/site/DigestBox'
 import TenderList from '@/components/site/TenderList'
 import AwardList from '@/components/site/AwardList'
 import { allAwards } from '@/lib/awards'
@@ -108,6 +109,7 @@ export default function UgandaHub() {
       </section>
 
       <div className="max-w-3xl">
+        <DigestBox market="Uganda" />
         <CtaBox />
         <FavoriteLink className="mt-6" />
       </div>

@@ -1,4 +1,4 @@
-import { formatMoney, type Award } from '@/lib/awards'
+import { formatMoney, type Award } from '@/lib/awards-shared'
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Kampala' })

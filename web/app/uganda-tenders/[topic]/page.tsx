@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Page, { JsonLd, CtaBox } from '@/components/site/Page'
+import DigestBox from '@/components/site/DigestBox'
 import TenderList from '@/components/site/TenderList'
 import { LANDINGS, getLanding, openTenders, isIndexable, feedUpdatedAt, sourcesLabel, PILLAR_SLUG } from '@/lib/uganda'
 import { getPost } from '@/lib/blog'
@@ -76,6 +77,8 @@ export default function LandingPage({ params }: { params: { topic: string } }) {
         tenders={tenders}
         emptyText="No open tenders in this category right now. New notices are published every week; Cogpite users get an alert the day a matching tender appears."
       />
+
+      <DigestBox market="Uganda" />
 
       <CtaBox
         title="Get these tenders before your competitors"

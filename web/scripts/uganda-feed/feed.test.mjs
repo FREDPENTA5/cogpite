@@ -3,7 +3,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { tagsFor } from './ict.mjs'
-import { egpToTender, wbToTender, ppdaToTender } from './sources.mjs'
+import { egpToTender, wbToTender, ppdaToTender, ppipToTender, fetchWithRetry } from './sources.mjs'
 import { buildAwards } from './awards.mjs'
 
 const NOW = Date.parse('2026-12-08T04:00:00Z')
@@ -26,6 +26,13 @@ test('ICT classifier keeps ICT work and drops look-alikes', () => {
   assert.deepEqual(tagsFor({ title: 'Provision of service and maintenance of a baggage scanner' }), [])
   assert.ok(!tagsFor({ title: 'Supply of firewall licences', category: 'Non Consultancy Services' }).includes('ict-consultancy'))
   assert.ok(tagsFor({ title: 'Independent audit of the enterprise ICT governance', category: 'Consultancy Services' }).includes('ict-consultancy'))
+  assert.ok(tagsFor({ title: 'SUPPLY AND INSTALLATION OF LICENSE RENEWAL FOR THE CHECKPOINT UNIFIED THREAT MANAGEMENT' }).includes('cybersecurity'))
+  assert.ok(tagsFor({ title: 'Data Warehouse & Analytics Implementation — Phase 1' }).includes('software-development'))
+  assert.ok(tagsFor({ title: 'Upgrade of PBX System and Supply of Telephone Sets' }).includes('networking'))
+  assert.ok(tagsFor({ title: 'Hybrid Cloud-Based Workforce Time & Attendance System' }).includes('software-development'))
+  assert.deepEqual(tagsFor({ title: 'PROPOSED CONSTRUCTION OF TUITION/COMPUTER LAB BLOCK FOR ST. PATRICKS' }), [])
+  assert.ok(!tagsFor({ title: 'Design of a web portal', buyer: 'NITA-U Kampala', country: 'kenya' }).includes('nita-u'))
+  assert.ok(!tagsFor({ title: 'Design of a web portal', buyer: 'NITA-U Kampala', country: 'kenya' }).includes('kampala'))
 })
 
 const egpRow = {
@@ -99,4 +106,47 @@ test('awards are grouped per process, titled from the contract, and filtered', (
   assert.equal(buildAwards([{ ocid: 'z', buyer: { name: 'X' }, awards: [{ id: '1', date: '2026-11-01T00:00:00Z', title: 'Supply of laptops', value: { amount: 1000, currency: 'UGX' }, suppliers: [{ name: 'M/s Limsue Global Investments Ltd' }] }] }], NOW)[0].suppliers[0], 'Limsue Global Investments Ltd')
   assert.equal(out[0].amount, 967988317)
   assert.equal(out[0].buyer, 'Uganda Revenue Authority')
+})
+
+const ppipRow = {
+  id: 315999,
+  title: 'SUPPLY, DELIVERY, INSTALLATION AND TESTING OF ICT EQUIPMENT',
+  close_at: '2026-12-20 10:00:00',
+  published_at: '2026-12-01 08:00:00',
+  terminated: 0,
+  pe: { name: 'Kenya Power & Lighting Company' },
+  procurement_method: { title: 'Open Tender' },
+  procurement_category: { title: 'Goods' },
+}
+
+test('Kenya PPIP row becomes an open tender and filters non-ICT/expired/terminated', () => {
+  const t = ppipToTender(ppipRow, NOW)
+  assert.equal(t.id, 'ppip:315999')
+  assert.equal(t.source, 'ppip')
+  assert.equal(t.deadline, '2026-12-20T07:00:00.000Z')
+  assert.equal(t.url, 'https://tenders.go.ke/tenders/315999')
+  assert.ok(t.tags.includes('ict') && t.tags.includes('hardware'))
+
+  assert.equal(ppipToTender({ ...ppipRow, terminated: 1 }, NOW), null)
+  assert.equal(ppipToTender({ ...ppipRow, close_at: '2026-12-01 10:00:00' }, NOW), null)
+  assert.equal(ppipToTender({ ...ppipRow, title: 'PROPOSED CONSTRUCTION OF TUITION/COMPUTER LAB BLOCK' }, NOW), null)
+})
+
+test('fetchWithRetry retries transient 503 and succeeds', async () => {
+  let calls = 0
+  const res = await fetchWithRetry(
+    'https://example.test/api',
+    {},
+    {
+      retries: 2,
+      baseDelayMs: 1,
+      fetchImpl: async () => {
+        calls++
+        if (calls === 1) return new Response('busy', { status: 503 })
+        return new Response('ok', { status: 200 })
+      },
+    },
+  )
+  assert.equal(calls, 2)
+  assert.equal(res.status, 200)
 })

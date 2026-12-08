@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-08T15:13:21.691Z",
+  "updatedAt": "2026-12-08T18:16:53.075Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
       "ok": true,
-      "count": 7
+      "count": 9
     },
     "wb": {
       "ok": true,
       "count": 0
     },
     "ppda": {
-      "ok": false,
+      "ok": true,
       "count": 0
     }
   },
@@ -45,6 +45,34 @@
       "source": "egp"
     },
     {
+      "id": "egp:209920",
+      "title": "Other - Professional Services - Data Warehouse & Analytics Implementation — Phase 1",
+      "buyer": "Uganda National Bureau of Standards",
+      "category": "Non Consultancy Services",
+      "deadline": "2026-12-11T20:59:59.000Z",
+      "published": "2026-11-19T09:00:04.000Z",
+      "url": "https://egpuganda.go.ug/index/425297920_egp",
+      "tags": [
+        "ict",
+        "software-development"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:210945",
+      "title": "Upgrade of PBX System and Supply of Telephone Sets",
+      "buyer": "Parliament of Uganda",
+      "category": "Supplies",
+      "deadline": "2026-12-17T20:59:59.000Z",
+      "published": "2026-12-03T13:51:40.000Z",
+      "url": "https://egpuganda.go.ug/index/427374570_egp",
+      "tags": [
+        "ict",
+        "networking"
+      ],
+      "source": "egp"
+    },
+    {
       "id": "egp:210243",
       "title": "Computer Equipment for the Parliamentary Service",
       "buyer": "Parliament of Uganda",
@@ -67,7 +95,8 @@
       "published": "2026-11-27T13:23:23.000Z",
       "url": "https://egpuganda.go.ug/index/426418298_egp",
       "tags": [
-        "ict"
+        "ict",
+        "software-development"
       ],
       "source": "egp"
     },

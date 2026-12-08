@@ -33,12 +33,12 @@ jobs:
 
       - name: Commit the list if it changed
         run: |
-          if git diff --quiet -- web/data/uganda-tenders.json web/data/uganda-awards.json; then
+          if git diff --quiet -- web/data/uganda-tenders.json web/data/uganda-awards.json web/data/east-africa-tenders.json; then
             echo "No change"
             exit 0
           fi
           git config user.name "cogpite-bot"
           git config user.email "hello@cogpite.com"
-          git add web/data/uganda-tenders.json web/data/uganda-awards.json
-          git commit -m "Refresh Uganda tender and award data"
+          git add web/data/uganda-tenders.json web/data/uganda-awards.json web/data/east-africa-tenders.json
+          git commit -m "Refresh East Africa tender and award data"
           git push

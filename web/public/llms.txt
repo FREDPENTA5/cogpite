@@ -19,15 +19,19 @@
 - [About](https://cogpite.com/about): the company and the people behind it
 - [Contact](https://cogpite.com/contact): hello@cogpite.com
 
-## Tender guides by country
+## Tender guides and live feeds by country
 
-- [Uganda tenders hub](https://cogpite.com/uganda-tenders): how Ugandan government and donor ICT tenders are published, with links to every guide
-- [Awarded ICT contracts in Uganda](https://cogpite.com/uganda-tenders/awarded): recent ICT contract awards from PPDA open data, with the winning supplier, buyer, value and date
-- [Kenya tenders](https://cogpite.com/kenya-tenders): e-GP, PPRA and the AGPO reservation scheme for ICT suppliers
-- [Rwanda tenders](https://cogpite.com/rwanda-tenders): Umucyo, RPPA and Law No. 031/2022 for ICT suppliers
-- [Tanzania tenders](https://cogpite.com/tanzania-tenders): NeST, PPRA and the 30 percent special groups rule for ICT suppliers
+- [Uganda tenders hub](https://cogpite.com/uganda-tenders): how Ugandan government and donor ICT tenders are published, with live open tenders and links to every guide
+- [Awarded ICT contracts in Uganda](https://cogpite.com/uganda-tenders/awarded): interactive explorer of recent ICT contract awards from PPDA open data, with winning suppliers, buyers, category spend, values and CSV export
+- [Kenya tenders](https://cogpite.com/kenya-tenders): e-GP, PPIP, PPRA, the AGPO reservation scheme and live open ICT tenders in Kenya
+- [Rwanda tenders](https://cogpite.com/rwanda-tenders): Umucyo, RPPA, Law No. 031/2022 and open donor-funded ICT tenders in Rwanda
+- [Tanzania tenders](https://cogpite.com/tanzania-tenders): NeST, PPRA, the 30 percent special groups rule and open donor-funded ICT tenders in Tanzania
 
-## Guides on Ugandan public procurement
+## Guides on East African public procurement
+
+- [ICT Tenders in Kenya: How to Find and Bid for Government & Donor Contracts](https://cogpite.com/blog/ict-tenders-in-kenya): How ICT suppliers find, qualify, and bid for Kenyan government and donor tenders across e-GP, PPIP, county portals, AGPO, and tax compliance checks.
+- [ICT Tenders in Rwanda: How to Find and Bid for Government & Donor Contracts](https://cogpite.com/blog/ict-tenders-in-rwanda): How ICT suppliers register on Umucyo, navigate RPPA rules under Law No. 031/2022, and bid for government and donor contracts in Rwanda.
+- [ICT Tenders in Tanzania: How to Find and Bid for Government & Donor Contracts](https://cogpite.com/blog/ict-tenders-in-tanzania): How ICT firms register on NeST, comply with PPRA rules under the Public Procurement Act 2023, and win government and donor tenders in Tanzania.
 
 - [ICT Tenders in Uganda: How to Find and Win Government & Donor Contracts](https://cogpite.com/blog/ict-tenders-in-uganda): ICT tenders in Uganda: where government and donor tenders are published, what you can bid on, what to file first and how to qualify a bid fast.
 - [Common Reasons Government Tenders Are Rejected in Uganda](https://cogpite.com/blog/why-government-tenders-are-rejected-uganda): Why tenders are rejected Uganda-wide: the pass or fail eligibility and compliance checks, material deviations, Tribunal rulings and the mistakes to avoid.

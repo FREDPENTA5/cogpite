@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Page, { JsonLd, CtaBox } from '@/components/site/Page'
 import FavoriteLink from '@/components/site/FavoriteLink'
+import DigestBox from '@/components/site/DigestBox'
 import { getAllPosts, getPost, formatDate } from '@/lib/blog'
 import { SITE } from '@/lib/site'
 
@@ -36,11 +37,19 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 
 const PILLAR = 'ict-tenders-in-uganda'
 
+function postMarket(slug: string) {
+  if (slug.includes('kenya')) return { name: 'Kenya', href: '/kenya-tenders', label: 'All Kenya tender rules and open ICT tenders' }
+  if (slug.includes('rwanda')) return { name: 'Rwanda', href: '/rwanda-tenders', label: 'All Rwanda tender rules and open ICT tenders' }
+  if (slug.includes('tanzania')) return { name: 'Tanzania', href: '/tanzania-tenders', label: 'All Tanzania tender rules and open ICT tenders' }
+  return { name: 'Uganda', href: '/uganda-tenders', label: 'All Uganda tender guides and open tenders' }
+}
+
 export default function PostPage({ params }: { params: { slug: string } }) {
   const post = getPost(params.slug)
   if (!post) notFound()
   const all = getAllPosts()
-  const pillar = all.find((p) => p.slug === PILLAR)
+  const market = postMarket(post.slug)
+  const pillar = market.name === 'Uganda' ? all.find((p) => p.slug === PILLAR) : undefined
   const related = all.filter((p) => p.slug !== post.slug && p.slug !== PILLAR).slice(0, 4)
   const url = `${SITE.url}/blog/${post.slug}`
 
@@ -69,7 +78,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
           author: { '@type': 'Person', name: post.author, jobTitle: 'Founder and CEO', worksFor: { '@id': `${SITE.url}/#organization` } },
           publisher: { '@id': `${SITE.url}/#organization` },
           isPartOf: { '@id': `${SITE.url}/#website` },
-          about: { '@type': 'Thing', name: 'Public procurement in Uganda' },
+          about: { '@type': 'Thing', name: `Public procurement in ${market.name}` },
         }}
       />
       {post.faqs.length > 0 && (
@@ -106,6 +115,8 @@ export default function PostPage({ params }: { params: { slug: string } }) {
         <div className="article" dangerouslySetInnerHTML={{ __html: post.html }} />
       </article>
 
+      <DigestBox market={market.name} />
+
       <CtaBox />
 
       <FavoriteLink className="mt-6" />
@@ -124,7 +135,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
             ))}
           </ul>
           <p className="mt-6 text-[14px]">
-            <Link href="/uganda-tenders" className="text-[#477a56] hover:underline">All Uganda tender guides and open tenders</Link>
+            <Link href={market.href} className="text-[#477a56] hover:underline">{market.label}</Link>
           </p>
         </section>
       )}

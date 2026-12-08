@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
@@ -8,8 +8,18 @@ import { api } from "@/lib/api";
 export default function SignupPage() {
   const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", password: "", workspaceName: "" });
+  const [digestMarket, setDigestMarket] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const emailParam = params.get("email");
+    const marketParam = params.get("market");
+    const intentParam = params.get("intent");
+    if (emailParam) setForm((f) => ({ ...f, email: f.email || emailParam }));
+    if (intentParam === "digest") setDigestMarket(marketParam || "East Africa");
+  }, []);
 
   const set = (field: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setForm((f) => ({ ...f, [field]: e.target.value }));
@@ -48,6 +58,12 @@ export default function SignupPage() {
           <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Create an account</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Start finding RFPs in minutes</p>
         </div>
+
+        {digestMarket && (
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs text-emerald-900">
+            Finish setting up your workspace to activate your <strong>{digestMarket}</strong> ICT tender alerts.
+          </div>
+        )}
 
         <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 space-y-4">
           {[
