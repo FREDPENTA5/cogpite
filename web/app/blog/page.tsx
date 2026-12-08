@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Page, { JsonLd } from '@/components/site/Page'
+import FavoriteLink from '@/components/site/FavoriteLink'
 import { getAllPosts, formatDate } from '@/lib/blog'
 import { SITE } from '@/lib/site'
 
@@ -57,6 +58,8 @@ export default function BlogIndex() {
           </li>
         ))}
       </ul>
+
+      <FavoriteLink className="mt-12" />
     </Page>
   )
 }

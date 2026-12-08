@@ -4,6 +4,10 @@
 export const SITE = {
   name: 'Cogpite',
   url: 'https://cogpite.com',
+  domain: 'cogpite.com',
+  // Google's documented link for adding a site to a reader's favorites. It
+  // takes the bare domain: Google does not accept a folder such as /blog.
+  favoritesUrl: 'https://www.google.com/preferences/favorites?q=cogpite.com',
   email: 'hello@cogpite.com',
   city: 'Kampala',
   country: 'Uganda',
