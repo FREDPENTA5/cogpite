@@ -28,7 +28,7 @@ export function fiscalYears(now = new Date()) {
   return list
 }
 
-async function exportFiscalYear(fy) {
+export async function exportFiscalYear(fy) {
   const headers = { 'content-type': 'application/json', accept: 'application/json', 'user-agent': 'cogpite-tender-feed/1.0 (+https://cogpite.com)' }
   const res = await fetch(`${API}exports`, { method: 'POST', headers, body: JSON.stringify({ fy, format: 'json' }) })
   if (!res.ok) throw new Error(`Creating export for ${fy} failed: HTTP ${res.status}`)
