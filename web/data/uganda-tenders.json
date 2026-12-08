@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-08T05:00:14.433Z",
+  "updatedAt": "2026-12-08T10:40:57.005Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
       "ok": true,
-      "count": 6
+      "count": 7
     },
     "wb": {
       "ok": true,
@@ -26,8 +26,7 @@
       "url": "https://egpuganda.go.ug/index/425846966_egp",
       "tags": [
         "ict",
-        "software-development",
-        "ict-consultancy"
+        "software-development"
       ],
       "source": "egp"
     },
@@ -41,7 +40,6 @@
       "url": "https://egpuganda.go.ug/index/425457974_egp",
       "tags": [
         "cybersecurity",
-        "ict-consultancy",
         "ict"
       ],
       "source": "egp"
@@ -69,8 +67,7 @@
       "published": "2026-11-27T13:23:23.000Z",
       "url": "https://egpuganda.go.ug/index/426418298_egp",
       "tags": [
-        "ict",
-        "ict-consultancy"
+        "ict"
       ],
       "source": "egp"
     },
@@ -85,8 +82,7 @@
       "tags": [
         "ict",
         "software-development",
-        "hardware",
-        "ict-consultancy"
+        "hardware"
       ],
       "source": "egp"
     },
@@ -102,6 +98,20 @@
         "ict",
         "software-development",
         "hardware"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:211985",
+      "title": "Repair of photocopiers and scanners under framework contract for three years",
+      "buyer": "Parliament of Uganda",
+      "category": "Non Consultancy Services",
+      "deadline": "2026-12-22T20:59:59.000Z",
+      "published": "2026-12-08T06:02:48.000Z",
+      "url": "https://egpuganda.go.ug/index/429481610_egp",
+      "tags": [
+        "hardware",
+        "ict"
       ],
       "source": "egp"
     }
