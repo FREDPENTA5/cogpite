@@ -22,6 +22,7 @@
 ## Tender guides by country
 
 - [Uganda tenders hub](https://cogpite.com/uganda-tenders): how Ugandan government and donor ICT tenders are published, with links to every guide
+- [Awarded ICT contracts in Uganda](https://cogpite.com/uganda-tenders/awarded): recent ICT contract awards from PPDA open data, with the winning supplier, buyer, value and date
 - [Kenya tenders](https://cogpite.com/kenya-tenders): e-GP, PPRA and the AGPO reservation scheme for ICT suppliers
 - [Rwanda tenders](https://cogpite.com/rwanda-tenders): Umucyo, RPPA and Law No. 031/2022 for ICT suppliers
 - [Tanzania tenders](https://cogpite.com/tanzania-tenders): NeST, PPRA and the 30 percent special groups rule for ICT suppliers

@@ -1,0 +1,6202 @@
+{
+  "updatedAt": "2026-12-08T10:40:57.005Z",
+  "source": "PPDA Government Procurement Portal, open contracting data (ODC-By)",
+  "awards": [
+    {
+      "id": "ocds-rdvc92-131796621996/174475",
+      "title": "Supply, delivery and Installation of the Maintenance Kit for the Kyocera Printer",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "MFI Documents Solutions"
+      ],
+      "amount": 11800000,
+      "currency": "UGX",
+      "date": "2026-12-07T05:48:24.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-991796111490/174431",
+      "title": "Emergency Replacement of a Hard Disk Drive for Synology RS1619xs+ Network Attached Storage (NAS)",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Lewa Office Solutions Ltd"
+      ],
+      "amount": 5428000,
+      "currency": "UGX",
+      "date": "2026-12-02T12:25:37.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-231780323470/174384",
+      "title": "Supply of a Laptop to Nadunget Sub County",
+      "buyer": "Moroto District Local Government",
+      "suppliers": [
+        "Apajoy General Traders"
+      ],
+      "amount": 3000000,
+      "currency": "UGX",
+      "date": "2026-11-27T11:48:41.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-541795671850/174372",
+      "title": "Procurement of RAM chips to upgrade server memory",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Okra engineering services limited"
+      ],
+      "amount": 3171250,
+      "currency": "UGX",
+      "date": "2026-11-26T05:57:39.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-571795604077/174360",
+      "title": "SUPPLY OF ICT EQUIPMENT, 1NO. PRINTER TO WORKS DEPARTMENT, I LAPTOP AND 1NO. DESKTOP COMPUTER AND 4NO. OFFICE CHAIRS TO HR DEPARTMENT",
+      "buyer": "Kiboga District Local Government",
+      "suppliers": [
+        "Cls limited"
+      ],
+      "amount": 42090600,
+      "currency": "UGX",
+      "date": "2026-11-25T11:10:08.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-821795511089/174322",
+      "title": "Procurement of Commvault Software License Renewal, Support Services and Dell Data Domain appliance Warranty",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Sybyl limited"
+      ],
+      "amount": 102661165,
+      "currency": "UGX",
+      "date": "2026-11-24T09:28:42.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-751795501542/174312",
+      "title": "Supply and Delivery of a Medium-Duty Printer at Revenue Section-Head Office.",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Mfi document solutions limited"
+      ],
+      "amount": 8411714,
+      "currency": "UGX",
+      "date": "2026-11-24T06:35:48.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-921795424632/174294",
+      "title": "INSTALLATION, CONFIGURATION AND DEPLOYMENT OF VULNERABILITY MANAGEMENT SOLUTION",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Basic Prism Ict Solutions Uganda Limited"
+      ],
+      "amount": 67236400,
+      "currency": "UGX",
+      "date": "2026-11-23T09:28:26.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-421795423323/174290",
+      "title": "SUPPLY AND DELIVERY OF DESKTOP COMPUTERS, UPSs, PRINTERS AND LAPTOPS FOR RESEARCH DIRECTORATE",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Haptech International Limited"
+      ],
+      "amount": 56994000,
+      "currency": "UGX",
+      "date": "2026-11-23T08:57:55.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-501795412886/174278",
+      "title": "Supply of sophos XGS 2100 firewall license",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Extreme Dimension Limited"
+      ],
+      "amount": 17948196,
+      "currency": "UGX",
+      "date": "2026-11-23T06:00:38.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-831794922987/174113",
+      "title": "Annual Subscription of License, Support and Warranty for Fortinet Security Fabric (FortNAC 500 & FortAnalyzer 300G) at NDA Data Centre for a period of one year",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Mantra technologies limited"
+      ],
+      "amount": 53808000,
+      "currency": "UGX",
+      "date": "2026-11-18T05:28:48.000Z",
+      "method": "open",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-521794925514/174108",
+      "title": "Supply, Delivery, Installation and commissioning of an Air conditioner in the microbiology server at NDQCL-Mulago",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Nyondo Engineering and Technical Services"
+      ],
+      "amount": 4395500,
+      "currency": "UGX",
+      "date": "2026-11-17T14:32:17.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-341794818614/174020",
+      "title": "Supply of anti-plagiarism software license",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "186 Digital"
+      ],
+      "amount": 21862500,
+      "currency": "UGX",
+      "date": "2026-11-16T08:53:56.000Z",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-371794472679/173909",
+      "title": "Supply of ICT equipment",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Kazinga channel office world ltd"
+      ],
+      "amount": 85691600,
+      "currency": "UGX",
+      "date": "2026-11-12T09:07:56.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-461794470676/173903",
+      "title": "Supply of all in one desktop computer for the UMI Gulu branch",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "MAT IT Services Ltd"
+      ],
+      "amount": 98412000,
+      "currency": "UGX",
+      "date": "2026-11-12T08:25:48.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-841794300878/173861",
+      "title": "Provision of cloud hosting services of academic management information system",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Research and education network for uganda"
+      ],
+      "amount": 15720432,
+      "currency": "UGX",
+      "date": "2026-11-10T09:10:33.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-321794297783/173858",
+      "title": "Supply of software license for 330 UMI computers and anti-virus for 220 mailboxes",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Business centre ltd"
+      ],
+      "amount": 19842526,
+      "currency": "UGX",
+      "date": "2026-11-10T08:15:46.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development",
+        "cybersecurity",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-421794226563/173850",
+      "title": "Supply of Sophos XGS2100 firewall license",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Extreme Dimensions Limited"
+      ],
+      "amount": 17948196,
+      "currency": "UGX",
+      "date": "2026-11-09T12:36:28.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-331793868029/173804",
+      "title": "PROVISION OF LOCAL AREA NETWORK",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Til Tech Services Limited"
+      ],
+      "amount": 3433800,
+      "currency": "UGX",
+      "date": "2026-11-05T08:49:21.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-701793797509/173783",
+      "title": "SUPPLY OF MAINTENANCE-FREE SEALED LEAD-ACID BATTERIES FOR UPS IN KINAWATAKA PLANT UNDER RESERVATION SCHEME",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Pucela SMC Limited"
+      ],
+      "amount": 8989948,
+      "currency": "UGX",
+      "date": "2026-11-04T13:45:28.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-341793365200/173728",
+      "title": "Purchase of a desktop computer",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Limsue Global Investments Ltd"
+      ],
+      "amount": 5723000,
+      "currency": "UGX",
+      "date": "2026-10-30T13:13:41.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-131793353566/173721",
+      "title": "Supply of Laptops and data tablets - Rumen Microbiome Project",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "techman computer solutions ltd"
+      ],
+      "amount": 29890000,
+      "currency": "UGX",
+      "date": "2026-10-30T10:22:21.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-671793352757/173720",
+      "title": "Procurement of central Printer for AEATREC activities",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Jarie Ventures and Technology Ltd"
+      ],
+      "amount": 3481000,
+      "currency": "UGX",
+      "date": "2026-10-30T09:45:43.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-761793351256/173718",
+      "title": "Provision of Servicing of Network Routers, Networks Switches and Servers in sever room",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Roliana Supplies Ltd"
+      ],
+      "amount": 2000000,
+      "currency": "UGX",
+      "date": "2026-10-30T09:17:05.000Z",
+      "tags": [
+        "ict",
+        "networking",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-901786373982/173685",
+      "title": "Furnishing of The Resource Center and Procurement of Curtains, Projector and Flat Screen",
+      "buyer": "OBONGI DISTRICT LOCAL GOVERNMENT",
+      "suppliers": [
+        "Hamez Youth Photography SMC Ltd"
+      ],
+      "amount": 14990000,
+      "currency": "UGX",
+      "date": "2026-10-29T12:49:32.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-461793262891/173657",
+      "title": "SUPPLY AND DELIVERY OF PRINTER PEO/EM(P)",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Limsue Global Investments Limited"
+      ],
+      "amount": 3540000,
+      "currency": "UGX",
+      "date": "2026-10-29T08:40:14.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-601793257691/173628",
+      "title": "Carryout repairs and replacement of laptop spares",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "CWG Uganda Limited"
+      ],
+      "amount": 2945280,
+      "currency": "UGX",
+      "date": "2026-10-29T07:49:32.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-941788939648/173607",
+      "title": "PROCUREMENT OF 4 LAPTOP COMPUTERS FOR E-REPORTING.",
+      "buyer": "Pakwach District Local Government",
+      "suppliers": [
+        "St. Mary's Computer Technologies Limited"
+      ],
+      "amount": 14000000,
+      "currency": "UGX",
+      "date": "2026-10-28T14:06:09.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-681788939647/173604",
+      "title": "PROCUREMENT AND INSTALLATION OF 8 BIOMETRIC MACHINES",
+      "buyer": "Pakwach District Local Government",
+      "suppliers": [
+        "Riverline Services Pakwach"
+      ],
+      "amount": 18000000,
+      "currency": "UGX",
+      "date": "2026-10-28T13:49:47.000Z",
+      "method": "open",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-101789546022/173592",
+      "title": "SUPPLY OF 3 LAPTOP COMPUTERS TO PRODUCTION DEPARTMENT",
+      "buyer": "Pakwach District Local Government",
+      "suppliers": [
+        "St. Mary's Computer Technologies Limited"
+      ],
+      "amount": 9000000,
+      "currency": "UGX",
+      "date": "2026-10-28T06:44:51.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-239f16b734e6/173590",
+      "title": "Supply of high -end editing computers to UBC TV Edit suite",
+      "buyer": "Uganda Broadcasting Corporation",
+      "suppliers": [
+        "Kazinga Channel Office World (U) Ltd"
+      ],
+      "amount": 87709400,
+      "currency": "UGX",
+      "date": "2026-10-27T15:27:30.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-996746e0ec7b/173586",
+      "title": "Supply and installation of one (I unit) of Central Video Router",
+      "buyer": "Uganda Broadcasting Corporation",
+      "suppliers": [
+        "Incomsys Africa Ltd"
+      ],
+      "amount": 129328000,
+      "currency": "UGX",
+      "date": "2026-10-27T14:26:34.000Z",
+      "method": "open",
+      "tags": [
+        "networking",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-571793101617/173576",
+      "title": "Supply and Delivery of 30 IP (Internet Protocol) Phones",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "Okra Engineering Services Limited"
+      ],
+      "amount": 13053750,
+      "currency": "UGX",
+      "date": "2026-10-27T13:19:40.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-671793101670/173574",
+      "title": "Supply and delivery of five (5) Rugged Tablets (GIS Enabled Devices)",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "Survnet Uganda Limited"
+      ],
+      "amount": 36000000,
+      "currency": "UGX",
+      "date": "2026-10-27T13:12:03.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-121793095814/173559",
+      "title": "SUPPLY AND DELIVERY OF DESKTOP COMPUTERS UPSs, PRINTERS AND TONER CARTRIDGES FOR VERIFICATIONS UNITS",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Limsue Global Investments Limited"
+      ],
+      "amount": 129800000,
+      "currency": "UGX",
+      "date": "2026-10-27T10:31:06.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-731793016064/173537",
+      "title": "Carryout replacement of the battery for Lenovo Yoga 9I 14IRP8 Laptop",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "Jarie Ventures & Technology Ltd"
+      ],
+      "amount": 360000,
+      "currency": "UGX",
+      "date": "2026-10-26T12:59:27.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-341793007775/173510",
+      "title": "Independent Forensic and Performance Audit of UEDCL’s Enterprise ICT Governance, Infrastructure and Systems",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "Herculs Bizure"
+      ],
+      "amount": 178711000,
+      "currency": "UGX",
+      "date": "2026-10-26T11:24:08.000Z",
+      "method": "limited",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-961792748184/173439",
+      "title": "Provision of fortigate firewall licenses for NWSC for 3 years",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Elaab limited"
+      ],
+      "amount": 144681715,
+      "currency": "UGX",
+      "date": "2026-10-23T10:01:26.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-931792673051/173388",
+      "title": "SUPPLY OF BRANCH ROUTERS",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Dolphin Profesional Services Ltd"
+      ],
+      "amount": 27374820,
+      "currency": "UGX",
+      "date": "2026-10-22T13:01:53.000Z",
+      "method": "open",
+      "tags": [
+        "networking",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-961792659251/173372",
+      "title": "SUPPLY OF HIGH-END LAPTOP FOR GIS CENTRAL AND REGIONAL SURVEYORS",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Dolphin Profesional Services Ltd"
+      ],
+      "amount": 41230380,
+      "currency": "UGX",
+      "date": "2026-10-22T09:17:38.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-841792658371/173371",
+      "title": "Supply of Local Area Network upgrade materials for (Nansana,Kisenyi,Wakiso,Matugga,Ndejje) under Reservation Scheme",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Reliable Technologies Limited"
+      ],
+      "amount": 34886700,
+      "currency": "UGX",
+      "date": "2026-10-22T09:15:35.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-991792492592/173349",
+      "title": "Consultancy Services for Information Systems/IT Audit",
+      "buyer": "Uganda Electricity Transmission Company",
+      "suppliers": [
+        "Pricewater House Coopers"
+      ],
+      "amount": 106250430,
+      "currency": "UGX",
+      "date": "2026-10-20T10:57:25.000Z",
+      "method": "open",
+      "tags": [
+        "software-development",
+        "ict-consultancy",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-191781763115/173331",
+      "title": "Supply of spare parts for document scanners",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Tmt technologies (u) ltd"
+      ],
+      "amount": 64795000,
+      "currency": "UGX",
+      "date": "2026-10-19T11:37:25.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-321792395111/173327",
+      "title": "EMERGENCY SUPPLY OF AUTOMATION UPGRADE SPARE PARTS FOR REPLACEMENT IN CONTROL PANELS IN GABA-3 PLANTS UNDER WPD.",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Bolex ltd"
+      ],
+      "amount": 38373600,
+      "currency": "UGX",
+      "date": "2026-10-19T09:12:08.000Z",
+      "method": "open",
+      "tags": [
+        "e-government",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-781791982865/173283",
+      "title": "SUPPLY AND DELIVERY OF DESKTOP COMPUTERS PRINTERS AND UPSs FOR MANUSCRIPTS UNIT",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Limsue Global Investments Limited"
+      ],
+      "amount": 61507500,
+      "currency": "UGX",
+      "date": "2026-10-14T13:13:55.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-831791980443/173280",
+      "title": "SERVICE OF PLOTTERS AND AO SCANNERS",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Black Tower Limited"
+      ],
+      "amount": 20500000,
+      "currency": "UGX",
+      "date": "2026-10-14T12:29:55.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-958c005664d4/173223",
+      "title": "Supply of Battery Cartridge for UPS around Katosi plant for replacement - WPD.",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Ran Engineering Solutions Ltd"
+      ],
+      "amount": 12036000,
+      "currency": "UGX",
+      "date": "2026-10-12T09:05:35.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-731791788782/173219",
+      "title": "Supply of automation upgrade spare parts for replacement in control panels in Gaba-3 Plants under WPD under reservation scheme",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Cenaka Plus Investments (U) Limited"
+      ],
+      "amount": 33984000,
+      "currency": "UGX",
+      "date": "2026-10-12T07:51:01.000Z",
+      "method": "open",
+      "tags": [
+        "e-government",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-731791462862/173217",
+      "title": "Supply of dell DL380 server RAM",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Syntell Enterprises-Smc Limited"
+      ],
+      "amount": 472000,
+      "currency": "UGX",
+      "date": "2026-10-08T12:38:23.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-451791461684/173216",
+      "title": "Supply of envy X360 Laptop",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Kazinga channel office world ltd"
+      ],
+      "amount": 4543000,
+      "currency": "UGX",
+      "date": "2026-10-08T12:20:31.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-901791379384/173205",
+      "title": "SUPPLY AND DELIVERY OF MUSIC LINED COMPUTER PAPER",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Transpaper Uganda Limited"
+      ],
+      "amount": 30500000,
+      "currency": "UGX",
+      "date": "2026-10-07T13:37:36.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-921791358278/173193",
+      "title": "ANNUAL PREVENTIVE AND CORRECTIVE MAINTENANCE OF PRINTERS",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "mfi document solutions limited"
+      ],
+      "amount": 74812000,
+      "currency": "UGX",
+      "date": "2026-10-07T08:47:30.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-371791358731/173191",
+      "title": "Supply of automation spare parts for replacement in control panels in Gaba 1 & 2 Plant-WPD under reservation scheme",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Advanta Uganda Limited"
+      ],
+      "amount": 45371000,
+      "currency": "UGX",
+      "date": "2026-10-07T08:20:18.000Z",
+      "method": "open",
+      "tags": [
+        "e-government",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-431791355887/173188",
+      "title": "Supply and Installation of ID Printer,Extra toners and printable plastic ID Cards under reservation scheme",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Riverbank International Ltd"
+      ],
+      "amount": 14148495,
+      "currency": "UGX",
+      "date": "2026-10-07T07:10:23.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-461791294450/173185",
+      "title": "Supply of Branch PoE Switches under Reservation Scheme",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Mta Computers Limited"
+      ],
+      "amount": 18589248,
+      "currency": "UGX",
+      "date": "2026-10-06T14:26:13.000Z",
+      "method": "open",
+      "tags": [
+        "networking",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-331791180459/173178",
+      "title": "Repair of two HP Printers 600 M602,HP PRO M402DNE",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Syntell Enterprises-Smc Limited"
+      ],
+      "amount": 2419000,
+      "currency": "UGX",
+      "date": "2026-10-05T06:12:35.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-191791179802/173177",
+      "title": "Procurement of windows server 2025 operating system",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Business centre ltd"
+      ],
+      "amount": 1765855,
+      "currency": "UGX",
+      "date": "2026-10-05T06:01:08.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-851790928086/173166",
+      "title": "Supply of Concrete Pole Hardware and Acceessories(R-LOT 2)",
+      "buyer": "Uganda Electricity Distribution Company",
+      "suppliers": [
+        "Tesla technical services limited"
+      ],
+      "amount": 912467940,
+      "currency": "UGX",
+      "date": "2026-10-02T08:14:04.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-901785744854/173159",
+      "title": "Provision and support for an enterprise Vulnerability Management and Penetration Testing Solution",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Elaab limited"
+      ],
+      "amount": 967988317,
+      "currency": "UGX",
+      "date": "2026-10-01T13:26:44.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-841790754437/173144",
+      "title": "Supply of Motorized Air Break Switches,Non-Motorised Air Break Switches and Auto Reclosures(K-LOT 1)",
+      "buyer": "Uganda Electricity Distribution Company",
+      "suppliers": [
+        "International Energy Technik Uganda"
+      ],
+      "amount": 745946234,
+      "currency": "UGX",
+      "date": "2026-09-30T08:04:39.000Z",
+      "method": "open",
+      "tags": [
+        "networking",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-861790587860/173123",
+      "title": "Supply and Delivery of Two (02) 5G Android Tablets for Monitoring Drug-Related Adverts and Promotions by DPS Team.",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Okra engineering services ltd"
+      ],
+      "amount": 9918681,
+      "currency": "UGX",
+      "date": "2026-09-28T09:35:29.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-441790584941/173114",
+      "title": "Supply of a laptop screen",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Sbs Systems Uganda Ltd"
+      ],
+      "amount": 1424850,
+      "currency": "UGX",
+      "date": "2026-09-28T08:49:20.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-531790398703/173107",
+      "title": "Supply of a biometric system",
+      "buyer": "Atomic Energy Council",
+      "suppliers": [
+        "Alotech General Engineering"
+      ],
+      "amount": 5522400,
+      "currency": "UGX",
+      "date": "2026-09-26T05:06:00.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-321790149053/173070",
+      "title": "SUPPLY, DELIVERY AND INSTALLATION OF AUDIT MANAGEMENT SOFTWARE LICENCE",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Syscorp International Limited"
+      ],
+      "amount": 64900000,
+      "currency": "UGX",
+      "date": "2026-09-23T07:53:49.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-111790067283/173050",
+      "title": "SUPPLY AND DELIVERY OF DESKTOP COMPUTERS AND NETWORK VIDEO RECORDER FOR ICT DEPARTMENT",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "qbranch uganda limited"
+      ],
+      "amount": 67470000,
+      "currency": "UGX",
+      "date": "2026-09-22T09:08:15.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-731787743538/172989",
+      "title": "Provision of Support and Maintenance of UPS Systems for the Data Centre and URA Tower - Retender",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Blue Crane Communications (U) Ltd"
+      ],
+      "amount": 2674048622,
+      "currency": "UGX",
+      "date": "2026-09-10T06:14:07.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-971788331763/172966",
+      "title": "Supply, delivery and installation of the maintenance kit for Kyocera printer at QMS Office.",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Mfi document solutions limited"
+      ],
+      "amount": 3304000,
+      "currency": "UGX",
+      "date": "2026-09-02T06:55:35.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-921782814590/172963",
+      "title": "Provision of Consultancy Services to Upgrade, Test and Deploy the Public Service Commission (PSC) Online Recruitment and Appeals Management Information System for District and City Service Commissions",
+      "buyer": "Public Service commission",
+      "suppliers": [
+        "Dango Enterprises (Uganda) Ltd"
+      ],
+      "amount": 1166000000,
+      "currency": "UGX",
+      "date": "2026-09-01T11:21:40.000Z",
+      "tags": [
+        "ict",
+        "software-development",
+        "ict-consultancy"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-121781760754/172959",
+      "title": "Provision of Support and Maintenance of Primary Data Centre",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Sybyl Limited"
+      ],
+      "amount": 6372203535,
+      "currency": "UGX",
+      "date": "2026-09-01T07:04:41.000Z",
+      "method": "open",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-961758534172/172924",
+      "title": "Procurement of Secondary Internet service provider",
+      "buyer": "Uganda AIDS Commission",
+      "suppliers": [
+        "Liquid Intelligent Technologies"
+      ],
+      "amount": 28364179,
+      "currency": "UGX",
+      "date": "2026-08-26T10:00:51.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-331787206868/172877",
+      "title": "Supply and delivery of a Laptop Computer for NDA Staff",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "PC World Computers Limited"
+      ],
+      "amount": 5500000,
+      "currency": "UGX",
+      "date": "2026-08-20T06:29:32.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-681787156055/172866",
+      "title": "Repair of Kyocera Printers at NDA Regional Office Tororo and NDQCL Mulago",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Mfi document solutions limited"
+      ],
+      "amount": 3894000,
+      "currency": "UGX",
+      "date": "2026-08-19T16:19:35.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-301787043448/172857",
+      "title": "SUPPLY, DELIVERY, INSTALLATION AND CONFIGURATION OF NETWORK ACCESS CONTROL SOLUTION",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "CWG Uganda Limited"
+      ],
+      "amount": 343889099,
+      "currency": "UGX",
+      "date": "2026-08-18T09:14:16.000Z",
+      "method": "limited",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-881787035346/172848",
+      "title": "Supply and Delivery of Tablets and a Portable Office Printer for the background Rates Study Site-Jinja",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "PC World Computers Limited"
+      ],
+      "amount": 4956000,
+      "currency": "UGX",
+      "date": "2026-08-18T07:10:31.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-711786955387/172842",
+      "title": "Supply and Delivery of Data Loggers with Software for Enforcement Department.",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Nanosoft technologies limited"
+      ],
+      "amount": 2150000,
+      "currency": "UGX",
+      "date": "2026-08-17T08:44:54.000Z",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-351786955150/172841",
+      "title": "Supply of Installation of Cable management for Data Center",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Sybyl limited"
+      ],
+      "amount": 8337433,
+      "currency": "UGX",
+      "date": "2026-08-17T08:33:19.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-551786953670/172839",
+      "title": "Supply and Delivery of Two Laptops for the Background Rates Study Site in Jinja.",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "PC World Computers Limited"
+      ],
+      "amount": 9500000,
+      "currency": "UGX",
+      "date": "2026-08-17T08:06:29.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-29c5ecaa96e2/172799",
+      "title": "Supply of Oracle Hardware, Upgrade of Oracle Infrastructure, Provision of Database Licenses Support and Enhanced Security Configuration",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Technology associates limited"
+      ],
+      "amount": 10538515292,
+      "currency": "UGX",
+      "date": "2026-08-12T13:08:56.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-171783425522/172796",
+      "title": "Network Infrastructure Upgrade for Public Service Commission (PSC)",
+      "buyer": "Public Service commission",
+      "suppliers": [
+        "Techman computer solutions ltd"
+      ],
+      "amount": 318337423,
+      "currency": "UGX",
+      "date": "2026-08-12T12:16:30.000Z",
+      "method": "limited",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-731786528915/172795",
+      "title": "Supply and deliverly of Laptop",
+      "buyer": "Busitema University",
+      "suppliers": [
+        "Trustech Uganda Ltd"
+      ],
+      "amount": 10325000,
+      "currency": "UGX",
+      "date": "2026-08-12T12:11:08.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-361786523501/172787",
+      "title": "Supply of 6KVA online UPS for Masaka Area",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "River Bank International Limited"
+      ],
+      "amount": 9966280,
+      "currency": "UGX",
+      "date": "2026-08-12T09:28:40.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-931786438946/172769",
+      "title": "PROCUREMENT OF COPPORATE ANTIVIRUS AND..",
+      "buyer": "Ministry of Defence and Veteran Affairs",
+      "suppliers": [
+        "Cls ltd"
+      ],
+      "amount": 121295600,
+      "currency": "UGX",
+      "date": "2026-08-11T09:21:09.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-341786370011/172759",
+      "title": "PROCUREMENT OF BIOMETRIC SYSTEM",
+      "buyer": "Ministry of Defence and Veteran Affairs",
+      "suppliers": [
+        "Cls ltd"
+      ],
+      "amount": 234938000,
+      "currency": "UGX",
+      "date": "2026-08-10T14:04:10.000Z",
+      "method": "limited",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-101786343528/172745",
+      "title": "PROCUREMENT OF ICT EQUIPMENT",
+      "buyer": "Ministry of Defence and Veteran Affairs",
+      "suppliers": [
+        "Cls limited"
+      ],
+      "amount": 57283000,
+      "currency": "UGX",
+      "date": "2026-08-10T06:43:39.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-701786088840/172730",
+      "title": "Annual Subscription and Upgrade of License for Vulnerability Management Tool (Tenable Nessus) 1-Year Subscription.",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Edmart Systems (U) LImited"
+      ],
+      "amount": 75088710,
+      "currency": "UGX",
+      "date": "2026-08-07T08:55:02.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-861785932568/172701",
+      "title": "SUPPLY OF SECURITY INFORMATION AND EVENTS MANAGEMENT (SIEM) LICENSE",
+      "buyer": "Uganda Communications Commission",
+      "suppliers": [
+        "Spidd africa limited"
+      ],
+      "amount": 198214823,
+      "currency": "UGX",
+      "date": "2026-08-05T12:40:53.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-171785915075/172691",
+      "title": "Supply and delivery of an earth megger tester and 3KVA UPS for the media rack at communications house",
+      "buyer": "Uganda Communications Commission",
+      "suppliers": [
+        "Excella Enterprises Limited"
+      ],
+      "amount": 25606000,
+      "currency": "UGX",
+      "date": "2026-08-05T08:47:45.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-841785915955/172688",
+      "title": "Maintenance and Repair of CCTV System at Busitema Campus",
+      "buyer": "Busitema University",
+      "suppliers": [
+        "Phinen Investments Uganda Ltd"
+      ],
+      "amount": 14985000,
+      "currency": "UGX",
+      "date": "2026-08-05T08:04:58.000Z",
+      "method": "open",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-541785909200/172683",
+      "title": "Supply, delivery and distribution of ICT text books to various Secondary School in Uganda",
+      "buyer": "Uganda Communications Commission",
+      "suppliers": [
+        "Mpk graphics limited"
+      ],
+      "amount": 1580000000,
+      "currency": "UGX",
+      "date": "2026-08-05T06:32:48.000Z",
+      "method": "open",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-611784202832/172682",
+      "title": "Replacement of Battery cartridge for APC SMART SURT6000XLI UPPS in the Data Centre",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Lewa Office Solutions Ltd"
+      ],
+      "amount": 11092000,
+      "currency": "UGX",
+      "date": "2026-08-05T05:42:00.000Z",
+      "method": "open",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-711785837591/172608",
+      "title": "Network connectivity for Traffic control Centre - Basement",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Asaphat Solutions (U) Limited"
+      ],
+      "amount": 5990000,
+      "currency": "UGX",
+      "date": "2026-08-04T10:13:02.000Z",
+      "tags": [
+        "ict",
+        "networking",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-541785765832/172606",
+      "title": "Repair of the Heavy Duty(Xerox) Printer at Human Resource Office",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Service & Computer Industries (U) Ltd"
+      ],
+      "amount": 2242000,
+      "currency": "UGX",
+      "date": "2026-08-04T09:06:16.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-331785739372/172576",
+      "title": "SUPPLY OF COMPUTER ACCESSORIES",
+      "buyer": "Capital Markets Authority",
+      "suppliers": [
+        "Dita limited"
+      ],
+      "amount": 5273420,
+      "currency": "UGX",
+      "date": "2026-08-03T06:49:50.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-621785737413/172572",
+      "title": "SUPPLY OF COMPUTER MONITORS",
+      "buyer": "Capital Markets Authority",
+      "suppliers": [
+        "Dita Limite"
+      ],
+      "amount": 1381072,
+      "currency": "UGX",
+      "date": "2026-08-03T06:21:28.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-861785483090/172553",
+      "title": "ADDITIONAL SOPHOS ANTI-VIRUS SOFTWARE LICENSE",
+      "buyer": "Capital Markets Authority",
+      "suppliers": [
+        "Complete It Solutions Uganda Ltd"
+      ],
+      "amount": 2332034,
+      "currency": "UGX",
+      "date": "2026-07-31T07:41:09.000Z",
+      "tags": [
+        "ict",
+        "software-development",
+        "cybersecurity"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-621785482171/172550",
+      "title": "SUPPLY OF A FIREWALL LICENSE",
+      "buyer": "Capital Markets Authority",
+      "suppliers": [
+        "Complete IT Solutions Uganda Ltd"
+      ],
+      "amount": 4354200,
+      "currency": "UGX",
+      "date": "2026-07-31T07:26:09.000Z",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-101785401255/172498",
+      "title": "Supply and Delivery of 4,500 Tablet Devices for Unserved and Underserved Households in 23 Districts (Re-tender)",
+      "buyer": "Uganda Communications Commission",
+      "suppliers": [
+        "Lakhi Hitech Limited"
+      ],
+      "amount": 2900000000,
+      "currency": "UGX",
+      "date": "2026-07-30T09:30:16.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-181785395340/172491",
+      "title": "REPAIR OF SERVER, ROOM A/C SYSTEM",
+      "buyer": "Capital Markets Authority",
+      "suppliers": [
+        "Ryb Electrical Code & Maintenance Limited"
+      ],
+      "amount": 2525200,
+      "currency": "UGX",
+      "date": "2026-07-30T07:18:09.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-541785158991/172413",
+      "title": "PROCUREMENT OF COMPUTERS FOR DCIT-SFC",
+      "buyer": "Ministry of Defence and Veteran Affairs",
+      "suppliers": [
+        "Krystal & Brothers Ltd"
+      ],
+      "amount": 107375000,
+      "currency": "UGX",
+      "date": "2026-07-27T13:39:54.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-361785137663/172334",
+      "title": "Procurement of a B&W Printer for the Directorate of Physical Planning",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "C.L.S Limited"
+      ],
+      "amount": 9997904,
+      "currency": "UGX",
+      "date": "2026-07-27T07:43:39.000Z",
+      "tags": [
+        "hardware",
+        "kampala",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-391783598980/172307",
+      "title": "MULTIFUNCTIONAL PRINTER",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "Okra Engineering Services Limited"
+      ],
+      "amount": 15945930,
+      "currency": "UGX",
+      "date": "2026-07-27T05:58:25.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-111784900060/172276",
+      "title": "Supply and Fixing bookshelves in the Network Administators Office",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Elis Engineering Solution Ltd"
+      ],
+      "amount": 4838000,
+      "currency": "UGX",
+      "date": "2026-07-24T13:38:09.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-761784886018/172228",
+      "title": "provision of additional licences for cynet 360 next generation anti-virus solution",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Service and computer industries (u) ltd"
+      ],
+      "amount": 1617974464,
+      "currency": "UGX",
+      "date": "2026-07-24T10:18:55.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-131784819670/172149",
+      "title": "Supply and Delivery of Smart Television and UPS 1000VA",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Gamark General Enterprise Ltd"
+      ],
+      "amount": 4885200,
+      "currency": "UGX",
+      "date": "2026-07-23T15:18:52.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-541784814121/172136",
+      "title": "Supply of CCTV Cameras Hard Disks for Lubowa Footage storage.",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "A & S Electronics Ltd"
+      ],
+      "amount": 4900000,
+      "currency": "UGX",
+      "date": "2026-07-23T14:24:08.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-841755595624/172111",
+      "title": "Network Devices",
+      "buyer": "Petroleum Authority of Uganda",
+      "suppliers": [
+        "KATA Technologies & Logistics Ltd"
+      ],
+      "amount": 188623000,
+      "currency": "UGX",
+      "date": "2026-07-23T13:25:43.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-971784786147/171960",
+      "title": "Supply of spares for digital printers and magnifying glass",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Abted Company Limited"
+      ],
+      "amount": 5000000,
+      "currency": "UGX",
+      "date": "2026-07-23T06:02:27.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-561781767287/171903",
+      "title": "Supply of Mobile Scanner Antennas",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Europa engineers ltd"
+      ],
+      "amount": 19303620,
+      "currency": "UGX",
+      "date": "2026-07-22T12:42:46.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-121784723719/171902",
+      "title": "Procurement of printers",
+      "buyer": "Public Procurement and Disposal of Public Assets Authority",
+      "suppliers": [
+        "Access it ltd"
+      ],
+      "amount": 4472200,
+      "currency": "UGX",
+      "date": "2026-07-22T12:40:15.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-381784722878/171900",
+      "title": "Repair Of kyocera PRINTER",
+      "buyer": "Public Procurement and Disposal of Public Assets Authority",
+      "suppliers": [
+        "Mfi Office Solutions U Ltd"
+      ],
+      "amount": 3304000,
+      "currency": "UGX",
+      "date": "2026-07-22T12:30:35.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-381784718604/171897",
+      "title": "SUPPLY OF MATERIALS FOR MITYANA LAN UNDER RESERVATION SCHEME",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "KATA Technologies & Logistics Ltd"
+      ],
+      "amount": 19635672,
+      "currency": "UGX",
+      "date": "2026-07-22T12:12:34.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-331784719435/171884",
+      "title": "Repair of laptop",
+      "buyer": "Public Procurement and Disposal of Public Assets Authority",
+      "suppliers": [
+        "Millenium infosys ltd"
+      ],
+      "amount": 800000,
+      "currency": "UGX",
+      "date": "2026-07-22T11:30:39.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-791784713329/171858",
+      "title": "Repair and service of hp color Jet printer",
+      "buyer": "Public Procurement and Disposal of Public Assets Authority",
+      "suppliers": [
+        "Tmt technologies u ltd"
+      ],
+      "amount": 3197800,
+      "currency": "UGX",
+      "date": "2026-07-22T09:51:45.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-371784712321/171851",
+      "title": "Repair of Lenovo Laptop",
+      "buyer": "Public Procurement and Disposal of Public Assets Authority",
+      "suppliers": [
+        "Millenium infosys ltd"
+      ],
+      "amount": 800000,
+      "currency": "UGX",
+      "date": "2026-07-22T09:30:24.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-551784696715/171783",
+      "title": "Souvenirs for the invited guests during the ISMS ISO 27001 Certificate Handover on June 12 2026",
+      "buyer": "Public Procurement and Disposal of Public Assets Authority",
+      "suppliers": [
+        "Karen Holdings U limited"
+      ],
+      "amount": 3465000,
+      "currency": "UGX",
+      "date": "2026-07-22T05:14:19.000Z",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-921784646912/171774",
+      "title": "Carrying out service and maintenance of CCTV Camera at Commissioners Residences",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "A&S Electronics Ltd"
+      ],
+      "amount": 4984001,
+      "currency": "UGX",
+      "date": "2026-07-21T15:18:50.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-161784645049/171767",
+      "title": "Service and Maintenance of CCTV Systems at EC Headquarts",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "A & S Electronics Ltd"
+      ],
+      "amount": 10000000,
+      "currency": "UGX",
+      "date": "2026-07-21T14:49:13.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-931784641603/171750",
+      "title": "Service and maintenance of the Automatic Fire Suppression System for the IT Server Room",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Booth fire Services Ltd"
+      ],
+      "amount": 9676000,
+      "currency": "UGX",
+      "date": "2026-07-21T13:57:05.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-511784637722/171726",
+      "title": "Decommissioning of CCTV Cameras and hire of scaffholds for the Warehouse",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "A&S Electronics Ltd"
+      ],
+      "amount": 4740003,
+      "currency": "UGX",
+      "date": "2026-07-21T12:47:19.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-371784637196/171724",
+      "title": "SUPPLY, DELIVERY AND INSTAALLATION OF LAN MANAGED SWITCHES",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Business Centre Limited"
+      ],
+      "amount": 148700001,
+      "currency": "UGX",
+      "date": "2026-07-21T12:45:06.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-501784630532/171705",
+      "title": "SUPPLY AND DELIVERY OF END USER DEVICES FOR TOP MANAGEMENT AND LAPTOP FOR EXECUTIVE DIRECTOR AND DTR",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Jomatx Solutions Limited"
+      ],
+      "amount": 78560000,
+      "currency": "UGX",
+      "date": "2026-07-21T11:54:21.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-741784626587/171698",
+      "title": "SUPPLY, DELIVERY AND INSTALLATION OF SOLAR BACK UP FOR KYAMBOGO SERVER ROOM",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Samanga Utilities Limited"
+      ],
+      "amount": 170617921,
+      "currency": "UGX",
+      "date": "2026-07-21T10:01:48.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-691784624441/171686",
+      "title": "Hire of Additional Trucks for Transportation of Biometric Voter Verification Materials for GE 2026 in Districts of Tororo, Bugiri, Namayingo, Bugweri, Buyende, Iganga, Luuka and Mayuge",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Triple Tee Adventures Ltd"
+      ],
+      "amount": 9000000,
+      "currency": "UGX",
+      "date": "2026-07-21T09:08:03.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-241784624529/171685",
+      "title": "Provision of meals during Biometric Voter Verification Kits Meetings",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Little Ritz Africa Limited"
+      ],
+      "amount": 9292500,
+      "currency": "UGX",
+      "date": "2026-07-21T09:07:34.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-121784622638/171679",
+      "title": "Hire of Trucks for Transportation of Biometric Machines to Albertine Region",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Bamweze enterprises ltd"
+      ],
+      "amount": 10000000,
+      "currency": "UGX",
+      "date": "2026-07-21T08:36:46.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-621784621170/171673",
+      "title": "Carrying out repair of Air Conditioners and Accessories in UPS Room at EC Headquarter",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Siimatec Services Limited"
+      ],
+      "amount": 4743600,
+      "currency": "UGX",
+      "date": "2026-07-21T08:12:25.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-381784621040/171672",
+      "title": "Hire of Trucks for Transportation of Biometric Machines to Kiira, Wakiso and Entebbe.",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Global Ventures Export and Import Ltd"
+      ],
+      "amount": 7599000,
+      "currency": "UGX",
+      "date": "2026-07-21T08:09:18.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-511784620503/171670",
+      "title": "Hire of Trucks for Transportation of Biometric Machines to Districts of Manafwa , Mbale City, Namisindwa, Pallisa and Bududa in Elgon Region.",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Global Ventures Export and Import Ltd"
+      ],
+      "amount": 9900000,
+      "currency": "UGX",
+      "date": "2026-07-21T08:00:10.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-731784619909/171669",
+      "title": "Provision of Hotel Services for EC Officials Meeting for the Consideration of the Draft of ICT Policy",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Hotel africana ltd"
+      ],
+      "amount": 1432520,
+      "currency": "UGX",
+      "date": "2026-07-21T07:51:53.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-871784614147/171655",
+      "title": "Servicing and Maintenance of CCTV Cameras at Commissioners residence",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "A & S Electronics Ltd"
+      ],
+      "amount": 4900100,
+      "currency": "UGX",
+      "date": "2026-07-21T06:16:15.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-191784612691/171651",
+      "title": "Hire of Trucks for Transportation of Biometric Machines to Kampala Region.",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Global Ventures Export and Import Ltd"
+      ],
+      "amount": 9920000,
+      "currency": "UGX",
+      "date": "2026-07-21T05:51:40.000Z",
+      "tags": [
+        "ict",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-811784556907/171628",
+      "title": "SUPPLY AND DELIVERY OF DESKTOP COMPUTER, RECORDER AND E-READER FOR RESEARCH DIRECTORATE",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Jomatx Solutions Limited"
+      ],
+      "amount": 71184200,
+      "currency": "UGX",
+      "date": "2026-07-20T14:24:33.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-541784535333/171607",
+      "title": "Supply of DRC Desktops Computers & UPSs",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Compunet Technologies -Smc Ltd"
+      ],
+      "amount": 379665000,
+      "currency": "UGX",
+      "date": "2026-07-20T10:14:38.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-771784540084/171605",
+      "title": "Supply of copper lugs & splices for UEDCL Underground network maintenance to ensure availability & reliability of supply to UEDCL customers",
+      "buyer": "Uganda Electricity Distribution Company",
+      "suppliers": [
+        "Phase Technical Services Ltd"
+      ],
+      "amount": 105202900,
+      "currency": "UGX",
+      "date": "2026-07-20T10:09:26.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-641784535698/171580",
+      "title": "Servicing and Maintenance of CCTV cameras in Commissioners residence",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "A$S Electronics Limited"
+      ],
+      "amount": 4900100,
+      "currency": "UGX",
+      "date": "2026-07-20T08:27:35.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-661784535707/171579",
+      "title": "Supply delivery and installation of the maintanance kit for kyocera printer at Masaka Office",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Mfi document solutions ltd"
+      ],
+      "amount": 8850000,
+      "currency": "UGX",
+      "date": "2026-07-20T08:25:49.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-651784529792/171572",
+      "title": "Hire of double cabin pickups for network auditors",
+      "buyer": "Uganda Electricity Distribution Company",
+      "suppliers": [
+        "Mercantile car rentals limited"
+      ],
+      "amount": 95580000,
+      "currency": "UGX",
+      "date": "2026-07-20T08:09:17.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-581784532468/171566",
+      "title": "Repairing of CCTV Cameras in Kyambogo Warehouse",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "A & S Electronics Ltd"
+      ],
+      "amount": 4949392,
+      "currency": "UGX",
+      "date": "2026-07-20T07:39:33.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-581784530764/171563",
+      "title": "Repair of CCTV at Commissioner Caroline Residence",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "A&S Electronics Ltd"
+      ],
+      "amount": 1829000,
+      "currency": "UGX",
+      "date": "2026-07-20T07:03:34.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-671784527758/171557",
+      "title": "Hire of Additional Trucks for Transportation of Biometric Voter Verification Materials for GE 2026 in Jinja City, Kaliro, Kamuli,Bukiwe, Buvuma, Mukono and Kayunga Districts",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Triple TeeAdventures Limited"
+      ],
+      "amount": 7975000,
+      "currency": "UGX",
+      "date": "2026-07-20T06:15:27.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-871784282336/171495",
+      "title": "Supply of office sockets and DP switches",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Light Enterprises & Engineering Ltd"
+      ],
+      "amount": 4590000,
+      "currency": "UGX",
+      "date": "2026-07-17T12:29:35.000Z",
+      "tags": [
+        "networking",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-341782837735/171484",
+      "title": "Procurement of printing and repair services for the Valuation Court office printer",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Opter Technological Company Limited"
+      ],
+      "amount": 695001,
+      "currency": "UGX",
+      "date": "2026-07-17T12:03:04.000Z",
+      "tags": [
+        "hardware",
+        "kampala",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-851784281302/171445",
+      "title": "Hire of Trucks for Transportation of Biometric Machines to Central North Region.",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Bamweze enterprises ltd"
+      ],
+      "amount": 9920000,
+      "currency": "UGX",
+      "date": "2026-07-17T09:46:46.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-761784276014/171436",
+      "title": "Procurement of a file server",
+      "buyer": "Capital Markets Authority",
+      "suppliers": [
+        "Otto Amici Limited"
+      ],
+      "amount": 64000000,
+      "currency": "UGX",
+      "date": "2026-07-17T09:10:31.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-571784275819/171422",
+      "title": "Servicing of Vaccine printer",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Til Tech Services Ltd"
+      ],
+      "amount": 4900000,
+      "currency": "UGX",
+      "date": "2026-07-17T08:25:38.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-101784274026/171414",
+      "title": "Maintenance of Offset Guillotine Polar 92 and DI30KVA UPS for the third quarter.",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "ABTED Company Ltd"
+      ],
+      "amount": 9312500,
+      "currency": "UGX",
+      "date": "2026-07-17T07:47:17.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-411784270128/171403",
+      "title": "SUPPLY OF SOPHOS ANTIVIRUS SOFTWARE LICENSE",
+      "buyer": "Capital Markets Authority",
+      "suppliers": [
+        "Complete IT Solutions Uganda Ltd"
+      ],
+      "amount": 5674266,
+      "currency": "UGX",
+      "date": "2026-07-17T07:00:19.000Z",
+      "tags": [
+        "ict",
+        "software-development",
+        "cybersecurity"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-851782836664/171368",
+      "title": "General Supplies - Office equipments (CDs, Laptop stand, and Reams of photocopying papers",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Colex Media Graphics Limited"
+      ],
+      "amount": 955000,
+      "currency": "UGX",
+      "date": "2026-07-16T23:24:23.000Z",
+      "tags": [
+        "ict",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-461783679169/171265",
+      "title": "Procurement of 10(ten) desktop computer sets and provision of Intercom Set up",
+      "buyer": "Nansana Municipality",
+      "suppliers": [
+        "Astute Supplies Ltd"
+      ],
+      "amount": 55000000,
+      "currency": "UGX",
+      "date": "2026-07-16T10:14:47.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-841784121840/171214",
+      "title": "Supply, Installation, Implementation, Customization, Training, Support and Maintenance of ERP System for UETCL",
+      "buyer": "Uganda Electricity Transmission Company",
+      "suppliers": [
+        "Mantra Technologies Ltd"
+      ],
+      "amount": 70785194333,
+      "currency": "UGX",
+      "date": "2026-07-15T14:53:42.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-951784108961/171174",
+      "title": "SUPPLY OF REPLACEMENT BATTERIES FOR SERVER ROOM POWER BACK UP SYSTEM",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Mercury computers limited"
+      ],
+      "amount": 14000000,
+      "currency": "UGX",
+      "date": "2026-07-15T10:05:47.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-861783683284/171117",
+      "title": "Carryout the relocation of existing ICT Infrastructure and equipment from Plot 12A Masaba Road to New ERA Mbale Offices on Plot 2 Bufumbo Road in Mbale City",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "Mantra Technologies Limited"
+      ],
+      "amount": 944000,
+      "currency": "UGX",
+      "date": "2026-07-15T07:23:05.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-971782831802/171095",
+      "title": "Laptop Stand",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Colex Media Graphics Limited"
+      ],
+      "amount": 270000,
+      "currency": "UGX",
+      "date": "2026-07-14T21:13:09.000Z",
+      "tags": [
+        "ict",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-721784038494/171082",
+      "title": "Supply of DRC Desktops Computers & UPSs",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Compunet Technologies -Smc Ltd"
+      ],
+      "amount": 379665000,
+      "currency": "UGX",
+      "date": "2026-07-14T14:27:48.000Z",
+      "tags": [
+        "ict",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-681784018307/170999",
+      "title": "SUPPLY OF HEAVY DUTY PRINTERS FOR FINANCE AND COMMERCIAL OFFICES UNDER RESERVATION SCHEME",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Tmt technologies (u) ltd"
+      ],
+      "amount": 44840000,
+      "currency": "UGX",
+      "date": "2026-07-14T09:07:36.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-191783949811/170986",
+      "title": "Procurement for supply and installation of Computer Network for the Directorate of Engineering & Technical Services",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Sybyl limited"
+      ],
+      "amount": 61802684,
+      "currency": "UGX",
+      "date": "2026-07-14T08:02:22.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-131783932950/170879",
+      "title": "Tender Advert on Procurement of Desktop Computers ,Laptops and Nessus Switches",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Monitor publications limited"
+      ],
+      "amount": 2200000,
+      "currency": "UGX",
+      "date": "2026-07-13T09:04:08.000Z",
+      "tags": [
+        "ict",
+        "networking",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-161783928838/170865",
+      "title": "Procurement of a laptop",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Nakb Holdings Ltd"
+      ],
+      "amount": 5000000,
+      "currency": "UGX",
+      "date": "2026-07-13T08:22:09.000Z",
+      "tags": [
+        "ict",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-581783682754/170793",
+      "title": "Provision of support & maintenance of Enterprise Resource Planning System (ERP)",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Trinamix Inc."
+      ],
+      "amount": 23250519415,
+      "currency": "UGX",
+      "date": "2026-07-10T14:54:28.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-301783678518/170750",
+      "title": "Supply of ERP Signature pads",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Impression Ventures SMC Ltd"
+      ],
+      "amount": 167000056,
+      "currency": "UGX",
+      "date": "2026-07-10T11:14:38.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-171783664410/170703",
+      "title": "Upgrade of Automatic Gas Suppression for the UPS Room",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Emirates fire engineering services ltd"
+      ],
+      "amount": 114814000,
+      "currency": "UGX",
+      "date": "2026-07-10T06:56:44.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-551783664555/170702",
+      "title": "Desktop Computers and UPS for 2 PDU Staff",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Lastic Innovations Company Ltd"
+      ],
+      "amount": 14980000,
+      "currency": "UGX",
+      "date": "2026-07-10T06:55:24.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-181783586542/170552",
+      "title": "procurement of ICT equipment for national cancer Registry Unit",
+      "buyer": "Uganda Cancer Institute",
+      "suppliers": [
+        "Haute Group Ltd"
+      ],
+      "amount": 51389000,
+      "currency": "UGX",
+      "date": "2026-07-09T09:13:32.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-111783512941/170515",
+      "title": "Supply and delivery of labelling tape for P-Touch D600 Brother Printer",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "Mallory International Ltd"
+      ],
+      "amount": 6935040,
+      "currency": "UGX",
+      "date": "2026-07-09T07:31:39.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-361783512982/170514",
+      "title": "Carryout laptop repairs and supply of ICT accessories",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "CWG Uganda Limited"
+      ],
+      "amount": 2776540,
+      "currency": "UGX",
+      "date": "2026-07-09T07:29:36.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-231783580223/170509",
+      "title": "Publicity Services Placement of EC Custom Content on news website and blogs during the period of nominations in preparation for the 2025/2026 GE",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Glacier Media Company Limited"
+      ],
+      "amount": 5000000,
+      "currency": "UGX",
+      "date": "2026-07-09T07:07:07.000Z",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-521783513364/170447",
+      "title": "Supply, delivery and installation of server room network closet preparation and patch panel works at ERA Mbale Regional Offices",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "Mantra Technologies Limited"
+      ],
+      "amount": 9158003,
+      "currency": "UGX",
+      "date": "2026-07-09T06:48:38.000Z",
+      "tags": [
+        "ict",
+        "networking",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-661783578610/170433",
+      "title": "Publicity Service Placement of EC Custom content on news website and blogs during the peroid of Nomination in preparation of 2025/2026 GE",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Ramji Publication Group Limited"
+      ],
+      "amount": 5000000,
+      "currency": "UGX",
+      "date": "2026-07-09T06:40:48.000Z",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-411783576663/170431",
+      "title": "PROCUREMENT OF NETWORK EQUIPMENT",
+      "buyer": "Ministry of Defence and Veteran Affairs",
+      "suppliers": [
+        "Bridge Joint Logistics Ltd"
+      ],
+      "amount": 133950000,
+      "currency": "UGX",
+      "date": "2026-07-09T06:40:29.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-191783513633/170372",
+      "title": "Carryout structured cabling, installation of cable trays, conduct pipes, floor trunking and race ways at ERA Mbale Regional Office",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "Mantra Technologies Limited"
+      ],
+      "amount": 9070011,
+      "currency": "UGX",
+      "date": "2026-07-08T13:17:34.000Z",
+      "tags": [
+        "networking",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-401783498236/170250",
+      "title": "Supply and Delivery of a Laptop",
+      "buyer": "Busitema University",
+      "suppliers": [
+        "Edmart System (U) Ltd"
+      ],
+      "amount": 4500000,
+      "currency": "UGX",
+      "date": "2026-07-08T08:17:55.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-481783495787/170236",
+      "title": "PREVENTIVE MAINTENANCE OF KYOCERA TASKALFA 5002I KX PRINTER",
+      "buyer": "Uganda Tourism Board",
+      "suppliers": [
+        "Mfi Document Solutiona Ltd"
+      ],
+      "amount": 177000,
+      "currency": "UGX",
+      "date": "2026-07-08T07:36:06.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-781783494260/170227",
+      "title": "MAINTENANCE OF CCTV & BIOMETRICS",
+      "buyer": "Uganda Tourism Board",
+      "suppliers": [
+        "SB Intellisense"
+      ],
+      "amount": 991200,
+      "currency": "UGX",
+      "date": "2026-07-08T07:13:47.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-971783492221/170212",
+      "title": "Advert for the Post of District Information Technology Support Technicians",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "Monitor publications limited"
+      ],
+      "amount": 4500000,
+      "currency": "UGX",
+      "date": "2026-07-08T06:37:00.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-591783489873/170197",
+      "title": "Job advert for the post of district information technology support technicians",
+      "buyer": "Electoral Commission",
+      "suppliers": [
+        "New Vision Printing and Publishing Company"
+      ],
+      "amount": 4500000,
+      "currency": "UGX",
+      "date": "2026-07-08T05:56:53.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-551783431688/170186",
+      "title": "PROVISION OF CONSULTANCY SERVICES TO DEVELOP A HUMAN RESOURCE DEVELOPMENT PLAN FOR UPS",
+      "buyer": "Uganda Prisons Service",
+      "suppliers": [
+        "Purple Links International Ltd"
+      ],
+      "amount": 199424720,
+      "currency": "UGX",
+      "date": "2026-07-07T14:10:34.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware",
+        "ict-consultancy"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-791783429420/170181",
+      "title": "Procurement of Nicelabel printing software Licence",
+      "buyer": "Makerere University Business School",
+      "suppliers": [
+        "Business centre ltd"
+      ],
+      "amount": 9800000,
+      "currency": "UGX",
+      "date": "2026-07-07T13:20:19.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-521783429228/170179",
+      "title": "PROCUREMENT OF ICT ITEMS TO BE USED FOR MAINTENANCE OF EQUIPMENT",
+      "buyer": "Uganda Prisons Service",
+      "suppliers": [
+        "Streamline Innovations Ltd"
+      ],
+      "amount": 199208780,
+      "currency": "UGX",
+      "date": "2026-07-07T13:16:22.000Z",
+      "method": "limited",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-991783427442/170166",
+      "title": "Procurement of wireless link internet connection",
+      "buyer": "Busitema University",
+      "suppliers": [
+        "Phinen Investments (U) Ltd"
+      ],
+      "amount": 4084000,
+      "currency": "UGX",
+      "date": "2026-07-07T12:36:08.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-431783424634/170155",
+      "title": "Supply and delivery of Desktop Computer",
+      "buyer": "Busitema University",
+      "suppliers": [
+        "Edmart systems (u) ltd"
+      ],
+      "amount": 6053399,
+      "currency": "UGX",
+      "date": "2026-07-07T11:52:53.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-221782406022/170084",
+      "title": "Procurement of Internet for the Physical Planning Open Day",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Harveys Investments Limited"
+      ],
+      "amount": 8995000,
+      "currency": "UGX",
+      "date": "2026-07-07T08:26:14.000Z",
+      "tags": [
+        "ict",
+        "networking",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-541783344552/170020",
+      "title": "SUPPLY OF A UPS POWER BACK UP",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Roliana Supplies Ltd"
+      ],
+      "amount": 470000,
+      "currency": "UGX",
+      "date": "2026-07-06T13:38:43.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-191783339950/169995",
+      "title": "MAINTENANCE OF MULTI-FUNCTIONAL PRINTER",
+      "buyer": "Uganda Tourism Board",
+      "suppliers": [
+        "The Copy Cat (U) Limited"
+      ],
+      "amount": 177000,
+      "currency": "UGX",
+      "date": "2026-07-06T12:26:00.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-191783338893/169987",
+      "title": "MAINTENANCE OF MULTI-FUNCTIONAL PRINTER RICHO IM C2010",
+      "buyer": "Uganda Tourism Board",
+      "suppliers": [
+        "The Copy Cat Uganda Limited"
+      ],
+      "amount": 236000,
+      "currency": "UGX",
+      "date": "2026-07-06T12:03:20.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-161783333325/169984",
+      "title": "Supply of Laptop for Manager Management Accounting",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Saline Quality Limited"
+      ],
+      "amount": 8968000,
+      "currency": "UGX",
+      "date": "2026-07-06T11:57:37.000Z",
+      "tags": [
+        "ict",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-221783172168/169886",
+      "title": "supply of thermal printers",
+      "buyer": "Kiruddu Specialised National Referral Hospital",
+      "suppliers": [
+        "Tekiman investment ltd"
+      ],
+      "amount": 4956000,
+      "currency": "UGX",
+      "date": "2026-07-04T14:00:08.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-201783167363/169881",
+      "title": "PROCUREMENT OF LAPTOP COMPUTERS FOR THE DIRECTORATE OF RESEARCH, POLICY AND PROJECTS DEVELOPMENT",
+      "buyer": "Uganda Prisons Service",
+      "suppliers": [
+        "Cls limited"
+      ],
+      "amount": 119390040,
+      "currency": "UGX",
+      "date": "2026-07-04T12:34:30.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-931783160480/169853",
+      "title": "BCP- Phishing/ cyber attack simulation exercise",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Tendo catering family"
+      ],
+      "amount": 999932,
+      "currency": "UGX",
+      "date": "2026-07-04T10:28:29.000Z",
+      "tags": [
+        "ict",
+        "cybersecurity",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-241783085558/169839",
+      "title": "Payment of Internet Services to NITA Uganda",
+      "buyer": "Kiruddu Specialised National Referral Hospital",
+      "suppliers": [
+        "Nita uganda"
+      ],
+      "amount": 2249281,
+      "currency": "UGX",
+      "date": "2026-07-03T17:58:58.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-701783094596/169830",
+      "title": "Supply of ICT Accessories",
+      "buyer": "Kiruddu Specialised National Referral Hospital",
+      "suppliers": [
+        "Bride house ltd"
+      ],
+      "amount": 2489800,
+      "currency": "UGX",
+      "date": "2026-07-03T17:21:39.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-891783070434/169801",
+      "title": "ICT TOOLS FOR CWIS PROGRAM",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Necam Services Limited"
+      ],
+      "amount": 39990200,
+      "currency": "UGX",
+      "date": "2026-07-03T12:25:55.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-871783066466/169733",
+      "title": "Procurement of two firewall licenses for UCI Global Oncology",
+      "buyer": "Uganda Cancer Institute",
+      "suppliers": [
+        "unified Technology Business Partners"
+      ],
+      "amount": 195452051,
+      "currency": "UGX",
+      "date": "2026-07-03T08:57:25.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-981783062020/169709",
+      "title": "Supply of Pole mounted RTUS FOR Scada connectivity of autoreclosers",
+      "buyer": "Uganda Electricity Distribution Company",
+      "suppliers": [
+        "Seven Hills Power Technologies Ltd"
+      ],
+      "amount": 2830350744,
+      "currency": "UGX",
+      "date": "2026-07-03T07:29:41.000Z",
+      "method": "limited",
+      "tags": [
+        "networking",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-641783011239/169681",
+      "title": "SUPPLY OF INTERNET SERVICES",
+      "buyer": "Kiruddu Specialised National Referral Hospital",
+      "suppliers": [
+        "Nitau Local Revenue Expenditure"
+      ],
+      "amount": 4537255,
+      "currency": "UGX",
+      "date": "2026-07-02T17:08:24.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-261783006229/169662",
+      "title": "Repair of laptop computers",
+      "buyer": "Kiruddu Specialised National Referral Hospital",
+      "suppliers": [
+        "Every Solutions Limited"
+      ],
+      "amount": 4720000,
+      "currency": "UGX",
+      "date": "2026-07-02T15:47:34.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-121782986096/169642",
+      "title": "PROCUREMENT OF GIS HARDWARE",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Kaco Systems Ltd"
+      ],
+      "amount": 116849500,
+      "currency": "UGX",
+      "date": "2026-07-02T14:02:03.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-191782994776/169611",
+      "title": "PROCUREMENT FOR SERVICING OF ICT EQUIPMENT",
+      "buyer": "Directorate of Government Analytical Laboratory",
+      "suppliers": [
+        "Techman computer solutions limited"
+      ],
+      "amount": 25498130,
+      "currency": "UGX",
+      "date": "2026-07-02T12:38:08.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-641782993148/169600",
+      "title": "Provision of software Data subscription for 8 Users (1 year)",
+      "buyer": "Uganda Bureau of Statistics",
+      "suppliers": [
+        "Mta Computers Limited"
+      ],
+      "amount": 11787846,
+      "currency": "UGX",
+      "date": "2026-07-02T12:06:26.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-131782984999/169588",
+      "title": "PROCUREMENT OF ASSORTED ICT EQUIPMENT",
+      "buyer": "Directorate of Government Analytical Laboratory",
+      "suppliers": [
+        "Siimatec Services U"
+      ],
+      "amount": 234090000,
+      "currency": "UGX",
+      "date": "2026-07-02T11:18:53.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-131782984999/169582",
+      "title": "PROCUREMENT OF ASSORTED ICT EQUIPMENT",
+      "buyer": "Directorate of Government Analytical Laboratory",
+      "suppliers": [
+        "Ak Machinery And Innovation U Limited"
+      ],
+      "amount": 149405000,
+      "currency": "UGX",
+      "date": "2026-07-02T10:46:25.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-92aa2d23c4e5/169581",
+      "title": "UPU/RCDF and other Funding (Procurement of ICT/security related Equipment",
+      "buyer": "Uganda Post Limited (Posta Uganda)",
+      "suppliers": [
+        "Jamani Investments Limited"
+      ],
+      "amount": 157650,
+      "currency": "USD",
+      "date": "2026-07-02T10:09:52.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-861782975088/169517",
+      "title": "Procurement of facial biometric and attendance systems for Dhos & 10 other facilities to Health Department",
+      "buyer": "Mbale District Local Government",
+      "suppliers": [
+        "Ms. Buganya International Ltd"
+      ],
+      "amount": 32155000,
+      "currency": "UGX",
+      "date": "2026-07-02T07:29:47.000Z",
+      "method": "open",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-311782372613/169499",
+      "title": "ICT Hardware and Software Solutions - Acquistion of Printer Tonner",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Asaphat Solutions (U) Limited"
+      ],
+      "amount": 2798000,
+      "currency": "UGX",
+      "date": "2026-07-02T06:53:49.000Z",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-291782900703/169444",
+      "title": "Tonner for the Directorate Printer",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Great lakes trading tropical co ltd"
+      ],
+      "amount": 4956000,
+      "currency": "UGX",
+      "date": "2026-07-01T13:51:23.000Z",
+      "tags": [
+        "hardware",
+        "kampala",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-631782907923/169425",
+      "title": "ICT Accessories",
+      "buyer": "Law Development Centre",
+      "suppliers": [
+        "TMT Technologies[U] Ltd"
+      ],
+      "amount": 14950000,
+      "currency": "UGX",
+      "date": "2026-07-01T12:26:00.000Z",
+      "method": "open",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-841782906631/169414",
+      "title": "Retender of Supply of 2 next generation firewalls for FIA Data Centre",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Spidd africa ltd"
+      ],
+      "amount": 187418340,
+      "currency": "UGX",
+      "date": "2026-07-01T11:57:53.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "cybersecurity"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-941782117302/169403",
+      "title": "Supply of printers for TREP",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Mta Computers Limited"
+      ],
+      "amount": 54640000,
+      "currency": "UGX",
+      "date": "2026-07-01T11:25:25.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-741782897058/169365",
+      "title": "Supply and Installation of Tele-Conferencing Equipment and Battery Modules for Public Service Commission (PSC) Industrial Uninterruptible Power Supply (UPS)",
+      "buyer": "Public Service commission",
+      "suppliers": [
+        "Techcom Computer Support Limited"
+      ],
+      "amount": 130991422,
+      "currency": "UGX",
+      "date": "2026-07-01T09:39:43.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-151782894585/169330",
+      "title": "Supply and Delivery of printer Accessories",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Smg Global Enterprises Limited"
+      ],
+      "amount": 4548900,
+      "currency": "UGX",
+      "date": "2026-07-01T08:34:30.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-281782891724/169313",
+      "title": "Computers for Staff",
+      "buyer": "Law Development Centre",
+      "suppliers": [
+        "Mercuriy Computers Ltd"
+      ],
+      "amount": 39883715,
+      "currency": "UGX",
+      "date": "2026-07-01T07:58:35.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-371782887539/169295",
+      "title": "Supply of Printers for staff",
+      "buyer": "Law Development Centre",
+      "suppliers": [
+        "Tmt technologies ltd"
+      ],
+      "amount": 99120000,
+      "currency": "UGX",
+      "date": "2026-07-01T07:05:24.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-251782883180/169289",
+      "title": "Consumer electronics, communication equipment, computers, computer software and consumables and optical products - ICT - Management Information Systems",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Lignum Investments Limited"
+      ],
+      "amount": 33630000,
+      "currency": "UGX",
+      "date": "2026-07-01T06:29:15.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-251782883180/169286",
+      "title": "Consumer electronics, communication equipment, computers, computer software and consumables and optical products - ICT - Management Information Systems",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Lignum Investments Ltd"
+      ],
+      "amount": 38046098,
+      "currency": "UGX",
+      "date": "2026-07-01T06:25:42.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-241782885328/169282",
+      "title": "Supply and delivery of Laptop Computer for Director Corporate Services",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Pc-world computers ltd"
+      ],
+      "amount": 6750000,
+      "currency": "UGX",
+      "date": "2026-07-01T06:17:50.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-251782883180/169280",
+      "title": "Consumer electronics, communication equipment, computers, computer software and consumables and optical products - ICT - Management Information Systems",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Mfi document solutions limited"
+      ],
+      "amount": 219008000,
+      "currency": "UGX",
+      "date": "2026-07-01T06:08:02.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-251782883180/169277",
+      "title": "Consumer electronics, communication equipment, computers, computer software and consumables and optical products - ICT - Management Information Systems",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Converge Systems Limited"
+      ],
+      "amount": 196694082,
+      "currency": "UGX",
+      "date": "2026-07-01T05:59:12.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-621782854383/169247",
+      "title": "Supply of ICT Accessories under VAC Project Oil crop Program at NaSARRI",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Limsue Global Investments Limited"
+      ],
+      "amount": 53387330,
+      "currency": "UGX",
+      "date": "2026-06-30T21:56:25.000Z",
+      "method": "open",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-501782815948/169200",
+      "title": "Supply and Service of LAN Switches",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Zoatech Systems"
+      ],
+      "amount": 2360000,
+      "currency": "UGX",
+      "date": "2026-06-30T10:57:39.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-821782809452/169160",
+      "title": "Installation and Commissioning of Biometric Access Control Terminals at the entrance of Medical Devices Unit.",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Okra engineering services ltd"
+      ],
+      "amount": 991200,
+      "currency": "UGX",
+      "date": "2026-06-30T08:58:57.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-361782808631/169154",
+      "title": "Supply, installation and commissioning of Biometric Access Control Terminals at the entrance of Biopharma and LCMS.",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Lewa Office Solutions Ltd"
+      ],
+      "amount": 4165400,
+      "currency": "UGX",
+      "date": "2026-06-30T08:43:28.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-801782806621/169151",
+      "title": "Provision of Fiber Connectivity and Local Area Network (LAN) Infrustructure at National Coffee Research Institute",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Silton Tehmec Uganda Limited"
+      ],
+      "amount": 1457656259,
+      "currency": "UGX",
+      "date": "2026-06-30T08:34:23.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-621782745226/169136",
+      "title": "Procurement of Desktop and a Laptop - CWC",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Tiltech Services Ltd"
+      ],
+      "amount": 78300000,
+      "currency": "UGX",
+      "date": "2026-06-30T07:30:51.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-271782729401/169059",
+      "title": "PROCUREMENT OF GIS SOFTWARE IN PREPARATON FOR THE DEVELOPMENT OF THE INTEGRATED GIS PLATFORM",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "esri eastern africa limited"
+      ],
+      "amount": 234454200,
+      "currency": "UGX",
+      "date": "2026-06-29T12:11:36.000Z",
+      "tags": [
+        "ict",
+        "software-development",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-411782205018/169007",
+      "title": "PROVISION OF UNEB DOCUMENT MANAGEMENT AND APPROVAL PLATFORM",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Breach Point Limited"
+      ],
+      "amount": 223256000,
+      "currency": "UGX",
+      "date": "2026-06-29T09:32:20.000Z",
+      "method": "limited",
+      "tags": [
+        "e-government",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-611782717015/168975",
+      "title": "Procurement of 2 Tablets to Provide Digital Signage Outside the Boardroom and Training Room",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Kavali Capital Limited"
+      ],
+      "amount": 4950001,
+      "currency": "UGX",
+      "date": "2026-06-29T07:15:03.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-361782639880/168940",
+      "title": "Supply of ICT Equipments",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Mastehead Investments Limited"
+      ],
+      "amount": 14030000,
+      "currency": "UGX",
+      "date": "2026-06-28T09:57:20.000Z",
+      "method": "open",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-151782549085/168832",
+      "title": "DISSEMINATION OF MALARIA INDICATOR SURVEY - MIS 2024 - PRINTING REPORTS",
+      "buyer": "Uganda Bureau of Statistics",
+      "suppliers": [
+        "Dornak Logistics & General Supplies (U) Limited"
+      ],
+      "amount": 30975000,
+      "currency": "UGX",
+      "date": "2026-06-27T08:55:38.000Z",
+      "method": "open",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-961782484703/168783",
+      "title": "Supply and delivery of Network Switches",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Aircom technologies limited"
+      ],
+      "amount": 4177200,
+      "currency": "UGX",
+      "date": "2026-06-26T14:42:17.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-881782402450/168728",
+      "title": "Purchase and installation of computer for staff under the Directorate of Engineering and Technical services in Electrical section to assist in building works",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Al Cante International Limited"
+      ],
+      "amount": 9988700,
+      "currency": "UGX",
+      "date": "2026-06-26T12:20:40.000Z",
+      "tags": [
+        "ict",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-621782402365/168724",
+      "title": "ICT Hardware and Software Solutions - Purchase of computers for staff -URF",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Al Cante International Limited"
+      ],
+      "amount": 9985160,
+      "currency": "UGX",
+      "date": "2026-06-26T12:14:35.000Z",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-441782475294/168721",
+      "title": "Procurement of tablets and associated and associated accessories for board members",
+      "buyer": "Uganda Electricity Distribution Company",
+      "suppliers": [
+        "Blue Crane Communication"
+      ],
+      "amount": 49917422,
+      "currency": "UGX",
+      "date": "2026-06-26T12:07:18.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-621782402331/168720",
+      "title": "Purchase of a laptop to support in Electrical works.",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Al Cante International Limited"
+      ],
+      "amount": 9946220,
+      "currency": "UGX",
+      "date": "2026-06-26T12:07:01.000Z",
+      "tags": [
+        "ict",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-261782469525/168683",
+      "title": "Supply and Delivery of Desktop Computer for SAA at NaSARRI",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Limsue Global Investments Ltd"
+      ],
+      "amount": 4130000,
+      "currency": "UGX",
+      "date": "2026-06-26T10:30:31.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-661782467944/168677",
+      "title": "Services rendered cloud hosting for Sorghum Project at NaSARRI",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Research and education network for uganda (renu)"
+      ],
+      "amount": 2227368,
+      "currency": "UGX",
+      "date": "2026-06-26T10:10:38.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-461763627049/168673",
+      "title": "Procurement of Laptops with Kaspersky Internet Security 2024 and Microsoft Office Professional Plus 2021 for NAGRC&DB Staff",
+      "buyer": "National Animal Generic Resource Centre And Data Bank",
+      "suppliers": [
+        "Psalms 101 Investments"
+      ],
+      "amount": 68982800,
+      "currency": "UGX",
+      "date": "2026-06-26T09:53:31.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-161782465961/168665",
+      "title": "Supply and delivery of a laptop computer",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Converge Systems Limited"
+      ],
+      "amount": 4956000,
+      "currency": "UGX",
+      "date": "2026-06-26T09:33:51.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-531782463611/168649",
+      "title": "Supply of office sockets and DP switches",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Light Enterprises & Engineering Ltd"
+      ],
+      "amount": 4590200,
+      "currency": "UGX",
+      "date": "2026-06-26T08:54:17.000Z",
+      "tags": [
+        "networking",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-581782459846/168636",
+      "title": "Supply and delivery of a high performance LAPTOP",
+      "buyer": "National Animal Generic Resource Centre And Data Bank",
+      "suppliers": [
+        "Dallena enterprises limited"
+      ],
+      "amount": 15698000,
+      "currency": "UGX",
+      "date": "2026-06-26T08:16:01.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-321782459901/168632",
+      "title": "PROCUREMENT OF INTERACTIVE UPS FOR ULTRA SOUND MACHINES AT KISENYI HCIV, KAWAALA HCIV AND KITEBI HCIII",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Msis Holdings Limited"
+      ],
+      "amount": 3701400,
+      "currency": "UGX",
+      "date": "2026-06-26T07:56:48.000Z",
+      "tags": [
+        "ict",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-991782457133/168621",
+      "title": "Supply of a tablet",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Access it limited"
+      ],
+      "amount": 7995231,
+      "currency": "UGX",
+      "date": "2026-06-26T07:08:04.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-441782455485/168618",
+      "title": "Supply and delivery of enterprise scanner",
+      "buyer": "National Animal Generic Resource Centre And Data Bank",
+      "suppliers": [
+        "Sky Office Investments Limited"
+      ],
+      "amount": 17700000,
+      "currency": "UGX",
+      "date": "2026-06-26T07:05:38.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-711782453919/168606",
+      "title": "Procurement of Assorted Printer Tonner",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Limsue Global Investments Ltd"
+      ],
+      "amount": 35848400,
+      "currency": "UGX",
+      "date": "2026-06-26T06:09:33.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-191782397683/168554",
+      "title": "Supply, Delivery, Installation and Commissioning of HP Laser Jet Enterprise Printer at NDQCL",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Okra engineering services limited"
+      ],
+      "amount": 3801960,
+      "currency": "UGX",
+      "date": "2026-06-25T14:32:40.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-571782389341/168551",
+      "title": "Library Laptops",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Axobird Enterprises Limited"
+      ],
+      "amount": 9800000,
+      "currency": "UGX",
+      "date": "2026-06-25T14:22:11.000Z",
+      "tags": [
+        "ict",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-171782387803/168503",
+      "title": "Purchase and installation of computer for staff under the Directorate of Engineering and Technical services in Electrical section to assist in street lighting works",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Gaslington Traders Limited"
+      ],
+      "amount": 9959200,
+      "currency": "UGX",
+      "date": "2026-06-25T11:55:38.000Z",
+      "tags": [
+        "ict",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-801782386819/168500",
+      "title": "SUPPLY AND INSTALLATION OF A FIREWALL AT IREC",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Elaab limited"
+      ],
+      "amount": 88694223,
+      "currency": "UGX",
+      "date": "2026-06-25T11:45:05.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-821782373616/168494",
+      "title": "SUPPLY OF MANAGED NETWORK SWITCHES",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Algar Technology Solutions & Services Ltd"
+      ],
+      "amount": 61027192,
+      "currency": "UGX",
+      "date": "2026-06-25T11:04:46.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-691782378371/168480",
+      "title": "ICT Hardware and Software Solutions -Toner for Printers",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Jh Max General Supplies Limited"
+      ],
+      "amount": 1820000,
+      "currency": "UGX",
+      "date": "2026-06-25T09:16:58.000Z",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-191778680486/168477",
+      "title": "Supply of Laptop for Health Department",
+      "buyer": "Mbale City",
+      "suppliers": [
+        "Delta Communications & IT Limited"
+      ],
+      "amount": 8000000,
+      "currency": "UGX",
+      "date": "2026-06-25T08:42:25.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-9102552708c1/168463",
+      "title": "Supply of Computers and Consumables & IT Services, ICT Equipment",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Gulf africa ltd"
+      ],
+      "amount": 183499921,
+      "currency": "UGX",
+      "date": "2026-06-25T06:58:49.000Z",
+      "method": "limited",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-581781763971/168458",
+      "title": "Supply of Portable Air Conditioners for the Movable track scanners at Goli and Lwakhakha OSBP",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Siimatec Services Limited"
+      ],
+      "amount": 5400010,
+      "currency": "UGX",
+      "date": "2026-06-25T05:41:31.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-141782323440/168444",
+      "title": "Repair and servicing the heavy duty photocopier and scanner for the Library",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Dillmo (U) Limited"
+      ],
+      "amount": 5640400,
+      "currency": "UGX",
+      "date": "2026-06-24T18:32:58.000Z",
+      "tags": [
+        "hardware",
+        "kampala",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-491782307562/168437",
+      "title": "Repair and servicing the heavy duty photocopier and scanner for the Library",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Dillmo (U) Limited"
+      ],
+      "amount": 5640400,
+      "currency": "UGX",
+      "date": "2026-06-24T14:34:24.000Z",
+      "tags": [
+        "hardware",
+        "kampala",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-181782297555/168435",
+      "title": "Procurement of a projector for Risk Management",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Cyber base limited"
+      ],
+      "amount": 5900000,
+      "currency": "UGX",
+      "date": "2026-06-24T14:25:36.000Z",
+      "tags": [
+        "hardware",
+        "kampala",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-968deaa22764/168419",
+      "title": "Provision of assorted ICT software and licenses",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Computer Revolution Africa Ltd"
+      ],
+      "amount": 148798000,
+      "currency": "UGX",
+      "date": "2026-06-24T12:56:52.000Z",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-831782287582/168397",
+      "title": "PROCUREMENT OF IT EQUIPMENT (DESKTOP)",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Mosenax (U) Ltd"
+      ],
+      "amount": 6997400,
+      "currency": "UGX",
+      "date": "2026-06-24T08:06:02.000Z",
+      "tags": [
+        "hardware",
+        "kampala",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-611782203829/168385",
+      "title": "SUPPLY AND INSTALLATION OF 30KVA SMART ONLINE UPS FOR THE COMMUNICATION ROOM.",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Cwg uganda limited"
+      ],
+      "amount": 96897700,
+      "currency": "UGX",
+      "date": "2026-06-24T04:35:15.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-221782222709/168384",
+      "title": "Renewal of annual smartnet services for 3 network switches and 2 access points for 2 years",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Tier Technologies"
+      ],
+      "amount": 13906777,
+      "currency": "UGX",
+      "date": "2026-06-24T04:26:08.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-481782220808/168372",
+      "title": "1 smart screen TV for CCTV Camera monitoring in the Security Office",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Smartech Associates Limited"
+      ],
+      "amount": 4800240,
+      "currency": "UGX",
+      "date": "2026-06-23T13:23:29.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-391782218909/168370",
+      "title": "Additional network cabling works",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Globe Trendz Limited"
+      ],
+      "amount": 16826210,
+      "currency": "UGX",
+      "date": "2026-06-23T12:53:07.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-151782217342/168368",
+      "title": "Printer repair services - Ricoh IM C4500",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "The copy cat (u) ltd"
+      ],
+      "amount": 1852600,
+      "currency": "UGX",
+      "date": "2026-06-23T12:43:53.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-591782206541/168364",
+      "title": "Annual license renewal for the Knowbe4 automated information security awareness and training platform for 2 years",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Liquid Intelligent Technologies"
+      ],
+      "amount": 67500000,
+      "currency": "UGX",
+      "date": "2026-06-23T09:55:06.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-171782199288/168355",
+      "title": "PROVISION OF SUPPORT & MAINTENANCE FOR LINUX OPERATING SYSTEM AND HOST APPLICATION AND NETWORK DEVICES FOR A PERIOD OF 2 YEARS",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Every Solution Limited"
+      ],
+      "amount": 129800000,
+      "currency": "UGX",
+      "date": "2026-06-23T07:37:58.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-211782199489/168354",
+      "title": "Procurement of annual software assurance and ten soft phone licenses for Mitel Intercommunication System",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Spidd africa limited"
+      ],
+      "amount": 4890793,
+      "currency": "UGX",
+      "date": "2026-06-23T07:28:09.000Z",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-951782196671/168352",
+      "title": "Procurement of Data Centre Network Switch",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Alger Technologies Solutions And Services"
+      ],
+      "amount": 58000000,
+      "currency": "UGX",
+      "date": "2026-06-23T06:48:54.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-701781771139/168326",
+      "title": "PROVISION OF INTERNET LEASED LINE SERVICES & MOBILE DATA SERVICES FOR KARUMA WATER TREATMENT PLANT FOR 3 YEARS",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Mtn uganda ltd"
+      ],
+      "amount": 20621035,
+      "currency": "UGX",
+      "date": "2026-06-22T11:43:41.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-701756917809/168321",
+      "title": "Computer Equipment and Accessories",
+      "buyer": "Kampala Capital City Authority",
+      "suppliers": [
+        "Etrim Systems - Smc Ltd"
+      ],
+      "amount": 5000000,
+      "currency": "UGX",
+      "date": "2026-06-22T10:59:50.000Z",
+      "tags": [
+        "ict",
+        "hardware",
+        "kampala"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-381782109002/168312",
+      "title": "LICENCE RENEWAL AND SUPPORT FOR MAPKIT ASSET MANAGEMENT SOFTWARE FOR A PERIOD OF 6 MONTHS",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "1. Rolsch Asset Management B.V. Vanekerbeekweg 617524 PE Enschede (info@rolsch.nl)"
+      ],
+      "amount": 151700000,
+      "currency": "UGX",
+      "date": "2026-06-22T06:43:37.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-791781861532/168300",
+      "title": "Preventive Maintenance of ICT Equipment",
+      "buyer": "Public Service commission",
+      "suppliers": [
+        "HAK Computers & Electronics (U) Limited"
+      ],
+      "amount": 44857700,
+      "currency": "UGX",
+      "date": "2026-06-19T12:11:54.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-361781862192/168298",
+      "title": "SUPPLY OF LOCAL AREA NETWORK (LAN) FOR GULU AREA OFFICES",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Eurasia Business Systems (U) Ltd"
+      ],
+      "amount": 57188700,
+      "currency": "UGX",
+      "date": "2026-06-19T10:11:12.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-991758534171/168275",
+      "title": "Procurement of Desktop Computers and Laptops",
+      "buyer": "Uganda AIDS Commission",
+      "suppliers": [
+        "Dollar technologies ltd"
+      ],
+      "amount": 53100000,
+      "currency": "UGX",
+      "date": "2026-06-18T09:04:17.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-991758534171/168274",
+      "title": "Procurement of Desktop Computers and Laptops",
+      "buyer": "Uganda AIDS Commission",
+      "suppliers": [
+        "Dollar technologies ltd"
+      ],
+      "amount": 37170000,
+      "currency": "UGX",
+      "date": "2026-06-18T09:02:38.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-111781766525/168271",
+      "title": "SUPPLY OF LOCAL AREA NETWORK (LAN) FOR KIGUMBA AREA OFFICES",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Eurasia Business Systems (U) Ltd"
+      ],
+      "amount": 26986600,
+      "currency": "UGX",
+      "date": "2026-06-18T08:03:43.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-431758534172/168267",
+      "title": "Procurement of Licenses for Antivirus & Firewall",
+      "buyer": "Uganda AIDS Commission",
+      "suppliers": [
+        "Business centre ltd"
+      ],
+      "amount": 18500000,
+      "currency": "UGX",
+      "date": "2026-06-18T07:39:52.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-371781755894/168265",
+      "title": "Procurement, delivery and installation of spare parts for the ATS 4 and maintenance for CAMAG ATS 4, ADC 2, visualizer 3, scanner 4 and derivatizer",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Abs International FZE"
+      ],
+      "amount": 75513800,
+      "currency": "UGX",
+      "date": "2026-06-18T07:32:28.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-621781765436/168264",
+      "title": "Retender for Supply of 2 Generation firewalls for FIA Data Centre",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Spidd africa limited"
+      ],
+      "amount": 187418340,
+      "currency": "UGX",
+      "date": "2026-06-18T06:59:12.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "cybersecurity"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-201781704263/168260",
+      "title": "SUPPLY OF ASSORTED PRINTER PARTS UNDER RESERVATION SCHEME",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Hardware Kit Limited"
+      ],
+      "amount": 55920200,
+      "currency": "UGX",
+      "date": "2026-06-17T14:05:00.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-131781617071/168238",
+      "title": "Procurement of Annual License For the Web Application firewall for Two Years",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Mediterranean Technology (u) Ltd"
+      ],
+      "amount": 54256245,
+      "currency": "UGX",
+      "date": "2026-06-16T13:44:41.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-911781612811/168235",
+      "title": "Monitoring tool for FIA Data Centre Power back up Solution",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Kavali Capital Limited"
+      ],
+      "amount": 9799900,
+      "currency": "UGX",
+      "date": "2026-06-16T12:33:26.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-191781596173/168228",
+      "title": "Supply and Installation of E-mail Server Software & Renewal of Antivirus Software",
+      "buyer": "Public Service commission",
+      "suppliers": [
+        "Ishoni Investments Limited"
+      ],
+      "amount": 108442000,
+      "currency": "UGX",
+      "date": "2026-06-16T08:41:35.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development",
+        "cybersecurity",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-281781247699/168188",
+      "title": "Retender of supply of 2 next generation firewalls for FIA Data Centre",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Spidd africa limited"
+      ],
+      "amount": 187418340,
+      "currency": "UGX",
+      "date": "2026-06-12T07:11:11.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "cybersecurity"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-951781244757/168187",
+      "title": "Supply of 36 Laptops",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Gulf africa limited"
+      ],
+      "amount": 183499921,
+      "currency": "UGX",
+      "date": "2026-06-12T06:31:13.000Z",
+      "method": "limited",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-891781180015/168182",
+      "title": "Supply of 4 Server Solid State Drives",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Mediterranean Technology (u) Ltd"
+      ],
+      "amount": 38930441,
+      "currency": "UGX",
+      "date": "2026-06-11T13:25:24.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-231781097459/168160",
+      "title": "SERVICING OF UPS",
+      "buyer": "Uganda AIDS Commission",
+      "suppliers": [
+        "Perfect Multiple Engineering & Consultancy services"
+      ],
+      "amount": 1156872,
+      "currency": "UGX",
+      "date": "2026-06-10T13:20:56.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-791781071561/168143",
+      "title": "PROCUREMENT OF DESKTOP COMPUTERS, LAPTOP AND SCANNERS",
+      "buyer": "Uganda Human Rights Commission",
+      "suppliers": [
+        "Leading Innovations"
+      ],
+      "amount": 202616000,
+      "currency": "UGX",
+      "date": "2026-06-10T06:22:05.000Z",
+      "method": "limited",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-241781070212/168142",
+      "title": "PROCUREMENT OF HEAVY DUTY PRINTERS, PROJECTORS AND UPS",
+      "buyer": "Uganda Human Rights Commission",
+      "suppliers": [
+        "Mta Computers Ltd"
+      ],
+      "amount": 135188647,
+      "currency": "UGX",
+      "date": "2026-06-10T05:57:33.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-361781069015/168141",
+      "title": "PROCUREMENT OF ASSORTED ICT EQUIPMENT",
+      "buyer": "Uganda Human Rights Commission",
+      "suppliers": [
+        "Gulf africa ltd"
+      ],
+      "amount": 143499999,
+      "currency": "UGX",
+      "date": "2026-06-10T05:34:31.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-831781066874/168140",
+      "title": "PROCUREMENT OF NETWORK MATERIALS",
+      "buyer": "Uganda Human Rights Commission",
+      "suppliers": [
+        "Sybyl ltd"
+      ],
+      "amount": 69498715,
+      "currency": "UGX",
+      "date": "2026-06-10T05:04:23.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-901780897286/168112",
+      "title": "PROCUREMENT OF ICT CONSUMABLES",
+      "buyer": "Uganda Human Rights Commission",
+      "suppliers": [
+        "Gulf africa ltd"
+      ],
+      "amount": 34999980,
+      "currency": "UGX",
+      "date": "2026-06-08T05:50:40.000Z",
+      "method": "open",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-981780642698/168096",
+      "title": "PROCUREMENT OF NETWORK MATERIALS FOR NEW UHRC HEADOFFICE AT JLOS TOWERS",
+      "buyer": "Uganda Human Rights Commission",
+      "suppliers": [
+        "Fan Africa Investment And Consultancy Ltd"
+      ],
+      "amount": 94689808,
+      "currency": "UGX",
+      "date": "2026-06-05T09:09:09.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-871780566174/168067",
+      "title": "RENEWAL OF SOPHOS FIREWALL",
+      "buyer": "Uganda Human Rights Commission",
+      "suppliers": [
+        "Business centre"
+      ],
+      "amount": 28726420,
+      "currency": "UGX",
+      "date": "2026-06-04T09:57:16.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-141780057158/168033",
+      "title": "PROCUREMENT OF LAPTOP COMPUTERS",
+      "buyer": "Ministry of Defence and Veteran Affairs",
+      "suppliers": [
+        "Brige Joint Logistics Ltd"
+      ],
+      "amount": 142488000,
+      "currency": "UGX",
+      "date": "2026-05-29T12:37:50.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-621779958402/168006",
+      "title": "Carryout repair of the closed control unit in the ERA server room",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "thermocool uganda limited"
+      ],
+      "amount": 3622600,
+      "currency": "UGX",
+      "date": "2026-05-28T11:30:48.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-801779958236/168004",
+      "title": "Carryout repairs for 3 Laptops",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "CWG Uganda Limited"
+      ],
+      "amount": 4389600,
+      "currency": "UGX",
+      "date": "2026-05-28T11:22:25.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-631779796838/167981",
+      "title": "Supply and delivery of electrical spares for generator automatic changeover switches",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Nyondo Engineering and Technical Services"
+      ],
+      "amount": 2938200,
+      "currency": "UGX",
+      "date": "2026-05-26T12:07:24.000Z",
+      "tags": [
+        "networking",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-341779688367/167931",
+      "title": "Supply and delivery of ICT Accessories to facilitate robust service delivery to NDA Staff",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Lewa Office Solutions Ltd"
+      ],
+      "amount": 9973000,
+      "currency": "UGX",
+      "date": "2026-05-25T05:56:41.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-191779432021/167910",
+      "title": "Procurement to replace faulty parts for the Secretary to the ED's printer.",
+      "buyer": "Uganda Development Corporation",
+      "suppliers": [
+        "Tmt technologies (u) ltd"
+      ],
+      "amount": 2780000,
+      "currency": "UGX",
+      "date": "2026-05-22T07:04:17.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-271779352016/167892",
+      "title": "Supply, delivery and installation a Drum Catridge for Xerox printer",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Service and computer industries (u) ltd"
+      ],
+      "amount": 2006000,
+      "currency": "UGX",
+      "date": "2026-05-21T08:36:04.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-781779278353/167879",
+      "title": "SUPPLY AND DELIVERY OF PROJECTOR FOR NAPE",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Kevmark Investments Limited"
+      ],
+      "amount": 5758400,
+      "currency": "UGX",
+      "date": "2026-05-20T12:04:49.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-561779269441/167872",
+      "title": "SUPPLY AND DELIVERY OF CONSUMABLES FOR RISO DIGITAL PRINTER",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "The Copy Cat Uganda Limited"
+      ],
+      "amount": 3950000,
+      "currency": "UGX",
+      "date": "2026-05-20T09:34:09.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-511779267768/167871",
+      "title": "Supply of a desktop and laptops for CMA Satff",
+      "buyer": "Capital Markets Authority",
+      "suppliers": [
+        "e-LAAB Limited"
+      ],
+      "amount": 55331612,
+      "currency": "UGX",
+      "date": "2026-05-20T09:28:44.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-191779268763/167870",
+      "title": "SUPPLY AND DELIVERY OF TONNER FOR RISO COMCOLOUR GD9630 PRINTER",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "qbranch uganda limited"
+      ],
+      "amount": 5900000,
+      "currency": "UGX",
+      "date": "2026-05-20T09:22:13.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-471779268212/167869",
+      "title": "SUPPLY AND DELIVERY OF TONNER FOR GD9630 PRINTER",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "qbranch uganda limited"
+      ],
+      "amount": 5900000,
+      "currency": "UGX",
+      "date": "2026-05-20T09:14:39.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-591779184078/167838",
+      "title": "Procurement of services for firewall configuration",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Mantra technologies limited"
+      ],
+      "amount": 3540000,
+      "currency": "UGX",
+      "date": "2026-05-19T09:52:43.000Z",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-311779179938/167827",
+      "title": "SUPPLY AND DELIVERY OF LAPTOPS, DESKTOP COMPUTERS, UPSs AND EXTENSION CABLES FOR MANUSCRIPTS UNIT",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "qbranch uganda limited"
+      ],
+      "amount": 84800000,
+      "currency": "UGX",
+      "date": "2026-05-19T08:58:20.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-371779180420/167823",
+      "title": "Supply and delivery of two all in one desktop computers for new staff at NDA Fort Portal Office",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Converge Systems Limited"
+      ],
+      "amount": 9885568,
+      "currency": "UGX",
+      "date": "2026-05-19T08:50:54.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-361779094302/167783",
+      "title": "Procurement and Installation of CCTV Cameras for the UDC store.",
+      "buyer": "Uganda Development Corporation",
+      "suppliers": [
+        "Rheem-Tech (U) Limited"
+      ],
+      "amount": 1309800,
+      "currency": "UGX",
+      "date": "2026-05-18T09:04:55.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-131778675358/167776",
+      "title": "Procurement of civil works for thr power/UPS room door modification at NDQCL",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Wilmus Contractors (U) Ltd"
+      ],
+      "amount": 1700000,
+      "currency": "UGX",
+      "date": "2026-05-15T12:41:33.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-451778753956/167762",
+      "title": "SUPPORT AND MAINTENANCE OF UNEB E-REGISTRATION INFORMATION SYSTEM",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Sms One (U) Limited"
+      ],
+      "amount": 249996069,
+      "currency": "UGX",
+      "date": "2026-05-14T11:59:07.000Z",
+      "method": "limited",
+      "tags": [
+        "software-development",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-661778751887/167758",
+      "title": "SUPPLY AND DELIVERY OF DESKTOP COMPUTERS AND PRINTERS FOR ENTRIES SECONDARY",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Haptech International Limited"
+      ],
+      "amount": 25547000,
+      "currency": "UGX",
+      "date": "2026-05-14T10:12:26.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-321778750338/167757",
+      "title": "DEPLOYMENT, CONFIGURATION AND INTEGRATION OF CLOUD SECURITY SOLUTION",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Requity Networks Limited"
+      ],
+      "amount": 249000000,
+      "currency": "UGX",
+      "date": "2026-05-14T09:38:39.000Z",
+      "method": "limited",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-801778666016/167746",
+      "title": "Supply and delivery of a laptop for a staff",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Converge Systems Limited"
+      ],
+      "amount": 4271600,
+      "currency": "UGX",
+      "date": "2026-05-13T10:06:19.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-581754479101/167734",
+      "title": "Provision of Graphics Design System Licensing software services",
+      "buyer": "Insurance Regulatory Authority",
+      "suppliers": [
+        "Office & Beyond Supplies Limited"
+      ],
+      "amount": 4892000,
+      "currency": "UGX",
+      "date": "2026-05-11T08:15:24.000Z",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-411778060409/167714",
+      "title": "SUPPLY AND DELIVERY OF DESKTOP COMPUTERS AND PRINTERS FOR EXAMINATION DEVELOPMENT OFFICERS",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Limsue Global Investments Limited"
+      ],
+      "amount": 136644000,
+      "currency": "UGX",
+      "date": "2026-05-06T10:07:03.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-681778054996/167709",
+      "title": "SUPPLY AND DELIVERY OF PRINTABLE DVDs FOR ICT DEPARTMENT",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Ranx Group of Companies Limited"
+      ],
+      "amount": 56994000,
+      "currency": "UGX",
+      "date": "2026-05-06T08:23:58.000Z",
+      "method": "open",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-111778052729/167706",
+      "title": "ANNUAL PREVENTIVE AND CORRECTIVE MAINTENANCE OF UNEB DESKTOP COMPUTERS, LAPTOPS, UPS AND PRINTERS",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Image Technologies Uganda Limited"
+      ],
+      "amount": 39500000,
+      "currency": "UGX",
+      "date": "2026-05-06T07:47:40.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-191777883186/167667",
+      "title": "Provision of services for Decommissioning and Recommissioning of ICT Equipment",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Lewa Ofiice Solution"
+      ],
+      "amount": 4665000,
+      "currency": "UGX",
+      "date": "2026-05-04T11:45:54.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-511777449209/167617",
+      "title": "Publish and advert for supply galvanized prepayment x-arms for energy meter boxes under a framework contract and supply of tools for network operations under a framework contract",
+      "buyer": "Uganda Electricity Distribution Company",
+      "suppliers": [
+        "New Vision Printing & Publishing Co Ltd"
+      ],
+      "amount": 2200000,
+      "currency": "UGX",
+      "date": "2026-04-29T08:07:17.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-66de403e2e59/167540",
+      "title": "Service and Repair of Kyocera Printers",
+      "buyer": "Law Development Centre",
+      "suppliers": [
+        "MFI |Document Office Solutions Ltd"
+      ],
+      "amount": 13806000,
+      "currency": "UGX",
+      "date": "2026-04-23T11:51:26.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-31dbf134085e/167487",
+      "title": "Procurement of assorted printer tonner",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Limsue Global investments"
+      ],
+      "amount": 35848400,
+      "currency": "UGX",
+      "date": "2026-04-22T09:34:00.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-885e9c7100fb/167405",
+      "title": "Supply, delivery and installation of a transfer belt kit and fuser kit for a printer in Legal Unit",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Okra engineering services ltd"
+      ],
+      "amount": 3801960,
+      "currency": "UGX",
+      "date": "2026-04-21T05:41:14.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-455e54a796c9/167391",
+      "title": "Procurement for plumbing works to repair drainage to stop sewerage and water leakages at Lugogo main yard offices,replacement of toilet and repair of tiles at the office for chief ICT at Metro",
+      "buyer": "Uganda Electricity Distribution Company",
+      "suppliers": [
+        "Skytech Investments SMC Ltd"
+      ],
+      "amount": 1065000,
+      "currency": "UGX",
+      "date": "2026-04-20T13:22:37.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-67d48dddc6f0/167363",
+      "title": "AIR TICKET TO ATTEND 2026 EGMONT WORKING AND REGIONAL GROUPS MEETINGS IN ARUSHA, TZ FOR COMMISSIONER INFORMATION TECHNOLOGY",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Travel Log Limited"
+      ],
+      "amount": 700,
+      "currency": "USD",
+      "date": "2026-04-20T05:57:21.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-80d536b52c70/167320",
+      "title": "Conference package inclusive of Buffet/lunch and 1 soft drink, mineral water 2 sessions, Tea/Coffee and snacks 2 sessions, Venue Hire and projector",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Silver springs ltd"
+      ],
+      "amount": 28461600,
+      "currency": "UGX",
+      "date": "2026-04-17T08:00:18.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-36b310925813/167319",
+      "title": "Supply and delivery of a scanner for pharmacovigilance unit",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Mercury computers limited"
+      ],
+      "amount": 2971830,
+      "currency": "UGX",
+      "date": "2026-04-17T07:46:22.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-545bada922ad/167311",
+      "title": "Procurement of assorted printer tonner",
+      "buyer": "Financial Intelligence Authority",
+      "suppliers": [
+        "Explore IT Technologies Ltd"
+      ],
+      "amount": 16980200,
+      "currency": "UGX",
+      "date": "2026-04-17T06:34:14.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-354437f39ce1/167301",
+      "title": "Renewal of the Audit Command Language Software License",
+      "buyer": "Uganda Communications Commission",
+      "suppliers": [
+        "Revival Holdings Limited"
+      ],
+      "amount": 15798,
+      "currency": "USD",
+      "date": "2026-04-14T13:59:00.000Z",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-797efbbc29f8/167266",
+      "title": "Facial recognition and finger print biometric access control system for 6th floor UEDCL reception",
+      "buyer": "Uganda Electricity Distribution Company",
+      "suppliers": [
+        "Gulf africa limited"
+      ],
+      "amount": 4720000,
+      "currency": "UGX",
+      "date": "2026-04-10T10:03:07.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-428556204dc0/167244",
+      "title": "Publish an advert for supply of concrete pole hardware and accesories for capex under a framework contract for 18 months, supply of crossarms and transformer platforms under a framework contract",
+      "buyer": "Uganda Electricity Distribution Company",
+      "suppliers": [
+        "New Vision Printing& Publishing Company. Vision Group"
+      ],
+      "amount": 2200000,
+      "currency": "UGX",
+      "date": "2026-04-10T05:29:24.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-8308458cccf1/167239",
+      "title": "Replacement of laptop screen and accessories",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Syntell Enterprises-Smc Limited"
+      ],
+      "amount": 2914600,
+      "currency": "UGX",
+      "date": "2026-04-09T14:03:18.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-39bc240178d2/167220",
+      "title": "SUPPLY AND DELIVERY OF THREE (3) LAPTOPS AND TWO (2) DIGITAL CAMERAS WITH ACCESSORIES",
+      "buyer": "Uganda Communications Commission",
+      "suppliers": [
+        "Hardware Kit Limited"
+      ],
+      "amount": 106967000,
+      "currency": "UGX",
+      "date": "2026-04-07T11:31:33.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-30f0d69a045a/167219",
+      "title": "Renewal and Upgrade of Convene E-Board Software",
+      "buyer": "Uganda Electricity Transmission Company",
+      "suppliers": [
+        "Computer Revolution Africa (Uganda) Ltd"
+      ],
+      "amount": 774607460,
+      "currency": "UGX",
+      "date": "2026-04-07T10:53:14.000Z",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-64b0e35bd2bc/167207",
+      "title": "Proposed Kalege TC 200kVA/11VA/ 11kV Transformer Upgrade, Replacement of Vandalized Network in Kagadi, Mpunda Vandalism",
+      "buyer": "Uganda Electricity Distribution Company",
+      "suppliers": [
+        "Powerline solutions and investments limited"
+      ],
+      "amount": 26101010,
+      "currency": "UGX",
+      "date": "2026-04-07T06:10:39.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-71d71f768e86/167149",
+      "title": "Procurement of CAT 6 Network cables",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Syntell Enterprises-Smc Limited"
+      ],
+      "amount": 1180000,
+      "currency": "UGX",
+      "date": "2026-04-01T12:47:50.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-77878cc24665/167137",
+      "title": "SUPPLY OF ALL-IN-ONE DESKTOP COMPUTER",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Kazinga channel office world ltd"
+      ],
+      "amount": 4513500,
+      "currency": "UGX",
+      "date": "2026-03-31T14:13:42.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-87f720b250c6/167119",
+      "title": "Supply of UPS Batteries and power units",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Syntell Enterprises-Smc Limited"
+      ],
+      "amount": 2489800,
+      "currency": "UGX",
+      "date": "2026-03-31T10:05:35.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-4818ab882dba/167114",
+      "title": "Supply of 6KVA UPS Batteries for Masaka Area",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "P & L Matrix Ltd"
+      ],
+      "amount": 2171200,
+      "currency": "UGX",
+      "date": "2026-03-31T09:22:01.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-16bee679302d/167109",
+      "title": "SUPPLY AND DELIVERY OF DESKTOP COMPUTER FOR PDU",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Jomatx Solutions Limited"
+      ],
+      "amount": 10000000,
+      "currency": "UGX",
+      "date": "2026-03-31T09:00:05.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-233debb5a21b/167108",
+      "title": "SUPPLY AND DELIVERY OF OFFICE PRINTER FOR PDU",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "qbranch uganda limited"
+      ],
+      "amount": 2400000,
+      "currency": "UGX",
+      "date": "2026-03-31T08:52:32.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-74ffa776691f/167106",
+      "title": "Supply of Network Switch for Masaka Area",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "P & L Data Matrix Ltd"
+      ],
+      "amount": 979400,
+      "currency": "UGX",
+      "date": "2026-03-31T08:41:39.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-6436937b6586/167102",
+      "title": "SUPPLY AND DELIVERY OF PRINTER FOR EQUATING OFFICE",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Jomatx Solutions Limited"
+      ],
+      "amount": 4920000,
+      "currency": "UGX",
+      "date": "2026-03-31T08:16:28.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-14794077114c/167100",
+      "title": "SUPPLY AND DELIVERY OF DESKTOP COMPUTERS AND UPS",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Jomatx Solutions Limited"
+      ],
+      "amount": 9978000,
+      "currency": "UGX",
+      "date": "2026-03-31T08:09:12.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-809e6a0219dd/167081",
+      "title": "Computer consumables (Epison Tonner)",
+      "buyer": "National Agricultural Research Organization",
+      "suppliers": [
+        "Maslow investments ltd"
+      ],
+      "amount": 2280000,
+      "currency": "UGX",
+      "date": "2026-03-30T13:24:34.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-3639151241d3/167027",
+      "title": "Supply and Delivery of UPS System",
+      "buyer": "Uganda Heart Institute",
+      "suppliers": [
+        "Shunuu general enterprises and services ltd"
+      ],
+      "amount": 3304000,
+      "currency": "UGX",
+      "date": "2026-03-27T08:28:35.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-8882d8c80ad2/167021",
+      "title": "Modification of Kayunga Office for server room and pantry",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Rexco Limited"
+      ],
+      "amount": 15883154,
+      "currency": "UGX",
+      "date": "2026-03-27T06:43:09.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-60b50b65ce0c/166991",
+      "title": "Supply and Install Anti-Virus",
+      "buyer": "Uganda Railway Cooperation",
+      "suppliers": [
+        "Business centre limited"
+      ],
+      "amount": 7655368,
+      "currency": "UGX",
+      "date": "2026-03-25T13:59:16.000Z",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-523703892662/166979",
+      "title": "Publish ERA's liberation day message on 200 WhatsApp group each with a minimum of 500 members, running on public opinions news website",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "Public Opinion"
+      ],
+      "amount": 7000000,
+      "currency": "UGX",
+      "date": "2026-03-25T13:04:56.000Z",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-44c29e4932ee/166951",
+      "title": "Provision of Preventive maintenance of two 80KVA Uninterruptible Power Supply (UPS)",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Lewa Office Solutions Ltd"
+      ],
+      "amount": 1600000,
+      "currency": "UGX",
+      "date": "2026-03-25T08:03:49.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-26aa70f5da01/166940",
+      "title": "Supply, Installation, Testing and Commissioning of Biometric Access Control (Face Recognition) Terminals and requisite installation accessories at specified NDA Head Office locations",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Lewa Office Solutions Ltd"
+      ],
+      "amount": 6690600,
+      "currency": "UGX",
+      "date": "2026-03-24T16:27:07.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-116fe00d4081/166939",
+      "title": "Procurement of formatter board and repair of HP Color LJ Flow M880 Printer at NDQCL",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Okra engineering services ltd"
+      ],
+      "amount": 1968240,
+      "currency": "UGX",
+      "date": "2026-03-24T16:19:23.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-4982f8cd08f8/166918",
+      "title": "supply support and maintenance of Email Virus and Spam Firewall",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Sybyl limited"
+      ],
+      "amount": 1208171355,
+      "currency": "UGX",
+      "date": "2026-03-23T11:33:51.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-441755595623/166917",
+      "title": "ArcGIS Support and Maintenance software Licenses",
+      "buyer": "Petroleum Authority of Uganda",
+      "suppliers": [
+        "Esri Eastern Africa Ltd"
+      ],
+      "amount": 133972622,
+      "currency": "UGX",
+      "date": "2026-03-23T08:49:07.000Z",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-40a7d7e4a517/166915",
+      "title": "Software for Persons with Disabilities",
+      "buyer": "Law Development Centre",
+      "suppliers": [
+        "E-Learn Consults 2000 Ltd"
+      ],
+      "amount": 15700000,
+      "currency": "UGX",
+      "date": "2026-03-23T08:18:04.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-75c705d7588c/166903",
+      "title": "REPLACEMENT OF PARTS & REPAIR OF THE RICOH IMC3000 PRINTER",
+      "buyer": "National Housing and Construction Company Limited",
+      "suppliers": [
+        "The Copy Cat (Uganda) Ltd"
+      ],
+      "amount": 9823500,
+      "currency": "UGX",
+      "date": "2026-03-18T09:37:55.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-533cc2df0c90/166894",
+      "title": "PROCUREMENT OF DESKTOP CUMPUTERS AND SCANNER FOR FMS",
+      "buyer": "Ministry of Defence and Veteran Affairs",
+      "suppliers": [
+        "Arinken Technologies Ltd"
+      ],
+      "amount": 11250000,
+      "currency": "UGX",
+      "date": "2026-03-18T07:41:31.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-344f9e5cf028/166873",
+      "title": "SUPPLY AND DELIVERY OF UPS FOR PHOTOCOPYING MACHINE",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Limsue Global Investments Limited"
+      ],
+      "amount": 2714000,
+      "currency": "UGX",
+      "date": "2026-03-16T12:25:59.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-43e50d1a6300/166863",
+      "title": "SUPPLY AND DELIVERY OF AIO DESKTOP COMPUTER FOR PDU",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Jomatx Solution Limited"
+      ],
+      "amount": 8000000,
+      "currency": "UGX",
+      "date": "2026-03-16T10:11:59.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-26251181a6ee/166827",
+      "title": "INSTALLATION OF UPS FOR RISO MACHINES",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Alumasam Enterprises Limited"
+      ],
+      "amount": 4950000,
+      "currency": "UGX",
+      "date": "2026-03-16T07:53:05.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-239f1bdba205/166796",
+      "title": "Supply, Delivery and Installation of new server for NDA Datacenter",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Converge Systems Limited"
+      ],
+      "amount": 157176000,
+      "currency": "UGX",
+      "date": "2026-03-12T09:54:20.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-229df2d12202/166786",
+      "title": "SUPPLY AND DELIVERY OF PRINTER",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Limsue Global Investments Limited"
+      ],
+      "amount": 2997200,
+      "currency": "UGX",
+      "date": "2026-03-12T09:07:26.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-624967e0d2e2/166779",
+      "title": "SUPPLY AND DELIVERY OF LAPTOP FOR MANAGER EXAMINATION MANAGEMENT",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Jomatx Solutions Limited"
+      ],
+      "amount": 4920000,
+      "currency": "UGX",
+      "date": "2026-03-12T08:03:22.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-7646b9371d48/166751",
+      "title": "Construcation of UPS Room at Lugogo Office Block",
+      "buyer": "Uganda Electricity Transmission Company",
+      "suppliers": [
+        "Electron Power & Civil Contractors Ltd"
+      ],
+      "amount": 25332899,
+      "currency": "UGX",
+      "date": "2026-03-11T09:07:15.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-3893a89995cf/166748",
+      "title": "UPGRADE OF OPERATING SYSTEM FOR MAC COMPUTERS",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Ranx Group of Companies Limited"
+      ],
+      "amount": 2700076,
+      "currency": "UGX",
+      "date": "2026-03-11T08:40:49.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-4925b0db8553/166603",
+      "title": "SUPPLY, DELIVERY, INSTALLATION AND CONFIGURATION OF DATABASE MONITORING SECURITY SOLUTION",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Basic Prism Ict Solutions (U) Limited"
+      ],
+      "amount": 947020800,
+      "currency": "UGX",
+      "date": "2026-03-05T07:41:59.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-6262c8c38714/166594",
+      "title": "Provision of WIFI hotspots in 9 locations at Vurra, Elegu, Malaba, Busia, Lwakhakha, Mpondwe, Mutukula, Bunagana and Katuna",
+      "buyer": "Uganda Communications Commission",
+      "suppliers": [
+        "MTN (U) Limited"
+      ],
+      "amount": 625372345,
+      "currency": "UGX",
+      "date": "2026-03-04T12:35:02.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-782b5d02eb42/166580",
+      "title": "SUPPLY, DELIVERY AND INSTALLATION OF SERVERS FOR PROCESSING RESULTS",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Samanga Utilities Limited"
+      ],
+      "amount": 178400000,
+      "currency": "UGX",
+      "date": "2026-03-04T06:47:09.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-69bf62e1cfd0/166574",
+      "title": "SUPPLY AND DELIVERY OF LAPTOP COMPUTERS FOR BOARD MEMBERS",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Jomatx Solutions Limited"
+      ],
+      "amount": 111972560,
+      "currency": "UGX",
+      "date": "2026-03-03T13:59:44.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-510e421e03f2/166567",
+      "title": "SUPPLY AND DELIVERY OF DESKTOP COMPUTERS, LAPTOPS, UPSs AND PRINTER FOR NAPE AND DE",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Limsue Global Investments Limited"
+      ],
+      "amount": 54575000,
+      "currency": "UGX",
+      "date": "2026-03-03T13:09:49.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-6661fa1db079/166549",
+      "title": "Upgrade of PBX Software and Hardware",
+      "buyer": "Uganda Communications Commission",
+      "suppliers": [
+        "Mantra technologies ltd"
+      ],
+      "amount": 189452985,
+      "currency": "UGX",
+      "date": "2026-03-03T09:16:36.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-4612eaed522f/166547",
+      "title": "SUPPLY AND DELIVRY OF PRINT CARTRIDGES, PRINTERS FOR ICT AND LAPTOPS FOR NAPE DEPARTMENT",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Ranx Group of Companies Limited"
+      ],
+      "amount": 97476850,
+      "currency": "UGX",
+      "date": "2026-03-03T08:54:16.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-495c865563a8/166543",
+      "title": "SERVICING OF PLOTTER AND SCANNER FOR MANUSCRIPT",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Haptech International Limited"
+      ],
+      "amount": 9440000,
+      "currency": "UGX",
+      "date": "2026-03-03T08:31:06.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-5303ebe72283/166516",
+      "title": "Supply and Delivery of 4 Medium Duty Printers for Entebbe, Nakawa, DHL and Malaba Port of Entry Offices.",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Millennium infosys"
+      ],
+      "amount": 8800000,
+      "currency": "UGX",
+      "date": "2026-03-02T05:52:10.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-401de394ca81/166500",
+      "title": "Supply and delivery of desktop Computers for Enersol Dimension Tester",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Edmarts Systems (U) Ltd"
+      ],
+      "amount": 6000000,
+      "currency": "UGX",
+      "date": "2026-02-26T11:38:58.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-42f71a93a528/166496",
+      "title": "ANNUAL MAINTENANCE FOR THE UPS DATA CENTER",
+      "buyer": "National Housing and Construction Company Limited",
+      "suppliers": [
+        "Kazinga channel office world"
+      ],
+      "amount": 1520000,
+      "currency": "UGX",
+      "date": "2026-02-26T08:58:41.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-159ff638e388/166495",
+      "title": "Dedicated 50Mbps Internet Link",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "Roke Telkom Limited"
+      ],
+      "amount": 2616768,
+      "currency": "UGX",
+      "date": "2026-02-26T08:03:52.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-3058531a9369/166436",
+      "title": "Procurement of Expansion WAN Interface Cards for the network routers in Nakawa, Entebbe, Soroti and Hoima.",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Aircom systems limited"
+      ],
+      "amount": 9414323,
+      "currency": "UGX",
+      "date": "2026-02-25T07:32:04.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-56b108de3468/166412",
+      "title": "Supply and Delivery of a Laptop for a Software Developer.",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Millennium infosys"
+      ],
+      "amount": 7552000,
+      "currency": "UGX",
+      "date": "2026-02-23T08:58:51.000Z",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-741cd35b6f74/166410",
+      "title": "Procurement of three (3) single-domain SSL certificates to secure the NDA online portal for the KPI module and servers.",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Nodes Host Systems Limited"
+      ],
+      "amount": 4500000,
+      "currency": "UGX",
+      "date": "2026-02-23T08:51:25.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-30b1f87a5094/166408",
+      "title": "Supply of Bess Storage Server",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Cyber Security Africa (U) Ltd"
+      ],
+      "amount": 420189726,
+      "currency": "UGX",
+      "date": "2026-02-23T08:17:27.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-894f72c00dd7/166391",
+      "title": "Supply and Delivery of two units of core server rack display screens",
+      "buyer": "Uganda Communications Commission",
+      "suppliers": [
+        "Kata technologies and logistics limited"
+      ],
+      "amount": 10974000,
+      "currency": "UGX",
+      "date": "2026-02-19T07:17:30.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-1445035a3445/166335",
+      "title": "Photocopying and binding of contracts for ERP system",
+      "buyer": "Uganda Electricity Transmission Company",
+      "suppliers": [
+        "Nissi General Supply Co Ltd"
+      ],
+      "amount": 2757000,
+      "currency": "UGX",
+      "date": "2026-02-12T12:41:22.000Z",
+      "tags": [
+        "ict",
+        "software-development"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-19d42f24a041/166316",
+      "title": "Supply of Spare limit switches for the travelling bridges at NNWTP under reservation scheme",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Acquire 360 Ventures Ltd"
+      ],
+      "amount": 4289600,
+      "currency": "UGX",
+      "date": "2026-02-11T11:30:14.000Z",
+      "method": "open",
+      "tags": [
+        "networking",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-8881858e348e/166309",
+      "title": "Internet Services for Court Stations",
+      "buyer": "Courts of Judicature",
+      "suppliers": [
+        "Uganda Telecommunications Corporation Ltd"
+      ],
+      "amount": 378266129,
+      "currency": "UGX",
+      "date": "2026-02-11T09:28:46.000Z",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-11f55dba8ff3/166304",
+      "title": "Laptop for Chief Examiner",
+      "buyer": "Law Development Centre",
+      "suppliers": [
+        "Service & Computer Industries [U] Ltd"
+      ],
+      "amount": 7494477,
+      "currency": "UGX",
+      "date": "2026-02-10T14:18:02.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-62905fe386df/166295",
+      "title": "Supply of Laptop Computers for ECCMIS Users",
+      "buyer": "Courts of Judicature",
+      "suppliers": [
+        "Pc world computers"
+      ],
+      "amount": 187567785,
+      "currency": "UGX",
+      "date": "2026-02-10T09:41:44.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-58db119111a8/166294",
+      "title": "Supply of ICT Consumables Quarter 2",
+      "buyer": "Courts of Judicature",
+      "suppliers": [
+        "Deluxe computers enterprises ltd"
+      ],
+      "amount": 35872000,
+      "currency": "UGX",
+      "date": "2026-02-10T09:11:22.000Z",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-93244a09c833/166292",
+      "title": "Service and Maintenance of Specialised Servers",
+      "buyer": "Courts of Judicature",
+      "suppliers": [
+        "Deluxe computers enterprises ltd"
+      ],
+      "amount": 18526000,
+      "currency": "UGX",
+      "date": "2026-02-10T08:51:13.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-824d552a6013/166291",
+      "title": "Supply of laptop computers for various users",
+      "buyer": "Courts of Judicature",
+      "suppliers": [
+        "Pc world computers"
+      ],
+      "amount": 90032537,
+      "currency": "UGX",
+      "date": "2026-02-10T08:23:14.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-9291d7da0045/166274",
+      "title": "SUPPLY OF LAPTOPS FOR STAFF PROCUREMENT",
+      "buyer": "Uganda Communications Commission",
+      "suppliers": [
+        "Avalanche Investments Ltd"
+      ],
+      "amount": 225535417,
+      "currency": "UGX",
+      "date": "2026-02-09T05:51:12.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-92b779d6890b/166266",
+      "title": "Supply of Branch Routers",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Rackmount limited"
+      ],
+      "amount": 5605000,
+      "currency": "UGX",
+      "date": "2026-02-06T09:04:26.000Z",
+      "tags": [
+        "networking",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-771767684612/166265",
+      "title": "Wired and Wireless LAN at the ERA Mbarara Office",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "CWG Uganda Limited"
+      ],
+      "amount": 111129962,
+      "currency": "UGX",
+      "date": "2026-02-06T07:59:27.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-13d6bdf263ff/166254",
+      "title": "Supply of Local Area Network Upgrade Materials for 2 Branches under Reservation Scheme",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Edmart Systems (U) LImited"
+      ],
+      "amount": 13853200,
+      "currency": "UGX",
+      "date": "2026-02-06T05:12:30.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-3626c8b7396d/166248",
+      "title": "Procurement of artificial Intelligence server for digital logger",
+      "buyer": "Uganda Communications Commission",
+      "suppliers": [
+        "Hardware Kit Limited"
+      ],
+      "amount": 41176100,
+      "currency": "UGX",
+      "date": "2026-02-05T12:58:04.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-8381f9f7dd30/166245",
+      "title": "Supply and install of MFP network printer for Inventory department under Reservation Scheme",
+      "buyer": "National Water & Sewerage Corporation",
+      "suppliers": [
+        "Business centre limited"
+      ],
+      "amount": 29439999,
+      "currency": "UGX",
+      "date": "2026-02-05T12:29:54.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-60a1e2ded3b7/166221",
+      "title": "Provision of Internet Connectivity services to 60 Public to access centres",
+      "buyer": "Uganda Communications Commission",
+      "suppliers": [
+        "Mtn uganda ltd"
+      ],
+      "amount": 589814749,
+      "currency": "UGX",
+      "date": "2026-02-05T06:22:30.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-80c9feeb840a/166206",
+      "title": "Supply of a paper tablet for CLSBA",
+      "buyer": "Uganda Revenue Authority",
+      "suppliers": [
+        "Glamour technology (u) ltd"
+      ],
+      "amount": 4956000,
+      "currency": "UGX",
+      "date": "2026-02-03T08:47:08.000Z",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-401754480484/166203",
+      "title": "Supply of tablets for research and board members",
+      "buyer": "Insurance Regulatory Authority",
+      "suppliers": [
+        "Cavenet Systems Ltd"
+      ],
+      "amount": 32214000,
+      "currency": "UGX",
+      "date": "2026-02-03T06:44:10.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-691754474185/166201",
+      "title": "Provision of Secure Endpoint and Antivirus Licensing services",
+      "buyer": "Insurance Regulatory Authority",
+      "suppliers": [
+        "Office and Beyond Supplies"
+      ],
+      "amount": 18224400,
+      "currency": "UGX",
+      "date": "2026-02-03T06:07:14.000Z",
+      "method": "open",
+      "tags": [
+        "cybersecurity",
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-653e223d6b03/166182",
+      "title": "Service and Maintenance of ICT Equipment-Desktop Computers, Printers, Photocopiers and Servers",
+      "buyer": "Public Service commission",
+      "suppliers": [
+        "Hak Computers & Electronics (Uganda) Limited"
+      ],
+      "amount": 41488800,
+      "currency": "UGX",
+      "date": "2026-02-02T09:28:31.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-519556972d8d/166171",
+      "title": "Supply and Delivery of ADSS Fibre Optic Cable for Maintenance of Lugogo-Nalubaale, Mbarara-Masaka and Kitante-Hannington Segments",
+      "buyer": "Uganda Electricity Transmission Company",
+      "suppliers": [
+        "Global link associates ltd"
+      ],
+      "amount": 68074847,
+      "currency": "UGX",
+      "date": "2026-02-02T08:05:17.000Z",
+      "method": "open",
+      "tags": [
+        "networking",
+        "ict"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,8 @@
-# Refreshes the open Uganda ICT tender list shown on cogpite.com/uganda-tenders
-# from PPDA's open contracting data (ODC-By). Commits only when the list
-# changed, which triggers a normal Vercel deploy. If PPDA's export fails or
-# changes shape the job fails and the last good list stays live.
+# Refreshes the Uganda data behind cogpite.com/uganda-tenders: open ICT tenders
+# from the e-GP portal, World Bank notices and PPDA open data, and recently
+# awarded ICT contracts from PPDA open data. Commits only when something
+# changed, which triggers a normal Vercel deploy. A source that fails keeps its
+# last entries; the job fails only when every source fails.
 name: Uganda tenders
 
 on:
@@ -27,17 +28,17 @@ jobs:
         with:
           node-version: 22
 
-      - name: Fetch and filter PPDA open data
+      - name: Fetch and filter Uganda tender sources
         run: node web/scripts/update-uganda-tenders.mjs
 
       - name: Commit the list if it changed
         run: |
-          if git diff --quiet -- web/data/uganda-tenders.json; then
+          if git diff --quiet -- web/data/uganda-tenders.json web/data/uganda-awards.json; then
             echo "No change"
             exit 0
           fi
           git config user.name "cogpite-bot"
           git config user.email "hello@cogpite.com"
-          git add web/data/uganda-tenders.json
-          git commit -m "Refresh open Uganda ICT tender list"
+          git add web/data/uganda-tenders.json web/data/uganda-awards.json
+          git commit -m "Refresh Uganda tender and award data"
           git push

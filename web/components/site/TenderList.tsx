@@ -1,4 +1,4 @@
-import type { Tender } from '@/lib/uganda'
+import { SOURCE_LABELS, type Tender } from '@/lib/uganda'
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Kampala' })
@@ -23,6 +23,12 @@ export default function TenderList({ tenders, emptyText }: { tenders: Tender[]; 
               <dt className="inline">Closes </dt>
               <dd className="inline font-medium text-slate-800"><time dateTime={t.deadline}>{fmtDate(t.deadline)}</time></dd>
             </div>
+            {t.source && (
+              <div>
+                <dt className="inline">Source </dt>
+                <dd className="inline">{SOURCE_LABELS[t.source]}</dd>
+              </div>
+            )}
             {t.method && (
               <div>
                 <dt className="inline">Method </dt>

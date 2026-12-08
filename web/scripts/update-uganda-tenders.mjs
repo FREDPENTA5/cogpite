@@ -1,171 +1,93 @@
-// Refreshes web/data/uganda-tenders.json from PPDA's open contracting data
-// (Government Procurement Portal OCDS export, licence ODC-By).
+// Refreshes the two Uganda data files used by cogpite.com/uganda-tenders:
 //
-//   node web/scripts/update-uganda-tenders.mjs            fetch the current fiscal year from PPDA
-//   node web/scripts/update-uganda-tenders.mjs --file x   read OCDS JSON or JSONL from a local file
+//   web/data/uganda-tenders.json  open ICT tenders from three live sources:
+//       - Uganda e-GP portal (egpuganda.go.ug), the current government system
+//       - World Bank procurement notices for Uganda
+//       - PPDA open contracting data (only when it lists an open tender)
+//   web/data/uganda-awards.json   recently awarded ICT contracts, from PPDA
+//       open contracting data (Government Procurement Portal, ODC-By)
 //
-// The feed is only overwritten when PPDA returned data this script could
-// read. If the download fails or the data has an unexpected shape the script
-// exits with an error and leaves the last good feed in place.
-import { readFileSync, writeFileSync } from 'node:fs'
+//   node web/scripts/update-uganda-tenders.mjs
+//
+// A source that fails keeps its previous entries, so one site being down does
+// not empty a page. The job only fails when every source failed.
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import { buildAwards } from './uganda-feed/awards.mjs'
+import { exportFiscalYear, fetchEgp, fetchWorldBank, fiscalYears, funnel, parseReleases, ppdaTenders } from './uganda-feed/sources.mjs'
 
-const API = 'https://cdn.ppda.go.ug/api/open-data/v2/ocds/'
-const PORTAL = 'https://gpp.ppda.go.ug/'
-const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'uganda-tenders.json')
-const SOURCE = 'PPDA Government Procurement Portal, open contracting data (ODC-By)'
+const DATA = join(dirname(fileURLToPath(import.meta.url)), '..', 'data')
+const TENDERS_OUT = join(DATA, 'uganda-tenders.json')
+const AWARDS_OUT = join(DATA, 'uganda-awards.json')
 const MAX_TENDERS = 400
+const TENDER_SOURCE = 'Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)'
+const AWARD_SOURCE = 'PPDA Government Procurement Portal, open contracting data (ODC-By)'
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-
-// Uganda's fiscal year runs 1 July to 30 June and PPDA names it by its first year.
-export function fiscalYears(now = new Date()) {
-  const y = now.getUTCMonth() >= 6 ? now.getUTCFullYear() : now.getUTCFullYear() - 1
-  const list = [`${y}-${y + 1}`]
-  // Early in a fiscal year, tenders from the last one can still be open.
-  if (now.getUTCMonth() >= 6 && now.getUTCMonth() <= 8) list.push(`${y - 1}-${y}`)
-  return list
-}
-
-async function exportFiscalYear(fy) {
-  const headers = { 'content-type': 'application/json', accept: 'application/json', 'user-agent': 'cogpite-tender-feed/1.0 (+https://cogpite.com)' }
-  const res = await fetch(`${API}exports`, { method: 'POST', headers, body: JSON.stringify({ fy, format: 'json' }) })
-  if (!res.ok) throw new Error(`Creating export for ${fy} failed: HTTP ${res.status}`)
-  let job = await res.json()
-  for (let i = 0; i < 40 && !job.download_url; i++) {
-    if (!job.status_url) throw new Error(`Export for ${fy} gave no status_url: ${JSON.stringify(job).slice(0, 200)}`)
-    if (/fail|error/i.test(job.status ?? '')) throw new Error(`Export for ${fy} failed: ${job.status}`)
-    await sleep(30_000)
-    const poll = await fetch(job.status_url, { headers })
-    if (!poll.ok) throw new Error(`Polling export for ${fy} failed: HTTP ${poll.status}`)
-    job = await poll.json()
-  }
-  if (!job.download_url) throw new Error(`Export for ${fy} did not finish in time`)
-  const file = await fetch(job.download_url, { headers })
-  if (!file.ok) throw new Error(`Downloading export for ${fy} failed: HTTP ${file.status}`)
-  return file.text()
-}
-
-// Accepts a release package, an array of packages or releases, or JSON lines.
-export function parseReleases(text) {
-  const out = []
-  const take = (v) => {
-    if (Array.isArray(v)) v.forEach(take)
-    else if (v && Array.isArray(v.releases)) v.releases.forEach(take)
-    else if (v && typeof v === 'object' && (v.ocid || v.tender)) out.push(v)
-  }
-  try {
-    take(JSON.parse(text))
-  } catch {
-    for (const line of text.split('\n')) {
-      const t = line.trim()
-      if (!t) continue
-      try { take(JSON.parse(t)) } catch { /* skip a broken line */ }
-    }
-  }
-  return out
-}
-
-// Keyword rules. Each tag is a landing page slug in web/lib/uganda.ts.
-const has = (text, words) => words.some((w) => new RegExp(`(^|[^a-z0-9])${w}($|[^a-z0-9])`, 'i').test(text))
-const RULES = {
-  ict: ['ict', 'information technology', 'information and communication', 'computers?', 'laptops?', 'software', 'hardware', 'networks?', 'networking', 'servers?', 'cyber\\w*', 'data cent(?:re|er)s?', 'erp', 'website', 'web portal', 'internet', 'lan', 'wan', 'wi-?fi', 'e-?government', 'e-?services', 'management information systems?', 'mis', 'database', 'cloud', 'biometric\\w*', 'cctv', 'telecom\\w*', 'ups'],
-  'software-development': ['software', 'mobile app\\w*', 'web portal', 'website', 'web-?based', 'erp', 'management information systems?', 'information systems?', 'system development', 'e-?services', 'database'],
-  cybersecurity: ['cyber\\w*', 'information security', 'penetration test\\w*', 'security audit', 'firewalls?', 'antivirus', 'anti-virus', 'siem', 'iso 27001', 'vulnerability'],
-  networking: ['networks?', 'networking', 'lan', 'wan', 'wi-?fi', 'cabling', 'routers?', 'switches', 'fib(?:re|er)', 'connectivity', 'vsat', 'internet', 'bandwidth'],
-  hardware: ['computers?', 'laptops?', 'desktops?', 'servers?', 'printers?', 'tablets?', 'projectors?', 'ups', 'scanners?', 'hardware', 'ict equipment', 'data storage', 'storage devices?'],
-  'e-government': ['e-?government', 'e-?services', 'digiti[sz]\\w*', 'online systems?', 'records management', 'document management', 'automation', 'e-?payment', 'e-?citizen'],
-  'world-bank': ['world bank', 'international development association', 'ibrd'],
-  'donor-funded': ['world bank', 'international development association', 'ibrd', 'african development bank', 'afdb', 'undp', 'unicef', 'usaid', 'european union', 'giz', 'donor\\w*', 'development partners?'],
-}
-
-export function tagsFor({ title, description, buyer, category }) {
-  const text = `${title} ${description ?? ''} ${category ?? ''}`.toLowerCase()
-  const tags = new Set()
-  for (const [tag, words] of Object.entries(RULES)) if (has(text, words)) tags.add(tag)
-  if (/nita-?u|national information technology authority/i.test(buyer ?? '')) tags.add('nita-u')
-  if (/kampala|kcca/i.test(`${buyer ?? ''} ${title}`)) tags.add('kampala')
-  if (/consult/i.test(text) && (tags.has('ict') || tags.size > 0)) tags.add('ict-consultancy')
-  // Only keep tenders with an ICT signal; "world-bank" or "kampala" alone is not ICT.
-  const ictSignal = ['ict', 'software-development', 'cybersecurity', 'networking', 'hardware', 'e-government', 'nita-u'].some((t) => tags.has(t))
-  if (!ictSignal) return []
-  tags.add('ict')
-  return [...tags]
-}
-
-const ENDED = /cancel|withdraw|unsuccessful|complete/i
-
-export function toTender(r, now = Date.now()) {
-  const t = r.tender ?? {}
-  const title = (t.title ?? '').trim()
-  const deadline = t.tenderPeriod?.endDate
-  if (!title || !deadline || Number.isNaN(Date.parse(deadline))) return null
-  if (Date.parse(deadline) <= now) return null
-  if (ENDED.test(t.status ?? '')) return null
-  const buyer = (r.buyer?.name ?? t.procuringEntity?.name ?? '').trim()
-  const category = t.mainProcurementCategory
-  const tags = tagsFor({ title, description: t.description, buyer, category })
-  if (tags.length === 0) return null
-  const docs = Array.isArray(t.documents) ? t.documents.filter((d) => d?.url) : []
-  const notice = docs.find((d) => /notice/i.test(`${d.documentType ?? ''} ${d.title ?? ''}`)) ?? docs[0]
-  return {
-    id: String(r.ocid ?? r.id ?? title),
-    title,
-    buyer: buyer || 'Procuring entity not stated',
-    method: t.procurementMethodDetails || t.procurementMethod || undefined,
-    category: category || undefined,
-    deadline: new Date(deadline).toISOString(),
-    published: r.date ? new Date(r.date).toISOString() : t.tenderPeriod?.startDate ? new Date(t.tenderPeriod.startDate).toISOString() : undefined,
-    value: typeof t.value?.amount === 'number' && t.value.amount > 0 ? t.value.amount : undefined,
-    currency: t.value?.currency || undefined,
-    url: notice?.url ?? PORTAL,
-    tags,
-  }
-}
-
-export function buildFeed(releases, now = Date.now()) {
-  const byId = new Map()
-  for (const r of releases) {
-    const t = toTender(r, now)
-    if (!t) continue
-    // Later releases of the same process win, but keep earlier details they leave out.
-    const old = byId.get(t.id)
-    if (old) {
-      const next = { ...old }
-      for (const [k, v] of Object.entries(t)) if (v !== undefined && !(k === 'url' && v === PORTAL)) next[k] = v
-      byId.set(t.id, next)
-    } else byId.set(t.id, t)
-  }
-  return [...byId.values()].sort((a, b) => a.deadline.localeCompare(b.deadline)).slice(0, MAX_TENDERS)
-}
+const read = (path, fallback) => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : fallback)
+const log = (m) => console.log(m)
 
 async function main() {
-  const fileArg = process.argv.indexOf('--file')
-  let releases = []
-  if (fileArg > -1) {
-    releases = parseReleases(readFileSync(process.argv[fileArg + 1], 'utf8'))
-  } else {
-    for (const fy of fiscalYears()) {
-      console.log(`Requesting export for ${fy}`)
-      releases.push(...parseReleases(await exportFiscalYear(fy)))
+  const now = Date.now()
+  const prev = read(TENDERS_OUT, { updatedAt: null, tenders: [] })
+  const prevAwards = read(AWARDS_OUT, { updatedAt: null, awards: [] })
+  const status = {}
+  const bySource = {}
+
+  const attempt = async (name, fn) => {
+    try {
+      bySource[name] = await fn()
+      status[name] = { ok: true, count: bySource[name].length }
+    } catch (e) {
+      console.error(`${name} failed: ${e.message}`)
+      // Keep what this source gave last time, minus tenders that have since closed.
+      bySource[name] = (prev.tenders ?? []).filter((t) => t.source === name && Date.parse(t.deadline) > now)
+      status[name] = { ok: false, count: bySource[name].length }
     }
   }
-  console.log(`Read ${releases.length} releases`)
-  if (releases.length === 0) throw new Error('No releases in the PPDA data; keeping the existing feed')
-  if (!releases.some((r) => r.tender?.title)) throw new Error('Releases have no tender titles, so the data format is not what this script expects; keeping the existing feed')
 
-  const tenders = buildFeed(releases)
-  const prev = JSON.parse(readFileSync(OUT, 'utf8'))
-  const same = JSON.stringify(prev.tenders) === JSON.stringify(tenders)
-  const next = { updatedAt: same && prev.updatedAt ? prev.updatedAt : new Date().toISOString(), source: SOURCE, tenders }
-  writeFileSync(OUT, JSON.stringify(next, null, 2) + '\n')
-  console.log(`${tenders.length} open ICT tenders${same ? ' (unchanged)' : ''}`)
-}
+  await attempt('egp', () => fetchEgp({ now, log }))
+  await attempt('wb', () => fetchWorldBank({ now, log }))
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  main().catch((e) => {
-    console.error(e.message)
-    process.exit(1)
+  let awards = null
+  await attempt('ppda', async () => {
+    const releases = []
+    for (const fy of fiscalYears(new Date(now), 2)) {
+      log(`Requesting PPDA export for ${fy}`)
+      releases.push(...parseReleases(await exportFiscalYear(fy)))
+    }
+    log(`PPDA: read ${releases.length} releases`)
+    if (releases.length === 0) throw new Error('No releases in the PPDA data')
+    if (!releases.some((r) => r.tender?.title)) throw new Error('Releases have no tender titles, so the data format is not what this script expects')
+    log('PPDA tender filter funnel: ' + JSON.stringify(funnel(releases, now)))
+    awards = buildAwards(releases, now)
+    log(`PPDA: ${awards.length} ICT awards in the last 12 months`)
+    return ppdaTenders(releases, now)
   })
+
+  if (!Object.values(status).some((s) => s.ok)) throw new Error('Every source failed; keeping the existing feeds')
+
+  const tenders = Object.values(bySource).flat().sort((a, b) => a.deadline.localeCompare(b.deadline)).slice(0, MAX_TENDERS)
+  for (const t of tenders.slice(0, 40)) log(`  open: [${t.source}] ${t.title.slice(0, 80)} | ${t.buyer.slice(0, 40)} | ${t.deadline.slice(0, 10)}`)
+  log(`Sources: ${JSON.stringify(status)}`)
+
+  // Keep the old timestamp when nothing changed, so an unchanged day makes no commit.
+  const write = (path, prevDoc, body) => {
+    const { updatedAt, ...rest } = prevDoc
+    const unchanged = updatedAt && JSON.stringify(rest) === JSON.stringify(body)
+    writeFileSync(path, JSON.stringify({ updatedAt: unchanged ? updatedAt : new Date(now).toISOString(), ...body }, null, 2) + '\n')
+  }
+
+  write(TENDERS_OUT, prev, { source: TENDER_SOURCE, sources: status, tenders })
+  log(`${tenders.length} open ICT tenders`)
+
+  if (awards) {
+    write(AWARDS_OUT, prevAwards, { source: AWARD_SOURCE, awards })
+    log(`${awards.length} awarded ICT contracts`)
+  }
 }
+
+main().catch((e) => {
+  console.error(e.message)
+  process.exit(1)
+})

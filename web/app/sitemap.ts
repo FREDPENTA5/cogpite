@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { getAllPosts } from '@/lib/blog'
 import { LANDINGS, isIndexable } from '@/lib/uganda'
+import { awardsIndexable, awardsUpdatedAt } from '@/lib/awards'
 import { COUNTRY_SLUGS } from '@/lib/countries'
 
 // Rebuilt hourly: landing pages join the sitemap once they have enough live tenders.
@@ -26,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/uganda-tenders', 'daily', 0.9),
     ...COUNTRY_SLUGS.map((c) => page(`/${c}-tenders`, 'weekly', 0.8)),
     ...LANDINGS.filter((l) => isIndexable(l.slug)).map((l) => page(`/uganda-tenders/${l.slug}`, 'daily', 0.8)),
+    ...(awardsIndexable() ? [page('/uganda-tenders/awarded', 'daily', 0.7, awardsUpdatedAt ? new Date(awardsUpdatedAt) : now)] : []),
     page('/blog', 'weekly', 0.8),
     ...getAllPosts().map((p) => page(`/blog/${p.slug}`, 'monthly', p.slug === 'ict-tenders-in-uganda' ? 0.9 : 0.7, new Date(`${p.updated}T00:00:00Z`))),
     page('/about', 'monthly', 0.6),

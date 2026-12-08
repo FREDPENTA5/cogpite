@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Page, { JsonLd, CtaBox } from '@/components/site/Page'
 import TenderList from '@/components/site/TenderList'
-import { LANDINGS, getLanding, openTenders, isIndexable, feedUpdatedAt, PILLAR_SLUG } from '@/lib/uganda'
+import { LANDINGS, getLanding, openTenders, isIndexable, feedUpdatedAt, sourcesLabel, PILLAR_SLUG } from '@/lib/uganda'
 import { getPost } from '@/lib/blog'
 import { SITE } from '@/lib/site'
 
@@ -69,7 +69,7 @@ export default function LandingPage({ params }: { params: { topic: string } }) {
             </time>
           </>
         )}{' '}
-        · Source: PPDA Government Procurement Portal open data
+        · Sources: {sourcesLabel(tenders)}
       </p>
 
       <TenderList
@@ -96,7 +96,8 @@ export default function LandingPage({ params }: { params: { topic: string } }) {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-[14px]">
+        <p className="mt-6 text-[14px] space-x-5">
+          <Link href="/uganda-tenders/awarded" className="text-[#477a56] hover:underline">Who won recent ICT contracts</Link>
           <Link href="/uganda-tenders" className="text-slate-600 hover:underline">All Uganda tender categories and guides</Link>
         </p>
       </section>
