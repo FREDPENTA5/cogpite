@@ -1,36 +1,20 @@
 {
-  "updatedAt": "2026-12-08T18:16:53.075Z",
+  "updatedAt": "2026-12-09T17:40:43.784Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-08T18:16:53.075Z",
+      "updatedAt": "2026-12-09T17:40:43.784Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
-          "ok": true,
-          "count": 37
+          "ok": false,
+          "count": 36
         },
         "wb": {
           "ok": true,
-          "count": 5
+          "count": 6
         }
       },
       "tenders": [
-        {
-          "id": "ppip:312007",
-          "title": "Supply, Delivery, Installation and Testing of ICT Equipment LOT 1: Computing Devices, LOT 2: Printing, Scanning & Document Management Equipment, LOT 3: Specialized ICT, Design & Multimedia Equipment for the State Department for Roads and The Kenya Institute for Supplies Management",
-          "buyer": "Infrastructure",
-          "method": "Open Tender",
-          "category": "Goods",
-          "deadline": "2026-12-09T07:00:00.000Z",
-          "published": "2026-11-09T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/312007",
-          "tags": [
-            "ict",
-            "hardware",
-            "e-government"
-          ],
-          "source": "ppip"
-        },
         {
           "id": "ppip:315791",
           "title": "SUPPLY AND DELIVERY OF LAPTOPS,DESKTOP,PRINTERS AND MOBILE PHONES",
@@ -660,6 +644,23 @@
             "ict"
           ],
           "source": "ppip"
+        },
+        {
+          "id": "wb:OP00486187",
+          "title": "Fabrication, Remodeling, Space Refurbishment and Supply & Delivery of Furniture & Fittings for ICT Authority's Government Security Operations Centre",
+          "buyer": "ICT Authority",
+          "method": "Request for Bids",
+          "category": "Works",
+          "deadline": "2027-01-28T07:00:00.000Z",
+          "published": "2026-12-08T00:00:00.000Z",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486187",
+          "tags": [
+            "ict",
+            "cybersecurity",
+            "world-bank",
+            "donor-funded"
+          ],
+          "source": "wb"
         }
       ]
     },

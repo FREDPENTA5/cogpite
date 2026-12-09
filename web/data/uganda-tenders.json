@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-08T18:16:53.075Z",
+  "updatedAt": "2026-12-09T17:40:43.784Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
       "ok": true,
-      "count": 9
+      "count": 10
     },
     "wb": {
       "ok": true,
@@ -141,6 +141,21 @@
       "tags": [
         "hardware",
         "ict"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:213702",
+      "title": "Procurement of a consultant to upgrade the Labour Administration Management Information System (LAMIS) to support the Labour, Employment and Productivity Reporting Programme(LEAP)",
+      "buyer": "Ministry of Gender, Labour and Social Development",
+      "category": "Consultancy Services",
+      "deadline": "2026-12-23T20:59:59.000Z",
+      "published": "2026-12-09T08:11:08.000Z",
+      "url": "https://egpuganda.go.ug/index/432960252_egp",
+      "tags": [
+        "ict",
+        "software-development",
+        "ict-consultancy"
       ],
       "source": "egp"
     }
