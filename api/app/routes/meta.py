@@ -1,20 +1,18 @@
-from fastapi import APIRouter
-from typing import List, Dict, Any
-from prisma.models import Rfp
+from fastapi import APIRouter, Depends
+from api.app.middleware.auth import get_current_user
 from api.db.client import db
-from datetime import datetime, timedelta
 
-router = APIRouter(prefix="/rfps/meta", tags=["meta"])
+router = APIRouter(prefix="/rfps/meta", tags=["meta"], dependencies=[Depends(get_current_user)])
 
-@router.get("/categories")
-async def list_categories():
-    query = """
+CATEGORY_COUNTS = """
     SELECT unnest(categories) as category, COUNT(*) as count
     FROM "Rfp" WHERE status='COMPLETE'
     GROUP BY category ORDER BY count DESC
-    """
-    results = await db.query_raw(query)
-    return results
+"""
+
+@router.get("/categories")
+async def list_categories():
+    return await db.query_raw(CATEGORY_COUNTS)
 
 @router.get("/tech-stacks")
 async def list_tech_stacks():
@@ -84,8 +82,11 @@ async def get_analytics():
     """)
     total_complete = int(total_complete_res[0].get('count', 0)) if total_complete_res else 0
     
+    by_category = await db.query_raw(CATEGORY_COUNTS + " LIMIT 10")
+
     return {
         "by_budget_tier": by_budget_tier,
+        "by_category": by_category,
         "by_complexity": by_complexity,
         "by_country": by_country,
         "rfps_over_time": rfps_over_time,

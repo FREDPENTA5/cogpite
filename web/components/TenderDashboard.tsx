@@ -1,15 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { Activity, TrendingUp, AlertCircle, Clock, CheckCircle2 } from 'lucide-react';
-
-interface TenderStats {
-  total_imported: number;
-  by_status: {
-    pending: number;
-    processing: number;
-    complete: number;
-  };
-}
+import { api, type TenderStats } from '@/lib/api';
 
 interface RecentTender {
   id: string;
@@ -33,10 +25,8 @@ const TenderDashboard = () => {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const response = await fetch('/api/tenders/stats');
-        if (!response.ok) throw new Error('Failed to fetch stats');
-        const data = await response.json();
-        setStats(data);
+        setStats(await api.tenderStats());
+        setError(null);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Unknown error');
       } finally {
@@ -53,10 +43,8 @@ const TenderDashboard = () => {
   useEffect(() => {
     const fetchRecent = async () => {
       try {
-        const response = await fetch('/api/rfps?limit=5');
-        if (!response.ok) throw new Error('Failed to fetch tenders');
-        const data = await response.json();
-        setRecentTenders(data.data || []);
+        const data = await api.listRfps({});
+        setRecentTenders(((data.data || []) as unknown as RecentTender[]).slice(0, 5));
       } catch (err) {
         console.error('Failed to fetch recent tenders:', err);
       }
@@ -69,21 +57,13 @@ const TenderDashboard = () => {
   const handleSync = async () => {
     setIsSyncing(true);
     try {
-      const response = await fetch('/api/tenders/sync', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-      });
-      if (!response.ok) throw new Error('Sync failed');
-      const data = await response.json();
+      const data = await api.syncTenders();
       setSyncStatus(data.status);
-      
+      setError(null);
+
       // Refresh stats after sync
       setTimeout(async () => {
-        const statsResponse = await fetch('/api/tenders/stats');
-        if (statsResponse.ok) {
-          const statsData = await statsResponse.json();
-          setStats(statsData);
-        }
+        try { setStats(await api.tenderStats()); } catch { /* the 30s refresh will retry */ }
       }, 2000);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Sync failed');

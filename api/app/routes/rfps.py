@@ -1,14 +1,62 @@
-from fastapi import APIRouter, Depends, Query
+from datetime import datetime
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel, Field
 from api.app.middleware.auth import get_current_user
 from api.db import RLS
 
 router = APIRouter(prefix="/rfps", tags=["rfps"])
 
+PAGE_SIZE = 20
+
+
+def _invalid(field: str, message: str) -> HTTPException:
+    return HTTPException(status_code=422, detail={"field": field, "message": message})
+
+
+def _only(values: list[str] | None, allowed: set[str], field: str) -> list[str] | None:
+    if not values:
+        return None
+    cleaned = [v.strip().upper() for v in values if v.strip()]
+    bad = [v for v in cleaned if v not in allowed]
+    if bad:
+        raise _invalid(field, f"Unknown {field} value: {bad[0]}")
+    return cleaned or None
+
+
+def _clean(values: list[str] | None) -> list[str] | None:
+    cleaned = [v.strip() for v in (values or []) if v.strip()]
+    return cleaned or None
+
+
+def _parse_deadline(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        raise _invalid("deadline_before", "deadline_before must be a date like 2026-12-31")
+
+
+def _present(rfp, saved_row, *, light: bool = False) -> dict:
+    data = rfp.model_dump()
+    saved = saved_row is not None
+    if light:
+        data.pop("rawText", None)  # full tender text is large and the list never shows it
+    else:
+        data["notes"] = getattr(saved_row, "notes", None)  # team notes live on the workspace's saved copy
+    data["saved"] = saved
+    data["isSaved"] = saved
+    return data
+
 
 @router.get("")
 async def list_rfps(
-    budget_tier: str | None = Query(default=None),
-    complexity: str | None = Query(default=None),
+    budget_tier: list[str] | None = Query(default=None, alias="budgetTier"),
+    complexity: list[str] | None = Query(default=None),
+    country: str | None = Query(default=None),
+    categories: list[str] | None = Query(default=None),
+    tech_stack: list[str] | None = Query(default=None, alias="techStack"),
     deadline_before: str | None = Query(default=None),
     q: str | None = Query(default=None),
     cursor: str | None = Query(default=None),
@@ -16,30 +64,51 @@ async def list_rfps(
 ):
     rfps = await RLS.list_rfps(
         workspace_id=user.workspaceId,
-        budget_tier=budget_tier,
-        complexity=complexity,
-        deadline_before=deadline_before,
-        q=q,
+        budget_tier=_only(budget_tier, RLS.BUDGET_TIERS, "budgetTier"),
+        complexity=_only(complexity, RLS.COMPLEXITY_LEVELS, "complexity"),
+        deadline_before=_parse_deadline(deadline_before),
+        q=(q or "").strip() or None,
         cursor=cursor,
+        take=PAGE_SIZE,
+        country=(country or "").strip() or None,
+        categories=_clean(categories),
+        tech_stack=_clean(tech_stack),
     )
-    next_cursor = rfps[-1].id if len(rfps) == 20 else None
-    return {"data": rfps, "nextCursor": next_cursor}
+    saved = await RLS.saved_rows(user.workspaceId, [r.id for r in rfps])
+    next_cursor = rfps[-1].id if len(rfps) == PAGE_SIZE else None
+    return {"data": [_present(r, saved.get(r.id), light=True) for r in rfps], "nextCursor": next_cursor}
+
+
+@router.get("/saved/list")
+async def list_saved(user=Depends(get_current_user)):
+    return await RLS.list_saved(user.workspaceId)
 
 
 @router.get("/{rfp_id}")
 async def get_rfp(rfp_id: str, user=Depends(get_current_user)):
     rfp = await RLS.get_rfp(rfp_id)
     if not rfp:
-        from fastapi import HTTPException
         raise HTTPException(status_code=404, detail="RFP not found")
-    return rfp
+    saved = await RLS.saved_rows(user.workspaceId, [rfp.id])
+    return _present(rfp, saved.get(rfp.id))
 
 
 @router.post("/{rfp_id}/save")
 async def save_rfp(rfp_id: str, user=Depends(get_current_user)):
+    if not await RLS.get_rfp(rfp_id):
+        raise HTTPException(status_code=404, detail="RFP not found")
     return await RLS.toggle_save(rfp_id, user.workspaceId, user.id)
 
 
-@router.get("/saved/list")
-async def list_saved(user=Depends(get_current_user)):
-    return await RLS.list_saved(user.workspaceId)
+class NotesBody(BaseModel):
+    notes: str = Field(default="", max_length=10000)
+
+
+@router.patch("/{rfp_id}/notes")
+async def update_notes(rfp_id: str, body: NotesBody, user=Depends(get_current_user)):
+    if not await RLS.get_rfp(rfp_id):
+        raise HTTPException(status_code=404, detail="RFP not found")
+    notes = body.notes.strip() or None
+    if not await RLS.set_notes(rfp_id, user.workspaceId, notes):
+        raise HTTPException(status_code=409, detail="Save this RFP to add team notes.")
+    return {"notes": notes}

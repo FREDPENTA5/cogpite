@@ -95,6 +95,7 @@ export interface Rfp {
   categories: string[];
   confidenceScore: number | null;
   status: RfpStatus;
+  saved?: boolean;
   isSaved?: boolean;
 }
 
@@ -111,8 +112,8 @@ export interface Alert {
   name: string;
   active: boolean;
   filters: {
-    budgetTier?: BudgetTier;
-    complexity?: Complexity;
+    budgetTier?: BudgetTier[];
+    complexity?: Complexity[];
     country?: string;
     techStack?: string[];
     categories?: string[];
@@ -204,31 +205,59 @@ export interface RfpListResponse {
 
 export interface RfpFilters {
   q?: string;
-  budgetTier?: string;
-  complexity?: string;
+  budgetTier?: string | string[];
+  complexity?: string | string[];
+  country?: string | string[];
   deadline_before?: string;
-  techStack?: string;
-  categories?: string;
+  techStack?: string | string[];
+  categories?: string | string[];
   cursor?: string;
+}
+
+export interface TenderStats {
+  total_imported: number;
+  by_status: { pending: number; processing: number; complete: number };
+}
+
+/** Repeats a key for each value (?categories=A&categories=B), which is how the API reads lists. */
+function toQuery(params: RfpFilters): string {
+  const q = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    for (const v of Array.isArray(value) ? value : [value]) {
+      if (v) q.append(key, v);
+    }
+  }
+  return q.toString();
 }
 
 // ── API client ─────────────────────────────────────────────────────────────────
 
 export const api = {
   // RFPs
-  listRfps: (params: RfpFilters) =>
-    apiFetch<RfpListResponse>("/rfps?" + new URLSearchParams(params as Record<string, string>)),
+  listRfps: (params: RfpFilters) => apiFetch<RfpListResponse>("/rfps?" + toQuery(params)),
   getRfp: (id: string) => apiFetch<Rfp>(`/rfps/${id}`),
   saveRfp: (id: string) => apiFetch<{ saved: boolean }>(`/rfps/${id}/save`, { method: "POST" }),
   updateNotes: (id: string, notes: string) =>
-    apiFetch<void>(`/rfps/${id}/notes`, { method: "PATCH", body: JSON.stringify({ notes }) }),
+    apiFetch<{ notes: string | null }>(`/rfps/${id}/notes`, { method: "PATCH", body: JSON.stringify({ notes }) }),
   listSaved: (sort?: string) =>
     apiFetch<SavedRfp[]>(`/rfps/saved/list${sort ? `?sort=${sort}` : ""}`),
+
+  // Tender sync (the sync trigger is admin only on the server)
+  tenderStats: () => apiFetch<TenderStats>("/tenders/stats"),
+  syncTenders: () => apiFetch<{ status: string; message?: string }>("/tenders/sync", { method: "POST" }),
 
   // Meta / analytics
   listCategories: () => apiFetch<CategoryStat[]>("/rfps/meta/categories"),
   listTechStacks: () => apiFetch<TechStackStat[]>("/rfps/meta/tech-stacks"),
-  getAnalytics: () => apiFetch<AnalyticsData>("/rfps/meta/analytics"),
+  getAnalytics: async (): Promise<AnalyticsData> => {
+    const d = await apiFetch<AnalyticsData>("/rfps/meta/analytics");
+    // An API deploy that is a step behind may omit a series; the charts need an array either way.
+    return {
+      ...d,
+      by_budget_tier: d.by_budget_tier ?? [], by_complexity: d.by_complexity ?? [], by_country: d.by_country ?? [],
+      rfps_over_time: d.rfps_over_time ?? [], top_agencies: d.top_agencies ?? [], by_category: d.by_category ?? [],
+    };
+  },
 
   // Alerts
   listAlerts: () => apiFetch<Alert[]>("/alerts"),
