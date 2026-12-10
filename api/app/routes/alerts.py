@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Body
 from typing import List, Dict, Any, Optional
 from pydantic import BaseModel
+from api.app.middleware.auth import get_workspace_id
 from api.db.client import db
 
 router = APIRouter(prefix="/alerts", tags=["alerts"])
@@ -15,12 +16,6 @@ class AlertFilters(BaseModel):
 class AlertCreate(BaseModel):
     name: str
     filters: AlertFilters
-
-async def get_workspace_id():
-    ws = await db.workspace.find_first()
-    if ws:
-        return ws.id
-    return "clqzvwxyz0000abcde12345"
 
 @router.get("")
 async def list_alerts(workspace_id: str = Depends(get_workspace_id)):
@@ -41,6 +36,7 @@ async def list_alerts(workspace_id: str = Depends(get_workspace_id)):
         
         alert_dict = alert.model_dump()
         alert_dict["recent_matches"] = count
+        alert_dict["active"] = (filters or {}).get("active", True) is not False
         result.append(alert_dict)
         
     return result
@@ -65,6 +61,16 @@ async def toggle_alert(
     active: bool = Body(..., embed=True),
     workspace_id: str = Depends(get_workspace_id)
 ):
+    alert = await db.alert.find_first(where={"id": alert_id, "workspaceId": workspace_id})
+    if not alert:
+        raise HTTPException(status_code=404, detail="Alert not found")
+    filters = alert.filters
+    if isinstance(filters, str):
+        import json
+        filters = json.loads(filters)
+    filters = dict(filters or {})
+    filters["active"] = active
+    await db.alert.update(where={"id": alert_id}, data={"filters": filters})
     return {"status": "ok", "active": active}
 
 @router.delete("/{alert_id}")
@@ -72,6 +78,9 @@ async def delete_alert(
     alert_id: str,
     workspace_id: str = Depends(get_workspace_id)
 ):
+    alert = await db.alert.find_first(where={"id": alert_id, "workspaceId": workspace_id})
+    if not alert:
+        raise HTTPException(status_code=404, detail="Alert not found")
     await db.alert.delete(where={"id": alert_id})
     return {"status": "ok"}
 
@@ -83,7 +92,9 @@ async def match_alerts(rfp_id: str, rfp_data: dict):
         if isinstance(f, str):
             import json
             f = json.loads(f)
-            
+
+        if (f or {}).get("active") is False:
+            continue
         match = True
         
         if f.get("budgetTier") and rfp_data.get("budget_tier") not in f["budgetTier"]:

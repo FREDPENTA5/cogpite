@@ -1,119 +1,139 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { api } from "@/lib/api";
+import { useRouter, useSearchParams } from "next/navigation";
+import { api, ApiError, type AuthConfig } from "@/lib/api";
+import { safeNext, setSession } from "@/lib/auth";
+import { AuthShell } from "@/components/auth/AuthShell";
+import { GoogleButton, linkClass, Notice, OrDivider, PasswordField, SubmitButton, TextField } from "@/components/auth/ui";
 
-export default function SignupPage() {
+type Field = "name" | "email" | "password" | "workspaceName";
+
+function SignupForm() {
   const router = useRouter();
-  const [form, setForm] = useState({ name: "", email: "", password: "", workspaceName: "" });
-  const [digestMarket, setDigestMarket] = useState<string | null>(null);
-  const [error, setError] = useState("");
+  const params = useSearchParams();
+  const next = safeNext(params.get("next"));
+
+  // Links from the tender pages and the digest form arrive with ?email=&market=&intent=digest.
+  const digestMarket = params.get("intent") === "digest" ? params.get("market") || "East Africa" : null;
+
+  const [form, setForm] = useState({ name: "", email: params.get("email") ?? "", password: "", workspaceName: "" });
+  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [config, setConfig] = useState<AuthConfig | null>(null);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const emailParam = params.get("email");
-    const marketParam = params.get("market");
-    const intentParam = params.get("intent");
-    if (emailParam) setForm((f) => ({ ...f, email: f.email || emailParam }));
-    if (intentParam === "digest") setDigestMarket(marketParam || "East Africa");
+    api.authConfig().then(setConfig).catch(() => setConfig({ googleEnabled: false, resetEnabled: false }));
   }, []);
 
-  const set = (field: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
-    setForm((f) => ({ ...f, [field]: e.target.value }));
+  const set = (field: Field) => (value: string) => setForm((f) => ({ ...f, [field]: value }));
 
   const validate = () => {
-    if (!form.name.trim())          return "Full name is required.";
-    if (!form.email.includes("@"))  return "Enter a valid email address.";
-    if (form.password.length < 8)   return "Password must be at least 8 characters.";
-    if (!form.workspaceName.trim()) return "Workspace name is required.";
-    return null;
+    const found: Partial<Record<Field, string>> = {};
+    if (!form.name.trim()) found.name = "Enter your name.";
+    if (!form.email.trim()) found.email = "Enter your email address.";
+    else if (!form.email.includes("@")) found.email = "Enter a valid email address.";
+    if (form.password.length < 8) found.password = "Use at least 8 characters.";
+    return found;
   };
 
-  const handleSubmit = async () => {
-    const err = validate();
-    if (err) { setError(err); return; }
-    setError(""); setLoading(true);
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (loading) return;
+    const found = validate();
+    setErrors(found);
+    setFormError("");
+    if (Object.keys(found).length) return;
+
+    setLoading(true);
     try {
-      const { token } = await api.signup(form);
-      document.cookie = `session_token=${token}; path=/; max-age=${60 * 60 * 24 * 30}; SameSite=Lax`;
-      router.push("/dashboard");
-    } catch {
-      setError("An account with this email may already exist.");
-    } finally {
+      const session = await api.signup({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        password: form.password,
+        workspaceName: form.workspaceName.trim() || undefined,
+      });
+      setSession(session.token);
+      router.replace(next);
+    } catch (err) {
+      if (err instanceof ApiError && err.field && err.field in form) {
+        setErrors({ [err.field as Field]: err.message });
+      } else {
+        setFormError(err instanceof ApiError ? err.message : "Something went wrong. Try again.");
+      }
       setLoading(false);
     }
   };
 
+  const loginHref = next === "/dashboard" ? "/login" : `/login?next=${encodeURIComponent(next)}`;
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 px-4">
-      <div className="w-full max-w-sm space-y-6">
-        <div className="text-center">
-          <div className="inline-flex items-center gap-2 mb-6">
-            <img src="/cogpite-icon.png" alt="Cogpite" className="h-8 w-8" />
-            <span className="text-lg font-bold text-slate-900 dark:text-slate-100">Cogpite</span>
-          </div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Create an account</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Start finding RFPs in minutes</p>
-        </div>
-
-        {digestMarket && (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs text-emerald-900">
+    <AuthShell
+      title="Create your workspace"
+      subtitle="Track East African ICT tenders in minutes."
+      banner={
+        digestMarket ? (
+          <Notice tone="info">
             Finish setting up your workspace to activate your <strong>{digestMarket}</strong> ICT tender alerts.
-          </div>
-        )}
-
-        <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 space-y-4">
-          {[
-            { label: "Full name",       field: "name"          as const, type: "text",     placeholder: "Fred Mutabazi" },
-            { label: "Work email",      field: "email"         as const, type: "email",    placeholder: "fred@company.com" },
-            { label: "Password",        field: "password"      as const, type: "password", placeholder: "Min. 8 characters" },
-            { label: "Workspace name",  field: "workspaceName" as const, type: "text",     placeholder: "Larks Tech Hub" },
-          ].map(({ label, field, type, placeholder }) => (
-            <div key={field}>
-              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">{label}</label>
-              <input
-                type={type}
-                value={form[field]}
-                onChange={set(field)}
-                onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-                placeholder={placeholder}
-                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              />
-            </div>
-          ))}
-
-          {error && (
-            <p className="text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 px-3 py-2 rounded-lg">
-              {error}
-            </p>
-          )}
-
-          <button
-            onClick={handleSubmit}
-            disabled={loading}
-            className="w-full py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-lg transition-colors"
-          >
-            {loading ? "Creating account..." : "Create account"}
-          </button>
-
-          <p className="text-[11px] text-center text-slate-400">
-            By signing up you agree to our{" "}
-            <a href="#" className="underline hover:text-slate-600 dark:hover:text-slate-300">Terms</a>{" "}
-            and{" "}
-            <a href="#" className="underline hover:text-slate-600 dark:hover:text-slate-300">Privacy Policy</a>.
-          </p>
-        </div>
-
-        <p className="text-center text-sm text-slate-500 dark:text-slate-400">
+          </Notice>
+        ) : undefined
+      }
+      footer={
+        <>
           Already have an account?{" "}
-          <Link href="/login" className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">
-            Sign in
-          </Link>
+          <Link href={loginHref} className={linkClass}>Sign in</Link>
+        </>
+      }
+    >
+      {config?.googleEnabled && (
+        <div className="mb-6 auth-fade">
+          <GoogleButton href={api.googleUrl(next)}>Sign up with Google</GoogleButton>
+          <OrDivider />
+        </div>
+      )}
+
+      <form onSubmit={submit} noValidate className="space-y-5">
+        {formError && <Notice>{formError}</Notice>}
+        <TextField label="Full name" name="name" value={form.name} onChange={set("name")} error={errors.name} autoComplete="name" autoFocus required />
+        <TextField label="Work email" name="email" type="email" value={form.email} onChange={set("email")} error={errors.email} autoComplete="email" inputMode="email" required />
+        <PasswordField
+          label="Password"
+          name="password"
+          value={form.password}
+          onChange={set("password")}
+          error={errors.password}
+          autoComplete="new-password"
+          hint="Use at least 8 characters."
+          showStrength
+          required
+        />
+        <TextField
+          label="Company or workspace name"
+          name="organization"
+          value={form.workspaceName}
+          onChange={set("workspaceName")}
+          error={errors.workspaceName}
+          autoComplete="organization"
+          optional
+        />
+        <SubmitButton loading={loading} loadingText="Creating your workspace">Create account</SubmitButton>
+        <p className="text-center text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
+          By continuing, you agree to our{" "}
+          <Link href="/terms" target="_blank" className="underline underline-offset-4 hover:text-slate-900 dark:hover:text-slate-100">Terms</Link>{" "}
+          and{" "}
+          <Link href="/privacy" target="_blank" className="underline underline-offset-4 hover:text-slate-900 dark:hover:text-slate-100">Privacy Policy</Link>.
         </p>
-      </div>
-    </div>
+      </form>
+    </AuthShell>
+  );
+}
+
+export default function SignupPage() {
+  return (
+    <Suspense fallback={null}>
+      <SignupForm />
+    </Suspense>
   );
 }

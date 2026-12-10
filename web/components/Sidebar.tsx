@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { api } from "@/lib/api";
+import { clearSession } from "@/lib/auth";
 import { 
   Activity, Bookmark, FileText, Bell, 
   Settings, CreditCard, Tag, LogOut, Menu, X
@@ -88,13 +90,15 @@ export function Sidebar() {
           <button 
             className="nav-item" 
             style={{ width: '100%', textAlign: 'left', border: 'none', background: 'none', cursor: 'pointer' }}
-            onClick={() => {
-              document.cookie = "session_token=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT";
+            onClick={async () => {
+              // Revoke the session on the server first, then drop the local cookie either way.
+              try { await api.logout(); } catch { /* already signed out or offline */ }
+              clearSession();
               router.push("/login");
             }}
           >
             <LogOut size={18} />
-            Logout
+            Sign out
           </button>
         </nav>
       </aside>
