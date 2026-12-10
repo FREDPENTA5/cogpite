@@ -14,11 +14,17 @@ Email and password accounts with server side sessions. Google sign in, password 
 
 | Variable | Needed | Purpose |
 | --- | --- | --- |
-| `AUTH_SECRET` | For reset, invitations and Google | Random string of 16 or more characters. `render.yaml` generates one. |
+| `AUTH_SECRET` | For reset, invitations and Google | Random string of 16 or more characters, for example from `openssl rand -hex 32`. Sign up and sign in work without it. |
 | `FRONTEND_URL` | Yes | Base URL of the web app, used in emails and redirects. |
 | `API_PUBLIC_URL` | For Google | Public URL of this API, for example `https://cogpite-api.onrender.com`. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | For email | Resend credentials and sender. Without them the forgot password link is hidden and invitations return a link to share by hand. |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | For Google | OAuth client. Authorised redirect URI: `{API_PUBLIC_URL}/auth/google/callback`. |
+
+Add these in the Render dashboard under the API service's Environment tab. They are not in `render.yaml` on purpose: new `sync: false` entries can leave a Blueprint sync waiting for input.
+
+## Checking a deploy
+
+Open `{API URL}/auth/config` in a browser. You should see `{"googleEnabled":false,"resetEnabled":false}` (the flags turn true once configured). A 404 means the service is still running an older build: open the service in Render, look at the latest deploy, and use Manual Deploy if it did not start.
 
 ## Endpoints
 

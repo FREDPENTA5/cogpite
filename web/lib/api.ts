@@ -28,6 +28,14 @@ function parseDetail(body: unknown, status: number): { message: string; field?: 
   return { message: status >= 500 ? "Something went wrong on our side. Try again in a moment." : `Request failed (${status}).` };
 }
 
+// A 404 on an auth route means the web app is talking to an API that does not have it:
+// an old deploy, or NEXT_PUBLIC_API_URL pointing at the wrong place. Say which host answered.
+function missingRouteMessage(): string {
+  let host = BASE;
+  try { host = new URL(BASE).host; } catch { /* keep raw value */ }
+  return `The sign in service could not be reached (404 from ${host}). If you run this site, check that the API is deployed and that NEXT_PUBLIC_API_URL points to it.`;
+}
+
 async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   if (init.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
@@ -52,7 +60,8 @@ async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
       }
     }
     const { message, field } = parseDetail(body, res.status);
-    throw new ApiError(res.status, message, field);
+    const routeMissing = res.status === 404 && path.startsWith("/auth/") && (body as { detail?: unknown } | null)?.detail === "Not Found";
+    throw new ApiError(res.status, routeMissing || (res.status === 404 && body === null) ? missingRouteMessage() : message, field);
   }
 
   if (res.status === 204) return undefined as T;
