@@ -1684,3 +1684,8 @@ img {
 .article th, .article td, table.compare th, table.compare td { border-bottom: 1px solid #e2e8f0; padding: 10px 12px; text-align: left; vertical-align: top; }
 .article thead th, table.compare thead th { color: #111; font-weight: 600; background: #f8fafc; }
 table.compare tbody th { color: #111; font-weight: 500; width: 40%; }
+
+/* Auth pages: soft entrance for the Google option once the API confirms it is enabled. */
+@keyframes auth-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.auth-fade { animation: auth-fade 0.25s ease both; }
+@media (prefers-reduced-motion: reduce) { .auth-fade { animation: none; } }

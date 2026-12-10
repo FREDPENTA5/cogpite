@@ -2,14 +2,15 @@
 Routes for managing Supabase tender integration
 """
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+from api.app.middleware.auth import require_admin
 from api.workers.tender_sync import sync_supabase_tenders, sync_supabase_tenders_async
 from api.workers.ppda_sync import sync_ppda_tenders
 
 router = APIRouter(prefix="/tenders", tags=["tenders"])
 
 @router.post("/sync-ppda")
-async def trigger_ppda_sync():
+async def trigger_ppda_sync(_admin=Depends(require_admin)):
     """Trigger async sync of Uganda tenders from PPDA OCDS API."""
     try:
         sync_ppda_tenders.apply_async(queue="scrape_queue")
@@ -19,7 +20,7 @@ async def trigger_ppda_sync():
 
 
 @router.post("/sync")
-async def trigger_tender_sync(country: str | None = None):
+async def trigger_tender_sync(country: str | None = None, _admin=Depends(require_admin)):
     """
     Trigger async sync of tech tenders from Supabase API.
     Falls back to direct sync if Celery is not available.

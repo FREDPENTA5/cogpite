@@ -70,7 +70,7 @@ function ProfileTab() {
     try {
       await api.changePassword({ current_password: currentPw, new_password: newPw });
       setCurrentPw(""); setNewPw(""); setConfirmPw("");
-    } catch { setPwError("Current password is incorrect"); }
+    } catch (err) { setPwError(err instanceof Error ? err.message : "Could not update your password"); }
     finally { setPwSaving(false); }
   };
 
@@ -147,6 +147,8 @@ function TeamTab() {
   const [role, setRole] = useState<WorkspaceRole>("MEMBER");
   const [inviting, setInviting] = useState(false);
   const [error, setError] = useState("");
+  const [inviteLink, setInviteLink] = useState("");
+  const [inviteNote, setInviteNote] = useState("");
 
   useEffect(() => {
     Promise.all([api.listMembers(), api.getProfile()]).then(([m, p]) => { setMembers(m); setProfile(p); });
@@ -154,19 +156,32 @@ function TeamTab() {
 
   const handleInvite = async () => {
     if (!email) return;
-    setError(""); setInviting(true);
+    setError(""); setInviteLink(""); setInviteNote(""); setInviting(true);
     try {
-      await api.inviteMember(email, role);
+      const invited = await api.inviteMember(email, role);
+      setMembers((prev) => [...prev, invited]);
+      if (invited.inviteLink) {
+        setInviteLink(invited.inviteLink);
+        setInviteNote(`No email service is set up, so share this link with ${invited.email}. It works for 7 days.`);
+      } else {
+        setInviteNote(`Invitation sent to ${invited.email}.`);
+      }
       setEmail(""); setRole("MEMBER");
-    } catch { setError("Failed to invite. Check the email address."); }
+    } catch (err) { setError(err instanceof Error ? err.message : "Failed to invite. Check the email address."); }
     finally { setInviting(false); }
   };
 
   const handleRemove = async (userId: string) => {
     if (!confirm("Remove this team member?")) return;
-    await api.removeMember(userId);
-    setMembers((prev) => prev.filter((m) => m.id !== userId));
+    try {
+      await api.removeMember(userId);
+      setMembers((prev) => prev.filter((m) => m.id !== userId));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not remove this member.");
+    }
   };
+
+  const canManage = profile?.role === "OWNER" || profile?.role === "ADMIN";
 
   const ROLE_COLORS: Record<WorkspaceRole, string> = {
     OWNER: "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
@@ -176,7 +191,7 @@ function TeamTab() {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <div className="space-y-3">
+      {canManage && <div className="space-y-3">
         <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Invite team member</h2>
         <div className="flex gap-2">
           <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="colleague@company.com" type="email"
@@ -192,7 +207,12 @@ function TeamTab() {
           </button>
         </div>
         {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
-      </div>
+        {inviteNote && <p className="text-xs text-slate-600 dark:text-slate-400">{inviteNote}</p>}
+        {inviteLink && (
+          <input readOnly value={inviteLink} onFocus={(e) => e.currentTarget.select()}
+            className="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200" />
+        )}
+      </div>}
 
       <div>
         <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">Team members ({members.length})</h2>
@@ -210,7 +230,7 @@ function TeamTab() {
               <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${ROLE_COLORS[member.role]}`}>
                 {member.role}
               </span>
-              {profile?.id !== member.id && member.role !== "OWNER" && (
+              {canManage && profile?.id !== member.id && member.role !== "OWNER" && (
                 <button onClick={() => handleRemove(member.id)}
                   className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors">
                   <Trash2 className="h-3.5 w-3.5" />

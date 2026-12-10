@@ -7,17 +7,10 @@ import json
 router = APIRouter()
 connections: dict[str, list[WebSocket]] = {}
 
-# Mock token validation to return a user-like object with workspaceId
-class MockUser:
-    workspaceId = "clqzvwxyz0000abcde12345"
-
 async def validate_token(token: str):
-    from api.db.client import db
-    ws = await db.workspace.find_first()
-    user = MockUser()
-    if ws:
-        user.workspaceId = ws.id
-    return user
+    """Browsers cannot set headers on a WebSocket, so the session token comes in the query string."""
+    from api.app.middleware.auth import user_from_token
+    return await user_from_token(token)
 
 async def get_latest_notification(workspace_id: str):
     from api.db.client import db
@@ -34,8 +27,11 @@ async def get_latest_notification(workspace_id: str):
     return {}
 
 @router.websocket("/ws/notifications")
-async def ws_notifications(websocket: WebSocket, token: str = "mock_token"):
+async def ws_notifications(websocket: WebSocket, token: str = ""):
     user = await validate_token(token)
+    if not user:
+        await websocket.close(code=4401)
+        return
     workspace_id = user.workspaceId
     await websocket.accept()
     connections.setdefault(workspace_id, []).append(websocket)

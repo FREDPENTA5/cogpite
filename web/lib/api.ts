@@ -1,13 +1,63 @@
+import { clearSession, getToken } from "@/lib/auth";
+
 const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, {
-    credentials: "include",
-    headers: { "Content-Type": "application/json" },
-    ...init,
-  });
-  if (!res.ok) throw new Error(`API error ${res.status}`);
-  return res.json();
+/** Error thrown for any non-2xx API response. `field` is set when the server blames one input. */
+export class ApiError extends Error {
+  status: number;
+  field?: string;
+  constructor(status: number, message: string, field?: string) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.field = field;
+  }
+}
+
+// A 401 from these means "wrong credentials", not "your session ended".
+const NO_REDIRECT_ON_401 = ["/auth/login", "/auth/signup", "/auth/forgot", "/auth/reset", "/auth/config"];
+
+function parseDetail(body: unknown, status: number): { message: string; field?: string } {
+  const detail = (body as { detail?: unknown } | null)?.detail;
+  if (typeof detail === "string") return { message: detail };
+  if (detail && typeof detail === "object" && !Array.isArray(detail)) {
+    const d = detail as { message?: string; field?: string };
+    if (d.message) return { message: d.message, field: d.field };
+  }
+  if (Array.isArray(detail) && detail[0]?.msg) return { message: String(detail[0].msg) };
+  return { message: status >= 500 ? "Something went wrong on our side. Try again in a moment." : `Request failed (${status}).` };
+}
+
+async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers = new Headers(init.headers);
+  if (init.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+  const token = getToken();
+  if (token && !headers.has("Authorization")) headers.set("Authorization", `Bearer ${token}`);
+
+  let res: Response;
+  try {
+    res = await fetch(`${BASE}${path}`, { ...init, headers });
+  } catch {
+    throw new ApiError(0, "Cannot reach Cogpite right now. Check your connection and try again.");
+  }
+
+  if (!res.ok) {
+    let body: unknown = null;
+    try { body = await res.json(); } catch { /* non-JSON error body */ }
+    if (res.status === 401 && typeof window !== "undefined" && !NO_REDIRECT_ON_401.includes(path)) {
+      clearSession();
+      const here = window.location.pathname + window.location.search;
+      if (!window.location.pathname.startsWith("/login")) {
+        window.location.assign(`/login?next=${encodeURIComponent(here)}`);
+      }
+    }
+    const { message, field } = parseDetail(body, res.status);
+    throw new ApiError(res.status, message, field);
+  }
+
+  if (res.status === 204) return undefined as T;
+  const text = await res.text();
+  return (text ? JSON.parse(text) : undefined) as T;
 }
 
 // ── Types ──────────────────────────────────────────────────────────────────────
@@ -95,6 +145,25 @@ export interface UserProfile {
   email: string;
   role: WorkspaceRole;
   workspaceId: string;
+  hasPassword?: boolean;
+  workspace?: { id: string; name: string; slug: string; plan: PlanTier | null } | null;
+}
+
+export interface AuthSession {
+  token: string;
+  expiresAt: string;
+  user: UserProfile;
+  workspace: { id: string; name: string; slug: string; plan: PlanTier | null } | null;
+}
+
+export interface AuthConfig {
+  googleEnabled: boolean;
+  resetEnabled: boolean;
+}
+
+export interface InviteResult extends Member {
+  emailed: boolean;
+  inviteLink?: string;
 }
 
 export interface CategoryStat {
@@ -172,7 +241,7 @@ export const api = {
     apiFetch<Workspace>("/workspace", { method: "PATCH", body: JSON.stringify(data) }),
   listMembers: () => apiFetch<Member[]>("/workspace/members"),
   inviteMember: (email: string, role: WorkspaceRole) =>
-    apiFetch<void>("/workspace/invite", { method: "POST", body: JSON.stringify({ email, role }) }),
+    apiFetch<InviteResult>("/workspace/invite", { method: "POST", body: JSON.stringify({ email, role }) }),
   removeMember: (userId: string) =>
     apiFetch<void>(`/workspace/members/${userId}`, { method: "DELETE" }),
 
@@ -183,12 +252,16 @@ export const api = {
   changePassword: (data: { current_password: string; new_password: string }) =>
     apiFetch<void>("/auth/password", { method: "PATCH", body: JSON.stringify(data) }),
   login: (email: string, password: string) =>
-    apiFetch<{ token: string }>("/auth/login", {
-      method: "POST",
-      body: JSON.stringify({ email, password }),
-    }),
-  signup: (data: { name: string; email: string; password: string; workspaceName: string }) =>
-    apiFetch<{ token: string }>("/auth/signup", { method: "POST", body: JSON.stringify(data) }),
+    apiFetch<AuthSession>("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
+  signup: (data: { name: string; email: string; password: string; workspaceName?: string }) =>
+    apiFetch<AuthSession>("/auth/signup", { method: "POST", body: JSON.stringify(data) }),
+  logout: () => apiFetch<void>("/auth/logout", { method: "POST" }),
+  authConfig: () => apiFetch<AuthConfig>("/auth/config"),
+  forgotPassword: (email: string) =>
+    apiFetch<void>("/auth/forgot", { method: "POST", body: JSON.stringify({ email }) }),
+  resetPassword: (token: string, password: string) =>
+    apiFetch<AuthSession>("/auth/reset", { method: "POST", body: JSON.stringify({ token, password }) }),
+  googleUrl: (next?: string) => `${BASE}/auth/google${next ? `?next=${encodeURIComponent(next)}` : ""}`,
 
   // Billing
   checkout: (plan: PlanTier) =>
