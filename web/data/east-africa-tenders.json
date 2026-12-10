@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-09T17:40:43.784Z",
+  "updatedAt": "2026-12-10T19:17:32.124Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-09T17:40:43.784Z",
+      "updatedAt": "2026-12-10T19:17:32.124Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
-          "ok": false,
+          "ok": true,
           "count": 36
         },
         "wb": {
@@ -15,82 +15,6 @@
         }
       },
       "tenders": [
-        {
-          "id": "ppip:315791",
-          "title": "SUPPLY AND DELIVERY OF LAPTOPS,DESKTOP,PRINTERS AND MOBILE PHONES",
-          "buyer": "Kwale County Government",
-          "method": "Open Tender",
-          "category": "Goods",
-          "deadline": "2026-12-10T07:00:00.000Z",
-          "published": "2026-12-01T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/315791",
-          "tags": [
-            "ict",
-            "hardware"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:315262",
-          "title": "TENDER FOR PROVISION OF ANNUAL SUPPORT AND MAINTENANCE SERVICE FOR ORACLE SUPERCLUSTER SOFTWARE",
-          "buyer": "Kenya Power & Lighting Company",
-          "method": "Open Tender",
-          "category": "Non Consultancy Services",
-          "deadline": "2026-12-10T07:00:00.000Z",
-          "published": "2026-11-25T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/315262",
-          "tags": [
-            "ict",
-            "software-development"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:314675",
-          "title": "TENDER FOR SUPPLY, DELIVERY, TESTING AND COMMISSIONING OF MULTIFUNCTIONAL COLOUR PRINTERS, SPECIALISED LAPTOPS, SCREENS AND CAMERAS FOR CENTRAL BANK OF KENYA",
-          "buyer": "Central Bank of Kenya",
-          "method": "Open Tender",
-          "category": "Goods",
-          "deadline": "2026-12-10T07:30:00.000Z",
-          "published": "2026-11-23T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/314675",
-          "tags": [
-            "ict",
-            "hardware"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:311089",
-          "title": "REQUEST FOR PROVISION OF CONSULTANCY SERVICES FOR INTERNATIONAL FINANCIAL REPROTING STANDARDS (IFRS) TECHNICAL REVIEW AND CYBERSECURITY AUDIT",
-          "buyer": "Central Bank of Kenya",
-          "method": "Request for Proposals",
-          "category": "Consultancy Services",
-          "deadline": "2026-12-10T07:30:00.000Z",
-          "published": "2026-10-29T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/311089",
-          "tags": [
-            "ict",
-            "cybersecurity",
-            "ict-consultancy"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:315186",
-          "title": "SUPPLY AND DELIVERY OF ICT EQUIPMENT (RETENDER)",
-          "buyer": "Nairobi County Government",
-          "method": "Open Tender",
-          "category": "Goods",
-          "deadline": "2026-12-10T08:00:00.000Z",
-          "published": "2026-11-26T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/315186",
-          "tags": [
-            "ict",
-            "hardware"
-          ],
-          "source": "ppip"
-        },
         {
           "id": "ppip:316289",
           "title": "TENDER FOR PROCUREMENT OF SMALL NETWORK MANAGEMENT TOOLS",
@@ -223,6 +147,21 @@
           "tags": [
             "hardware",
             "ict"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317040",
+          "title": "SUPPLY AND IMPLEMENTATION OF NETWORK ACCESS CONTROL (NAC) SOLUTION",
+          "buyer": "Development Bank Of Kenya Limited",
+          "method": "Open Tender",
+          "category": "Non Consultancy Services",
+          "deadline": "2026-12-14T09:00:00.000Z",
+          "published": "2026-12-06T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317040",
+          "tags": [
+            "ict",
+            "networking"
           ],
           "source": "ppip"
         },
@@ -409,6 +348,68 @@
           "url": "https://tenders.go.ke/tenders/314834",
           "tags": [
             "e-government",
+            "ict"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:316716",
+          "title": "SUPPLY, IMPLEMENTATION AND MAINTENANCE OF A CLOUD-BASED AML/CFT/CPF SCREENING SOLUTION",
+          "buyer": "Kenya Reinsurance Corporation Ltd",
+          "method": "Request for Proposals",
+          "category": "Consultancy Services",
+          "deadline": "2026-12-22T07:00:00.000Z",
+          "published": "2026-12-07T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/316716",
+          "tags": [
+            "ict",
+            "software-development",
+            "ict-consultancy"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:316712",
+          "title": "SUPPLY, INSTALLATION, COMMISSIONING AND MAINTENANCE OF CUSTOMER RELATIONSHIP MANAGEMENT (CRM) SYSTEM",
+          "buyer": "Kenya Reinsurance Corporation Ltd",
+          "method": "Request for Proposals",
+          "category": "Consultancy Services",
+          "deadline": "2026-12-22T07:00:00.000Z",
+          "published": "2026-12-07T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/316712",
+          "tags": [
+            "software-development",
+            "ict-consultancy",
+            "ict"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317017",
+          "title": "TENDER FOR UPGRADE, SUPPLY, INSTALLATION, CONFIGURATION, INTEGRATION, TESTING AND COMMISSIONING OF THE DATA CENTRE NETWORK FABRIC (CISCO ACI) FOR THE CBK TIER IV DATA CENTRE.",
+          "buyer": "Central Bank of Kenya",
+          "method": "Open Tender",
+          "category": "Goods",
+          "deadline": "2026-12-22T07:30:00.000Z",
+          "published": "2026-12-09T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317017",
+          "tags": [
+            "ict",
+            "networking"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317014",
+          "title": "PROVISION OF PORTABLE 5G ROUTERS, SIM CONNECTIVITY AND AIRTIME PACKAGE",
+          "buyer": "Nairobi County Government",
+          "method": "Open Tender",
+          "category": "Non Consultancy Services",
+          "deadline": "2026-12-24T08:30:00.000Z",
+          "published": "2026-12-09T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317014",
+          "tags": [
+            "networking",
             "ict"
           ],
           "source": "ppip"

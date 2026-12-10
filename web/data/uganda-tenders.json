@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-09T17:40:43.784Z",
+  "updatedAt": "2026-12-10T19:17:32.124Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
       "ok": true,
-      "count": 10
+      "count": 12
     },
     "wb": {
       "ok": true,
@@ -155,6 +155,37 @@
       "tags": [
         "ict",
         "software-development",
+        "ict-consultancy"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:213718",
+      "title": "ICT Hardware and Software Solutions - Annual Licenses Renewal for the system intergration (WSO2)",
+      "buyer": "Uganda Civil Aviation Authority",
+      "category": "Non Consultancy Services",
+      "deadline": "2027-01-14T20:59:59.000Z",
+      "published": "2026-12-10T10:43:54.000Z",
+      "url": "https://egpuganda.go.ug/index/432992668_egp",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:213403",
+      "title": "ICT Hardware and Software Solutions - combined with (Annual Maintenance of ICT Equipment, Spares & Consult)",
+      "buyer": "Uganda Civil Aviation Authority",
+      "category": "Supplies",
+      "deadline": "2027-02-12T20:59:59.000Z",
+      "published": "2026-12-10T18:45:48.000Z",
+      "url": "https://egpuganda.go.ug/index/432354478_egp",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware",
         "ict-consultancy"
       ],
       "source": "egp"
