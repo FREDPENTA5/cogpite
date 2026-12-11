@@ -31,9 +31,9 @@ export function Sidebar() {
 
   const isActive = (href: string) => {
     if (href === "/dashboard") return pathname === "/dashboard";
-    if (href === "/dashboard/settings?tab=billing") {
-      return pathname === "/dashboard/settings" && searchParams.get("tab") === "billing";
-    }
+    const onBilling = pathname === "/dashboard/settings" && searchParams.get("tab") === "billing";
+    if (href === "/dashboard/settings?tab=billing") return onBilling;
+    if (href === "/dashboard/settings") return pathname === href && !onBilling; // Billing has its own item
     return pathname.startsWith(href);
   };
 
