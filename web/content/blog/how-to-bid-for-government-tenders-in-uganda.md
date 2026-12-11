@@ -135,6 +135,7 @@ Most of the bidding time you control is spent before you decide to bid. Cogpite 
 ## Related guides
 
 - [ICT Tenders in Uganda: How to Find and Win Government & Donor Contracts](/blog/ict-tenders-in-uganda), the full guide this article supports
+- [How to Use eGP 2.0 in Uganda: Find and Submit Bids](/blog/how-to-use-egp-2-0-uganda)
 - [How Bid Security Works in Uganda Government Tenders](/blog/bid-security-uganda)
 - [Government Tender Evaluation in Uganda: What Happens After Submission](/blog/government-tender-evaluation-uganda)
 - [Common Reasons Government Tenders Are Rejected in Uganda](/blog/why-government-tenders-are-rejected-uganda)

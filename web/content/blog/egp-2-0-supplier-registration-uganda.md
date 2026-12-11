@@ -95,7 +95,7 @@ Contact details change, so check the portal before you call. The service desk is
 
 - **Status.** The system shows your application as pending approval and emails you when it is approved. The guide does not name the approving body or give a turnaround time.
 - **Bidding rules from the FAQs.** A supplier may submit one bid per procurement unless alternative bids are allowed, and may revise a bid as often as needed before the deadline. PPDA's standard forms and bidding documents are still required, in simplified form, and bidders are given extra time where system downtime at the deadline is proven.
-- **E-bid steps.** The registration guides do not cover how to upload a bid. Use the portal's training videos and the instructions in each notice.
+- **E-bid steps.** The registration guides do not cover bidding. Our guide to [using eGP 2.0 to find and submit bids](/blog/how-to-use-egp-2-0-uganda) walks through the Bid Notices menu from notice to contract, and each notice sets its own instructions.
 
 ## Rule versus practical takeaway
 
@@ -168,6 +168,7 @@ Registration puts you on the platform; it does not tell you which notices deserv
 ## Related guides
 
 - [ICT Tenders in Uganda: How to Find and Win Government & Donor Contracts](/blog/ict-tenders-in-uganda), the full guide this article supports
+- [How to Use eGP 2.0 in Uganda: Find and Submit Bids](/blog/how-to-use-egp-2-0-uganda)
 - [Uganda eGP vs PPDA GPP: What's the Difference?](/blog/egp-vs-ppda-gpp-uganda)
 - [How to Bid for Government Tenders in Uganda](/blog/how-to-bid-for-government-tenders-in-uganda)
 - [NITA-U N7 Approval: What ICT Suppliers Need to Know](/blog/nita-u-n7-approval)
