@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api, ApiError, type AuthConfig } from "@/lib/api";
 import { safeNext, setSession } from "@/lib/auth";
+import { track } from "@/lib/analytics";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { GoogleButton, linkClass, Notice, OrDivider, PasswordField, SubmitButton, TextField } from "@/components/auth/ui";
 
@@ -56,6 +57,7 @@ function SignupForm() {
         workspaceName: form.workspaceName.trim() || undefined,
       });
       setSession(session.token);
+      track("sign_up", { method: "email" });
       router.replace(next);
     } catch (err) {
       if (err instanceof ApiError && err.field && err.field in form) {

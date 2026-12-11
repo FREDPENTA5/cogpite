@@ -267,6 +267,7 @@ def test_google_sign_in_creates_account_and_hands_token_in_fragment(client, db, 
     loc = urlparse(res.headers["location"])
     assert loc.netloc == "app.example.test" and loc.path == "/oauth/callback"
     assert parse_qs(loc.query)["next"] == ["/dashboard/alerts"]
+    assert parse_qs(loc.query)["new"] == ["1"]  # a brand new account, so the web app records a sign up
     token = parse_qs(loc.fragment)["token"][0]
     me = client.get("/auth/me", headers={"Authorization": f"Bearer {token}"}).json()
     assert me["email"] == "new.user@example.com" and me["role"] == "OWNER" and me["hasPassword"] is False
@@ -281,8 +282,9 @@ def test_google_links_to_existing_account_by_verified_email(client, make_account
 
     monkeypatch.setattr(auth_routes, "google_exchange", fake_exchange)
     state, nonce = start_google(client)
-    callback(client, {"code": "abc", "state": state}, nonce)
+    res = callback(client, {"code": "abc", "state": state}, nonce)
     assert len(db.user.rows) == 1
+    assert "new" not in parse_qs(urlparse(res.headers["location"]).query)  # returning login, not a sign up
 
 
 @pytest.mark.parametrize("case", ["no_cookie", "bad_state", "unverified", "cancelled"])

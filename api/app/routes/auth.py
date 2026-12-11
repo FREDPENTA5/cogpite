@@ -457,6 +457,7 @@ async def google_callback(
         return _login_redirect("google_failed")
 
     user = await db.user.find_unique(where={"email": email})
+    is_new = user is None
     if not user:
         name = (profile.get("name") or email.split("@")[0]).strip()[:100]
         try:
@@ -467,10 +468,14 @@ async def google_callback(
             user = await db.user.find_unique(where={"email": email})
             if not user:
                 return _login_redirect("google_failed")
+            is_new = False  # lost a race with another request that created the account
 
     session = await start_session(user)
+    query = {"next": safe_next_path(payload.get("next"))}
+    if is_new:
+        query["new"] = "1"  # lets the web app count a sign up; a returning login does not carry it
     destination = (
-        f"{mailer.frontend_url()}/oauth/callback?{urlencode({'next': safe_next_path(payload.get('next'))})}"
+        f"{mailer.frontend_url()}/oauth/callback?{urlencode(query)}"
         f"#token={quote(session['token'], safe='')}"
     )
     response = RedirectResponse(destination, status_code=302)
