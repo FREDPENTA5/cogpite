@@ -3,7 +3,7 @@ Routes for managing Supabase tender integration
 """
 
 from fastapi import APIRouter, Depends, HTTPException
-from api.app.middleware.auth import require_admin
+from api.app.middleware.auth import get_current_user, require_admin
 from api.workers.tender_sync import sync_supabase_tenders, sync_supabase_tenders_async
 from api.workers.ppda_sync import sync_ppda_tenders
 
@@ -55,7 +55,7 @@ async def trigger_tender_sync(country: str | None = None, _admin=Depends(require
 
 
 @router.get("/sync/status")
-async def get_sync_status():
+async def get_sync_status(_user=Depends(get_current_user)):
     """
     Get status of recent tender syncs (placeholder)
     """
@@ -67,7 +67,7 @@ async def get_sync_status():
 
 
 @router.get("/stats")
-async def get_tender_stats():
+async def get_tender_stats(_user=Depends(get_current_user)):
     """
     Get statistics about imported tenders
     """

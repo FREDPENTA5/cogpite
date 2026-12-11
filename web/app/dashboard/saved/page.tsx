@@ -53,8 +53,12 @@ export default function SavedPage() {
   });
 
   const handleUnsave = async (id: string) => {
-    await api.saveRfp(id);
-    setSaved((prev) => prev.filter((s) => s.rfp.id !== id));
+    try {
+      await api.saveRfp(id);
+      setSaved((prev) => prev.filter((s) => s.rfp.id !== id));
+    } catch {
+      // keep the row; the toggle did not go through
+    }
   };
 
   return (

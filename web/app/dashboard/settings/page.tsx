@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { User, Building2, Users, Bell, CreditCard, Trash2, Check } from "lucide-react";
-import { api, type UserProfile, type Workspace, type Member, type WorkspaceRole } from "@/lib/api";
+import { api, ApiError, type UserProfile, type Workspace, type Member, type WorkspaceRole } from "@/lib/api";
 
 type Tab = "profile" | "workspace" | "team" | "notifications" | "billing";
 
@@ -291,22 +291,43 @@ function NotificationsTab() {
 }
 
 function BillingTab() {
+  const searchParams = useSearchParams();
+  const returned = searchParams.get("success") === "true" ? "success" : searchParams.get("canceled") === "true" ? "canceled" : null;
   const [ws, setWs] = useState<Workspace | null>(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  useEffect(() => { api.getWorkspace().then(setWs); }, []);
+  useEffect(() => {
+    let cancelled = false;
+    let tries = 0;
+    // After checkout the plan is switched by Stripe's webhook a few seconds later, so look again a few times.
+    const load = () => {
+      api.getWorkspace()
+        .then((w) => {
+          if (cancelled) return;
+          setWs(w);
+          if (returned === "success" && w.plan !== "ENTERPRISE_HUNTER" && tries++ < 5) setTimeout(load, 2500);
+        })
+        .catch(() => {});
+    };
+    load();
+    return () => { cancelled = true; };
+  }, [returned]);
 
-  const handleUpgrade = async () => {
+  const redirectTo = async (start: () => Promise<{ url: string }>, fallback: string) => {
     setLoading(true);
-    const { url } = await api.checkout("ENTERPRISE_HUNTER");
-    window.location.href = url;
+    setError("");
+    try {
+      const { url } = await start();
+      window.location.href = url;
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : fallback);
+      setLoading(false);
+    }
   };
 
-  const handlePortal = async () => {
-    setLoading(true);
-    const { url } = await api.portal();
-    window.location.href = url;
-  };
+  const handleUpgrade = () => redirectTo(() => api.checkout("ENTERPRISE_HUNTER"), "Could not start checkout. Try again.");
+  const handlePortal = () => redirectTo(() => api.portal(), "Could not open the billing portal. Try again.");
 
   const isEnterprise = ws?.plan === "ENTERPRISE_HUNTER";
 
@@ -320,6 +341,16 @@ function BillingTab() {
 
   return (
     <div className="space-y-6 max-w-2xl">
+      {returned === "success" && (
+        <p role="status" className="text-sm rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300 px-3 py-2">
+          {isEnterprise ? "You are on Enterprise Hunter. Thank you." : "Thanks. Your upgrade is being confirmed and can take a few seconds to show here."}
+        </p>
+      )}
+      {returned === "canceled" && (
+        <p role="status" className="text-sm rounded-lg border border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 px-3 py-2">
+          Checkout was canceled. Your plan has not changed.
+        </p>
+      )}
       <div>
         <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-1">Current plan</h2>
         <span className={`inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold ${isEnterprise ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}`}>
@@ -359,6 +390,7 @@ function BillingTab() {
           {loading ? "Redirecting..." : "Upgrade to Enterprise Hunter — $499/mo"}
         </button>
       )}
+      {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
     </div>
   );
 }

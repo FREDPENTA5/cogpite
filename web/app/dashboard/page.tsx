@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { api } from "@/lib/api";
+import { api, type RfpFilters } from "@/lib/api";
 import { RfpSummaryCard } from "@/components/RfpSummaryCard";
 import { RfpDetailPane } from "@/components/RfpDetailPane";
 import { NotificationBell } from "@/components/NotificationBell";
@@ -29,9 +29,29 @@ interface Rfp {
   sourceUrl?: string;
 }
 
+// Links from Categories and Alerts open the feed pre-filtered, e.g. /dashboard?categories=Cloud
+const FILTER_KEYS = ["budgetTier", "complexity", "country", "categories", "techStack"] as const;
+const FILTER_LABELS: Record<(typeof FILTER_KEYS)[number], string> = {
+  budgetTier: "Budget", complexity: "Complexity", country: "Country", categories: "Category", techStack: "Tech",
+};
+
+function filtersFromUrl(): RfpFilters {
+  const params = new URLSearchParams(window.location.search);
+  const out: RfpFilters = {};
+  for (const key of FILTER_KEYS) {
+    const values = params.getAll(key).filter(Boolean);
+    if (values.length) out[key] = values;
+  }
+  return out;
+}
+
 export default function DashboardPage() {
   const [rfps, setRfps] = useState<Rfp[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [filters, setFilters] = useState<RfpFilters>({});
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [selectedRfpId, setSelectedRfpId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState("all");
@@ -46,20 +66,54 @@ export default function DashboardPage() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  useEffect(() => {
+  const load = (active: RfpFilters) => {
+    setLoading(true);
+    setLoadFailed(false);
     api
-      .listRfps({})
-      .then((res) => setRfps((res.data ?? []) as any))
-      .catch(() => setRfps([]))
+      .listRfps(active)
+      .then((res) => { setRfps((res.data ?? []) as any); setNextCursor(res.nextCursor ?? null); })
+      .catch(() => { setRfps([]); setNextCursor(null); setLoadFailed(true); })
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    const fromUrl = filtersFromUrl();
+    setFilters(fromUrl);
+    load(fromUrl);
   }, []);
+
+  const loadMore = () => {
+    if (!nextCursor) return;
+    setLoadingMore(true);
+    api
+      .listRfps({ ...filters, cursor: nextCursor })
+      .then((res) => {
+        setRfps((prev) => [...prev, ...((res.data ?? []) as any)]);
+        setNextCursor(res.nextCursor ?? null);
+      })
+      .catch(() => {})
+      .finally(() => setLoadingMore(false));
+  };
+
+  const clearFilters = () => {
+    window.history.replaceState(null, "", window.location.pathname);
+    setFilters({});
+    load({});
+  };
+
+  const activeFilters = FILTER_KEYS.flatMap((key) => {
+    const value = filters[key];
+    const list = Array.isArray(value) ? value : value ? [value] : [];
+    return list.length ? [`${FILTER_LABELS[key]}: ${list.join(", ")}`] : [];
+  });
+
+  const setSavedFlag = (id: string, saved: boolean) =>
+    setRfps((prev) => prev.map((r) => (r.id === id ? { ...r, saved, isSaved: saved } : r)));
 
   const handleSave = async (id: string) => {
     try {
       const res = await api.saveRfp(id);
-      setRfps((prev) =>
-        prev.map((r) => (r.id === id ? { ...r, saved: res.saved, isSaved: res.saved } : r))
-      );
+      setSavedFlag(id, res.saved);
     } catch {
       // silently fail
     }
@@ -178,6 +232,18 @@ export default function DashboardPage() {
           </div>
         </div>
 
+        {activeFilters.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '20px', fontSize: '13px', color: 'var(--gray-600)' }}>
+            <span>Filtered by</span>
+            {activeFilters.map((label) => (
+              <span key={label} style={{ padding: '4px 10px', borderRadius: '999px', border: '1px solid var(--gray-200)', background: 'var(--white)' }}>{label}</span>
+            ))}
+            <button type="button" onClick={clearFilters} style={{ background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', color: 'inherit', fontSize: 'inherit' }}>
+              Clear filters
+            </button>
+          </div>
+        )}
+
         <div style={{ display: 'flex', gap: '24px', position: 'relative', alignItems: 'flex-start' }}>
           <div style={{ flex: isMobileView ? '1' : '0 0 45%', minWidth: isMobileView ? '0' : '450px', maxWidth: isMobileView ? '100%' : '600px' }}>
             {loading ? (
@@ -188,8 +254,12 @@ export default function DashboardPage() {
               </div>
             ) : filteredRfps.length === 0 ? (
               <EmptyState 
-                title="No RFPs found"
-                description={searchQuery ? "Try adjusting your search filters." : "New procurement opportunities will appear here as they are discovered."}
+                title={loadFailed ? "Could not load RFPs" : "No RFPs found"}
+                description={
+                  loadFailed ? "Check your connection and refresh the page."
+                  : searchQuery || activeFilters.length ? "Try adjusting your search or filters."
+                  : "New procurement opportunities will appear here as they are discovered."
+                }
               />
             ) : (
               <div className="projects-grid">
@@ -202,6 +272,12 @@ export default function DashboardPage() {
                     onSave={handleSave}
                   />
                 ))}
+                {nextCursor && (
+                  <button type="button" className="btn btn-ghost" onClick={loadMore} disabled={loadingMore}
+                    style={{ border: '1px solid var(--gray-200)', width: '100%', marginTop: '8px' }}>
+                    {loadingMore ? "Loading..." : "Load more"}
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -209,7 +285,7 @@ export default function DashboardPage() {
           {!isMobileView && (
             <div style={{ flex: '1 1 auto', position: 'sticky', top: '24px', height: 'calc(100vh - 200px)' }}>
               <div style={{ height: '100%', overflowY: 'hidden', borderRadius: '12px', border: '1px solid var(--border)', background: 'white' }}>
-                <RfpDetailPane rfpId={selectedRfpId} />
+                <RfpDetailPane rfpId={selectedRfpId} onSaveChange={setSavedFlag} />
               </div>
             </div>
           )}
@@ -248,7 +324,7 @@ export default function DashboardPage() {
               <X size={20} />
             </button>
             <div style={{ paddingTop: '60px', flex: 1, overflowY: 'auto' }}>
-              <RfpDetailPane rfpId={selectedRfpId} />
+              <RfpDetailPane rfpId={selectedRfpId} onSaveChange={setSavedFlag} />
             </div>
           </div>
         )}

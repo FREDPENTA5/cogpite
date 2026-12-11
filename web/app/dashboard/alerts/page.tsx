@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Bell, Plus, Trash2, ToggleLeft, ToggleRight, ExternalLink } from "lucide-react";
-import { api, type Alert, type BudgetTier, type Complexity } from "@/lib/api";
+import { api, ApiError, type Alert, type BudgetTier, type Complexity } from "@/lib/api";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PlanGate } from "@/components/ui/PlanGate";
 
@@ -21,8 +21,8 @@ const EMPTY_FORM: AlertFormData = {
 
 function FilterSummary({ filters }: { filters: Alert["filters"] }) {
   const parts: string[] = [];
-  if (filters.budgetTier) parts.push(`Budget: ${filters.budgetTier}`);
-  if (filters.complexity)  parts.push(`Complexity: ${filters.complexity}`);
+  if (filters.budgetTier?.length) parts.push(`Budget: ${filters.budgetTier.join(", ")}`);
+  if (filters.complexity?.length) parts.push(`Complexity: ${filters.complexity.join(", ")}`);
   if (filters.country)     parts.push(`Country: ${filters.country}`);
   if (filters.techStack?.length)  parts.push(`Tech: ${filters.techStack.join(", ")}`);
   if (filters.categories?.length) parts.push(`Categories: ${filters.categories.join(", ")}`);
@@ -149,40 +149,64 @@ export default function AlertsPage() {
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  const [loadFailed, setLoadFailed] = useState(false);
+
+  const fail = (err: unknown, fallback: string) =>
+    setError(err instanceof ApiError ? err.message : fallback);
 
   useEffect(() => {
-    api.listAlerts().then((a) => { setAlerts(a); setLoading(false); }).catch(() => setLoading(false));
+    api.listAlerts()
+      .then(setAlerts)
+      .catch(() => setLoadFailed(true))
+      .finally(() => setLoading(false));
   }, []);
 
   const handleCreate = async (form: AlertFormData) => {
+    setError("");
     const filters: Alert["filters"] = {};
-    if (form.budgetTier.length === 1) filters.budgetTier = form.budgetTier[0];
-    if (form.complexity) filters.complexity = form.complexity as Complexity;
-    if (form.country) filters.country = form.country;
+    if (form.budgetTier.length) filters.budgetTier = form.budgetTier;
+    if (form.complexity) filters.complexity = [form.complexity as Complexity];
+    if (form.country.trim()) filters.country = form.country.trim();
     if (form.techStack.length) filters.techStack = form.techStack;
     if (form.categories.length) filters.categories = form.categories;
-    const created = await api.createAlert({ name: form.name, filters });
-    setAlerts((prev) => [created, ...prev]);
-    setShowForm(false);
+    try {
+      const created = await api.createAlert({ name: form.name, filters });
+      setAlerts((prev) => [created, ...prev]);
+      setShowForm(false);
+    } catch (err) {
+      fail(err, "Could not create the alert. Try again.");
+    }
   };
 
   const handleToggle = async (alert: Alert) => {
-    const updated = await api.toggleAlert(alert.id, !alert.active);
-    setAlerts((prev) => prev.map((a) => a.id === alert.id ? updated : a));
+    setError("");
+    try {
+      const updated = await api.toggleAlert(alert.id, !alert.active);
+      setAlerts((prev) => prev.map((a) => a.id === alert.id ? updated : a));
+    } catch (err) {
+      fail(err, "Could not update the alert. Try again.");
+    }
   };
 
   const handleDelete = async (id: string) => {
     if (!confirm("Delete this alert? This cannot be undone.")) return;
+    setError("");
     setDeletingId(id);
-    await api.deleteAlert(id);
-    setAlerts((prev) => prev.filter((a) => a.id !== id));
-    setDeletingId(null);
+    try {
+      await api.deleteAlert(id);
+      setAlerts((prev) => prev.filter((a) => a.id !== id));
+    } catch (err) {
+      fail(err, "Could not delete the alert. Try again.");
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   const buildMatchUrl = (filters: Alert["filters"]) => {
     const p = new URLSearchParams();
-    if (filters.budgetTier) p.set("budgetTier", filters.budgetTier);
-    if (filters.complexity) p.set("complexity", filters.complexity);
+    filters.budgetTier?.forEach((t) => p.append("budgetTier", t));
+    filters.complexity?.forEach((c) => p.append("complexity", c));
     if (filters.country) p.set("country", filters.country);
     filters.techStack?.forEach((t) => p.append("techStack", t));
     filters.categories?.forEach((c) => p.append("categories", c));
@@ -209,6 +233,12 @@ export default function AlertsPage() {
           <span />
         </PlanGate>
 
+        {error && (
+          <p role="alert" className="text-sm text-red-600 dark:text-red-400 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/30 px-3 py-2">
+            {error}
+          </p>
+        )}
+
         {showForm && <AlertForm onSubmit={handleCreate} onCancel={() => setShowForm(false)} />}
 
         {loading ? (
@@ -217,6 +247,8 @@ export default function AlertsPage() {
               <div key={i} className="h-20 rounded-xl border border-slate-200 dark:border-slate-700 animate-pulse bg-slate-100 dark:bg-slate-800" />
             ))}
           </div>
+        ) : loadFailed ? (
+          <p className="text-sm text-slate-500 dark:text-slate-400">Could not load your alerts. Refresh the page to try again.</p>
         ) : alerts.length === 0 && !showForm ? (
           <EmptyState
             icon={<Bell size={48} color="var(--gray-300)" />}

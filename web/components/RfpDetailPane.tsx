@@ -27,10 +27,11 @@ function getConfidenceColor(score: number) {
   return "var(--rose-500)";
 }
 
-export function RfpDetailPane({ rfpId }: { rfpId: string | null }) {
+export function RfpDetailPane({ rfpId, onSaveChange }: { rfpId: string | null; onSaveChange?: (id: string, saved: boolean) => void }) {
   const [rfp, setRfp] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [notes, setNotes] = useState("");
+  const [notesState, setNotesState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
@@ -47,6 +48,7 @@ export function RfpDetailPane({ rfpId }: { rfpId: string | null }) {
         if (active) {
           setRfp(data);
           setNotes((data as any).notes || "");
+          setNotesState("idle");
         }
       } catch (err) {
         console.error("Failed to load RFP", err);
@@ -65,13 +67,14 @@ export function RfpDetailPane({ rfpId }: { rfpId: string | null }) {
     
     if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
     
+    if (!rfpId) return;
+    setNotesState("saving");
     saveTimeoutRef.current = setTimeout(async () => {
       try {
-        // In a real app we would have a dedicated endpoint for this
-        // await api.updateRfpNotes(rfpId, val);
-        console.log("Auto-saving notes...", val);
-      } catch (err) {
-        console.error("Failed to save notes", err);
+        await api.updateNotes(rfpId, val);
+        setNotesState("saved");
+      } catch {
+        setNotesState("error");
       }
     }, 800);
   };
@@ -81,6 +84,8 @@ export function RfpDetailPane({ rfpId }: { rfpId: string | null }) {
     try {
       const res = await api.saveRfp(rfp.id);
       setRfp({ ...rfp, isSaved: res.saved, saved: res.saved });
+      if (!res.saved) { setNotes(""); setNotesState("idle"); } // unsaving drops the team notes too
+      onSaveChange?.(rfp.id, res.saved);
     } catch (err) {
       console.error("Failed to toggle save", err);
     }
@@ -189,10 +194,16 @@ export function RfpDetailPane({ rfpId }: { rfpId: string | null }) {
         <h3 className="section-title">Team Notes</h3>
         <textarea
           className="detail-notes-input"
-          placeholder="Add your team notes... (auto-saves)"
+          placeholder={rfp.isSaved || rfp.saved ? "Add your team notes... (auto-saves)" : "Save this opportunity to add team notes"}
           value={notes}
           onChange={handleNotesChange}
+          disabled={!(rfp.isSaved || rfp.saved)}
         />
+        {notesState !== "idle" && (
+          <p style={{ fontSize: 12, marginTop: 6, color: notesState === "error" ? "var(--rose-500)" : "var(--gray-500)" }}>
+            {notesState === "saving" ? "Saving..." : notesState === "saved" ? "Saved" : "Could not save your notes. Try again."}
+          </p>
+        )}
       </div>
 
       <div className="detail-actions">

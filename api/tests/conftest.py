@@ -11,6 +11,15 @@ from datetime import datetime, timezone
 
 import pytest
 
+if "prisma.models" not in sys.modules:
+    try:
+        import prisma.models  # noqa: F401  (real generated client, when present)
+    except ImportError:
+        _models = types.ModuleType("prisma.models")
+        for _name in ("Rfp", "SavedRfp"):
+            setattr(_models, _name, type(_name, (), {}))
+        sys.modules["prisma.models"] = _models
+
 
 class Row:
     def __init__(self, **fields):
@@ -23,16 +32,33 @@ class Row:
 DEFAULTS = {
     "user": {"name": None, "passwordHash": None, "role": "MEMBER", "notificationPrefs": None, "lastSeenAt": None},
     "workspace": {"plan": "LOCAL_SCOUT"},
+    "rfp": {"status": "COMPLETE", "categories": [], "techStack": [], "rawText": "full tender text", "country": None,
+            "budgetTier": None, "complexity": None, "deadline": None},
     "notification": {"read": False, "userId": None, "alertId": None, "rfpId": None, "body": None},
 }
 
 
 def _matches(row, where):
     for key, expected in (where or {}).items():
-        actual = getattr(row, key, None)
-        if isinstance(expected, dict) and "in" in expected:
-            if actual not in expected["in"]:
+        if key == "rfpId_workspaceId":  # compound unique key
+            if not _matches(row, expected):
                 return False
+            continue
+        actual = getattr(row, key, None)
+        if isinstance(expected, dict):
+            if "in" in expected:
+                if actual not in expected["in"]:
+                    return False
+            elif "equals" in expected:
+                same = str(actual).lower() == str(expected["equals"]).lower() if expected.get("mode") == "insensitive" else actual == expected["equals"]
+                if not same:
+                    return False
+            elif "has_some" in expected:
+                if not set(actual or []) & set(expected["has_some"]):
+                    return False
+            elif "lte" in expected:
+                if actual is None or actual > expected["lte"]:
+                    return False
         elif actual != expected:
             return False
     return True
@@ -46,6 +72,8 @@ class Table:
     def _hydrate(self, row, include):
         if include and include.get("user") and self.name == "session":
             row.user = next((u for u in self.db.user.rows if u.id == row.userId), None)
+        if include and include.get("rfp") and self.name == "savedrfp":
+            row.rfp = next((r for r in self.db.rfp.rows if r.id == row.rfpId), None)
         return row
 
     async def create(self, data):
@@ -65,8 +93,15 @@ class Table:
 
     find_first = find_unique
 
-    async def find_many(self, where=None, **_):
-        return [r for r in self.rows if _matches(r, where)]
+    async def find_many(self, where=None, order=None, take=None, skip=0, cursor=None, **_):
+        rows = [r for r in self.rows if _matches(r, where)]
+        if order and list(order.values()) == ["desc"]:
+            rows.reverse()  # rows are stored oldest first
+        if cursor:
+            ids = [r.id for r in rows]
+            rows = rows[ids.index(cursor["id"]):] if cursor["id"] in ids else rows
+        rows = rows[skip:]
+        return rows[:take] if take else rows
 
     async def count(self, where=None):
         return len(await self.find_many(where))
@@ -100,8 +135,13 @@ class Table:
 
 class FakeDB:
     def __init__(self):
-        for name in ("user", "workspace", "session", "alert", "notification", "savedrfp"):
+        for name in ("user", "workspace", "session", "alert", "notification", "savedrfp", "rfp"):
             setattr(self, name, Table(self, name))
+        self.raw_results = []
+
+    async def query_raw(self, query, *args, **kwargs):
+        """Tests queue what the next raw SQL call should return."""
+        return self.raw_results.pop(0) if self.raw_results else []
 
 
 fake_db = FakeDB()
@@ -114,8 +154,9 @@ sys.modules["api.db.client"] = _module
 def clean_state(monkeypatch):
     from api.app.security import limiter
 
-    for name in ("user", "workspace", "session", "alert", "notification", "savedrfp"):
+    for name in ("user", "workspace", "session", "alert", "notification", "savedrfp", "rfp"):
         getattr(fake_db, name).rows.clear()
+    fake_db.raw_results.clear()
     limiter.clear()
     for var in ("AUTH_SECRET", "RESEND_API_KEY", "EMAIL_FROM", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "API_PUBLIC_URL"):
         monkeypatch.delenv(var, raising=False)
@@ -135,11 +176,16 @@ def client():
 
     from api.app.routes.alerts import router as alerts
     from api.app.routes.auth import router as auth
+    from api.app.routes.billing import router as billing
+    from api.app.routes.meta import router as meta
     from api.app.routes.notifications import router as notifications
+    from api.app.routes.rfps import router as rfps
+    from api.app.routes.tenders import router as tenders
+    from api.app.routes.webhooks import router as webhooks
     from api.app.routes.workspace import router as workspace
 
     app = FastAPI()
-    for r in (auth, workspace, alerts, notifications):
+    for r in (auth, workspace, alerts, notifications, meta, rfps, billing, webhooks, tenders):
         app.include_router(r)
     return TestClient(app, follow_redirects=False)
 
