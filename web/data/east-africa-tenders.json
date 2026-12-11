@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-10T19:17:32.124Z",
+  "updatedAt": "2026-12-11T20:31:16.456Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-10T19:17:32.124Z",
+      "updatedAt": "2026-12-11T20:31:16.456Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
@@ -15,111 +15,6 @@
         }
       },
       "tenders": [
-        {
-          "id": "ppip:316289",
-          "title": "TENDER FOR PROCUREMENT OF SMALL NETWORK MANAGEMENT TOOLS",
-          "buyer": "Kenya Power & Lighting Company",
-          "method": "Restricted Tendering",
-          "category": "Goods",
-          "deadline": "2026-12-11T07:00:00.000Z",
-          "published": "2026-11-12T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/316289",
-          "tags": [
-            "ict",
-            "networking"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:315112",
-          "title": "FRAMEWORK AGREEMENT FOR SUPPLY /DELIVERY OF HARDWARE, PLUMBING AND BUILDING MATERIALS FOR A PERIOD OF (1) ONE YEAR",
-          "buyer": "Makueni County Government",
-          "method": "Framework Agreements",
-          "category": "Goods",
-          "deadline": "2026-12-11T07:00:00.000Z",
-          "published": "2026-11-25T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/315112",
-          "tags": [
-            "ict",
-            "hardware"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:315257",
-          "title": "PROVISION OF ANNUAL MAINTENANCE OF UNINTERRUPTABLE POWER SUPPLIES (UPS), LV BOARD, AVR & ITS ACCESSORIES IN THE (DCR)DATA CENTRE , ELECTRICITY HOUSE, NAIROBI",
-          "buyer": "Kenya Power & Lighting Company",
-          "method": "Open Tender",
-          "category": "Non Consultancy Services",
-          "deadline": "2026-12-11T07:10:00.000Z",
-          "published": "2026-11-26T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/315257",
-          "tags": [
-            "ict",
-            "hardware"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:315994",
-          "title": "DISPOSAL OF LAPTOPS AND ASSORTED BOARDED ITEMS",
-          "buyer": "Capital Markets Authority",
-          "method": "Disposal of assets",
-          "category": "Disposal of assets",
-          "deadline": "2026-12-11T08:00:00.000Z",
-          "published": "2026-11-30T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/315994",
-          "tags": [
-            "ict",
-            "hardware"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:315179",
-          "title": "PROPOSED ADDITIONAL FUNDS FOR CONSTRUCTION OF KAMAKWA WARD STANDARD DIGITAL HUB AS PER MINISTRY OF ICT GUIDELINES: INTERNET CONNECTIVITY, CCTV, STRUCTURED CABLING AND LAN, FURNITURE, AND CIPU GUARD HOUSE AT MUNUNGAINI ASSISTANT CHIEFS COMPOUND - NYERI TOWN CONSTITUENCY",
-          "buyer": "NG-CDF Nyeri Town",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2026-12-11T08:00:00.000Z",
-          "published": "2026-11-26T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/315179",
-          "tags": [
-            "ict",
-            "networking"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:316501",
-          "title": "REQUEST FOR PROPOSAL FOR SUPPLY, DEPLOYMENT AND SUPPORT OF AN ENDPOINT DETECTION AND RESPONSE (EDR/XDR) SOLUTION",
-          "buyer": "Development Bank Of Kenya Limited",
-          "method": "Request for Proposals",
-          "category": "Non Consultancy Services",
-          "deadline": "2026-12-11T09:00:00.000Z",
-          "published": "2026-12-06T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/316501",
-          "tags": [
-            "cybersecurity",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:316246",
-          "title": "NCWSC/40/2026 - PROVISION OF ORACLE E-BUSINESS SUITE TECHNICAL AND FUNCTIONAL SUPPORT AND MAINTENANCE SERVICES FOR NAIROBI CITY WATER & SEWERAGE COMPANY LIMITED",
-          "buyer": "Nairobi City Water & Sewerage Company LTD",
-          "method": "Open Tender",
-          "category": "Non Consultancy Services",
-          "deadline": "2026-12-11T09:00:00.000Z",
-          "published": "2026-11-26T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/316246",
-          "tags": [
-            "ict",
-            "software-development"
-          ],
-          "source": "ppip"
-        },
         {
           "id": "ppip:316484",
           "title": "DISPOSAL OF ASSETS, GOATS AND PRINTERS",
@@ -147,21 +42,6 @@
           "tags": [
             "hardware",
             "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:317040",
-          "title": "SUPPLY AND IMPLEMENTATION OF NETWORK ACCESS CONTROL (NAC) SOLUTION",
-          "buyer": "Development Bank Of Kenya Limited",
-          "method": "Open Tender",
-          "category": "Non Consultancy Services",
-          "deadline": "2026-12-14T09:00:00.000Z",
-          "published": "2026-12-06T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317040",
-          "tags": [
-            "ict",
-            "networking"
           ],
           "source": "ppip"
         },
@@ -262,6 +142,21 @@
           "source": "wb"
         },
         {
+          "id": "ppip:317040",
+          "title": "SUPPLY AND IMPLEMENTATION OF NETWORK ACCESS CONTROL (NAC) SOLUTION",
+          "buyer": "Development Bank Of Kenya Limited",
+          "method": "Open Tender",
+          "category": "Non Consultancy Services",
+          "deadline": "2026-12-16T09:00:00.000Z",
+          "published": "2026-12-06T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317040",
+          "tags": [
+            "ict",
+            "networking"
+          ],
+          "source": "ppip"
+        },
+        {
           "id": "ppip:315539",
           "title": "Cosultancy services for the comprehensive assessment of the National land information system",
           "buyer": "Ministry of Lands and Physical Planning",
@@ -278,12 +173,56 @@
           "source": "ppip"
         },
         {
+          "id": "ppip:315669",
+          "title": "SUPPLY, DELIVERY, INSTALLATION, AND COMMISSIONING OF CLOUD SERVERS AND STORAGE SOLUTION",
+          "buyer": "The Judiciary",
+          "method": "Open Tender",
+          "category": "Goods",
+          "deadline": "2026-12-17T11:00:00.000Z",
+          "published": "2026-11-30T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/315669",
+          "tags": [
+            "ict",
+            "hardware"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317045",
+          "title": "Proposed connection of electricity and activation of Wifi at Viwandani social hall In Viwandani Ward, Naivasha Sub County.",
+          "buyer": "Nakuru County Government",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2026-12-18T07:00:00.000Z",
+          "published": "2026-12-09T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317045",
+          "tags": [
+            "ict",
+            "networking"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317023",
+          "title": "Tender for the proposed Equipping of Gilgil Library ICT hub in Gilgil Ward, Gilgil Sub-County",
+          "buyer": "Nakuru County Government",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2026-12-18T07:00:00.000Z",
+          "published": "2026-12-09T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317023",
+          "tags": [
+            "ict"
+          ],
+          "source": "ppip"
+        },
+        {
           "id": "ppip:315670",
           "title": "SUPPLY, INSTALLATION, TESTING AND COMMISSIONING OF SERVERS",
           "buyer": "The Judiciary",
           "method": "Open Tender",
           "category": "Goods",
-          "deadline": "2026-12-17T11:00:00.000Z",
+          "deadline": "2026-12-18T07:00:00.000Z",
           "published": "2026-11-30T21:00:00.000Z",
           "url": "https://tenders.go.ke/tenders/315670",
           "tags": [
@@ -293,17 +232,48 @@
           "source": "ppip"
         },
         {
-          "id": "ppip:315669",
-          "title": "SUPPLY, DELIVERY, INSTALLATION, AND COMMISSIONING OF CLOUD SERVERS AND STORAGE SOLUTION",
-          "buyer": "The Judiciary",
+          "id": "ppip:317115",
+          "title": "SUPPLY, DELIVERY, INSTALLATION, CONFIGURATION, TESTING AND COMMISSIONING OF ENTERPRISE SERVER INFRASTRUCTURE,SERVER VIRTUALIZATION SOLUTION,HEAVY_DUTY MULTIFUNCTIONAL PRINTING AND COPYING EQUIPMENT,AND ASSOCIATED ICT ACCESSORIES AT KISII TEACHING AND REFERRAL HOSPITAL",
+          "buyer": "Kisii County Government",
           "method": "Open Tender",
-          "category": "Goods",
-          "deadline": "2026-12-18T07:00:00.000Z",
-          "published": "2026-11-30T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/315669",
+          "category": "Works",
+          "deadline": "2026-12-18T08:00:00.000Z",
+          "published": "2026-12-09T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317115",
           "tags": [
             "ict",
             "hardware"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317113",
+          "title": "SUPPLY, INSTALLATION, CONFIGURATION, TESTING AND COMMISSIONING OF WIRELESS AND STRUCTURED NETWORK INFRASTRUCTURE AND ENDPOINT SECURITY AT KTRH",
+          "buyer": "Kisii County Government",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2026-12-18T08:00:00.000Z",
+          "published": "2026-12-09T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317113",
+          "tags": [
+            "ict",
+            "cybersecurity",
+            "networking"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317110",
+          "title": "SUPPLY, INSTALLATION, CONFIGURATION,INTEGRATION,TESTING,TRAINING AND COMMISSIONING OF COMPREHENSIVE DIGITAL PATIENT QUEUE AND FLOW MANAGEMENT SYSTEM,BIOMETRIC STAFF DATA CAPTURE,STAFF TIME AND ATTENDANCE MANAGEMENT SYSTEM AND IP CCTV SURVEILLANCE SYSTEM",
+          "buyer": "Kisii County Government",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2026-12-18T08:00:00.000Z",
+          "published": "2026-12-09T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317110",
+          "tags": [
+            "ict",
+            "software-development"
           ],
           "source": "ppip"
         },
@@ -385,6 +355,22 @@
           "source": "ppip"
         },
         {
+          "id": "ppip:317106",
+          "title": "TENDER FOR SUPPLY, INSTALLATION & COMMISSIONING OF STORAGE AREA NETWORK (SAN) DIRECTORS AND ASSOCIATED SOFTWARE & SUPPORT SERVICES FOR THE CBK TIER IV DATA CENTRE FOR CENTRAL BANK OF KENYA",
+          "buyer": "Central Bank of Kenya",
+          "method": "Open Tender",
+          "category": "Goods",
+          "deadline": "2026-12-22T07:30:00.000Z",
+          "published": "2026-12-10T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317106",
+          "tags": [
+            "ict",
+            "software-development",
+            "networking"
+          ],
+          "source": "ppip"
+        },
+        {
           "id": "ppip:317017",
           "title": "TENDER FOR UPGRADE, SUPPLY, INSTALLATION, CONFIGURATION, INTEGRATION, TESTING AND COMMISSIONING OF THE DATA CENTRE NETWORK FABRIC (CISCO ACI) FOR THE CBK TIER IV DATA CENTRE.",
           "buyer": "Central Bank of Kenya",
@@ -411,6 +397,21 @@
           "tags": [
             "networking",
             "ict"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317112",
+          "title": "SUPPLY, INSTALLATION, CONFIGURATION AND COMMISSIONING OF NETWORK SWITCHES AND WIRELESS ACCESS POINTS FOR KENYATTA NATIONAL HOSPITAL",
+          "buyer": "Kenyatta National Hospital",
+          "method": "Open Tender",
+          "category": "Goods",
+          "deadline": "2026-12-30T07:00:00.000Z",
+          "published": "2026-12-10T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317112",
+          "tags": [
+            "ict",
+            "networking"
           ],
           "source": "ppip"
         },

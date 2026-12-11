@@ -1,7 +1,22 @@
 {
-  "updatedAt": "2026-12-08T18:16:53.075Z",
+  "updatedAt": "2026-12-11T20:31:16.456Z",
   "source": "PPDA Government Procurement Portal, open contracting data (ODC-By)",
   "awards": [
+    {
+      "id": "ocds-rdvc92-561796976442/174531",
+      "title": "Procurement of desktop computer and printer for the Alumni executive office.",
+      "buyer": "Uganda Management Institute",
+      "suppliers": [
+        "Tesam Investments Limited"
+      ],
+      "amount": 7200000,
+      "currency": "UGX",
+      "date": "2026-12-11T08:10:59.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
     {
       "id": "ocds-rdvc92-131796621996/174475",
       "title": "Supply, delivery and Installation of the Maintenance Kit for the Kyocera Printer",
@@ -6180,20 +6195,6 @@
       "tags": [
         "ict",
         "hardware"
-      ]
-    },
-    {
-      "id": "ocds-rdvc92-58db119111a8/166294",
-      "title": "Supply of ICT Consumables Quarter 2",
-      "buyer": "Courts of Judicature",
-      "suppliers": [
-        "Deluxe computers enterprises ltd"
-      ],
-      "amount": 35872000,
-      "currency": "UGX",
-      "date": "2026-02-10T09:11:22.000Z",
-      "tags": [
-        "ict"
       ]
     }
   ]
