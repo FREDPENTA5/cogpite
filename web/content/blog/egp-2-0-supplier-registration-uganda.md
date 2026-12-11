@@ -1,13 +1,13 @@
 ---
 title: "eGP 2.0 Uganda: Complete Supplier Registration Guide"
-description: "eGP Uganda registration for suppliers: the documents you need, ten steps for a local company, how fees and the PPDA certificate work, and common errors."
+description: "eGP 2.0 Uganda supplier registration: the documents you need, ten steps for a local company, fees, the PPDA certificate, help desk numbers and common errors."
 keyword: "egp uganda registration"
 author: "Fred Mutabazi"
 published: "2026-10-10"
-updated: "2026-10-10"
+updated: "2026-12-11"
 ---
 
-*Last verified: 10 October 2026. This guide summarises public sources and is not legal advice. The eGP portal and each bidding document govern.*
+*Last verified: 10 October 2026. The help desk contacts and the renewal fee were checked against the eGP supplier FAQ on 10 December 2026. This guide summarises public sources and is not legal advice. The eGP portal and each bidding document govern.*
 
 ## Quick answer
 
@@ -17,13 +17,14 @@ To bid on Ugandan public contracts, register once on the eGP 2.0 Central Supplie
 
 - **Register before a tender appears.** PPDA said eGP 2.0 would roll out to all procuring entities on 1 July 2026, and the Daily Monitor reported that unregistered firms will no longer be eligible to bid.
 - **Make your records match.** The portal validates your URSB number and TIN and shows a notice when they disagree, so fix any difference at the source first.
-- **Ask about the fee early.** The fee depends on the categories you choose, and the official guides publish no amounts.
+- **Ask about the fee early.** The fee depends on the categories you choose. The registration guide publishes no amounts, and the supplier FAQ gives a figure only for renewing an expired PPDA certificate.
+- **Know who to call.** The eGP service desk is on [0414707965 or 0414707483](#egp-help-desk-contacts) and servicedesk@egpuganda.go.ug.
 
 This guide is part of our wider series. For the full picture of where tenders are published and how to win them, start with [ICT Tenders in Uganda: How to Find and Win Government & Donor Contracts](/blog/ict-tenders-in-uganda).
 
 ## What eGP 2.0 is and why registration comes first
 
-eGP is Uganda's electronic government procurement system, a [flagship PPDA initiative run with the Ministry of Finance and NITA-U](https://www.kfm.co.ug/government-to-roll-out-e-government-procurement-ii-in-july-2026/). A [PPDA press statement](https://www.ppda.go.ug/wp-content/uploads/2026/04/PRESS-STATEMENT.pdf) says eGP 2.0 would "officially roll out nationally on 1st July 2026" across all procuring and disposing entities (PDEs), including local governments, after deployment had reached 36 PDEs by 2025. It lists a central supplier platform with one-time registration, fully electronic bid submission, electronic contract management and links to URA, URSB and the payment system IFMS.
+eGP 2.0 (also written eGP2, eGP2.0 or e-GP II) is Uganda's electronic government procurement system, a [flagship PPDA initiative run with the Ministry of Finance and NITA-U](https://www.kfm.co.ug/government-to-roll-out-e-government-procurement-ii-in-july-2026/). A [PPDA press statement](https://www.ppda.go.ug/wp-content/uploads/2026/04/PRESS-STATEMENT.pdf) says eGP 2.0 would "officially roll out nationally on 1st July 2026" across all procuring and disposing entities (PDEs), including local governments, after deployment had reached 36 PDEs by 2025. It lists a central supplier platform with one-time registration, fully electronic bid submission, electronic contract management and links to URA, URSB and the payment system IFMS.
 
 Two things the statement does not say. It gives no list of mandatory supplier actions, and it does not state that paper bids have ended. The Daily Monitor [reported on 5 August 2026](https://www.monitor.co.ug/uganda/news/national/firms-to-lose-out-as-govt-procurement-goes-online-5547270) that companies and individuals not registered on the platform will no longer be eligible to bid for public contracts. Treat registration as a precondition of bidding.
 
@@ -69,11 +70,26 @@ The guide says fees depend on the categories you select (Works, Supplies or Serv
 - **You already hold a PPDA certificate for the current calendar year.** You make no further payment. Choose a payment mode, upload the certificate or a payment receipt and submit.
 - **You hold no certificate.** Generate a payment reference number (PRN) on the URA portal, pay against it, attach the proof of payment on eGP and submit.
 
-The guides publish no fee amounts, so ask the help desk for the current schedule before you generate a PRN. Because the guide refers to a certificate "for the current calendar year", it is reasonable to expect an annual renewal. That is our inference, so confirm the renewal date on the portal and diarise it.
+The registration guide publishes no fee amounts. The supplier FAQ gives one figure, UGX 50,000 or USD 50 per category, as the fee for renewing an expired PPDA certificate, and the FAQ is undated. Ask the help desk for the current schedule before you generate a PRN. Because the guide refers to a certificate "for the current calendar year", it is reasonable to expect an annual renewal. That is our inference, so confirm the renewal date on the portal and diarise it.
 
 PPDA's [FAQs](https://www.ppda.go.ug/faqs/) describe the Register of Providers as an online database of providers of works, services and goods to government, and say providers sign up on eGP and receive a certificate once registered.
 
-Help desk contacts on the portal's services page: servicedesk@finance.go.ug, helpdesk.egpuganda.com and WhatsApp 0776298647.
+
+## eGP help desk contacts
+
+The eGP supplier FAQ gives these contacts for the service desk:
+
+- **Phone:** 0414707965 or 0414707483
+- **Email:** servicedesk@egpuganda.go.ug
+
+The portal's [services page](https://egpuganda.go.ug/services) also listed servicedesk@finance.go.ug, helpdesk.egpuganda.com and WhatsApp 0776298647 when we checked it in October. We could not reopen that page on 10 December, so confirm those three before you rely on them.
+
+The FAQ sends suppliers to the service desk in two cases:
+
+- **Your approval is delayed.** Call or email the service desk.
+- **You cannot sign in and need to change the login email.** The FAQ asks for proof of company ownership, given as form 20, and the identity documents of the directors.
+
+Contact details change, so check the portal before you call. The service desk is also where to ask for the current fee schedule.
 
 ## After you submit
 
@@ -127,7 +143,11 @@ In practice, yes. PPDA's statement describes a central supplier platform with on
 
 ### How much does eGP registration cost?
 
-The fee depends on the categories you choose (Works, Supplies or Services). The official guides give no amounts. If you hold a PPDA certificate for the current calendar year you make no further payment; otherwise you pay through a URA payment reference. Ask the help desk for the current schedule.
+The fee depends on the categories you choose (Works, Supplies or Services). The registration guide gives no amounts; the supplier FAQ gives UGX 50,000 or USD 50 per category only for renewing an expired PPDA certificate. If you hold a PPDA certificate for the current calendar year you make no further payment; otherwise you pay through a URA payment reference. Ask the help desk for the current schedule.
+
+### What is the eGP Uganda help desk number?
+
+The eGP supplier FAQ lists the service desk on 0414707965 or 0414707483, with email at servicedesk@egpuganda.go.ug. The portal's services page has also listed WhatsApp 0776298647 and helpdesk.egpuganda.com. Check the portal for the current details before you call.
 
 ### Which documents do I need to register a local company?
 
@@ -161,11 +181,12 @@ Fred Mutabazi is a Ugandan software engineer and technology builder focused on s
 
 ## Sources
 
-Checked 10 October 2026.
+Checked 10 October 2026, except where marked.
 
 - [PPDA press statement: Uganda to roll out e-GP to all entities on 1st July 2026](https://www.ppda.go.ug/wp-content/uploads/2026/04/PRESS-STATEMENT.pdf)
 - [eGP Uganda: quick reference guide for local company supplier registration](https://egpuganda.go.ug/images/help-guides/UPDATED-QRG-LOCAL-COMPANY-SUPPLIER-REGISTRATION.pdf)
 - [eGP Uganda: supplier FAQs](https://egpuganda.go.ug/images/help-guides/cycadfaq.pdf)
+- [eGP Uganda: revised supplier FAQs](https://egpuganda.go.ug/images/help-guides/revisedfaqs.pdf) (undated; help desk contacts and renewal fee checked 10 December 2026)
 - [eGP Uganda: services and help desk](https://egpuganda.go.ug/services)
 - [PPDA: frequently asked questions](https://www.ppda.go.ug/faqs/)
 - [Daily Monitor: Firms to lose out as govt procurement goes online (5 August 2026)](https://www.monitor.co.ug/uganda/news/national/firms-to-lose-out-as-govt-procurement-goes-online-5547270)
