@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-10T19:17:32.124Z",
+  "updatedAt": "2026-12-12T19:20:11.008Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
       "ok": true,
-      "count": 12
+      "count": 9
     },
     "wb": {
       "ok": true,
@@ -16,48 +16,6 @@
     }
   },
   "tenders": [
-    {
-      "id": "egp:210191",
-      "title": "Software Licences (Oracle BI, power BI, ) - Microsoft Office 365",
-      "buyer": "Uganda National Bureau of Standards",
-      "category": "Non Consultancy Services",
-      "deadline": "2026-12-11T20:59:59.000Z",
-      "published": "2026-11-19T06:49:52.000Z",
-      "url": "https://egpuganda.go.ug/index/425846966_egp",
-      "tags": [
-        "ict",
-        "software-development"
-      ],
-      "source": "egp"
-    },
-    {
-      "id": "egp:209999",
-      "title": "Subscriptions - Next-Generation Firewall License & Renewal",
-      "buyer": "Uganda National Bureau of Standards",
-      "category": "Non Consultancy Services",
-      "deadline": "2026-12-11T20:59:59.000Z",
-      "published": "2026-11-19T08:24:54.000Z",
-      "url": "https://egpuganda.go.ug/index/425457974_egp",
-      "tags": [
-        "cybersecurity",
-        "ict"
-      ],
-      "source": "egp"
-    },
-    {
-      "id": "egp:209920",
-      "title": "Other - Professional Services - Data Warehouse & Analytics Implementation — Phase 1",
-      "buyer": "Uganda National Bureau of Standards",
-      "category": "Non Consultancy Services",
-      "deadline": "2026-12-11T20:59:59.000Z",
-      "published": "2026-11-19T09:00:04.000Z",
-      "url": "https://egpuganda.go.ug/index/425297920_egp",
-      "tags": [
-        "ict",
-        "software-development"
-      ],
-      "source": "egp"
-    },
     {
       "id": "egp:210945",
       "title": "Upgrade of PBX System and Supply of Telephone Sets",

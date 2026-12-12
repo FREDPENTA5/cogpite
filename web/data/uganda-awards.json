@@ -1,7 +1,23 @@
 {
-  "updatedAt": "2026-12-11T20:31:16.456Z",
+  "updatedAt": "2026-12-12T19:20:11.008Z",
   "source": "PPDA Government Procurement Portal, open contracting data (ODC-By)",
   "awards": [
+    {
+      "id": "ocds-rdvc92-551796977464/174533",
+      "title": "Supply of tonners, printer consumables, and replacement parts under a framework contract for one year",
+      "buyer": "Uganda Electricity Distribution Company",
+      "suppliers": [
+        "Alger Technology Solutions & Services Limited"
+      ],
+      "amount": 433165891,
+      "currency": "UGX",
+      "date": "2026-12-11T14:02:10.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
     {
       "id": "ocds-rdvc92-561796976442/174531",
       "title": "Procurement of desktop computer and printer for the Alumni executive office.",
@@ -6175,22 +6191,6 @@
       "amount": 7494477,
       "currency": "UGX",
       "date": "2026-02-10T14:18:02.000Z",
-      "method": "open",
-      "tags": [
-        "ict",
-        "hardware"
-      ]
-    },
-    {
-      "id": "ocds-rdvc92-62905fe386df/166295",
-      "title": "Supply of Laptop Computers for ECCMIS Users",
-      "buyer": "Courts of Judicature",
-      "suppliers": [
-        "Pc world computers"
-      ],
-      "amount": 187567785,
-      "currency": "UGX",
-      "date": "2026-02-10T09:41:44.000Z",
       "method": "open",
       "tags": [
         "ict",

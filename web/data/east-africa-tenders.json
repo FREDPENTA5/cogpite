@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-11T20:31:16.456Z",
+  "updatedAt": "2026-12-12T19:20:11.008Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-11T20:31:16.456Z",
+      "updatedAt": "2026-12-12T19:20:11.008Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
@@ -11,7 +11,7 @@
         },
         "wb": {
           "ok": true,
-          "count": 6
+          "count": 7
         }
       },
       "tenders": [
@@ -646,6 +646,23 @@
             "ict"
           ],
           "source": "ppip"
+        },
+        {
+          "id": "wb:OP00481439",
+          "title": "Government Electronic Document and Records Management System (GEDRMS) and Digitization of Manual Records in Six (6) Lots",
+          "buyer": "ICT Authority",
+          "method": "Request for Proposals",
+          "category": "Non-consulting services",
+          "deadline": "2027-01-28T07:00:00.000Z",
+          "published": "2026-12-11T00:00:00.000Z",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00481439",
+          "tags": [
+            "e-government",
+            "ict",
+            "world-bank",
+            "donor-funded"
+          ],
+          "source": "wb"
         },
         {
           "id": "wb:OP00486187",
