@@ -4,7 +4,7 @@ description: "eGP vs GPP Uganda explained: which portal handles supplier registr
 author: "Fred Mutabazi"
 keyword: "egp vs gpp uganda"
 published: "2026-10-10"
-updated: "2026-10-10"
+updated: "2026-12-12"
 ---
 
 *Last verified: 10 October 2026. This guide summarises public sources and is not legal advice. The notice and bidding document for each tender govern.*
@@ -62,7 +62,7 @@ A Ministry of Local Government presentation tells providers to apply and registe
 
 - **How the GPP and eGP relate now.** We found no official statement on whether the GPP is being retired or kept alongside eGP, and the GPP site would not load in the tools we used.
 - **Whether unregistered suppliers are barred.** The Daily Monitor reported on 5 August 2026 that firms not registered on eGP would no longer be eligible to bid, but we could read only a teaser, and PPDA's statement does not list this.
-- **Current data on the GPP.** The open contracting dataset ends in January 2025, so it does not show eGP-era awards.
+- **Current data on the GPP.** The Open Contracting Partnership registry lists the dataset as running to January 2025, but PPDA's open data API returns awards dated through December 2026. Check the date range of whatever you download.
 - **Stale site copy.** The eGP home page still describes a pilot in ten entities, while PPDA says 36 took part.
 
 ## Rule versus practical takeaway
@@ -81,7 +81,7 @@ The table separates what the sources say from what we suggest you do. It is not 
 
 - **Treating the GPP as a place to bid.** Electronic bid submission is described as an eGP feature, and the GPP is described as a monitoring and publication portal.
 - **Watching only eGP.** Entities are being onboarded in phases, so notices from entities not yet on eGP appear on their own sites and elsewhere.
-- **Relying on the GPP for current notices.** We could not confirm its present coverage, and its open dataset stops in January 2025.
+- **Relying on the GPP for current notices.** We could not confirm its present coverage for live notices, and its open dataset is a record of past awards, not a notice board.
 - **Using the GPP dataset as current prices.** It is useful for history, but it does not show awards made in the eGP era.
 - **Ignoring the entity's own website.** Best evaluated bidder notices must also be published on the entity's and PPDA's websites, so the entity's site is often the quickest check.
 - **Trusting portal copy without checking dates.** The eGP home page still describes a ten-entity pilot, so confirm figures against PPDA's statements.
