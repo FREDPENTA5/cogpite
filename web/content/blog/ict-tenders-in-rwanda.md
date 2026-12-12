@@ -4,7 +4,7 @@ description: "ICT tenders in Rwanda: registering on Umucyo as a local or foreign
 keyword: "ict tenders rwanda"
 author: "Fred Mutabazi"
 published: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-12"
 ---
 
 *Last verified: 6 December 2026. This guide summarises public sources and is not legal advice. The notice and bidding document for each tender always govern.*
@@ -39,6 +39,8 @@ Because the full workflow—from tender download and clarification requests to b
 3. Arrange the required **digital certificate / e-signature** well before your first deadline so you can digitally sign and encrypt your bid on the platform.
 
 Allow extra lead time for administrator approval—registering on the day a tender closes risks missing the submission cutoff.
+
+For the menus, the GovCA certificate step and the support numbers, read [How to Use Umucyo in Rwanda: Register and Submit Bids](/blog/how-to-use-umucyo-rwanda).
 
 ## Step 2: Understand Law No. 031/2022 before you price a bid
 
