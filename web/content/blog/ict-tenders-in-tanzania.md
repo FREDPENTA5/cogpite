@@ -4,7 +4,7 @@ description: "ICT tenders in Tanzania: registering on NeST (nest.go.tz), BRELA a
 keyword: "ict tenders tanzania"
 author: "Fred Mutabazi"
 published: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-12"
 ---
 
 *Last verified: 6 December 2026. This guide summarises public sources and is not legal advice. The notice and bidding document for each tender always govern.*
@@ -23,6 +23,8 @@ All public sector ICT tenders in Tanzania run through **NeST** (the National e-P
 ## How NeST replaced TANePS
 
 Tanzania built NeST locally starting in July 2022 and migrated procuring entities onto it in 2023. From 31 October 2023 all procuring entities moved to NeST, and the legacy TANePS platform was shut down on 31 December 2023.
+
+For a step by step walkthrough of registration, fees and submission, read [How to Use NeST in Tanzania (Formerly TANePS)](/blog/how-to-use-nest-tanzania).
 
 Today, NeST covers the entire procurement lifecycle:
 
