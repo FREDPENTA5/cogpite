@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-13T18:52:15.081Z",
+  "updatedAt": "2026-12-14T20:28:56.072Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-13T18:52:15.081Z",
+      "updatedAt": "2026-12-14T20:28:56.072Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
           "ok": false,
-          "count": 36
+          "count": 34
         },
         "wb": {
           "ok": true,
@@ -15,36 +15,6 @@
         }
       },
       "tenders": [
-        {
-          "id": "ppip:316484",
-          "title": "DISPOSAL OF ASSETS, GOATS AND PRINTERS",
-          "buyer": "MITUNGUU TECHNICAL TRAINING INSTITUTE",
-          "method": "Open Tender",
-          "category": "Disposal of assets",
-          "deadline": "2026-12-14T08:00:00.000Z",
-          "published": "2026-12-03T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/316484",
-          "tags": [
-            "hardware",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:315486",
-          "title": "SUPPLY AND DELIVERY OF MAP CABINETS AND PRINTER (RETENDER)",
-          "buyer": "Nairobi County Government",
-          "method": "Open Tender",
-          "category": "Goods",
-          "deadline": "2026-12-14T08:00:00.000Z",
-          "published": "2026-11-29T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/315486",
-          "tags": [
-            "hardware",
-            "ict"
-          ],
-          "source": "ppip"
-        },
         {
           "id": "ppip:315689",
           "title": "TENDER FOR PROCUREMENT OF SECURITY ORCHESTRATION, AUTOMATION AND RESPONSE (SOAR) SOLUTIONS",

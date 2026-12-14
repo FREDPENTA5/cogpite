@@ -1,7 +1,23 @@
 {
-  "updatedAt": "2026-12-12T19:20:11.008Z",
+  "updatedAt": "2026-12-14T20:28:56.072Z",
   "source": "PPDA Government Procurement Portal, open contracting data (ODC-By)",
   "awards": [
+    {
+      "id": "ocds-rdvc92-361797233442/174534",
+      "title": "Supply of 4 laptop computers for internal auditor, Information Technology Officer and Senior Environmental Officer and records officer and Multi purpose digital printer for health.",
+      "buyer": "Sheema District Local Government",
+      "suppliers": [
+        "St. Marys Computer Technology Ltd"
+      ],
+      "amount": 23000000,
+      "currency": "UGX",
+      "date": "2026-12-14T08:24:42.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
     {
       "id": "ocds-rdvc92-551796977464/174533",
       "title": "Supply of tonners, printer consumables, and replacement parts under a framework contract for one year",
@@ -6179,22 +6195,6 @@
       "tags": [
         "ict",
         "networking"
-      ]
-    },
-    {
-      "id": "ocds-rdvc92-11f55dba8ff3/166304",
-      "title": "Laptop for Chief Examiner",
-      "buyer": "Law Development Centre",
-      "suppliers": [
-        "Service & Computer Industries [U] Ltd"
-      ],
-      "amount": 7494477,
-      "currency": "UGX",
-      "date": "2026-02-10T14:18:02.000Z",
-      "method": "open",
-      "tags": [
-        "ict",
-        "hardware"
       ]
     }
   ]
