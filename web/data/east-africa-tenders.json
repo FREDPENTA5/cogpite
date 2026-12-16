@@ -1,101 +1,20 @@
 {
-  "updatedAt": "2026-12-16T00:03:03.362Z",
+  "updatedAt": "2026-12-16T15:07:28.538Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-16T00:03:03.362Z",
+      "updatedAt": "2026-12-16T15:07:28.538Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
           "ok": true,
-          "count": 35
+          "count": 32
         },
         "wb": {
           "ok": true,
-          "count": 7
+          "count": 5
         }
       },
       "tenders": [
-        {
-          "id": "ppip:315647",
-          "title": "EXPRESSION OF INTEREST FOF INDIVIDUAL CONSULTANT TO DEVELOP NICHE PROGRAMME WEBSITE",
-          "buyer": "STATE DEPARTMENT FOR CHILDREN SERVICES",
-          "method": "Open Tender",
-          "category": "Consultancy Services",
-          "deadline": "2026-12-16T08:00:00.000Z",
-          "published": "2026-11-30T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/315647",
-          "tags": [
-            "ict",
-            "software-development",
-            "ict-consultancy"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:315639",
-          "title": "EXPRESSION OF INTEREST FOR INDIVIDUAL CONSULTANT TO ENHANCE NICHE MIS AND DEVELOP ADoP MIS",
-          "buyer": "STATE DEPARTMENT FOR CHILDREN SERVICES",
-          "method": "Open Tender",
-          "category": "Consultancy Services",
-          "deadline": "2026-12-16T08:00:00.000Z",
-          "published": "2026-11-30T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/315639",
-          "tags": [
-            "ict",
-            "ict-consultancy"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "wb:OP00483444",
-          "title": "Individual Consultant to enhance NICHE MIS and Develop ADoP MIS.",
-          "buyer": "State Department for Children Services",
-          "method": "Individual Consultant Selection",
-          "category": "Consulting services",
-          "deadline": "2026-12-16T08:00:00.000Z",
-          "published": "2026-11-24T00:00:00.000Z",
-          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483444",
-          "tags": [
-            "ict",
-            "ict-consultancy",
-            "world-bank",
-            "donor-funded"
-          ],
-          "source": "wb"
-        },
-        {
-          "id": "wb:OP00483408",
-          "title": "Individual Consultant to develop NICHE Programme website",
-          "buyer": "State Department for Children Services",
-          "method": "Individual Consultant Selection",
-          "category": "Consulting services",
-          "deadline": "2026-12-16T08:00:00.000Z",
-          "published": "2026-11-24T00:00:00.000Z",
-          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483408",
-          "tags": [
-            "ict",
-            "software-development",
-            "ict-consultancy",
-            "world-bank",
-            "donor-funded"
-          ],
-          "source": "wb"
-        },
-        {
-          "id": "ppip:317040",
-          "title": "SUPPLY AND IMPLEMENTATION OF NETWORK ACCESS CONTROL (NAC) SOLUTION",
-          "buyer": "Development Bank Of Kenya Limited",
-          "method": "Open Tender",
-          "category": "Non Consultancy Services",
-          "deadline": "2026-12-16T09:00:00.000Z",
-          "published": "2026-12-06T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317040",
-          "tags": [
-            "ict",
-            "networking"
-          ],
-          "source": "ppip"
-        },
         {
           "id": "ppip:315539",
           "title": "Cosultancy services for the comprehensive assessment of the National land information system",

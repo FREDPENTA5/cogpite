@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-16T00:03:03.362Z",
+  "updatedAt": "2026-12-16T15:07:28.538Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
       "ok": true,
-      "count": 11
+      "count": 12
     },
     "wb": {
       "ok": true,
@@ -114,6 +114,20 @@
         "ict",
         "software-development",
         "ict-consultancy"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:215024",
+      "title": "Supply, Installation and Commissioning of Network Core Switches for the Main ICT Data Center",
+      "buyer": "Parliament of Uganda",
+      "category": "Supplies",
+      "deadline": "2026-12-31T20:59:59.000Z",
+      "published": "2026-12-16T14:51:11.000Z",
+      "url": "https://egpuganda.go.ug/index/435638624_egp",
+      "tags": [
+        "ict",
+        "networking"
       ],
       "source": "egp"
     },
