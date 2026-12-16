@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-12T19:20:11.008Z",
+  "updatedAt": "2026-12-16T00:03:03.362Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
       "ok": true,
-      "count": 9
+      "count": 11
     },
     "wb": {
       "ok": true,
@@ -114,6 +114,33 @@
         "ict",
         "software-development",
         "ict-consultancy"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:213692",
+      "title": "Information Technology Service Delivery - Information and Communication Technology Services - ICT MAINTENANCE UNDER FRAMEWORK CONTRACT",
+      "buyer": "Ministry of Tourism, Wildlife and Antiquities",
+      "category": "Non Consultancy Services",
+      "deadline": "2027-01-06T20:59:59.000Z",
+      "published": "2026-12-15T07:25:56.000Z",
+      "url": "https://egpuganda.go.ug/index/432939992_egp",
+      "tags": [
+        "ict"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:215017",
+      "title": "Procurement of Hardware Materials for the Construction of Multi Purpose and Bulk Water Facilities in Karamoja Region under Framework Contract",
+      "buyer": "Ministry of Water & Environment",
+      "category": "Supplies",
+      "deadline": "2027-01-11T20:59:59.000Z",
+      "published": "2026-12-15T08:48:04.000Z",
+      "url": "https://egpuganda.go.ug/index/435624442_egp",
+      "tags": [
+        "ict",
+        "hardware"
       ],
       "source": "egp"
     },
