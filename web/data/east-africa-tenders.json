@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-16T15:07:28.538Z",
+  "updatedAt": "2026-12-17T10:47:51.513Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-16T15:07:28.538Z",
+      "updatedAt": "2026-12-17T10:47:51.513Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
           "ok": true,
-          "count": 32
+          "count": 31
         },
         "wb": {
           "ok": true,
@@ -15,22 +15,6 @@
         }
       },
       "tenders": [
-        {
-          "id": "ppip:315539",
-          "title": "Cosultancy services for the comprehensive assessment of the National land information system",
-          "buyer": "Ministry of Lands and Physical Planning",
-          "method": "Expression of Interest",
-          "category": "Consultancy Services",
-          "deadline": "2026-12-17T08:00:00.000Z",
-          "published": "2026-11-30T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/315539",
-          "tags": [
-            "software-development",
-            "ict-consultancy",
-            "ict"
-          ],
-          "source": "ppip"
-        },
         {
           "id": "ppip:315669",
           "title": "SUPPLY, DELIVERY, INSTALLATION, AND COMMISSIONING OF CLOUD SERVERS AND STORAGE SOLUTION",
