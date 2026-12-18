@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-17T10:47:51.513Z",
+  "updatedAt": "2026-12-18T10:21:47.104Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-17T10:47:51.513Z",
+      "updatedAt": "2026-12-18T10:21:47.104Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
           "ok": true,
-          "count": 31
+          "count": 26
         },
         "wb": {
           "ok": true,
@@ -15,156 +15,6 @@
         }
       },
       "tenders": [
-        {
-          "id": "ppip:315669",
-          "title": "SUPPLY, DELIVERY, INSTALLATION, AND COMMISSIONING OF CLOUD SERVERS AND STORAGE SOLUTION",
-          "buyer": "The Judiciary",
-          "method": "Open Tender",
-          "category": "Goods",
-          "deadline": "2026-12-17T11:00:00.000Z",
-          "published": "2026-11-30T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/315669",
-          "tags": [
-            "ict",
-            "hardware"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:317045",
-          "title": "Proposed connection of electricity and activation of Wifi at Viwandani social hall In Viwandani Ward, Naivasha Sub County.",
-          "buyer": "Nakuru County Government",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2026-12-18T07:00:00.000Z",
-          "published": "2026-12-09T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317045",
-          "tags": [
-            "ict",
-            "networking"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:317023",
-          "title": "Tender for the proposed Equipping of Gilgil Library ICT hub in Gilgil Ward, Gilgil Sub-County",
-          "buyer": "Nakuru County Government",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2026-12-18T07:00:00.000Z",
-          "published": "2026-12-09T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317023",
-          "tags": [
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:315670",
-          "title": "SUPPLY, INSTALLATION, TESTING AND COMMISSIONING OF SERVERS",
-          "buyer": "The Judiciary",
-          "method": "Open Tender",
-          "category": "Goods",
-          "deadline": "2026-12-18T07:00:00.000Z",
-          "published": "2026-11-30T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/315670",
-          "tags": [
-            "ict",
-            "hardware"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:317115",
-          "title": "SUPPLY, DELIVERY, INSTALLATION, CONFIGURATION, TESTING AND COMMISSIONING OF ENTERPRISE SERVER INFRASTRUCTURE,SERVER VIRTUALIZATION SOLUTION,HEAVY_DUTY MULTIFUNCTIONAL PRINTING AND COPYING EQUIPMENT,AND ASSOCIATED ICT ACCESSORIES AT KISII TEACHING AND REFERRAL HOSPITAL",
-          "buyer": "Kisii County Government",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2026-12-18T08:00:00.000Z",
-          "published": "2026-12-09T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317115",
-          "tags": [
-            "ict",
-            "hardware"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:317113",
-          "title": "SUPPLY, INSTALLATION, CONFIGURATION, TESTING AND COMMISSIONING OF WIRELESS AND STRUCTURED NETWORK INFRASTRUCTURE AND ENDPOINT SECURITY AT KTRH",
-          "buyer": "Kisii County Government",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2026-12-18T08:00:00.000Z",
-          "published": "2026-12-09T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317113",
-          "tags": [
-            "ict",
-            "cybersecurity",
-            "networking"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:317110",
-          "title": "SUPPLY, INSTALLATION, CONFIGURATION,INTEGRATION,TESTING,TRAINING AND COMMISSIONING OF COMPREHENSIVE DIGITAL PATIENT QUEUE AND FLOW MANAGEMENT SYSTEM,BIOMETRIC STAFF DATA CAPTURE,STAFF TIME AND ATTENDANCE MANAGEMENT SYSTEM AND IP CCTV SURVEILLANCE SYSTEM",
-          "buyer": "Kisii County Government",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2026-12-18T08:00:00.000Z",
-          "published": "2026-12-09T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317110",
-          "tags": [
-            "ict",
-            "software-development"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:316487",
-          "title": "Leasing of Multi-Functional Printers (MFP) at Egerton University Main Campus and Nakuru City Campus College",
-          "buyer": "Egerton University",
-          "method": "Framework Agreements",
-          "category": "Non Consultancy Services",
-          "deadline": "2026-12-18T08:00:00.000Z",
-          "published": "2026-12-07T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/316487",
-          "tags": [
-            "hardware",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:316134",
-          "title": "SUPPLY, DELIVERY , INSTALLATION AND COMMISIONING OF PORTABLE 5G ROUTERS, SIM CARDS AND AIRTIME",
-          "buyer": "Nairobi County Government",
-          "method": "Open Tender",
-          "category": "Goods",
-          "deadline": "2026-12-18T08:30:00.000Z",
-          "published": "2026-12-03T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/316134",
-          "tags": [
-            "networking",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:314834",
-          "title": "SUPPLY, DELIVERY, INSTALLATION, AUTOMATION, TESTING & COMMISSIONING OF POWER BACK UP DIESEL GENERATOR",
-          "buyer": "Meru University of Science and Technology",
-          "method": "Open Tender",
-          "category": "Goods",
-          "deadline": "2026-12-18T09:00:00.000Z",
-          "published": "2026-11-24T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/314834",
-          "tags": [
-            "e-government",
-            "ict"
-          ],
-          "source": "ppip"
-        },
         {
           "id": "ppip:316716",
           "title": "SUPPLY, IMPLEMENTATION AND MAINTENANCE OF A CLOUD-BASED AML/CFT/CPF SCREENING SOLUTION",
@@ -229,6 +79,20 @@
           "source": "ppip"
         },
         {
+          "id": "ppip:317731",
+          "title": "INSTALLATION, TESTING AND COMMISSIONING OF CCTV SURVEILLANCE ALONG GALANA CATHOLIC ROAD",
+          "buyer": "Makueni County Government",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2026-12-24T07:00:00.000Z",
+          "published": "2026-12-16T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317731",
+          "tags": [
+            "ict"
+          ],
+          "source": "ppip"
+        },
+        {
           "id": "ppip:317142",
           "title": "PROVISION OF PORTABLE 5G ROUTERS, SIM CONNECTIVITY AND AIRTIME PACKAGE",
           "buyer": "Nairobi County Government",
@@ -269,6 +133,52 @@
           "tags": [
             "ict",
             "hardware"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317115",
+          "title": "SUPPLY, DELIVERY, INSTALLATION, CONFIGURATION, TESTING AND COMMISSIONING OF ENTERPRISE SERVER INFRASTRUCTURE,SERVER VIRTUALIZATION SOLUTION,HEAVY_DUTY MULTIFUNCTIONAL PRINTING AND COPYING EQUIPMENT,AND ASSOCIATED ICT ACCESSORIES AT KISII TEACHING AND REFERRAL HOSPITAL",
+          "buyer": "Kisii County Government",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2026-12-28T08:00:00.000Z",
+          "published": "2026-12-09T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317115",
+          "tags": [
+            "ict",
+            "hardware"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317113",
+          "title": "SUPPLY, INSTALLATION, CONFIGURATION, TESTING AND COMMISSIONING OF WIRELESS AND STRUCTURED NETWORK INFRASTRUCTURE AND ENDPOINT SECURITY AT KTRH",
+          "buyer": "Kisii County Government",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2026-12-28T08:00:00.000Z",
+          "published": "2026-12-09T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317113",
+          "tags": [
+            "ict",
+            "cybersecurity",
+            "networking"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317110",
+          "title": "SUPPLY, INSTALLATION, CONFIGURATION,INTEGRATION,TESTING,TRAINING AND COMMISSIONING OF COMPREHENSIVE DIGITAL PATIENT QUEUE AND FLOW MANAGEMENT SYSTEM,BIOMETRIC STAFF DATA CAPTURE,STAFF TIME AND ATTENDANCE MANAGEMENT SYSTEM AND IP CCTV SURVEILLANCE SYSTEM",
+          "buyer": "Kisii County Government",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2026-12-28T08:00:00.000Z",
+          "published": "2026-12-09T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317110",
+          "tags": [
+            "ict",
+            "software-development"
           ],
           "source": "ppip"
         },
@@ -521,6 +431,21 @@
           "source": "ppip"
         },
         {
+          "id": "ppip:317690",
+          "title": "Government Electronic Document and Records Management System (GEDRMS) and Digitization of Manual Records in Six (6) Lots: Lot 1: Government-Wide Enterprise Electronic Document and Records Management System (GEDRMS) – including digitization of 2,000,000 documents, estimated at 2,000,000 pages/images, for SDICT&DE and ICTA Lot 2: Digitization of Manual Records – Public Service Commission – (27,000,000 pages) Lot 3: Digitization of Manual Records – Civil Registration Services and National Registration Bureau (13,000,000 pages) Lot 4: Digitization of Manual Records – Office of Attorney General (15,000,000 pages) Lot 5: Digitization of Manual Records – Office of The Data Protection Commissioner (500,000 pages) Lot 6: Digitization of Manual Records – State Department for Correctional Services (9,500,000 pages)",
+          "buyer": "ICT Authority",
+          "method": "Request for Proposals",
+          "category": "Non Consultancy Services",
+          "deadline": "2027-01-28T07:00:00.000Z",
+          "published": "2026-12-14T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317690",
+          "tags": [
+            "e-government",
+            "ict"
+          ],
+          "source": "ppip"
+        },
+        {
           "id": "ppip:316498",
           "title": "Fabrication, Remodeling, Space Refurbishment and Supply & Delivery of Furniture & Fittings for ICT Authority’s Government Security Operation Centre (GovSOC)",
           "buyer": "ICT Authority",
@@ -571,15 +496,35 @@
       ]
     },
     "rwanda": {
-      "updatedAt": "2026-12-08T18:16:53.075Z",
+      "updatedAt": "2026-12-18T10:21:47.104Z",
       "source": "World Bank procurement notices for Rwanda",
       "sources": {
         "wb": {
           "ok": true,
-          "count": 0
+          "count": 1
         }
       },
-      "tenders": []
+      "tenders": [
+        {
+          "id": "wb:OP00487548",
+          "title": "Procurement and Implementation of Comprehensive Public Key Infrastructure (PKI) System Upgrade with Enterprise-Grade Software Platform and High-Security Hardware Infrastructure for Rwanda's National Digital Identity System Enhancement",
+          "buyer": "Rwanda Information Society Authority",
+          "method": "Request for Bids",
+          "category": "Goods",
+          "deadline": "2027-01-26T11:00:00.000Z",
+          "published": "2026-12-16T00:00:00.000Z",
+          "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487548",
+          "tags": [
+            "ict",
+            "software-development",
+            "cybersecurity",
+            "hardware",
+            "world-bank",
+            "donor-funded"
+          ],
+          "source": "wb"
+        }
+      ]
     },
     "tanzania": {
       "updatedAt": "2026-12-08T18:16:53.075Z",

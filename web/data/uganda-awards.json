@@ -1,7 +1,23 @@
 {
-  "updatedAt": "2026-12-14T20:28:56.072Z",
+  "updatedAt": "2026-12-18T10:21:47.104Z",
   "source": "PPDA Government Procurement Portal, open contracting data (ODC-By)",
   "awards": [
+    {
+      "id": "ocds-rdvc92-441797492666/174576",
+      "title": "Supply and Delivery of Desktops for Regional Offices to support IRIMS Rollout.",
+      "buyer": "National Drug Authority",
+      "suppliers": [
+        "Converge Systems Limited"
+      ],
+      "amount": 31966200,
+      "currency": "UGX",
+      "date": "2026-12-17T08:02:36.000Z",
+      "method": "open",
+      "tags": [
+        "hardware",
+        "ict"
+      ]
+    },
     {
       "id": "ocds-rdvc92-361797233442/174534",
       "title": "Supply of 4 laptop computers for internal auditor, Information Technology Officer and Senior Environmental Officer and records officer and Multi purpose digital printer for health.",
@@ -6180,21 +6196,6 @@
       "tags": [
         "networking",
         "ict"
-      ]
-    },
-    {
-      "id": "ocds-rdvc92-8881858e348e/166309",
-      "title": "Internet Services for Court Stations",
-      "buyer": "Courts of Judicature",
-      "suppliers": [
-        "Uganda Telecommunications Corporation Ltd"
-      ],
-      "amount": 378266129,
-      "currency": "UGX",
-      "date": "2026-02-11T09:28:46.000Z",
-      "tags": [
-        "ict",
-        "networking"
       ]
     }
   ]
