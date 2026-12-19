@@ -1,10 +1,10 @@
 ---
-title: "How to Use NeST in Tanzania (Formerly TANePS)"
-description: "How to use NeST in Tanzania, the system that replaced TANePS: register as a tenderer, fund your e-wallet, ask questions, submit an encrypted tender and follow it to contract."
+title: "NeST Tanzania (nest.go.tz): Login & Bidding"
+description: "NeST Tanzania (nest.go.tz, replacing TANePS): register as a tenderer, fund your GePG e-wallet, set up digital signatures, submit encrypted bids & get support."
 keyword: "how to use nest tanzania"
 author: "Fred Mutabazi"
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-19"
 ---
 
 *Last verified: 12 December 2026. This guide summarises PPRA's published NeST guidelines, PPRA news items and portal pages, and is not legal advice. The portal and each tender document govern.*
