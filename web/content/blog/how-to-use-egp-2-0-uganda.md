@@ -1,10 +1,10 @@
 ---
-title: "How to Use eGP 2.0 in Uganda: Find and Submit Bids"
-description: "How to use eGP 2.0 in Uganda: find bid notices, pay bid fees, ask questions, upload or withdraw a bid and follow evaluation through to the contract."
+title: "eGP 2.0 Uganda: Find & Submit Bids Online"
+description: "How to use eGP 2.0 Uganda (egpuganda.go.ug): open Bid Notices, pay PRN fees, upload bids (25 MB limit), withdraw or replace, and track evaluations."
 keyword: "how to use egp uganda"
 author: "Fred Mutabazi"
 published: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-19"
 ---
 
 *Last verified: 11 December 2026. This guide summarises the eGP supplier FAQ, the portal's public pages and news reports, and is not legal advice. The portal and each bidding document govern.*

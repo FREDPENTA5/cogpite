@@ -92,12 +92,37 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       )}
 
       <article>
-        <header className="mb-10">
+        <header className="mb-7">
           <h1 className="text-[30px] md:text-[44px] font-normal text-[#111] leading-[1.15] tracking-[-0.02em] mb-5">{post.title}</h1>
           <p className="text-[14px] text-slate-500">
             By {post.author} · Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time> · {post.minutes} min read
           </p>
         </header>
+
+        <aside className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-[#d7e5db] bg-[#f3f7f4] p-4 sm:p-5">
+          <div className="min-w-0">
+            <p className="text-[14px] font-semibold text-[#111]">
+              Get open {market.name} ICT tenders without checking portals daily
+            </p>
+            <p className="text-[13px] text-slate-600 mt-0.5">
+              Cogpite tracks new notices and sends matching deadlines straight to your inbox.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link
+              href={`/signup?market=${encodeURIComponent(market.name)}&source=blog_top`}
+              className="bg-[#111] text-white text-[13px] font-medium px-4 py-2 rounded-[9px] hover:bg-black transition-colors whitespace-nowrap"
+            >
+              Create free account
+            </Link>
+            <Link
+              href={market.href}
+              className="text-[13px] font-medium text-[#477a56] hover:underline whitespace-nowrap"
+            >
+              Browse {market.name} tenders
+            </Link>
+          </div>
+        </aside>
 
         {post.headings.length > 3 && (
           <nav aria-label="On this page" className="mb-10 rounded-xl bg-[#f6f6f6] p-5">

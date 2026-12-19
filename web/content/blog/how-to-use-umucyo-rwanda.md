@@ -1,10 +1,10 @@
 ---
-title: "How to Use Umucyo in Rwanda: Register and Submit Bids"
-description: "How to use Umucyo, Rwanda's e-procurement system: register as a supplier, get a GovCA digital certificate, find tenders, submit a bid and reach support."
+title: "Umucyo Rwanda (umucyo.gov.rw): Login & Guides"
+description: "Step-by-step Umucyo (umucyo.gov.rw) guide: register as a supplier, get a GovCA certificate, log in, find tenders under List of advertising all & call 3131."
 keyword: "how to use umucyo rwanda"
 author: "Fred Mutabazi"
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-19"
 ---
 
 *Last verified: 12 December 2026. This guide summarises the RPPA supplier FAQ, RPPA web pages and press coverage, and is not legal advice. Several of those sources are undated or date from 2016 and 2017, so check each step against what you see on the portal. The portal and each bidding document govern.*
