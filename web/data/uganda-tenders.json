@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-18T10:21:47.104Z",
+  "updatedAt": "2026-12-19T09:53:43.455Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
       "ok": true,
-      "count": 10
+      "count": 9
     },
     "wb": {
       "ok": true,
@@ -16,20 +16,6 @@
     }
   },
   "tenders": [
-    {
-      "id": "egp:210473",
-      "title": "Other - Professional Services - Hybrid Cloud-Based Workforce Time & Attendance System",
-      "buyer": "Uganda National Bureau of Standards",
-      "category": "Non Consultancy Services",
-      "deadline": "2026-12-18T20:59:59.000Z",
-      "published": "2026-11-27T13:23:23.000Z",
-      "url": "https://egpuganda.go.ug/index/426418298_egp",
-      "tags": [
-        "ict",
-        "software-development"
-      ],
-      "source": "egp"
-    },
     {
       "id": "egp:211458",
       "title": "ICT Hardware and Software Solutions - Annual Bag Message license and support",

@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-18T10:21:47.104Z",
+  "updatedAt": "2026-12-19T09:53:43.455Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-18T10:21:47.104Z",
+      "updatedAt": "2026-12-19T09:53:43.455Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
           "ok": true,
-          "count": 26
+          "count": 28
         },
         "wb": {
           "ok": true,
@@ -183,6 +183,21 @@
           "source": "ppip"
         },
         {
+          "id": "ppip:317765",
+          "title": "SUPPLY, INSTALLATION, CONFIGURATION AND SUPPORT OF A DDOS MITIGATION AND APPLICATION DELIVERY CONTROLLER (ADC) / WEB APPLICATION FIREWALL (WAF) SOLUTION FOR THE CBK-IMS TIER IV DATA CENTRE FOR CENTRAL BANK OF KENYA",
+          "buyer": "Central Bank of Kenya",
+          "method": "Open Tender",
+          "category": "Non Consultancy Services",
+          "deadline": "2026-12-29T07:30:00.000Z",
+          "published": "2026-12-17T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317765",
+          "tags": [
+            "ict",
+            "cybersecurity"
+          ],
+          "source": "ppip"
+        },
+        {
           "id": "ppip:317112",
           "title": "SUPPLY, INSTALLATION, CONFIGURATION AND COMMISSIONING OF NETWORK SWITCHES AND WIRELESS ACCESS POINTS FOR KENYATTA NATIONAL HOSPITAL",
           "buyer": "Kenyatta National Hospital",
@@ -194,6 +209,21 @@
           "tags": [
             "ict",
             "networking"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317763",
+          "title": "DESIGN, IMPLEMENTATION, DEPLOYMENT, CONFIGURATION, OPTIMIZATION, AND SUPPORT OF ENTERPRISE-GRADE FIREWALL SOLUTION FOR THE CENTRAL BANK OF KENYA-INSTITUTE OF MONETARY STUDIES TIER IV DATA CENTRE.",
+          "buyer": "Central Bank of Kenya",
+          "method": "Open Tender",
+          "category": "Non Consultancy Services",
+          "deadline": "2026-12-30T07:30:00.000Z",
+          "published": "2026-12-17T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317763",
+          "tags": [
+            "ict",
+            "cybersecurity"
           ],
           "source": "ppip"
         },
