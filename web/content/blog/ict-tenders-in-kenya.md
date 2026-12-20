@@ -30,7 +30,7 @@ Kenya's public procurement market spans national ministries, state corporations 
 
 ## Step 1: Register on e-GP Kenya
 
-Before you can download full bid packages or submit proposals on e-GP, complete supplier self-registration on [egpkenya.go.ke](https://egpkenya.go.ke).
+Before you can download full bid packages or submit proposals on e-GP, complete supplier self-registration on [egpkenya.go.ke](https://egpkenya.go.ke) (see our dedicated [e-GP Kenya registration, login & bidding guide](/blog/how-to-use-egp-kenya) for step-by-step instructions and help desk contacts).
 
 The portal validates your details against core Kenyan registries, so make sure these records match exactly before starting:
 

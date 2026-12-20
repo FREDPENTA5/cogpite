@@ -24,7 +24,7 @@ export const COUNTRIES: Country[] = [
       'Kenya tenders for ICT firms: how the e-GP system works since July 2025, supplier registration, the AGPO 30% reservation and where to find government contracts.',
     intro:
       'Since 1 July 2025, Kenyan national and county government procurement runs through one system: the electronic Government Procurement (e-GP) portal. If you want government work in Kenya, registering there comes first.',
-    guides: ['ict-tenders-in-kenya'],
+    guides: ['how-to-use-egp-kenya', 'ict-tenders-in-kenya'],
     facts: [
       ['Regulator', 'Public Procurement Regulatory Authority (PPRA)'],
       ['Main law', 'Public Procurement and Asset Disposal Act, 2015 and its 2020 Regulations'],
@@ -80,7 +80,7 @@ export const COUNTRIES: Country[] = [
       { label: 'AGPO: registration requirements', url: 'https://agpo.go.ke/pages/agpo-registration-requirements' },
       { label: 'Public Procurement Regulatory Authority', url: 'https://ppra.go.ke' },
     ],
-    checked: '2026-12-06',
+    checked: '2026-12-20',
   },
   {
     slug: 'rwanda',
