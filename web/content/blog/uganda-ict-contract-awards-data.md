@@ -1,10 +1,10 @@
 ---
-title: "Uganda ICT Contract Awards 2026: What PPDA Open Data Shows"
+title: "Uganda ICT Contract Awards 2026: PPDA Data"
 description: "What 400 recent ICT contract awards in Uganda show: typical value, which buyers award most, how concentrated the money is and when awards cluster. Data from PPDA."
 keyword: "uganda ict contract awards"
 author: "Fred Mutabazi"
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-20"
 ---
 
 *Data as of 11 December 2026. Cogpite refreshes this dataset daily, so the live figures on the [awarded contracts page](/uganda-tenders/awarded) will move on. The numbers below are a snapshot and are not legal or financial advice.*

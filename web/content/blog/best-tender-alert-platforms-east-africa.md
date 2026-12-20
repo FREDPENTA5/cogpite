@@ -18,9 +18,10 @@ Businesses bidding across East Africa have four options for finding tenders: **f
 | Platform type | Examples | Best for | Main limitation |
 | --- | --- | --- | --- |
 | **Official government portals** | eGP Uganda, e-GP Kenya, Umucyo Rwanda, NeST Tanzania | Free primary notices & mandatory bid submission | Fragmented across countries; no cross-border search, AI summaries, or team pipeline |
-| **Single-country tender sites** | UgandaTenders, TendersKenya, Tendazetu | Low-cost basic alerts in one country | Narrow geographic coverage; mostly raw notice links without technical qualification |
-| **Global tender aggregators** | TendersInfo, TendersOnTime, Tender Impulse | Broad international directories | High noise-to-signal ratio; keyword alerts still dump dozens of irrelevant notices into your inbox |
-| **AI tender intelligence** | [Cogpite](/ai-tender-intelligence) | ICT & B2B firms bidding across East Africa | Purpose-built for qualifying & tracking matching tenders with AI extraction, scoring, alerts & API |
+| **Single-country tender sites** | BidCloud Uganda, UgandaTenders, TendersKenya, Tendazetu | Basic local tender listings & alerts in one country | Single-country scope; limited tech-stack extraction or cross-border ICT qualification |
+| **Global & regional aggregators** | TendersInfo, TendersOnTime, Tender Impulse, Tenders Afrique, Bidnexis | Broad multi-sector directories | High noise across construction/supply categories; generic keyword filters |
+| **Enterprise RFP response suites** | Loopio, Responsive, AutogenAI, 1up | US/EU enterprise proposal answer libraries | Do not monitor East African e-GP portals; five-figure annual enterprise pricing |
+| **AI tender & RFP intelligence** | [Cogpite](/ai-rfp-software) | ICT & B2B firms bidding across East Africa | Purpose-built for East African portals with AI extraction, tech-stack match scoring, alerts & API ($99–$499/mo) |
 
 ## What actually slows down East African bid teams
 
