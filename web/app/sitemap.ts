@@ -42,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/', 'weekly', 1),
     page('/ai-rfp-software', 'weekly', 0.95),
     page('/ai-tender-intelligence', 'weekly', 0.95),
+    page('/tools/tender-readiness-checker', 'monthly', 0.9),
     page('/features', 'monthly', 0.9),
     page('/pricing', 'monthly', 0.9),
     page('/uganda-tenders', 'daily', 0.9, ugandaFeed),
