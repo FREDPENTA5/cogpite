@@ -7,6 +7,7 @@ const COLUMNS = [
     links: [
       { href: '/ai-rfp-software', label: 'AI RFP Software' },
       { href: '/ai-tender-intelligence', label: 'AI Tender Intelligence' },
+      { href: '/tools/tender-readiness-checker', label: 'Tender Readiness Checker' },
       { href: '/features', label: 'Features' },
       { href: '/pricing', label: 'Pricing' },
       { href: '/demo', label: 'Book a demo' },
