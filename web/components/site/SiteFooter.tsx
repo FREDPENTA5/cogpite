@@ -26,10 +26,10 @@ const COLUMNS = [
   {
     title: 'Guides',
     links: [
-      { href: '/blog/ict-tenders-in-uganda', label: 'ICT tenders in Uganda' },
+      { href: '/blog/best-tender-alert-platforms-east-africa', label: 'Best tender platforms (2026)' },
+      { href: '/blog/ai-tender-intelligence-software-guide', label: 'AI tools for tenders & RFPs' },
       { href: '/blog/egp-2-0-supplier-registration-uganda', label: 'eGP supplier registration' },
-      { href: '/blog/how-to-bid-for-government-tenders-in-uganda', label: 'How to bid in Uganda' },
-      { href: '/blog/bid-security-uganda', label: 'Bid security' },
+      { href: '/blog/how-to-use-egp-kenya', label: 'e-GP Kenya guide' },
       { href: '/blog', label: 'All guides' },
     ],
   },

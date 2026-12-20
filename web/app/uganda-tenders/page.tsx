@@ -37,12 +37,23 @@ export default function UgandaHub() {
           about: { '@type': 'Country', name: 'Uganda' },
         }}
       />
-      <header className="max-w-3xl mb-12">
+      <header className="max-w-3xl mb-10">
         <h1 className="text-[34px] md:text-[52px] font-light text-[#111] leading-[1.1] tracking-[-0.02em] mb-5">Uganda tenders for ICT firms</h1>
-        <p className="text-[16px] md:text-[17px] text-slate-600 font-light leading-relaxed">
+        <p className="text-[16px] md:text-[17px] text-slate-600 font-light leading-relaxed mb-6">
           Government and donor-funded ICT tenders in Uganda, and everything you need to bid for them: registering on eGP, reading the
           bidding document, bid security, local content rules and how evaluation works.
         </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/signup?market=Uganda&source=uganda_hub_top"
+            className="bg-[#111] text-white text-[14px] font-medium px-5 py-2.5 rounded-[10px] hover:bg-black transition-colors"
+          >
+            Get Uganda tender alerts
+          </Link>
+          <Link href="/ai-tender-intelligence" className="text-[14px] font-medium text-[#477a56] hover:underline">
+            See how Cogpite AI qualifies tenders →
+          </Link>
+        </div>
       </header>
 
       {pillar && (
