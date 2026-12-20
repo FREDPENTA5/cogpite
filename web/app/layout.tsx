@@ -32,10 +32,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_UG',
-    url: 'https://cogpite.com',
+    url: 'https://cogpite.com/',
     siteName: 'Cogpite',
-    title: 'Cogpite — Win More Government ICT Tenders in East Africa',
-    description: 'Never miss another RFP. AI-powered procurement intelligence scraping portals like PPDA, PPRA, and RPPA to deliver matching tenders to your inbox.',
+    title: 'Cogpite — AI Tender & RFP Intelligence Platform',
+    description: 'AI-powered tender & RFP intelligence platform. Automatically monitor government and donor portals, extract requirements with AI, and get matching tender alerts.',
     images: [
       {
         url: '/og-image.png',

@@ -5,11 +5,15 @@ import Page, { JsonLd, CtaBox } from '@/components/site/Page'
 import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Features: Tender Discovery, AI Extraction and Alerts',
+  title: 'AI Tender & RFP Intelligence Software',
   description:
-    'How Cogpite finds government and donor tenders across East Africa, reads the documents with AI, scores each one against your firm and alerts your team.',
+    'AI-powered tender & RFP intelligence software: automated portal monitoring, AI document extraction, match scoring, real-time alerts, pipeline analytics & API.',
   alternates: { canonical: '/features' },
-  openGraph: { url: '/features', title: 'Cogpite features', description: 'Tender discovery, AI extraction, match scoring and alerts for East African ICT firms.' },
+  openGraph: {
+    url: '/features',
+    title: 'AI Tender & RFP Intelligence Software | Cogpite',
+    description: 'Automated tender discovery, AI document extraction, match scoring and alerts for B2B and ICT bid teams.',
+  },
 }
 
 const FEATURES = [
@@ -74,13 +78,22 @@ export default function FeaturesPage() {
         }}
       />
       <header className="max-w-2xl mb-14">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#477a56] mb-3">AI tender &amp; RFP intelligence platform</p>
         <h1 className="text-[34px] md:text-[52px] font-light text-[#111] leading-[1.1] tracking-[-0.02em] mb-5">
-          Find the tenders you can win, faster
+          AI software built to find and qualify tenders faster
         </h1>
-        <p className="text-[16px] md:text-[17px] text-slate-500 font-light leading-relaxed">
-          Cogpite does the daily grind of tender hunting for ICT firms in Uganda, Kenya, Rwanda and Tanzania: finding notices, reading
-          documents and telling you which ones are worth a bid.
+        <p className="text-[16px] md:text-[17px] text-slate-500 font-light leading-relaxed mb-6">
+          Cogpite automates tender discovery and RFP qualification for ICT firms in Uganda, Kenya, Rwanda and Tanzania: monitoring
+          procurement portals, reading tender documents with AI, and flagging the bids your team can win.
         </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href="/signup?source=features_top" className="bg-[#111] text-white text-[14px] font-medium px-5 py-2.5 rounded-[10px] hover:bg-black transition-colors">
+            Create free account
+          </Link>
+          <Link href="/ai-tender-intelligence" className="text-[14px] font-medium text-[#477a56] hover:underline">
+            How our AI tender engine works →
+          </Link>
+        </div>
       </header>
 
       <div className="grid md:grid-cols-2 gap-5">
