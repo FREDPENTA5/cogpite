@@ -59,7 +59,22 @@ export default function CountryPage({ slug }: { slug: string }) {
         <p className="text-[14px] text-slate-500 mb-8">
           Last checked <time dateTime={c.checked}>{formatDate(c.checked)}</time>. Summarises public sources; the tender document governs each bid.
         </p>
-        <p className="text-[17px] text-slate-700 leading-relaxed mb-8">{c.intro}</p>
+        <p className="text-[17px] text-slate-700 leading-relaxed mb-6">{c.intro}</p>
+
+        <aside className="mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-[#d7e5db] bg-[#f3f7f4] p-4 sm:p-5">
+          <div className="min-w-0">
+            <p className="text-[14px] font-semibold text-[#111]">Get automatic {c.name} tender alerts with AI summaries</p>
+            <p className="text-[13px] text-slate-600 mt-0.5">
+              Skip manual portal checks — Cogpite extracts scope, tech stack, and deadlines for matching {c.name} RFPs.
+            </p>
+          </div>
+          <Link
+            href={`/signup?market=${encodeURIComponent(c.name)}&source=country_top`}
+            className="bg-[#111] text-white text-[13px] font-medium px-4 py-2.5 rounded-[9px] hover:bg-black transition-colors whitespace-nowrap shrink-0 text-center"
+          >
+            Create free account
+          </Link>
+        </aside>
 
         <div className="table-wrap mb-12">
           <table className="compare">

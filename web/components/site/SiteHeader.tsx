@@ -32,9 +32,15 @@ export default function SiteHeader() {
           </Link>
         </nav>
 
-        <div className="hidden md:flex min-w-[140px] justify-end">
-          <Link href="/demo" className="text-[14px] text-[#111] px-5 py-2 rounded-full border border-[#ccc] hover:border-[#999] transition-colors">
-            Book a demo
+        <div className="hidden md:flex items-center gap-3 min-w-[210px] justify-end">
+          <Link href="/demo" className="text-[14px] text-[#444] hover:text-black transition-colors px-3 py-2">
+            Demo
+          </Link>
+          <Link
+            href="/signup?source=header"
+            className="text-[14px] font-medium text-white bg-[#111] px-5 py-2 rounded-full hover:bg-black transition-colors"
+          >
+            Get started
           </Link>
         </div>
 
@@ -53,7 +59,18 @@ export default function SiteHeader() {
           <Link href="/login" onClick={() => setOpen(false)} className="text-[16px] font-medium text-[#111]">
             Sign in
           </Link>
-          <Link href="/demo" onClick={() => setOpen(false)} className="text-[16px] font-medium text-white bg-[#111] text-center py-3 rounded-xl mt-1">
+          <Link
+            href="/signup?source=header_mobile"
+            onClick={() => setOpen(false)}
+            className="text-[16px] font-medium text-white bg-[#111] text-center py-3 rounded-xl mt-1"
+          >
+            Create free account
+          </Link>
+          <Link
+            href="/demo"
+            onClick={() => setOpen(false)}
+            className="text-[15px] font-medium text-[#111] text-center py-2.5 rounded-xl border border-slate-300"
+          >
             Book a demo
           </Link>
         </div>
