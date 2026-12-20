@@ -267,9 +267,39 @@ export default function ReadinessChecker() {
         </button>
       </div>
 
-      <p className="text-[13px] text-slate-500 mb-5">
+      <p className="text-[13px] text-slate-500 mb-4">
         Portal checked: <strong className="text-slate-800">{current.portal}</strong> — tick every requirement your firm currently has in place.
       </p>
+
+      <div className={`rounded-xl border p-4 mb-6 transition-colors ${status.tone}`}>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+          <div className="flex items-center gap-2">
+            {missingCritical.length === 0 && score >= 85 ? (
+              <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
+            ) : (
+              <AlertTriangle className="w-5 h-5 shrink-0" aria-hidden="true" />
+            )}
+            <span className="text-[15px] font-semibold">{status.label}</span>
+          </div>
+          <span className="text-[20px] font-semibold tabular-nums">{score} / 100</span>
+        </div>
+        <div className="h-2 w-full rounded-full bg-black/10 overflow-hidden mb-2">
+          <div
+            className="h-full rounded-full bg-current transition-all duration-200"
+            style={{ width: `${score}%` }}
+          />
+        </div>
+        {missingCritical.length > 0 ? (
+          <p className="text-[13px] leading-relaxed">
+            <strong>{missingCritical.length} mandatory gate{missingCritical.length === 1 ? '' : 's'} remaining:</strong>{' '}
+            {missingCritical.map((m) => m.label).join('; ')}.
+          </p>
+        ) : (
+          <p className="text-[13px] leading-relaxed">
+            All mandatory compliance gates for {country} are checked. Your firm is ready to qualify and submit bids.
+          </p>
+        )}
+      </div>
 
       <div className="space-y-3 mb-8">
         {current.items.map((item) => {
@@ -277,15 +307,15 @@ export default function ReadinessChecker() {
           return (
             <label
               key={item.id}
-              className={`flex items-start gap-3.5 rounded-xl border p-4 cursor-pointer transition-colors ${
-                isOn ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 hover:border-slate-300'
+              className={`flex items-start gap-3.5 rounded-xl border p-4 cursor-pointer select-none transition-colors ${
+                isOn ? 'border-emerald-400 bg-emerald-50/70' : 'border-slate-200 hover:border-slate-300'
               }`}
             >
               <input
                 type="checkbox"
                 checked={isOn}
                 onChange={() => toggle(item.id)}
-                className="mt-1 h-4 w-4 rounded border-slate-300 accent-[#111]"
+                className="mt-1 h-4 w-4 rounded border-slate-300 accent-[#111] cursor-pointer"
               />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
@@ -298,7 +328,11 @@ export default function ReadinessChecker() {
                 </div>
                 <p className="text-[13px] text-slate-600 mt-1 leading-relaxed">{item.detail}</p>
                 {item.guideHref && (
-                  <Link href={item.guideHref} className="inline-block text-[12px] font-medium text-[#477a56] hover:underline mt-1.5">
+                  <Link
+                    href={item.guideHref}
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-block text-[12px] font-medium text-[#477a56] hover:underline mt-1.5"
+                  >
                     Read {item.guideLabel} →
                   </Link>
                 )}
@@ -306,30 +340,6 @@ export default function ReadinessChecker() {
             </label>
           )
         })}
-      </div>
-
-      <div className={`rounded-xl border p-5 mb-6 ${status.tone}`}>
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-          <div className="flex items-center gap-2">
-            {missingCritical.length === 0 && score >= 85 ? (
-              <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
-            ) : (
-              <AlertTriangle className="w-5 h-5 shrink-0" aria-hidden="true" />
-            )}
-            <span className="text-[16px] font-semibold">{status.label}</span>
-          </div>
-          <span className="text-[22px] font-semibold tabular-nums">{score} / 100</span>
-        </div>
-        {missingCritical.length > 0 ? (
-          <p className="text-[13px] leading-relaxed">
-            <strong>{missingCritical.length} mandatory gate{missingCritical.length === 1 ? '' : 's'} remaining:</strong>{' '}
-            {missingCritical.map((m) => m.label).join('; ')}.
-          </p>
-        ) : (
-          <p className="text-[13px] leading-relaxed">
-            All mandatory compliance gates for {country} are checked. Your firm is ready to qualify and submit bids.
-          </p>
-        )}
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl bg-[#f3f7f4] border border-[#d7e5db] p-5">
