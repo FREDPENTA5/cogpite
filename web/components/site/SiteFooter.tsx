@@ -5,6 +5,7 @@ const COLUMNS = [
   {
     title: 'Product',
     links: [
+      { href: '/ai-tender-intelligence', label: 'AI Tender Intelligence' },
       { href: '/features', label: 'Features' },
       { href: '/pricing', label: 'Pricing' },
       { href: '/demo', label: 'Book a demo' },
