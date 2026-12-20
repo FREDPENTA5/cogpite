@@ -5,10 +5,10 @@ import RequestForm from '@/components/site/RequestForm'
 import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Contact Cogpite',
-  description: `Contact Cogpite in ${SITE.city}, ${SITE.country}: questions about tender alerts, plans, billing or partnerships. Email ${SITE.email}.`,
+  title: 'Contact Sales, Support & Partnerships',
+  description: `Contact Cogpite in ${SITE.city}, ${SITE.country}: questions about AI tender alerts, plans, billing, API access, or partnerships. Email ${SITE.email}.`,
   alternates: { canonical: '/contact' },
-  openGraph: { url: '/contact', title: 'Contact Cogpite' },
+  openGraph: { url: '/contact', title: 'Contact Sales, Support & Partnerships | Cogpite' },
 }
 
 export default function ContactPage() {
@@ -53,8 +53,24 @@ export default function ContactPage() {
         <RequestForm subject="Website enquiry" button="Send message" />
       </div>
       <p className="mt-8 text-[15px] text-slate-600">
-        Want to see the product first? <Link href="/demo" className="underline">Book a demo</Link>.
+        Want to see the product first? <Link href="/demo" className="underline">Book a live demo</Link> or{' '}
+        <Link href="/signup?source=contact" className="underline">create your account</Link>.
       </p>
+
+      <section className="mt-12 border-t border-slate-200 pt-10 space-y-6 text-[15px] text-slate-600 leading-relaxed">
+        <h2 className="text-[20px] font-semibold text-[#111] tracking-tight">How our Kampala team helps East African bid teams</h2>
+        <p>
+          Cogpite supports software studios, systems integrators, hardware suppliers, and public-sector bid managers across Uganda,
+          Kenya, Rwanda, and Tanzania. Whether you are evaluating Local Scout ($99/month) for a single country or Enterprise Hunter
+          ($499/month) for multi-country AI tender extraction, webhook alerts, and API access, our team responds directly by email
+          within one business day.
+        </p>
+        <p>
+          Need help configuring alert rules for eGP Uganda, e-GP Kenya, Umucyo Rwanda, NeST Tanzania, or donor-funded World Bank
+          tenders? Mention your core services and target countries in the form above and we will share matching live opportunities
+          in our reply.
+        </p>
+      </section>
     </Page>
   )
 }

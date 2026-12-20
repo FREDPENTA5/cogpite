@@ -3,7 +3,7 @@ import LegalPage from '@/components/site/LegalPage'
 import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service',
+  title: 'Terms of Service — Accounts, Plans & Billing',
   description: 'The terms that apply when you use Cogpite: accounts, plans and billing, acceptable use, how tender information should be relied on, and liability.',
   alternates: { canonical: '/terms' },
 }

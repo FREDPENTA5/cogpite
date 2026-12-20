@@ -3,7 +3,7 @@ import LegalPage from '@/components/site/LegalPage'
 import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
+  title: 'Privacy Policy — Data Protection & Security',
   description: 'How Cogpite collects, uses, shares and protects personal data, and the rights you have under the Uganda Data Protection and Privacy Act, 2019.',
   alternates: { canonical: '/privacy' },
 }

@@ -12,7 +12,7 @@ export const revalidate = 3600
 const GUIDES = ['qualify-a-government-tender-in-30-minutes', 'government-tender-evaluation-uganda', 'egp-vs-ppda-gpp-uganda', 'how-to-bid-for-government-tenders-in-uganda']
 
 export function generateMetadata(): Metadata {
-  const title = 'Awarded ICT Contracts in Uganda: Who Won and for How Much'
+  const title = 'Awarded ICT Contracts in Uganda (PPDA Data)'
   const description =
     'Recently awarded ICT contracts in Uganda from PPDA open data: the winning supplier, the buying entity, the contract value and the award date, plus the biggest buyers and winners.'
   return {

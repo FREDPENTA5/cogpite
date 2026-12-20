@@ -30,10 +30,17 @@ export default function BlogIndex() {
           blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE.url}/blog/${p.slug}`, datePublished: p.published })),
         }}
       />
-      <header className="max-w-2xl mb-12">
-        <h1 className="text-[34px] md:text-[52px] font-light text-[#111] leading-[1.1] tracking-[-0.02em] mb-5">Tender guides</h1>
-        <p className="text-[16px] md:text-[17px] text-slate-500 font-light leading-relaxed">
-          How public procurement really works in East Africa, written for ICT firms that want to bid and win.
+      <header className="max-w-3xl mb-12">
+        <h1 className="text-[34px] md:text-[52px] font-light text-[#111] leading-[1.1] tracking-[-0.02em] mb-5">Tender &amp; RFP guides</h1>
+        <p className="text-[16px] md:text-[17px] text-slate-600 font-light leading-relaxed mb-4">
+          Practical, source-checked guides on how public procurement and AI RFP software work across Uganda, Kenya, Rwanda, and
+          Tanzania—written for ICT firms, systems integrators, and B2B bid managers who want to qualify opportunities faster and win
+          more contracts.
+        </p>
+        <p className="text-[15px] text-slate-500 leading-relaxed">
+          Covers supplier registration and bidding on eGP 2.0 Uganda, e-GP Kenya, Umucyo Rwanda, and NeST Tanzania, alongside bid
+          security, PPDA/PPRA evaluation rules, ICTA accreditation, AGPO reservations, awarded contract data, and AI tender
+          intelligence workflows.
         </p>
       </header>
 
