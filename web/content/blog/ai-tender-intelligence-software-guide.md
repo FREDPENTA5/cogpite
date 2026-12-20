@@ -52,7 +52,7 @@ A dedicated platform like [Cogpite's AI Tender Intelligence](/ai-tender-intellig
 3. **Qualify in minutes, not afternoons.** Review the AI-extracted summary, required tech stack, complexity, and issuing agency before committing engineering time.
 4. **Track your pipeline.** Save target tenders in your team workspace, monitor deadlines, or stream matches into your CRM via API.
 
-Explore the [AI Tender Intelligence platform](/ai-tender-intelligence), compare [features](/features) and [pricing](/pricing), or [create your free account](/signup?source=blog_ai_guide) to see live tenders matching your firm.
+Explore the [AI Tender Intelligence platform](/ai-tender-intelligence), compare [features](/features) and [pricing](/pricing), or [create your account](/signup?source=blog_ai_guide) to see live tenders matching your firm.
 
 ## Frequently asked questions
 

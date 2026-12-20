@@ -126,7 +126,7 @@ export default function AiTenderIntelligencePage() {
             href="/signup?source=ai_tender_intelligence"
             className="bg-[#111] text-white text-[14px] font-medium px-6 py-3 rounded-[10px] hover:bg-black transition-colors"
           >
-            Create free account
+            Create your account
           </Link>
           <Link
             href="/demo"

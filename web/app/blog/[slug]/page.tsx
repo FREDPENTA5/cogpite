@@ -113,7 +113,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
               href={`/signup?market=${encodeURIComponent(market.name)}&source=blog_top`}
               className="bg-[#111] text-white text-[13px] font-medium px-4 py-2 rounded-[9px] hover:bg-black transition-colors whitespace-nowrap"
             >
-              Create free account
+              Create your account
             </Link>
             <Link
               href={market.href}

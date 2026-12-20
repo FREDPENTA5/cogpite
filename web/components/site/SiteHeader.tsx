@@ -64,7 +64,7 @@ export default function SiteHeader() {
             onClick={() => setOpen(false)}
             className="text-[16px] font-medium text-white bg-[#111] text-center py-3 rounded-xl mt-1"
           >
-            Create free account
+            Create your account
           </Link>
           <Link
             href="/demo"
