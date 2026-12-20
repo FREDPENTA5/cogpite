@@ -40,7 +40,7 @@ Most firms think their biggest problem is *finding* tender links. Once they star
 - **Confidence match scoring & custom alert rules:** Filters out irrelevant notices so your team only reviews opportunities that match your firm's real capabilities.
 - **Team workspaces, deadline tracking & API access:** Keep business development and technical leads aligned in one workspace—or stream matches into your CRM via API on Enterprise Hunter.
 
-See transparent monthly pricing on our [pricing page](/pricing) (Local Scout at $99/mo for one country; Enterprise Hunter at $499/mo for all four East African markets with AI extraction, real-time alerts, unlimited seats, and API access), or [create your free account](/signup?source=blog_best_platforms) to test it on live tenders today.
+See transparent monthly pricing on our [pricing page](/pricing) (Local Scout at $99/mo for one country; Enterprise Hunter at $499/mo for all four East African markets with AI extraction, real-time alerts, unlimited seats, and API access), or [create your account](/signup?source=blog_best_platforms) to explore live tenders today.
 
 ## Frequently asked questions
 

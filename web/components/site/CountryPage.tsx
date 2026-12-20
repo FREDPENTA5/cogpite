@@ -72,7 +72,7 @@ export default function CountryPage({ slug }: { slug: string }) {
             href={`/signup?market=${encodeURIComponent(c.name)}&source=country_top`}
             className="bg-[#111] text-white text-[13px] font-medium px-4 py-2.5 rounded-[9px] hover:bg-black transition-colors whitespace-nowrap shrink-0 text-center"
           >
-            Create free account
+            Create your account
           </Link>
         </aside>
 

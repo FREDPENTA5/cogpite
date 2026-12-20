@@ -88,7 +88,7 @@ export default function FeaturesPage() {
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/signup?source=features_top" className="bg-[#111] text-white text-[14px] font-medium px-5 py-2.5 rounded-[10px] hover:bg-black transition-colors">
-            Create free account
+            Create your account
           </Link>
           <Link href="/ai-tender-intelligence" className="text-[14px] font-medium text-[#477a56] hover:underline">
             How our AI tender engine works →
