@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-20T09:56:35.085Z",
+  "updatedAt": "2026-12-21T11:33:22.319Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-20T09:56:35.085Z",
+      "updatedAt": "2026-12-21T11:33:22.319Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
-          "ok": false,
-          "count": 28
+          "ok": true,
+          "count": 30
         },
         "wb": {
           "ok": true,
@@ -15,6 +15,21 @@
         }
       },
       "tenders": [
+        {
+          "id": "ppip:317909",
+          "title": "Supply and Installation of Data Network structured cabling",
+          "buyer": "Kenya Power & Lighting Company",
+          "method": "Restricted Tendering",
+          "category": "Works",
+          "deadline": "2026-12-22T07:00:00.000Z",
+          "published": "2026-12-13T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317909",
+          "tags": [
+            "ict",
+            "networking"
+          ],
+          "source": "ppip"
+        },
         {
           "id": "ppip:316716",
           "title": "SUPPLY, IMPLEMENTATION AND MAINTENANCE OF A CLOUD-BASED AML/CFT/CPF SCREENING SOLUTION",
@@ -454,6 +469,21 @@
           "deadline": "2027-01-18T08:00:00.000Z",
           "published": "2026-11-30T21:00:00.000Z",
           "url": "https://tenders.go.ke/tenders/315533",
+          "tags": [
+            "ict",
+            "hardware"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317891",
+          "title": "Procurement of Hardware Fittings",
+          "buyer": "Kenya Power & Lighting Company",
+          "method": "Open Tender",
+          "category": "Goods",
+          "deadline": "2027-01-19T07:00:00.000Z",
+          "published": "2026-12-20T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317891",
           "tags": [
             "ict",
             "hardware"
