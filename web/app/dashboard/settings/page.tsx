@@ -2,8 +2,17 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { User, Building2, Users, Bell, CreditCard, Trash2, Check } from "lucide-react";
-import { api, ApiError, type UserProfile, type Workspace, type Member, type WorkspaceRole } from "@/lib/api";
+import { User, Building2, Users, Bell, CreditCard, Smartphone, Loader2, Trash2, Check } from "lucide-react";
+import {
+  api,
+  ApiError,
+  type BillingOptions,
+  type MobileMoneyCheckoutResult,
+  type UserProfile,
+  type Workspace,
+  type Member,
+  type WorkspaceRole,
+} from "@/lib/api";
 
 type Tab = "profile" | "workspace" | "team" | "notifications" | "billing";
 
@@ -290,17 +299,36 @@ function NotificationsTab() {
   );
 }
 
+function detectUgNetwork(raw: string): "MTN MoMo" | "Airtel Money" | null {
+  const digits = raw.replace(/[\s\-().+]/g, "");
+  const sub = digits.startsWith("256") ? digits.slice(3) : digits.startsWith("0") ? digits.slice(1) : digits;
+  if (/^(77|78|76|39)/.test(sub)) return "MTN MoMo";
+  if (/^(70|75|74)/.test(sub)) return "Airtel Money";
+  return null;
+}
+
+function formatUgx(amount: number): string {
+  return `UGX ${amount.toLocaleString("en-UG")}`;
+}
+
 function BillingTab() {
   const searchParams = useSearchParams();
   const returned = searchParams.get("success") === "true" ? "success" : searchParams.get("canceled") === "true" ? "canceled" : null;
   const [ws, setWs] = useState<Workspace | null>(null);
+  const [options, setOptions] = useState<BillingOptions | null>(null);
+  const [method, setMethod] = useState<"mobile_money" | "card">("mobile_money");
+  const [phone, setPhone] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [momoPending, setMomoPending] = useState<MobileMoneyCheckoutResult | null>(null);
+  const [momoMessage, setMomoMessage] = useState("");
+  const [momoSuccess, setMomoSuccess] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     let tries = 0;
-    // After checkout the plan is switched by Stripe's webhook a few seconds later, so look again a few times.
+    api.billingOptions().then((opts) => { if (!cancelled) setOptions(opts); }).catch(() => {});
+    // After card checkout the plan is switched by Bachs's webhook a few seconds later, so look again a few times.
     const load = () => {
       api.getWorkspace()
         .then((w) => {
@@ -313,6 +341,41 @@ function BillingTab() {
     load();
     return () => { cancelled = true; };
   }, [returned]);
+
+  useEffect(() => {
+    if (!momoPending || momoPending.status === "COMPLETED" || momoPending.status === "FAILED") return;
+    let cancelled = false;
+    let attempts = 0;
+    const poll = async () => {
+      try {
+        const res = await api.mobileMoneyStatus(momoPending.reference);
+        if (cancelled) return;
+        if (res.status === "COMPLETED") {
+          setMomoPending(null);
+          setMomoSuccess(true);
+          setMomoMessage("");
+          const updated = await api.getWorkspace();
+          if (!cancelled) setWs(updated);
+          return;
+        }
+        if (res.status === "FAILED") {
+          setMomoPending(null);
+          setError(res.failureReason || "Mobile Money payment was not completed. Please try again.");
+          return;
+        }
+      } catch {
+        // Transient poll error; keep waiting.
+      }
+      if (!cancelled && attempts++ < 40) {
+        setTimeout(poll, 3000);
+      }
+    };
+    const timer = setTimeout(poll, 3000);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [momoPending]);
 
   const redirectTo = async (start: () => Promise<{ url: string }>, fallback: string) => {
     setLoading(true);
@@ -329,7 +392,53 @@ function BillingTab() {
   const handleUpgrade = () => redirectTo(() => api.checkout("ENTERPRISE_HUNTER"), "Could not start checkout. Try again.");
   const handlePortal = () => redirectTo(() => api.portal(), "Could not open the billing portal. Try again.");
 
+  const handleMobileMoneyPay = async () => {
+    setError("");
+    setMomoSuccess(false);
+    setLoading(true);
+    try {
+      const res = await api.mobileMoneyCheckout("ENTERPRISE_HUNTER", phone);
+      if (res.status === "COMPLETED") {
+        setMomoSuccess(true);
+        setWs(await api.getWorkspace());
+      } else {
+        setMomoPending(res);
+        setMomoMessage(`Payment prompt sent to ${res.phoneNumber}. Approve ${formatUgx(res.amountUgx)} with your Mobile Money PIN.`);
+      }
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not send Mobile Money prompt. Try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCheckStatusNow = async () => {
+    if (!momoPending) return;
+    setError("");
+    try {
+      const res = await api.mobileMoneyStatus(momoPending.reference);
+      if (res.status === "COMPLETED") {
+        setMomoPending(null);
+        setMomoSuccess(true);
+        setWs(await api.getWorkspace());
+      } else if (res.status === "FAILED") {
+        setMomoPending(null);
+        setError(res.failureReason || "Mobile Money payment was not completed. Please try again.");
+      } else {
+        setMomoMessage(`Still waiting for approval on ${res.phoneNumber}. Enter your Mobile Money PIN on your phone.`);
+      }
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not check payment status.");
+    }
+  };
+
   const isEnterprise = ws?.plan === "ENTERPRISE_HUNTER";
+  const isMarzPayWorkspace = ws?.billingProvider === "MARZPAY";
+  const enterpriseUgx = options?.mobileMoney.plans.ENTERPRISE_HUNTER?.amountUgx ?? 1_850_000;
+  const detectedNetwork = detectUgNetwork(phone);
+  const formattedExpiry = ws?.planExpiresAt
+    ? new Date(ws.planExpiresAt).toLocaleDateString("en-UG", { year: "numeric", month: "short", day: "numeric" })
+    : null;
 
   const features = [
     { label: "RFP alerts", local: "3", enterprise: "Unlimited" },
@@ -341,7 +450,7 @@ function BillingTab() {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      {returned === "success" && (
+      {(returned === "success" || momoSuccess) && (
         <p role="status" className="text-sm rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300 px-3 py-2">
           {isEnterprise ? "You are on Enterprise Hunter. Thank you." : "Thanks. Your upgrade is being confirmed and can take a few seconds to show here."}
         </p>
@@ -353,9 +462,16 @@ function BillingTab() {
       )}
       <div>
         <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-1">Current plan</h2>
-        <span className={`inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold ${isEnterprise ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}`}>
-          {isEnterprise ? "Enterprise Hunter — $499/mo" : "Local Scout — $99/mo"}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={`inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold ${isEnterprise ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}`}>
+            {isEnterprise ? "Enterprise Hunter — $499/mo" : "Local Scout — $99/mo"}
+          </span>
+          {isEnterprise && formattedExpiry && (
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              Active until {formattedExpiry} (Mobile Money)
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="overflow-x-auto">
@@ -379,16 +495,133 @@ function BillingTab() {
         </table>
       </div>
 
-      {isEnterprise ? (
+      {isEnterprise && !isMarzPayWorkspace ? (
         <button onClick={handlePortal} disabled={loading}
           className="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-300 rounded-lg transition-colors">
           {loading ? "Redirecting..." : "Manage subscription"}
         </button>
       ) : (
-        <button onClick={handleUpgrade} disabled={loading}
-          className="px-6 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-lg transition-colors">
-          {loading ? "Redirecting..." : "Upgrade to Enterprise Hunter — $499/mo"}
-        </button>
+        <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-4">
+          <div>
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              {isEnterprise ? "Renew Enterprise Hunter" : "Choose how to subscribe to Enterprise Hunter"}
+            </h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Pay locally with Uganda Mobile Money (MTN MoMo or Airtel Money) or with a bank card in USD.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={() => { setMethod("mobile_money"); setError(""); }}
+              className={`flex items-start gap-3 p-3 rounded-lg border text-left transition-colors ${
+                method === "mobile_money"
+                  ? "border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/30"
+                  : "border-slate-200 dark:border-slate-700 hover:border-slate-300"
+              }`}
+            >
+              <Smartphone className={`h-4 w-4 mt-0.5 shrink-0 ${method === "mobile_money" ? "text-indigo-600 dark:text-indigo-400" : "text-slate-400"}`} />
+              <div>
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Mobile Money (Uganda)</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">MTN MoMo · Airtel Money · {formatUgx(enterpriseUgx)} / 30 days</p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => { setMethod("card"); setError(""); }}
+              className={`flex items-start gap-3 p-3 rounded-lg border text-left transition-colors ${
+                method === "card"
+                  ? "border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/30"
+                  : "border-slate-200 dark:border-slate-700 hover:border-slate-300"
+              }`}
+            >
+              <CreditCard className={`h-4 w-4 mt-0.5 shrink-0 ${method === "card" ? "text-indigo-600 dark:text-indigo-400" : "text-slate-400"}`} />
+              <div>
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Card (USD)</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Visa · Mastercard via Bachs · $499/mo</p>
+              </div>
+            </button>
+          </div>
+
+          {method === "mobile_money" ? (
+            momoPending ? (
+              <div role="status" className="rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-900/60 dark:bg-amber-950/30 p-4 space-y-3">
+                <div className="flex items-start gap-2.5">
+                  <Loader2 className="h-4 w-4 animate-spin text-amber-700 dark:text-amber-300 mt-0.5 shrink-0" />
+                  <div className="text-sm text-amber-900 dark:text-amber-200">
+                    <p className="font-semibold">Waiting for Mobile Money PIN approval</p>
+                    <p className="text-xs mt-1">{momoMessage}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={handleCheckStatusNow}
+                    className="px-3 py-1.5 text-xs font-medium text-amber-900 dark:text-amber-100 bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-800 rounded-md hover:bg-amber-100/50 transition-colors"
+                  >
+                    Check status now
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setMomoPending(null); setMomoMessage(""); }}
+                    className="text-xs text-slate-600 dark:text-slate-400 hover:underline"
+                  >
+                    Use another number
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <Field label="Uganda Mobile Money number (MTN or Airtel)">
+                  <div className="flex items-center gap-2">
+                    <Input
+                      type="tel"
+                      value={phone}
+                      onChange={setPhone}
+                      placeholder="0772 123 456 or +256701123456"
+                    />
+                    {detectedNetwork && (
+                      <span className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold ${
+                        detectedNetwork === "MTN MoMo"
+                          ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                          : "bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300"
+                      }`}>
+                        {detectedNetwork}
+                      </span>
+                    )}
+                  </div>
+                </Field>
+                <button
+                  type="button"
+                  onClick={handleMobileMoneyPay}
+                  disabled={loading || !phone.trim()}
+                  className="px-5 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-lg transition-colors"
+                >
+                  {loading
+                    ? "Sending prompt..."
+                    : isEnterprise
+                      ? `Extend 30 days — ${formatUgx(enterpriseUgx)}`
+                      : `Pay ${formatUgx(enterpriseUgx)} with Mobile Money`}
+                </button>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Powered by MarzPay. You will receive a USSD PIN prompt on your phone to approve the 30-day subscription.
+                </p>
+              </div>
+            )
+          ) : (
+            <div className="space-y-2">
+              <button onClick={handleUpgrade} disabled={loading}
+                className="px-6 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-lg transition-colors">
+                {loading ? "Redirecting..." : "Upgrade with Card — $499/mo"}
+              </button>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Recurring monthly card billing in USD powered by Bachs. Cancel anytime from the billing portal.
+              </p>
+            </div>
+          )}
+        </div>
       )}
       {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
     </div>

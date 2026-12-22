@@ -30,7 +30,7 @@ const FAQS = [
   },
   {
     q: 'How is billing handled?',
-    a: 'Plans are billed monthly in US dollars through Stripe. You can upgrade, downgrade or cancel from the billing page in your dashboard.',
+    a: 'Pay monthly by card in US dollars through Bachs, or pay in Ugandan shillings with MTN Mobile Money and Airtel Money through MarzPay. You can upgrade, renew or manage your subscription from the billing page in your dashboard.',
   },
   {
     q: 'Can I change plans later?',

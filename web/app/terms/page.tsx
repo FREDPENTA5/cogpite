@@ -35,7 +35,7 @@ export default function TermsPage() {
         {
           heading: 'Plans and billing',
           body: [
-            'Local Scout costs $99 per month and Enterprise Hunter costs $499 per month, billed in US dollars through Stripe. Plan limits are listed on the pricing page.',
+            'Local Scout costs $99 per month and Enterprise Hunter costs $499 per month. Card payments are billed monthly in US dollars through Bachs; Uganda Mobile Money payments (MTN MoMo and Airtel Money) are billed in Ugandan shillings for 30-day periods through MarzPay. Plan limits are listed on the pricing page.',
             [
               'Subscriptions renew automatically each month until cancelled.',
               'You can cancel at any time from the billing page; the plan stays active until the end of the period you have paid for.',

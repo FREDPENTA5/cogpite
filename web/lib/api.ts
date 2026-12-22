@@ -138,6 +138,45 @@ export interface Workspace {
   slug: string;
   plan: PlanTier;
   seats: number;
+  billingProvider?: string | null;
+  planExpiresAt?: string | null;
+  bachsCustomerId?: string | null;
+}
+
+export interface BillingOptions {
+  card: {
+    enabled: boolean;
+    provider: string;
+    currency: string;
+    plans: Record<PlanTier, { amountUsd: number }>;
+  };
+  mobileMoney: {
+    enabled: boolean;
+    provider: string;
+    currency: string;
+    periodDays: number;
+    networks: string[];
+    plans: Record<PlanTier, { amountUgx: number }>;
+  };
+}
+
+export type MobileMoneyStatus = "PENDING" | "PROCESSING" | "COMPLETED" | "FAILED";
+
+export interface MobileMoneyCheckoutResult {
+  reference: string;
+  transactionUuid: string | null;
+  status: MobileMoneyStatus;
+  plan: PlanTier;
+  amountUgx: number;
+  currency: string;
+  phoneNumber: string;
+  provider: string | null;
+}
+
+export interface MobileMoneyStatusResult extends MobileMoneyCheckoutResult {
+  failureReason: string | null;
+  workspacePlan: PlanTier | null;
+  planExpiresAt: string | null;
 }
 
 export interface Member {
@@ -302,10 +341,18 @@ export const api = {
   googleUrl: (next?: string) => `${BASE}/auth/google${next ? `?next=${encodeURIComponent(next)}` : ""}`,
 
   // Billing
+  billingOptions: () => apiFetch<BillingOptions>("/billing/options"),
   checkout: (plan: PlanTier) =>
     apiFetch<{ url: string }>("/billing/checkout", {
       method: "POST",
       body: JSON.stringify({ plan }),
     }),
+  mobileMoneyCheckout: (plan: PlanTier, phone_number: string) =>
+    apiFetch<MobileMoneyCheckoutResult>("/billing/mobile-money/checkout", {
+      method: "POST",
+      body: JSON.stringify({ plan, phone_number }),
+    }),
+  mobileMoneyStatus: (reference: string) =>
+    apiFetch<MobileMoneyStatusResult>(`/billing/mobile-money/${encodeURIComponent(reference)}`),
   portal: () => apiFetch<{ url: string }>("/billing/portal", { method: "POST" }),
 };

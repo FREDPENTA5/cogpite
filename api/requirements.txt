@@ -3,7 +3,7 @@ uvicorn[standard]
 celery[redis]
 redis
 prisma
-stripe
+bachs
 anthropic
 pdfplumber
 playwright

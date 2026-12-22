@@ -11,18 +11,42 @@ datasource db {
 }
 
 model Workspace {
-  id                   String    @id @default(cuid())
+  id                   String               @id @default(cuid())
   name                 String
-  slug                 String    @unique
-  plan                 PlanTier  @default(LOCAL_SCOUT)
-  stripeCustomerId     String?   @unique
-  stripeSubscriptionId String?   @unique
-  seats                Int       @default(1)
-  createdAt            DateTime  @default(now())
+  slug                 String               @unique
+  plan                 PlanTier             @default(LOCAL_SCOUT)
+  bachsCustomerId      String?              @unique
+  bachsSubscriptionId  String?              @unique
+  billingProvider      String?
+  planExpiresAt        DateTime?
+  seats                Int                  @default(1)
+  createdAt            DateTime             @default(now())
   users                User[]
   savedRfps            SavedRfp[]
   alerts               Alert[]
+  mobileMoneyPayments  MobileMoneyPayment[]
   @@index([slug])
+}
+
+model MobileMoneyPayment {
+  id                String                   @id @default(cuid())
+  workspaceId       String
+  workspace         Workspace                @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  plan              PlanTier
+  amountUgx         Int
+  currency          String                   @default("UGX")
+  phoneNumber       String
+  provider          String?
+  reference         String                   @unique
+  transactionUuid   String?                  @unique
+  providerReference String?
+  status            MobileMoneyPaymentStatus @default(PENDING)
+  failureReason     String?
+  completedAt       DateTime?
+  createdAt         DateTime                 @default(now())
+  updatedAt         DateTime                 @updatedAt
+  @@index([workspaceId])
+  @@index([status])
 }
 
 model User {
@@ -176,4 +200,11 @@ enum ScrapeType {
   SITEMAP
   SPIDER
   MANUAL
+}
+
+enum MobileMoneyPaymentStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
 }

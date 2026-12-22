@@ -1,5 +1,5 @@
 services:
-  # ── FastAPI Backend ─────────────────────────────────────────────────────────
+  # ── FastAPI Backend (Free Web Service) ──────────────────────────────────────
   - type: web
     name: cogpite-api
     runtime: python
@@ -11,35 +11,41 @@ services:
     envVars:
       - key: DATABASE_URL
         sync: false  # set manually in Render dashboard
-      - key: SUPABASE_API_KEY
-        sync: false
-      - key: SUPABASE_AUTH_TOKEN
-        sync: false
-      - key: STRIPE_SECRET_KEY
-        sync: false
-      - key: STRIPE_WEBHOOK_SECRET
-        sync: false
-      - key: USE_TOR
-        value: "false"
-      - key: PYTHON_VERSION
-        value: "3.12.0"
       - key: FRONTEND_URL
+        value: "https://cogpite.com"
+      - key: API_PUBLIC_URL
+        sync: false  # set to your Render URL, e.g. https://cogpite-api.onrender.com
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: BACHS_API_KEY
         sync: false
-
-  # ── Background Scraper Worker ───────────────────────────────────────────────
-  - type: worker
-    name: cogpite-scraper
-    runtime: python
-    region: frankfurt
-    plan: free
-    buildCommand: chmod +x build.sh && ./build.sh
-    startCommand: python -m api.workers.direct_scheduler
-    envVars:
-      - key: DATABASE_URL
+      - key: BACHS_WEBHOOK_SECRET
         sync: false
+      - key: BACHS_PRODUCT_LOCAL_SCOUT
+        value: "prod_69b8350f1bd24cc3a053"
+      - key: BACHS_PRODUCT_ENTERPRISE_HUNTER
+        value: "prod_d439cda4bec74a35bc18"
+      - key: MARZPAY_API_KEY
+        sync: false
+      - key: MARZPAY_API_SECRET
+        sync: false
+      - key: MARZPAY_WEBHOOK_SECRET
+        sync: false
+      - key: MARZPAY_AMOUNT_LOCAL_SCOUT_UGX
+        value: "365000"
+      - key: MARZPAY_AMOUNT_ENTERPRISE_HUNTER_UGX
+        value: "1850000"
       - key: SUPABASE_API_KEY
         sync: false
       - key: SUPABASE_AUTH_TOKEN
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
         sync: false
       - key: USE_TOR
         value: "false"

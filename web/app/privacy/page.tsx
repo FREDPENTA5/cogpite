@@ -26,7 +26,7 @@ export default function PrivacyPage() {
             [
               'Account details: your name, work email, password (stored only in hashed form) and workspace name, plus the colleagues you invite.',
               'Product activity: searches, filters, alert rules, saved tenders, notifications and settings, so the service works the way you set it up.',
-              'Billing details: your plan and payment status. Card payments are processed by Stripe; we do not receive or store full card numbers.',
+              'Billing details: your plan, payment status and (when paying by mobile money) the phone number used to approve the prompt. Card payments are processed by Bachs and Uganda mobile money payments are processed by MarzPay; we do not receive or store full card numbers or Mobile Money PINs.',
               'Messages: what you send us by email, including demo requests.',
               'Technical data: IP address, browser, device and server logs recorded by our hosting providers for security and troubleshooting.',
               'Website usage: the pages you view, your approximate location and your device and browser type, collected by Google Analytics to understand how the site is used.',
@@ -63,7 +63,8 @@ export default function PrivacyPage() {
               'Google (website analytics)',
               'Render (application servers)',
               'Supabase (database hosting)',
-              'Stripe (payments)',
+              'Bachs (card payments)',
+              'MarzPay (Uganda Mobile Money payments — MTN MoMo and Airtel Money)',
               'Anthropic (AI analysis of tender documents; we send tender text, not your account details)',
               'Our email delivery provider (alerts and account emails)',
             ],

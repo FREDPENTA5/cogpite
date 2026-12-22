@@ -1,0 +1,311 @@
+import base64
+import hashlib
+import hmac
+import ipaddress
+import os
+import re
+import time
+from datetime import datetime, timedelta, timezone
+from typing import Any, Mapping
+from urllib.parse import urlparse
+
+import httpx
+
+DEFAULT_BASE_URL = "https://wallet.wearemarz.com/api/v1"
+SUBSCRIPTION_PERIOD_DAYS = 30
+
+DEFAULT_PLAN_AMOUNTS_UGX: dict[str, int] = {
+    "LOCAL_SCOUT": 365_000,
+    "ENTERPRISE_HUNTER": 1_850_000,
+}
+
+_PHONE_CLEAN_RE = re.compile(r"[\s\-\(\)\.]+")
+_UG_SUBSCRIBER_RE = re.compile(r"^[37]\d{8}$")
+
+
+class MarzPayError(Exception):
+    def __init__(self, message: str, status_code: int | None = None):
+        super().__init__(message)
+        self.message = message
+        self.status_code = status_code
+
+
+def get_api_key() -> str:
+    return os.environ.get("MARZPAY_API_KEY", "").strip()
+
+
+def get_api_secret() -> str:
+    return os.environ.get("MARZPAY_API_SECRET", "").strip()
+
+
+def get_webhook_secret() -> str:
+    return os.environ.get("MARZPAY_WEBHOOK_SECRET", "").strip()
+
+
+def get_base_url() -> str:
+    return os.environ.get("MARZPAY_BASE_URL", DEFAULT_BASE_URL).strip().rstrip("/")
+
+
+def marzpay_configured() -> bool:
+    """True when MarzPay API credentials are set in this environment."""
+    return bool(get_api_key() and get_api_secret())
+
+
+def get_plan_amount_ugx(plan: str) -> int:
+    env_val = os.environ.get(f"MARZPAY_AMOUNT_{plan}_UGX", "").strip()
+    if env_val.isdigit() and int(env_val) > 0:
+        return int(env_val)
+    return DEFAULT_PLAN_AMOUNTS_UGX[plan]
+
+
+def normalize_uganda_phone(raw: str) -> str:
+    """Normalize Ugandan phone numbers to +256XXXXXXXXX format."""
+    cleaned = _PHONE_CLEAN_RE.sub("", (raw or "").strip())
+    if cleaned.startswith("+"):
+        cleaned = cleaned[1:]
+    if cleaned.startswith("256"):
+        subscriber = cleaned[3:]
+    elif cleaned.startswith("0"):
+        subscriber = cleaned[1:]
+    else:
+        subscriber = cleaned
+
+    if not _UG_SUBSCRIBER_RE.match(subscriber):
+        raise ValueError(
+            "Enter a valid Ugandan mobile money number (e.g. 0772 123 456 or +256701123456)."
+        )
+    return f"+256{subscriber}"
+
+
+def detect_uganda_provider(normalized_phone: str) -> str:
+    """Best-effort detection of Uganda telecom network from +256XXXXXXXXX."""
+    subscriber = normalized_phone.removeprefix("+256")
+    if subscriber.startswith(("77", "78", "76", "39")):
+        return "mtn"
+    if subscriber.startswith(("70", "75", "74")):
+        return "airtel"
+    return "mobile_money"
+
+
+def is_public_url(url: str | None) -> bool:
+    if not url:
+        return False
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme not in ("http", "https") or not host or host in ("localhost", "127.0.0.1", "::1"):
+        return False
+    try:
+        ip = ipaddress.ip_address(host)
+        return not (ip.is_private or ip.is_loopback or ip.is_reserved or ip.is_link_local)
+    except ValueError:
+        return True
+
+
+def map_status(raw_status: str | None) -> str:
+    s = (raw_status or "").strip().lower()
+    if s in ("completed", "success", "successful", "paid"):
+        return "COMPLETED"
+    if s in ("failed", "cancelled", "canceled", "expired", "rejected"):
+        return "FAILED"
+    if s in ("processing", "in_progress"):
+        return "PROCESSING"
+    return "PENDING"
+
+
+def _auth_header() -> str:
+    token = base64.b64encode(f"{get_api_key()}:{get_api_secret()}".encode("utf-8")).decode("ascii")
+    return f"Basic {token}"
+
+
+def _make_http_client() -> httpx.AsyncClient:
+    return httpx.AsyncClient(
+        base_url=get_base_url(),
+        timeout=30.0,
+        headers={
+            "Authorization": _auth_header(),
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        },
+    )
+
+
+def _extract_error_message(body: Any, fallback: str) -> str:
+    if isinstance(body, dict):
+        for key in ("message", "error", "detail"):
+            val = body.get(key)
+            if isinstance(val, str) and val.strip():
+                return val.strip()
+        errors = body.get("errors")
+        if isinstance(errors, dict) and errors:
+            first = next(iter(errors.values()))
+            if isinstance(first, list) and first:
+                return str(first[0])
+            if isinstance(first, str):
+                return first
+    return fallback
+
+
+def _extract_transaction(payload: dict[str, Any]) -> dict[str, Any]:
+    data = payload.get("data") if isinstance(payload.get("data"), dict) else payload
+    tx = data.get("transaction") if isinstance(data.get("transaction"), dict) else {}
+    col = data.get("collection") if isinstance(data.get("collection"), dict) else {}
+    return {
+        "transaction_uuid": tx.get("uuid") or data.get("uuid") or data.get("transaction_uuid"),
+        "reference": tx.get("reference") or data.get("reference"),
+        "status": map_status(tx.get("status") or data.get("status")),
+        "provider_reference": tx.get("provider_reference") or data.get("provider_reference"),
+        "provider": col.get("provider") or data.get("provider"),
+        "failure_reason": tx.get("failure_reason") or data.get("failure_reason") or data.get("reason"),
+        "raw": payload,
+    }
+
+
+async def collect_money(
+    *,
+    amount_ugx: int,
+    phone_number: str,
+    reference: str,
+    description: str,
+    callback_url: str | None = None,
+    metadata: list[dict[str, str]] | None = None,
+) -> dict[str, Any]:
+    """Initiate a Uganda mobile money collection prompt via MarzPay."""
+    payload: dict[str, Any] = {
+        "amount": amount_ugx,
+        "phone_number": phone_number,
+        "country": "UG",
+        "reference": reference,
+        "method": "mobile_money",
+        "description": description[:255],
+    }
+    if is_public_url(callback_url):
+        payload["callback_url"] = callback_url
+    if metadata:
+        payload["metadata"] = metadata[:10]
+
+    try:
+        async with _make_http_client() as client:
+            resp = await client.post("/collect-money", json=payload)
+    except httpx.HTTPError as exc:
+        raise MarzPayError("Could not reach MarzPay right now. Try again in a moment.") from exc
+
+    body: Any = None
+    try:
+        body = resp.json()
+    except ValueError:
+        body = None
+
+    if resp.status_code >= 400 or (isinstance(body, dict) and body.get("status") == "error"):
+        msg = _extract_error_message(body, "MarzPay could not start the mobile money prompt.")
+        raise MarzPayError(msg, status_code=resp.status_code)
+
+    return _extract_transaction(body if isinstance(body, dict) else {})
+
+
+async def get_collection_status(transaction_uuid: str) -> dict[str, Any]:
+    """Check the status of an initiated MarzPay collection by its transaction UUID."""
+    try:
+        async with _make_http_client() as client:
+            resp = await client.get(f"/collect-money/{transaction_uuid}")
+    except httpx.HTTPError as exc:
+        raise MarzPayError("Could not check payment status with MarzPay.") from exc
+
+    body: Any = None
+    try:
+        body = resp.json()
+    except ValueError:
+        body = None
+
+    if resp.status_code >= 400:
+        msg = _extract_error_message(body, "MarzPay could not return the transaction status.")
+        raise MarzPayError(msg, status_code=resp.status_code)
+
+    return _extract_transaction(body if isinstance(body, dict) else {})
+
+
+def verify_webhook_signature(
+    raw_body: bytes,
+    headers: Mapping[str, str],
+    secret: str,
+    max_age_seconds: int = 300,
+) -> bool:
+    """Verify MarzPay's HMAC-SHA256 webhook signature."""
+    lower = {k.lower(): v for k, v in headers.items()}
+    sig = (lower.get("x-marzpay-signature") or "").strip()
+    if not sig or not secret:
+        return False
+
+    if sig.lower().startswith("sha256="):
+        sig = sig[7:].strip()
+
+    ts = (lower.get("x-marzpay-timestamp") or "").strip()
+    secret_bytes = secret.encode("utf-8")
+
+    if ts:
+        if ts.isdigit() and abs(time.time() - int(ts)) > max_age_seconds:
+            return False
+        signed_payload = ts.encode("utf-8") + b"." + raw_body
+        expected_ts = hmac.new(secret_bytes, signed_payload, hashlib.sha256).hexdigest()
+        if hmac.compare_digest(expected_ts, sig.lower()):
+            return True
+
+    expected_raw = hmac.new(secret_bytes, raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected_raw, sig.lower())
+
+
+async def apply_mobile_money_status(
+    db,
+    payment,
+    *,
+    status: str,
+    provider_reference: str | None = None,
+    provider: str | None = None,
+    failure_reason: str | None = None,
+):
+    """Idempotently update a MobileMoneyPayment and activate/extend the workspace plan on completion."""
+    current_status = getattr(payment, "status", "PENDING")
+    if current_status == "COMPLETED":
+        return payment
+
+    now = datetime.now(timezone.utc)
+    update_data: dict[str, Any] = {"status": status}
+    if provider_reference:
+        update_data["providerReference"] = provider_reference
+    if provider:
+        update_data["provider"] = provider
+
+    if status == "COMPLETED":
+        update_data["completedAt"] = now
+        update_data["failureReason"] = None
+        payment = await db.mobilemoneypayment.update(where={"id": payment.id}, data=update_data)
+
+        workspace = await db.workspace.find_unique(where={"id": payment.workspaceId})
+        if workspace:
+            existing_expiry = getattr(workspace, "planExpiresAt", None)
+            if isinstance(existing_expiry, datetime) and existing_expiry.tzinfo is None:
+                existing_expiry = existing_expiry.replace(tzinfo=timezone.utc)
+            if getattr(workspace, "plan", None) == payment.plan and existing_expiry and existing_expiry > now:
+                base = existing_expiry
+            else:
+                base = now
+            new_expiry = base + timedelta(days=SUBSCRIPTION_PERIOD_DAYS)
+            await db.workspace.update(
+                where={"id": workspace.id},
+                data={
+                    "plan": payment.plan,
+                    "billingProvider": "MARZPAY",
+                    "planExpiresAt": new_expiry,
+                },
+            )
+        return payment
+
+    if status == "FAILED":
+        if failure_reason:
+            update_data["failureReason"] = failure_reason
+        return await db.mobilemoneypayment.update(where={"id": payment.id}, data=update_data)
+
+    if status != current_status or provider_reference or provider:
+        return await db.mobilemoneypayment.update(where={"id": payment.id}, data=update_data)
+
+    return payment
+

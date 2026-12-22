@@ -31,7 +31,9 @@ class Row:
 
 DEFAULTS = {
     "user": {"name": None, "passwordHash": None, "role": "MEMBER", "notificationPrefs": None, "lastSeenAt": None},
-    "workspace": {"plan": "LOCAL_SCOUT"},
+    "workspace": {"plan": "LOCAL_SCOUT", "billingProvider": None, "planExpiresAt": None},
+    "mobilemoneypayment": {"currency": "UGX", "status": "PENDING", "provider": None, "transactionUuid": None,
+                           "providerReference": None, "failureReason": None, "completedAt": None},
     "rfp": {"status": "COMPLETE", "categories": [], "techStack": [], "rawText": "full tender text", "country": None,
             "budgetTier": None, "complexity": None, "deadline": None},
     "notification": {"read": False, "userId": None, "alertId": None, "rfpId": None, "body": None},
@@ -135,7 +137,7 @@ class Table:
 
 class FakeDB:
     def __init__(self):
-        for name in ("user", "workspace", "session", "alert", "notification", "savedrfp", "rfp"):
+        for name in ("user", "workspace", "session", "alert", "notification", "savedrfp", "rfp", "mobilemoneypayment"):
             setattr(self, name, Table(self, name))
         self.raw_results = []
 
@@ -154,11 +156,14 @@ sys.modules["api.db.client"] = _module
 def clean_state(monkeypatch):
     from api.app.security import limiter
 
-    for name in ("user", "workspace", "session", "alert", "notification", "savedrfp", "rfp"):
+    for name in ("user", "workspace", "session", "alert", "notification", "savedrfp", "rfp", "mobilemoneypayment"):
         getattr(fake_db, name).rows.clear()
     fake_db.raw_results.clear()
     limiter.clear()
-    for var in ("AUTH_SECRET", "RESEND_API_KEY", "EMAIL_FROM", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "API_PUBLIC_URL"):
+    for var in ("AUTH_SECRET", "RESEND_API_KEY", "EMAIL_FROM", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "API_PUBLIC_URL",
+                "BACHS_API_KEY", "BACHS_WEBHOOK_SECRET", "BACHS_PRODUCT_LOCAL_SCOUT", "BACHS_PRODUCT_ENTERPRISE_HUNTER",
+                "MARZPAY_API_KEY", "MARZPAY_API_SECRET", "MARZPAY_WEBHOOK_SECRET", "MARZPAY_BASE_URL",
+                "MARZPAY_AMOUNT_LOCAL_SCOUT_UGX", "MARZPAY_AMOUNT_ENTERPRISE_HUNTER_UGX"):
         monkeypatch.delenv(var, raising=False)
     monkeypatch.setenv("FRONTEND_URL", "https://app.example.test")
     yield

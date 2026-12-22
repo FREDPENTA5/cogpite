@@ -34,7 +34,7 @@ export function GET() {
     '| Real-time email & webhook alerts | Standard | Real-time email + webhooks |',
     '| API access | No | Yes |',
     '',
-    `Billing is monthly in US dollars through Stripe. Current details: ${SITE.url}/pricing`,
+    `Billing is monthly by card in US dollars through Bachs, or in Ugandan shillings via MTN Mobile Money and Airtel Money through MarzPay. Current details: ${SITE.url}/pricing`,
     '',
     '## Core product pages & free tools',
     '',

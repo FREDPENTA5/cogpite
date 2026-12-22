@@ -7,9 +7,9 @@ import time
 from datetime import datetime, timezone
 
 import pytest
-import stripe
+from bachs import BachsNetworkError
 
-from api.app.billing import stripe_setup
+from api.app.billing import bachs_setup, marzpay
 
 
 def run(coro):
@@ -224,97 +224,117 @@ def test_tender_stats_need_a_session_and_sync_needs_an_admin(client, make_accoun
 # ── Billing ────────────────────────────────────────────────────────────────────
 
 @pytest.fixture
-def stripe_on(monkeypatch):
-    monkeypatch.setattr(stripe, "api_key", "sk_test_fake")
-    monkeypatch.setitem(stripe_setup.PLANS["ENTERPRISE_HUNTER"], "price_id", "price_enterprise")
-    monkeypatch.setitem(stripe_setup.PLANS["LOCAL_SCOUT"], "price_id", "price_local")
+def bachs_on(monkeypatch):
+    monkeypatch.setenv("BACHS_API_KEY", "sk_sandbox_fake")
+    monkeypatch.setitem(bachs_setup.PLANS["ENTERPRISE_HUNTER"], "product_id", "prod_enterprise")
+    monkeypatch.setitem(bachs_setup.PLANS["LOCAL_SCOUT"], "product_id", "prod_local")
     calls = {}
 
-    class Result:
-        url = "https://stripe.test/session"
+    class CheckoutResult:
+        checkout_url = "https://checkout.bachs.io/c/test"
 
-    def fake_checkout(**kwargs):
-        calls["checkout"] = kwargs
-        return Result()
+    class PortalResult:
+        url = "https://portal.bachs.io/s/test"
 
-    def fake_portal(**kwargs):
-        calls["portal"] = kwargs
-        return Result()
+    class FakeCheckoutSessions:
+        async def create(self, **kwargs):
+            calls["checkout"] = kwargs
+            return CheckoutResult()
 
-    monkeypatch.setattr(stripe.checkout.Session, "create", fake_checkout)
-    monkeypatch.setattr(stripe.billing_portal.Session, "create", fake_portal)
+    class FakeCustomerPortal:
+        async def create_session(self, customer_id, **kwargs):
+            calls["portal"] = {"customer_id": customer_id, **kwargs}
+            return PortalResult()
+
+    class FakeClient:
+        checkout_sessions = FakeCheckoutSessions()
+        customer_portal = FakeCustomerPortal()
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+    monkeypatch.setattr(bachs_setup, "_make_client", lambda: FakeClient())
     return calls
 
 
-def test_checkout_sends_people_back_to_a_page_that_exists(client, make_account, stripe_on):
+def test_checkout_sends_people_back_to_a_page_that_exists(client, make_account, bachs_on):
     a = make_account()
     res = client.post("/billing/checkout", json={"plan": "ENTERPRISE_HUNTER"}, headers=a["headers"])
-    assert res.status_code == 200 and res.json() == {"url": "https://stripe.test/session"}
-    sent = stripe_on["checkout"]
+    assert res.status_code == 200 and res.json() == {"url": "https://checkout.bachs.io/c/test"}
+    sent = bachs_on["checkout"]
     assert sent["success_url"] == "https://app.example.test/dashboard/settings?tab=billing&success=true"
     assert sent["cancel_url"] == "https://app.example.test/dashboard/settings?tab=billing&canceled=true"
-    assert sent["line_items"] == [{"price": "price_enterprise", "quantity": 1}]
+    assert sent["product_cart"] == [{"product_id": "prod_enterprise", "quantity": 1}]
+    assert sent["billing_currency"] == "USD"
     assert sent["metadata"] == {"workspace_id": a["user"]["workspaceId"], "plan": "ENTERPRISE_HUNTER"}
-    assert sent["customer_email"] == a["email"] and "customer" not in sent
+    assert sent["customer"] == {"email": a["email"], "name": "Ada Lovelace"}
 
 
-def test_checkout_reuses_the_workspace_customer(client, make_account, db, stripe_on):
+def test_checkout_omits_localhost_redirect_urls(client, make_account, bachs_on, monkeypatch):
+    monkeypatch.setenv("FRONTEND_URL", "http://localhost:3000")
+    a = make_account()
+    res = client.post("/billing/checkout", json={"plan": "ENTERPRISE_HUNTER"}, headers=a["headers"])
+    assert res.status_code == 200
+    assert "success_url" not in bachs_on["checkout"]
+    assert "cancel_url" not in bachs_on["checkout"]
+
+
+def test_checkout_reuses_the_workspace_customer(client, make_account, db, bachs_on):
     a = make_account()
     workspace = next(w for w in db.workspace.rows if w.id == a["user"]["workspaceId"])
-    workspace.stripeCustomerId = "cus_123"
+    workspace.bachsCustomerId = "cust_123"
     client.post("/billing/checkout", json={"plan": "ENTERPRISE_HUNTER"}, headers=a["headers"])
-    assert stripe_on["checkout"]["customer"] == "cus_123"
-    assert "customer_email" not in stripe_on["checkout"]
+    assert bachs_on["checkout"]["customer"] == {"customer_id": "cust_123"}
 
 
-def test_checkout_rejects_unknown_plans_and_missing_setup(client, make_account, stripe_on, monkeypatch):
+def test_checkout_rejects_unknown_plans_and_missing_setup(client, make_account, bachs_on, monkeypatch):
     a = make_account()
     bad = client.post("/billing/checkout", json={"plan": "PLATINUM"}, headers=a["headers"])
     assert bad.status_code == 422 and bad.json()["detail"]["field"] == "plan"
 
-    monkeypatch.setitem(stripe_setup.PLANS["ENTERPRISE_HUNTER"], "price_id", "")
-    missing_price = client.post("/billing/checkout", json={"plan": "ENTERPRISE_HUNTER"}, headers=a["headers"])
-    assert missing_price.status_code == 503 and "not set up" in missing_price.json()["detail"]
+    monkeypatch.setitem(bachs_setup.PLANS["ENTERPRISE_HUNTER"], "product_id", "")
+    missing_product = client.post("/billing/checkout", json={"plan": "ENTERPRISE_HUNTER"}, headers=a["headers"])
+    assert missing_product.status_code == 503 and "not set up" in missing_product.json()["detail"]
 
-    monkeypatch.setattr(stripe, "api_key", "")
+    monkeypatch.delenv("BACHS_API_KEY", raising=False)
     assert client.post("/billing/checkout", json={"plan": "LOCAL_SCOUT"}, headers=a["headers"]).status_code == 503
     assert client.post("/billing/portal", headers=a["headers"]).status_code == 503
 
 
-def test_billing_is_for_admins_only(client, make_account, db, stripe_on):
+def test_billing_is_for_admins_only(client, make_account, db, bachs_on):
     a = make_account()
     next(u for u in db.user.rows if u.id == a["user"]["id"]).role = "MEMBER"
     assert client.post("/billing/checkout", json={"plan": "ENTERPRISE_HUNTER"}, headers=a["headers"]).status_code == 403
     assert client.post("/billing/portal", headers=a["headers"]).status_code == 403
-    assert "checkout" not in stripe_on
+    assert "checkout" not in bachs_on
 
 
-def test_portal_looks_up_the_workspace_customer(client, make_account, db, stripe_on):
+def test_portal_looks_up_the_workspace_customer(client, make_account, db, bachs_on):
     a = make_account()
     none_yet = client.post("/billing/portal", headers=a["headers"])
     assert none_yet.status_code == 400 and "no subscription" in none_yet.json()["detail"]
 
-    next(w for w in db.workspace.rows if w.id == a["user"]["workspaceId"]).stripeCustomerId = "cus_123"
+    next(w for w in db.workspace.rows if w.id == a["user"]["workspaceId"]).bachsCustomerId = "cust_123"
     res = client.post("/billing/portal", headers=a["headers"])
-    assert res.status_code == 200 and res.json() == {"url": "https://stripe.test/session"}
-    assert stripe_on["portal"] == {
-        "customer": "cus_123",
-        "return_url": "https://app.example.test/dashboard/settings?tab=billing",
-    }
+    assert res.status_code == 200 and res.json() == {"url": "https://portal.bachs.io/s/test"}
+    assert bachs_on["portal"] == {"customer_id": "cust_123"}
 
 
-def test_stripe_outage_is_a_clear_502(client, make_account, stripe_on, monkeypatch):
+def test_bachs_outage_is_a_clear_502(client, make_account, bachs_on, monkeypatch):
     a = make_account()
 
-    def boom(**_):
-        raise stripe.APIConnectionError("network down")
+    async def boom(**_):
+        raise BachsNetworkError("network down", outcome_unknown=True)
 
-    monkeypatch.setattr(stripe.checkout.Session, "create", boom)
+    monkeypatch.setattr(bachs_setup, "create_checkout_session", boom)
     res = client.post("/billing/checkout", json={"plan": "ENTERPRISE_HUNTER"}, headers=a["headers"])
-    assert res.status_code == 502 and "Stripe" in res.json()["detail"]
+    assert res.status_code == 502 and "Bachs" in res.json()["detail"]
 
 
-# ── Stripe webhook ─────────────────────────────────────────────────────────────
+# ── Bachs webhook ──────────────────────────────────────────────────────────────
 
 WEBHOOK_SECRET = "whsec_test_secret"
 
@@ -323,40 +343,279 @@ def signed(payload: dict, secret: str = WEBHOOK_SECRET):
     body = json.dumps(payload)
     stamp = int(time.time())
     digest = hmac.new(secret.encode(), f"{stamp}.{body}".encode(), hashlib.sha256).hexdigest()
-    return body, {"stripe-signature": f"t={stamp},v1={digest}", "content-type": "application/json"}
+    return body, {"x-bachs-signature-v2": f"t={stamp},v1={digest}", "content-type": "application/json"}
 
 
-def completed(metadata):
-    return {"id": "evt_1", "object": "event", "type": "checkout.session.completed",
-            "data": {"object": {"id": "cs_1", "object": "checkout.session", "customer": "cus_9",
-                                "subscription": "sub_9", "metadata": metadata}}}
+def sub_event(event_type: str, metadata: dict, *, status: str = "active", product_id: str = "prod_enterprise"):
+    return {
+        "id": "evt_1",
+        "type": event_type,
+        "created_at": "2026-12-22T12:00:00Z",
+        "organization_id": "acct_1TfZUjEk102Xz0C0",
+        "data": {
+            "subscription_id": "sub_9",
+            "customer": {"customer_id": "cust_9"},
+            "product_id": product_id,
+            "status": status,
+            "metadata": metadata,
+        },
+    }
 
 
-def test_webhook_upgrades_the_workspace(client, make_account, db, monkeypatch):
-    monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", WEBHOOK_SECRET)
+def test_webhook_upgrades_and_downgrades_the_workspace(client, make_account, db, monkeypatch):
+    monkeypatch.setenv("BACHS_WEBHOOK_SECRET", WEBHOOK_SECRET)
     a = make_account()
-    body, headers = signed(completed({"workspace_id": a["user"]["workspaceId"], "plan": "ENTERPRISE_HUNTER"}))
-    assert client.post("/webhooks/stripe", content=body, headers=headers).status_code == 200
+    body, headers = signed(sub_event("customer.subscription.created", {"workspace_id": a["user"]["workspaceId"], "plan": "ENTERPRISE_HUNTER"}))
+    assert client.post("/webhooks/bachs", content=body, headers=headers).status_code == 200
     workspace = next(w for w in db.workspace.rows if w.id == a["user"]["workspaceId"])
-    assert (workspace.plan, workspace.stripeCustomerId, workspace.stripeSubscriptionId) == ("ENTERPRISE_HUNTER", "cus_9", "sub_9")
+    assert (workspace.plan, workspace.bachsCustomerId, workspace.bachsSubscriptionId) == ("ENTERPRISE_HUNTER", "cust_9", "sub_9")
+
+    # Cancellation downgrades the workspace back to LOCAL_SCOUT
+    del_body, del_headers = signed(sub_event("customer.subscription.deleted", {"workspace_id": a["user"]["workspaceId"]}, status="canceled"))
+    assert client.post("/webhooks/bachs", content=del_body, headers=del_headers).status_code == 200
+    assert workspace.plan == "LOCAL_SCOUT"
 
 
 def test_webhook_rejects_bad_signatures_and_ignores_foreign_checkouts(client, make_account, db, monkeypatch):
     a = make_account()
-    body, headers = signed(completed({"workspace_id": a["user"]["workspaceId"], "plan": "ENTERPRISE_HUNTER"}))
+    body, headers = signed(sub_event("customer.subscription.created", {"workspace_id": a["user"]["workspaceId"], "plan": "ENTERPRISE_HUNTER"}))
 
-    monkeypatch.delenv("STRIPE_WEBHOOK_SECRET", raising=False)
-    assert client.post("/webhooks/stripe", content=body, headers=headers).status_code == 503
+    monkeypatch.delenv("BACHS_WEBHOOK_SECRET", raising=False)
+    assert client.post("/webhooks/bachs", content=body, headers=headers).status_code == 503
 
-    monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", WEBHOOK_SECRET)
-    assert client.post("/webhooks/stripe", content=body).status_code == 400  # no signature header
-    forged_body, forged = signed(completed({"workspace_id": a["user"]["workspaceId"], "plan": "ENTERPRISE_HUNTER"}), secret="whsec_wrong")
-    assert client.post("/webhooks/stripe", content=forged_body, headers=forged).status_code == 400
-    assert client.post("/webhooks/stripe", content="not json", headers={"stripe-signature": "t=1,v1=00"}).status_code == 400
+    monkeypatch.setenv("BACHS_WEBHOOK_SECRET", WEBHOOK_SECRET)
+    assert client.post("/webhooks/bachs", content=body).status_code == 400  # no signature header
+    forged_body, forged = signed(sub_event("customer.subscription.created", {"workspace_id": a["user"]["workspaceId"], "plan": "ENTERPRISE_HUNTER"}), secret="whsec_wrong")
+    assert client.post("/webhooks/bachs", content=forged_body, headers=forged).status_code == 400
+    assert client.post("/webhooks/bachs", content="not json", headers={"x-bachs-signature-v2": "t=1,v1=00"}).status_code == 400
 
-    # a checkout this app did not create has no metadata: acknowledged, nothing changed
-    other_body, other = signed(completed({}))
-    assert client.post("/webhooks/stripe", content=other_body, headers=other).status_code == 200
-    unknown_body, unknown = signed(completed({"workspace_id": a["user"]["workspaceId"], "plan": "FREE_FOREVER"}))
-    assert client.post("/webhooks/stripe", content=unknown_body, headers=unknown).status_code == 200
+    # a subscription this app did not create has no metadata: acknowledged, nothing changed
+    other_body, other = signed(sub_event("customer.subscription.created", {}))
+    assert client.post("/webhooks/bachs", content=other_body, headers=other).status_code == 200
+    unknown_body, unknown = signed(sub_event("customer.subscription.created", {"workspace_id": a["user"]["workspaceId"], "plan": "FREE_FOREVER"}, product_id="prod_other"))
+    assert client.post("/webhooks/bachs", content=unknown_body, headers=unknown).status_code == 200
     assert next(w for w in db.workspace.rows if w.id == a["user"]["workspaceId"]).plan == "LOCAL_SCOUT"
+
+
+# ── MarzPay Mobile Money billing ──────────────────────────────────────────────
+
+MARZPAY_WEBHOOK_SECRET = "mp_whsec_test_secret"
+
+
+@pytest.fixture
+def marzpay_on(monkeypatch):
+    monkeypatch.setenv("MARZPAY_API_KEY", "mp_key_test")
+    monkeypatch.setenv("MARZPAY_API_SECRET", "mp_secret_test")
+    monkeypatch.setenv("API_PUBLIC_URL", "https://api.example.test")
+    calls = {"collect": [], "status": []}
+    remote_status = {"value": "PENDING"}
+
+    async def fake_collect_money(**kwargs):
+        calls["collect"].append(kwargs)
+        return {
+            "transaction_uuid": "tx_marz_123",
+            "reference": kwargs["reference"],
+            "status": "PENDING",
+            "provider_reference": None,
+            "provider": marzpay.detect_uganda_provider(kwargs["phone_number"]),
+            "failure_reason": None,
+            "raw": {},
+        }
+
+    async def fake_get_status(tx_uuid):
+        calls["status"].append(tx_uuid)
+        return {
+            "transaction_uuid": tx_uuid,
+            "reference": None,
+            "status": remote_status["value"],
+            "provider_reference": "MOMO_REF_999" if remote_status["value"] == "COMPLETED" else None,
+            "provider": "mtn",
+            "failure_reason": "Insufficient funds" if remote_status["value"] == "FAILED" else None,
+            "raw": {},
+        }
+
+    monkeypatch.setattr(marzpay, "collect_money", fake_collect_money)
+    monkeypatch.setattr(marzpay, "get_collection_status", fake_get_status)
+    return {"calls": calls, "remote_status": remote_status}
+
+
+def marzpay_signed(payload: dict, secret: str = MARZPAY_WEBHOOK_SECRET, *, use_timestamp: bool = True):
+    body = json.dumps(payload)
+    headers = {"content-type": "application/json"}
+    if use_timestamp:
+        ts = str(int(time.time()))
+        digest = hmac.new(secret.encode(), f"{ts}.{body}".encode(), hashlib.sha256).hexdigest()
+        headers["x-marzpay-timestamp"] = ts
+        headers["x-marzpay-signature"] = digest
+    else:
+        digest = hmac.new(secret.encode(), body.encode(), hashlib.sha256).hexdigest()
+        headers["x-marzpay-signature"] = f"sha256={digest}"
+    return body, headers
+
+
+def test_uganda_phone_normalization_and_network_detection():
+    assert marzpay.normalize_uganda_phone("0772 123 456") == "+256772123456"
+    assert marzpay.normalize_uganda_phone("+256701-123-456") == "+256701123456"
+    assert marzpay.normalize_uganda_phone("256752000111") == "+256752000111"
+    assert marzpay.detect_uganda_provider("+256772123456") == "mtn"
+    assert marzpay.detect_uganda_provider("+256701123456") == "airtel"
+
+    with pytest.raises(ValueError):
+        marzpay.normalize_uganda_phone("+254712345678")
+    with pytest.raises(ValueError):
+        marzpay.normalize_uganda_phone("12345")
+
+
+def test_billing_options_reports_card_and_mobile_money_config(client, make_account, marzpay_on, monkeypatch):
+    monkeypatch.setenv("MARZPAY_AMOUNT_ENTERPRISE_HUNTER_UGX", "1900000")
+    a = make_account()
+    res = client.get("/billing/options", headers=a["headers"])
+    assert res.status_code == 200
+    body = res.json()
+    assert body["card"]["enabled"] is False
+    assert body["mobileMoney"]["enabled"] is True
+    assert body["mobileMoney"]["currency"] == "UGX"
+    assert body["mobileMoney"]["plans"]["ENTERPRISE_HUNTER"]["amountUgx"] == 1900000
+
+
+def test_mobile_money_checkout_validates_phone_and_initiates_collection(client, make_account, db, marzpay_on):
+    a = make_account()
+
+    bad_phone = client.post(
+        "/billing/mobile-money/checkout",
+        json={"plan": "ENTERPRISE_HUNTER", "phone_number": "not-a-phone"},
+        headers=a["headers"],
+    )
+    assert bad_phone.status_code == 422 and bad_phone.json()["detail"]["field"] == "phone_number"
+
+    res = client.post(
+        "/billing/mobile-money/checkout",
+        json={"plan": "ENTERPRISE_HUNTER", "phone_number": "0772 123 456"},
+        headers=a["headers"],
+    )
+    assert res.status_code == 200, res.text
+    body = res.json()
+    assert body["status"] == "PENDING"
+    assert body["phoneNumber"] == "+256772123456"
+    assert body["provider"] == "mtn"
+    assert body["amountUgx"] == 1850000
+    assert body["transactionUuid"] == "tx_marz_123"
+    assert len(db.mobilemoneypayment.rows) == 1
+    assert marzpay_on["calls"]["collect"][0]["callback_url"] == "https://api.example.test/webhooks/marzpay"
+
+
+def test_mobile_money_checkout_requires_admin_and_config_and_handles_outage(client, make_account, db, marzpay_on, monkeypatch):
+    a = make_account()
+    next(u for u in db.user.rows if u.id == a["user"]["id"]).role = "MEMBER"
+    assert client.post(
+        "/billing/mobile-money/checkout",
+        json={"plan": "ENTERPRISE_HUNTER", "phone_number": "0772123456"},
+        headers=a["headers"],
+    ).status_code == 403
+
+    next(u for u in db.user.rows if u.id == a["user"]["id"]).role = "OWNER"
+
+    async def boom(**_):
+        raise marzpay.MarzPayError("MarzPay timeout")
+
+    monkeypatch.setattr(marzpay, "collect_money", boom)
+    failed = client.post(
+        "/billing/mobile-money/checkout",
+        json={"plan": "ENTERPRISE_HUNTER", "phone_number": "0772123456"},
+        headers=a["headers"],
+    )
+    assert failed.status_code == 502 and "MarzPay" in failed.json()["detail"]
+    assert db.mobilemoneypayment.rows[-1].status == "FAILED"
+
+    monkeypatch.delenv("MARZPAY_API_KEY", raising=False)
+    assert client.post(
+        "/billing/mobile-money/checkout",
+        json={"plan": "ENTERPRISE_HUNTER", "phone_number": "0772123456"},
+        headers=a["headers"],
+    ).status_code == 503
+
+
+def test_mobile_money_polling_upgrades_workspace_and_is_idempotent(client, make_account, db, marzpay_on):
+    a = make_account()
+    started = client.post(
+        "/billing/mobile-money/checkout",
+        json={"plan": "ENTERPRISE_HUNTER", "phone_number": "0701123456"},
+        headers=a["headers"],
+    ).json()
+    ref = started["reference"]
+
+    still_pending = client.get(f"/billing/mobile-money/{ref}", headers=a["headers"]).json()
+    assert still_pending["status"] == "PENDING"
+    assert still_pending["workspacePlan"] == "LOCAL_SCOUT"
+
+    marzpay_on["remote_status"]["value"] = "COMPLETED"
+    done = client.get(f"/billing/mobile-money/{ref}", headers=a["headers"]).json()
+    assert done["status"] == "COMPLETED"
+    assert done["workspacePlan"] == "ENTERPRISE_HUNTER"
+    assert done["planExpiresAt"] is not None
+
+    workspace = next(w for w in db.workspace.rows if w.id == a["user"]["workspaceId"])
+    first_expiry = workspace.planExpiresAt
+    assert workspace.billingProvider == "MARZPAY"
+
+    # Polling again does not call MarzPay again or double-extend the expiry
+    done_again = client.get(f"/billing/mobile-money/{ref}", headers=a["headers"]).json()
+    assert done_again["status"] == "COMPLETED"
+    assert workspace.planExpiresAt == first_expiry
+
+
+def test_marzpay_webhook_verifies_signature_and_upgrades_idempotently(client, make_account, db, marzpay_on, monkeypatch):
+    a = make_account()
+    started = client.post(
+        "/billing/mobile-money/checkout",
+        json={"plan": "ENTERPRISE_HUNTER", "phone_number": "0772123456"},
+        headers=a["headers"],
+    ).json()
+    ref = started["reference"]
+
+    payload = {
+        "event_type": "collection.completed",
+        "transaction": {
+            "uuid": "tx_marz_123",
+            "reference": ref,
+            "status": "completed",
+            "provider_reference": "MOMO_REF_123",
+        },
+        "collection": {
+            "provider": "mtn",
+            "phone_number": "+256772123456",
+        },
+    }
+    body, headers = marzpay_signed(payload)
+
+    # Missing secret -> 503
+    assert client.post("/webhooks/marzpay", content=body, headers=headers).status_code == 503
+
+    monkeypatch.setenv("MARZPAY_WEBHOOK_SECRET", MARZPAY_WEBHOOK_SECRET)
+    # Bad signature -> 400
+    forged_body, forged_headers = marzpay_signed(payload, secret="wrong")
+    assert client.post("/webhooks/marzpay", content=forged_body, headers=forged_headers).status_code == 400
+    assert client.post("/webhooks/marzpay", content=body).status_code == 400
+
+    # Valid signature -> upgrades workspace
+    ok = client.post("/webhooks/marzpay", content=body, headers=headers)
+    assert ok.status_code == 200 and ok.json() == {"received": True}
+    workspace = next(w for w in db.workspace.rows if w.id == a["user"]["workspaceId"])
+    assert workspace.plan == "ENTERPRISE_HUNTER"
+    assert workspace.billingProvider == "MARZPAY"
+    expiry_once = workspace.planExpiresAt
+    assert expiry_once is not None
+
+    # Duplicate webhook does not double-extend
+    raw_body, raw_headers = marzpay_signed(payload, use_timestamp=False)
+    assert client.post("/webhooks/marzpay", content=raw_body, headers=raw_headers).status_code == 200
+    assert workspace.planExpiresAt == expiry_once
+
+
+def test_portal_gives_helpful_message_for_marzpay_workspaces(client, make_account, db, bachs_on):
+    a = make_account()
+    workspace = next(w for w in db.workspace.rows if w.id == a["user"]["workspaceId"])
+    workspace.plan = "ENTERPRISE_HUNTER"
+    workspace.billingProvider = "MARZPAY"
+    res = client.post("/billing/portal", headers=a["headers"])
+    assert res.status_code == 400 and "Mobile Money" in res.json()["detail"]
