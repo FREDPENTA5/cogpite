@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T09:53:43.455Z",
+  "updatedAt": "2026-12-22T11:01:38.117Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
@@ -16,21 +16,6 @@
     }
   },
   "tenders": [
-    {
-      "id": "egp:211458",
-      "title": "ICT Hardware and Software Solutions - Annual Bag Message license and support",
-      "buyer": "Uganda Civil Aviation Authority",
-      "category": "Non Consultancy Services",
-      "deadline": "2026-12-21T20:59:59.000Z",
-      "published": "2026-12-01T06:55:22.000Z",
-      "url": "https://egpuganda.go.ug/index/428413908_egp",
-      "tags": [
-        "ict",
-        "software-development",
-        "hardware"
-      ],
-      "source": "egp"
-    },
     {
       "id": "egp:212823",
       "title": "ICT Hardware and Software Solutions - Deploy & maintain CCTV &access Control system",
@@ -113,6 +98,20 @@
       "tags": [
         "ict",
         "hardware"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:213962",
+      "title": "ICT Consultancy Services - upgrade of power sector information centre",
+      "buyer": "Ministry of Energy & Mineral Development",
+      "category": "Consultancy Services",
+      "deadline": "2027-01-14T20:59:59.000Z",
+      "published": "2026-12-22T11:00:24.000Z",
+      "url": "https://egpuganda.go.ug/index/433487012_egp",
+      "tags": [
+        "ict",
+        "ict-consultancy"
       ],
       "source": "egp"
     },

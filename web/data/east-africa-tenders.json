@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-21T11:33:22.319Z",
+  "updatedAt": "2026-12-22T11:01:38.117Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-21T11:33:22.319Z",
+      "updatedAt": "2026-12-22T11:01:38.117Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
-          "ok": true,
-          "count": 30
+          "ok": false,
+          "count": 25
         },
         "wb": {
           "ok": true,
@@ -15,84 +15,6 @@
         }
       },
       "tenders": [
-        {
-          "id": "ppip:317909",
-          "title": "Supply and Installation of Data Network structured cabling",
-          "buyer": "Kenya Power & Lighting Company",
-          "method": "Restricted Tendering",
-          "category": "Works",
-          "deadline": "2026-12-22T07:00:00.000Z",
-          "published": "2026-12-13T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317909",
-          "tags": [
-            "ict",
-            "networking"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:316716",
-          "title": "SUPPLY, IMPLEMENTATION AND MAINTENANCE OF A CLOUD-BASED AML/CFT/CPF SCREENING SOLUTION",
-          "buyer": "Kenya Reinsurance Corporation Ltd",
-          "method": "Request for Proposals",
-          "category": "Consultancy Services",
-          "deadline": "2026-12-22T07:00:00.000Z",
-          "published": "2026-12-07T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/316716",
-          "tags": [
-            "ict",
-            "software-development",
-            "ict-consultancy"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:316712",
-          "title": "SUPPLY, INSTALLATION, COMMISSIONING AND MAINTENANCE OF CUSTOMER RELATIONSHIP MANAGEMENT (CRM) SYSTEM",
-          "buyer": "Kenya Reinsurance Corporation Ltd",
-          "method": "Request for Proposals",
-          "category": "Consultancy Services",
-          "deadline": "2026-12-22T07:00:00.000Z",
-          "published": "2026-12-07T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/316712",
-          "tags": [
-            "software-development",
-            "ict-consultancy",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:317106",
-          "title": "TENDER FOR SUPPLY, INSTALLATION & COMMISSIONING OF STORAGE AREA NETWORK (SAN) DIRECTORS AND ASSOCIATED SOFTWARE & SUPPORT SERVICES FOR THE CBK TIER IV DATA CENTRE FOR CENTRAL BANK OF KENYA",
-          "buyer": "Central Bank of Kenya",
-          "method": "Open Tender",
-          "category": "Goods",
-          "deadline": "2026-12-22T07:30:00.000Z",
-          "published": "2026-12-10T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317106",
-          "tags": [
-            "ict",
-            "software-development",
-            "networking"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:317017",
-          "title": "TENDER FOR UPGRADE, SUPPLY, INSTALLATION, CONFIGURATION, INTEGRATION, TESTING AND COMMISSIONING OF THE DATA CENTRE NETWORK FABRIC (CISCO ACI) FOR THE CBK TIER IV DATA CENTRE.",
-          "buyer": "Central Bank of Kenya",
-          "method": "Open Tender",
-          "category": "Goods",
-          "deadline": "2026-12-22T07:30:00.000Z",
-          "published": "2026-12-09T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317017",
-          "tags": [
-            "ict",
-            "networking"
-          ],
-          "source": "ppip"
-        },
         {
           "id": "ppip:317731",
           "title": "INSTALLATION, TESTING AND COMMISSIONING OF CCTV SURVEILLANCE ALONG GALANA CATHOLIC ROAD",
