@@ -85,6 +85,8 @@ export default function LandingPage() {
       
       <SiteHeader />
 
+      <main>
+
       {/* ═══════════════════════════════════════════════════════════
           HERO — Thin headline, tight subtitle, two pill buttons
       ═══════════════════════════════════════════════════════════ */}
@@ -96,7 +98,7 @@ export default function LandingPage() {
             tenders match you.
           </h1>
           
-          <p className="text-[15px] md:text-[17px] font-light text-[#999] max-w-[460px] mx-auto mb-9 leading-[1.65]">
+          <p className="text-[15px] md:text-[17px] font-light text-[#666] max-w-[460px] mx-auto mb-9 leading-[1.65]">
             Know exactly where your next bid is. Get a clearer pipeline
             and spend less time chasing what still needs your attention.
           </p>
@@ -136,19 +138,19 @@ export default function LandingPage() {
 
           {/* ─── Floating Pills (Scrape Sources) — sit ON the arc ─── */}
           <div className="hidden md:flex absolute top-[50%] left-[5%] z-20 px-4 py-1.5 bg-white/90 backdrop-blur rounded-[10px] shadow-[0_2px_15px_rgb(0,0,0,0.06)] border border-[#f1f1f1] text-[13px] font-normal text-[#555] items-center gap-2">
-            <img src="https://www.google.com/s2/favicons?domain=ppda.go.ug&sz=32" alt="" className="w-4 h-4 rounded-sm" />
+            <img width={16} height={16} src="https://www.google.com/s2/favicons?domain=ppda.go.ug&sz=32" alt="" className="w-4 h-4 rounded-sm" />
             PPDA Uganda
           </div>
           <div className="hidden md:flex absolute top-[22%] left-[32%] z-20 px-4 py-1.5 bg-white/90 backdrop-blur rounded-[10px] shadow-[0_2px_15px_rgb(0,0,0,0.06)] border border-[#f1f1f1] text-[13px] font-normal text-[#555] items-center gap-2">
-            <img src="https://www.google.com/s2/favicons?domain=ppra.go.ke&sz=32" alt="" className="w-4 h-4 rounded-sm" />
+            <img width={16} height={16} src="https://www.google.com/s2/favicons?domain=ppra.go.ke&sz=32" alt="" className="w-4 h-4 rounded-sm" />
             PPRA Kenya
           </div>
           <div className="hidden md:flex absolute top-[22%] left-[63%] z-20 px-4 py-1.5 bg-white/90 backdrop-blur rounded-[10px] shadow-[0_2px_15px_rgb(0,0,0,0.06)] border border-[#f1f1f1] text-[13px] font-normal text-[#555] items-center gap-2">
-            <img src="https://www.google.com/s2/favicons?domain=rppa.gov.rw&sz=32" alt="" className="w-4 h-4 rounded-sm" />
+            <img width={16} height={16} src="https://www.google.com/s2/favicons?domain=rppa.gov.rw&sz=32" alt="" className="w-4 h-4 rounded-sm" />
             RPPA Rwanda
           </div>
           <div className="hidden md:flex absolute top-[80%] left-[75%] z-20 px-4 py-1.5 bg-white/90 backdrop-blur rounded-[10px] shadow-[0_2px_15px_rgb(0,0,0,0.06)] border border-[#f1f1f1] text-[13px] font-normal text-[#555] items-center gap-2">
-            <img src="https://www.google.com/s2/favicons?domain=devex.com&sz=32" alt="" className="w-4 h-4 rounded-sm" />
+            <img width={16} height={16} src="https://www.google.com/s2/favicons?domain=devex.com&sz=32" alt="" className="w-4 h-4 rounded-sm" />
             DevEx Tenders
           </div>
 
@@ -156,12 +158,12 @@ export default function LandingPage() {
           <div className="hidden md:block absolute top-[30%] left-[3%] z-20 w-[220px] bg-white/90 backdrop-blur p-3 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-[#f1f1f1]">
             <div className="flex justify-between items-center mb-1">
               <div className="flex items-center gap-2">
-                <img src="https://www.google.com/s2/favicons?domain=health.go.ug&sz=32" alt="" className="w-5 h-5 rounded" />
+                <img width={20} height={20} src="https://www.google.com/s2/favicons?domain=health.go.ug&sz=32" alt="" className="w-5 h-5 rounded" />
                 <span className="font-semibold text-[12px] text-[#222]">Min. of Health</span>
               </div>
-              <span className="text-[9px] text-[#aaa]">now</span>
+              <span className="text-[9px] text-[#666]">now</span>
             </div>
-            <p className="text-[10px] text-[#777] leading-[1.5]">
+            <p className="text-[10px] text-[#666] leading-[1.5]">
               Core Infrastructure Upgrade RFP published. Enterprise tier budget.
             </p>
           </div>
@@ -170,12 +172,12 @@ export default function LandingPage() {
           <div className="hidden md:block absolute top-[62%] left-[2%] z-20 w-[220px] bg-white/90 backdrop-blur p-3 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-[#f1f1f1]">
             <div className="flex justify-between items-center mb-1">
               <div className="flex items-center gap-2">
-                <img src="https://www.google.com/s2/favicons?domain=gov.rw&sz=32" alt="" className="w-5 h-5 rounded" />
+                <img width={20} height={20} src="https://www.google.com/s2/favicons?domain=gov.rw&sz=32" alt="" className="w-5 h-5 rounded" />
                 <span className="font-semibold text-[12px] text-[#222]">Rwanda Gov</span>
               </div>
-              <span className="text-[9px] text-[#aaa]">6m ago</span>
+              <span className="text-[9px] text-[#666]">6m ago</span>
             </div>
-            <p className="text-[10px] text-[#777] leading-[1.5]">
+            <p className="text-[10px] text-[#666] leading-[1.5]">
               Payment Portal Redesign matched your Next.js/Python tech stack.
             </p>
           </div>
@@ -184,12 +186,12 @@ export default function LandingPage() {
           <div className="hidden md:block absolute top-[48%] left-[73%] z-20 w-[220px] bg-white/90 backdrop-blur p-3 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-[#f1f1f1]">
             <div className="flex justify-between items-center mb-1">
               <div className="flex items-center gap-2">
-                <img src="https://www.google.com/s2/favicons?domain=nairobi.go.ke&sz=32" alt="" className="w-5 h-5 rounded" />
+                <img width={20} height={20} src="https://www.google.com/s2/favicons?domain=nairobi.go.ke&sz=32" alt="" className="w-5 h-5 rounded" />
                 <span className="font-semibold text-[12px] text-[#222]">Nairobi City</span>
               </div>
-              <span className="text-[9px] text-[#aaa]">10m ago</span>
+              <span className="text-[9px] text-[#666]">10m ago</span>
             </div>
-            <p className="text-[10px] text-[#777] leading-[1.5]">
+            <p className="text-[10px] text-[#666] leading-[1.5]">
               Municipal Parking AI RFP deadline extended by 14 days.
             </p>
           </div>
@@ -202,7 +204,7 @@ export default function LandingPage() {
               <div className="flex items-center justify-between px-6 pt-3 pb-1">
                 <span className="text-[10px] text-white/80 font-medium">9:41</span>
                 <div className="flex items-center gap-1">
-                  <span className="text-[8px] text-white/50">●●●</span>
+                  <span className="text-[8px] text-white/70">●●●</span>
                   <div className="w-1.5 h-1.5 bg-white/50 rounded-full"></div>
                   <div className="w-5 h-2.5 border border-white/50 rounded-[3px] relative">
                     <div className="absolute inset-[1px] right-[2px] bg-white/70 rounded-[2px]"></div>
@@ -220,16 +222,16 @@ export default function LandingPage() {
                   <div className="relative z-10">
                     <div className="flex items-center gap-1.5 mb-2.5">
                       <div className="w-4 h-4 bg-white/10 rounded"></div>
-                      <span className="text-[10px] text-white/50 font-medium tracking-wide">COGPITE</span>
-                      <span className="text-[9px] text-white/30 ml-auto">now</span>
+                      <span className="text-[10px] text-white/70 font-medium tracking-wide">COGPITE</span>
+                      <span className="text-[9px] text-white/60 ml-auto">now</span>
                     </div>
-                    <h4 className="text-white text-[14px] font-semibold mb-1 leading-tight">High Confidence Match!</h4>
+                    <p className="text-white text-[14px] font-semibold mb-1 leading-tight">High Confidence Match!</p>
                     <p className="text-white/70 text-[12px] leading-tight mb-4">
                       Min. of Health Core Infrastructure<br/>94% match with your AWS/React stack.
                     </p>
                     <div className="flex gap-2.5">
-                      <button className="flex-1 bg-[#477a56] hover:bg-[#528a62] transition-colors text-white text-[12px] font-medium py-2.5 rounded-[8px] text-center">Qualify Bid</button>
-                      <button className="flex-1 bg-transparent text-white/50 text-[12px] font-medium py-2.5 rounded-[8px] border border-white/15 text-center hover:bg-white/5 transition-colors">Dismiss</button>
+                      <span className="flex-1 bg-[#477a56] hover:bg-[#528a62] transition-colors text-white text-[12px] font-medium py-2.5 rounded-[8px] text-center">Qualify Bid</span>
+                      <span className="flex-1 bg-transparent text-white/70 text-[12px] font-medium py-2.5 rounded-[8px] border border-white/15 text-center hover:bg-white/5 transition-colors">Dismiss</span>
                     </div>
                   </div>
                 </div>
@@ -238,22 +240,22 @@ export default function LandingPage() {
                 <div className="bg-[#1c1c1e]/80 rounded-2xl p-4 border border-white/5">
                   <div className="flex items-center gap-1.5 mb-2">
                     <div className="w-4 h-4 bg-white/5 rounded"></div>
-                    <span className="text-[10px] text-white/40 font-medium tracking-wide">COGPITE</span>
-                    <span className="text-[9px] text-white/20 ml-auto">now</span>
+                    <span className="text-[10px] text-white/60 font-medium tracking-wide">COGPITE</span>
+                    <span className="text-[9px] text-white/60 ml-auto">now</span>
                   </div>
-                  <h4 className="text-white/80 text-[13px] font-semibold mb-0.5">2 RFPs closing this week</h4>
-                  <p className="text-white/50 text-[11px] leading-tight">Public Works Payment Portal (Rwanda)<br/>Tech Ministry Data Center (Kenya)</p>
+                  <p className="text-white/80 text-[13px] font-semibold mb-0.5">2 RFPs closing this week</p>
+                  <p className="text-white/70 text-[11px] leading-tight">Public Works Payment Portal (Rwanda)<br/>Tech Ministry Data Center (Kenya)</p>
                 </div>
 
                 {/* Third notification */}
                 <div className="bg-[#1c1c1e]/60 rounded-2xl p-4 border border-white/5">
                   <div className="flex items-center gap-1.5 mb-2">
                     <div className="w-4 h-4 bg-white/5 rounded"></div>
-                    <span className="text-[10px] text-white/30 font-medium tracking-wide">COGPITE</span>
-                    <span className="text-[9px] text-white/15 ml-auto">now</span>
+                    <span className="text-[10px] text-white/60 font-medium tracking-wide">COGPITE</span>
+                    <span className="text-[9px] text-white/60 ml-auto">now</span>
                   </div>
-                  <h4 className="text-white/60 text-[13px] font-semibold mb-0.5">New source added</h4>
-                  <p className="text-white/40 text-[11px] leading-tight">We are now scraping PPDA Uganda daily.<br/>14 new RFPs found for you.</p>
+                  <p className="text-white/60 text-[13px] font-semibold mb-0.5">New source added</p>
+                  <p className="text-white/60 text-[11px] leading-tight">We are now scraping PPDA Uganda daily.<br/>14 new RFPs found for you.</p>
                 </div>
               </div>
             </div>
@@ -273,24 +275,24 @@ export default function LandingPage() {
       {/* Social Proof / Trusted By */}
       <section className="py-12 bg-[#f7f7f7]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-[11px] font-medium text-[#6b8f71] uppercase tracking-[0.2em] mb-8">
+          <p className="text-center text-[11px] font-medium text-[#4d6b53] uppercase tracking-[0.2em] mb-8">
             Aggregating RFPs from East Africa's top procurement portals
           </p>
-          <div className="flex flex-wrap justify-center items-center gap-10 lg:gap-20 text-[#999]">
+          <div className="flex flex-wrap justify-center items-center gap-10 lg:gap-20 text-[#666]">
             <div className="flex items-center gap-2.5 hover:text-[#555] transition-colors">
-              <img src="https://www.google.com/s2/favicons?domain=ppda.go.ug&sz=32" alt="" className="w-5 h-5 grayscale opacity-60" />
+              <img width={20} height={20} src="https://www.google.com/s2/favicons?domain=ppda.go.ug&sz=32" alt="" className="w-5 h-5 grayscale" />
               <span className="font-medium text-[15px] tracking-tight">PPDA Uganda</span>
             </div>
             <div className="flex items-center gap-2.5 hover:text-[#555] transition-colors">
-              <img src="https://www.google.com/s2/favicons?domain=ppra.go.ke&sz=32" alt="" className="w-5 h-5 grayscale opacity-60" />
+              <img width={20} height={20} src="https://www.google.com/s2/favicons?domain=ppra.go.ke&sz=32" alt="" className="w-5 h-5 grayscale" />
               <span className="font-medium text-[15px] tracking-tight">PPRA Kenya</span>
             </div>
             <div className="flex items-center gap-2.5 hover:text-[#555] transition-colors">
-              <img src="https://www.google.com/s2/favicons?domain=rppa.gov.rw&sz=32" alt="" className="w-5 h-5 grayscale opacity-60" />
+              <img width={20} height={20} src="https://www.google.com/s2/favicons?domain=rppa.gov.rw&sz=32" alt="" className="w-5 h-5 grayscale" />
               <span className="font-medium text-[15px] tracking-tight">RPPA Rwanda</span>
             </div>
             <div className="flex items-center gap-2.5 hover:text-[#555] transition-colors">
-              <img src="https://www.google.com/s2/favicons?domain=devex.com&sz=32" alt="" className="w-5 h-5 grayscale opacity-60" />
+              <img width={20} height={20} src="https://www.google.com/s2/favicons?domain=devex.com&sz=32" alt="" className="w-5 h-5 grayscale" />
               <span className="font-medium text-[15px] tracking-tight">DevEx</span>
             </div>
           </div>
@@ -305,7 +307,7 @@ export default function LandingPage() {
               Connect your business.{'\u00A0'}
               <br className="hidden md:block"/>Win more contracts.
             </h2>
-            <p className="text-[15px] md:text-[17px] font-light text-[#999] max-w-[560px] mx-auto leading-[1.65]">
+            <p className="text-[15px] md:text-[17px] font-light text-[#666] max-w-[560px] mx-auto leading-[1.65]">
               Run opportunity identification, capture development, pricing, and proposals in one unified platform designed for East African GovCon.
             </p>
           </div>
@@ -318,7 +320,7 @@ export default function LandingPage() {
               </div>
               <div className="text-[28px] font-semibold text-[#111] mb-1 tracking-tight">15+</div>
               <h3 className="text-[16px] font-semibold text-[#111] mb-2 tracking-tight">Portals Scraped Daily</h3>
-              <p className="text-[13px] text-[#888] leading-[1.7] font-light">Never manually check PPDA, newspapers, or agency sites again. Define your parameters and let opportunities come to you.</p>
+              <p className="text-[13px] text-[#666] leading-[1.7] font-light">Never manually check PPDA, newspapers, or agency sites again. Define your parameters and let opportunities come to you.</p>
             </div>
             
             {/* Card 2 — Capture & Analyze */}
@@ -328,7 +330,7 @@ export default function LandingPage() {
               </div>
               <div className="text-[28px] font-semibold text-[#111] mb-1 tracking-tight">94%</div>
               <h3 className="text-[16px] font-semibold text-[#111] mb-2 tracking-tight">Match Confidence</h3>
-              <p className="text-[13px] text-[#888] leading-[1.7] font-light">Our AI extracts tech stacks, budget tiers, and calculates a match confidence score. Qualify bids in seconds, not hours.</p>
+              <p className="text-[13px] text-[#666] leading-[1.7] font-light">Our AI extracts tech stacks, budget tiers, and calculates a match confidence score. Qualify bids in seconds, not hours.</p>
             </div>
             
             {/* Card 3 — Track & Propose */}
@@ -338,7 +340,7 @@ export default function LandingPage() {
               </div>
               <div className="text-[28px] font-semibold text-[#111] mb-1 tracking-tight">Real-time</div>
               <h3 className="text-[16px] font-semibold text-[#111] mb-2 tracking-tight">Alerts & Pipeline</h3>
-              <p className="text-[13px] text-[#888] leading-[1.7] font-light">Get instant alerts via email when highly relevant RFPs are posted. Save, assign to team members, and manage your bidding pipeline.</p>
+              <p className="text-[13px] text-[#666] leading-[1.7] font-light">Get instant alerts via email when highly relevant RFPs are posted. Save, assign to team members, and manage your bidding pipeline.</p>
             </div>
           </div>
 
@@ -360,7 +362,7 @@ export default function LandingPage() {
               <h2 className="text-[24px] md:text-[36px] font-normal text-[#111] mb-5 tracking-tight leading-[1.2]">
                 The Operating System for <br/> East African GovCon
               </h2>
-              <p className="text-[15px] text-[#999] mb-10 font-light leading-[1.7]">
+              <p className="text-[15px] text-[#666] mb-10 font-light leading-[1.7]">
                 Stop managing your pipeline in fragmented spreadsheets and disconnected SharePoint folders. Cogpite brings your entire capture process into one secure, intelligent environment.
               </p>
               <ul className="space-y-5">
@@ -369,8 +371,8 @@ export default function LandingPage() {
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#555]" />
                   </div>
                   <div>
-                    <h4 className="text-[15px] font-semibold text-[#111]">Single Source of Truth</h4>
-                    <p className="text-[13px] text-[#888] mt-0.5 leading-[1.6] font-light">All East African tenders in one unified, searchable dashboard.</p>
+                    <h3 className="text-[15px] font-semibold text-[#111]">Single Source of Truth</h3>
+                    <p className="text-[13px] text-[#666] mt-0.5 leading-[1.6] font-light">All East African tenders in one unified, searchable dashboard.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3.5">
@@ -378,8 +380,8 @@ export default function LandingPage() {
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#555]" />
                   </div>
                   <div>
-                    <h4 className="text-[15px] font-semibold text-[#111]">AI Extraction</h4>
-                    <p className="text-[13px] text-[#888] mt-0.5 leading-[1.6] font-light">We parse the PDFs instantly and show you the budget, stack, and complexity at a glance.</p>
+                    <h3 className="text-[15px] font-semibold text-[#111]">AI Extraction</h3>
+                    <p className="text-[13px] text-[#666] mt-0.5 leading-[1.6] font-light">We parse the PDFs instantly and show you the budget, stack, and complexity at a glance.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3.5">
@@ -387,8 +389,8 @@ export default function LandingPage() {
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#555]" />
                   </div>
                   <div>
-                    <h4 className="text-[15px] font-semibold text-[#111]">Real-Time Alerts</h4>
-                    <p className="text-[13px] text-[#888] mt-0.5 leading-[1.6] font-light">Get notified the moment a contract matching your exact criteria is published.</p>
+                    <h3 className="text-[15px] font-semibold text-[#111]">Real-Time Alerts</h3>
+                    <p className="text-[13px] text-[#666] mt-0.5 leading-[1.6] font-light">Get notified the moment a contract matching your exact criteria is published.</p>
                   </div>
                 </li>
               </ul>
@@ -396,7 +398,7 @@ export default function LandingPage() {
             
             <div className="rounded-2xl bg-white p-2 shadow-[0_8px_30px_rgb(0,0,0,0.06)] ring-1 ring-black/[0.03]">
                <div className="rounded-xl overflow-hidden bg-[#fafafa]">
-                 <img src="/screenshots/dashboard-detail.png" alt="Cogpite AI tender dashboard showing extracted budget, tech stack, and match score" className="w-full block" loading="lazy" />
+                 <img width={1440} height={900} src="/screenshots/dashboard-detail.png" alt="Cogpite AI tender dashboard showing extracted budget, tech stack, and match score" className="w-full h-auto block" loading="lazy" />
                </div>
             </div>
           </div>
@@ -419,7 +421,7 @@ export default function LandingPage() {
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-white rounded-full shadow-[0_4px_14px_rgb(0,0,0,0.06)] ring-1 ring-slate-900/5 flex items-center justify-center text-slate-900 font-bold text-sm tracking-tight">DM</div>
                 <div>
-                  <h4 className="text-slate-900 font-bold text-sm tracking-tight">David M.</h4>
+                  <p className="text-slate-900 font-bold text-sm tracking-tight">David M.</p>
                   <p className="text-xs text-slate-500">CTO, Kampala Solutions</p>
                 </div>
               </div>
@@ -432,7 +434,7 @@ export default function LandingPage() {
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-white rounded-full shadow-[0_4px_14px_rgb(0,0,0,0.06)] ring-1 ring-slate-900/5 flex items-center justify-center text-slate-900 font-bold text-sm tracking-tight">SK</div>
                 <div>
-                  <h4 className="text-slate-900 font-bold text-sm tracking-tight">Sarah K.</h4>
+                  <p className="text-slate-900 font-bold text-sm tracking-tight">Sarah K.</p>
                   <p className="text-xs text-slate-500">BD Manager, Nairobi Tech</p>
                 </div>
               </div>
@@ -454,7 +456,7 @@ export default function LandingPage() {
             <div className="bg-white rounded-3xl p-6 md:p-10 flex flex-col shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-shadow duration-300 ring-1 ring-slate-900/5">
               <h3 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">Local Scout</h3>
               <p className="text-slate-500 text-sm mb-8">For small firms getting started.</p>
-              <div className="text-5xl font-extrabold text-slate-900 mb-8 tracking-tighter">$99<span className="text-lg font-medium text-slate-400 tracking-normal">/mo</span></div>
+              <div className="text-5xl font-extrabold text-slate-900 mb-8 tracking-tighter">$99<span className="text-lg font-medium text-slate-500 tracking-normal">/mo</span></div>
               
               <ul className="space-y-4 mb-10 flex-1 text-sm">
                 <li className="flex items-center gap-3 text-slate-600">
@@ -466,7 +468,7 @@ export default function LandingPage() {
                 <li className="flex items-center gap-3 text-slate-600">
                   <CheckCircle2 className="w-5 h-5 text-slate-300" /> Standard Filters (Budget & Date)
                 </li>
-                <li className="flex items-center gap-3 text-slate-400">
+                <li className="flex items-center gap-3 text-slate-500">
                   <span className="w-5 h-5 rounded-full bg-slate-50 flex items-center justify-center flex-shrink-0 text-[10px] text-slate-300 ring-1 ring-slate-200/50">-</span> No AI Extraction
                 </li>
               </ul>
@@ -479,13 +481,13 @@ export default function LandingPage() {
             {/* Paid Tier */}
             <div className="bg-slate-900 rounded-3xl p-6 md:p-10 flex flex-col relative shadow-[0_20px_50px_rgba(15,23,42,0.3)] md:scale-105 z-10">
               <div className="absolute -top-4 left-0 right-0 flex justify-center">
-                <span className="bg-blue-500 text-white px-4 py-1 text-xs font-bold rounded-full uppercase tracking-widest shadow-sm">
+                <span className="bg-blue-600 text-white px-4 py-1 text-xs font-bold rounded-full uppercase tracking-widest shadow-sm">
                   Most Popular
                 </span>
               </div>
               <h3 className="text-xl font-bold text-white mb-2 tracking-tight">Enterprise Hunter</h3>
               <p className="text-slate-400 text-sm mb-8">For aggressive growth across East Africa.</p>
-              <div className="text-5xl font-extrabold text-white mb-8 tracking-tighter">$499<span className="text-lg font-medium text-slate-500 tracking-normal">/mo</span></div>
+              <div className="text-5xl font-extrabold text-white mb-8 tracking-tighter">$499<span className="text-lg font-medium text-slate-400 tracking-normal">/mo</span></div>
               
               <ul className="space-y-4 mb-10 flex-1 text-sm">
                 <li className="flex items-center gap-3 text-white font-medium">
@@ -602,6 +604,8 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      </main>
 
       <SiteFooter />
     </div>

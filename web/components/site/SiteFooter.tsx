@@ -78,7 +78,7 @@ export default function SiteFooter() {
             </div>
           ))}
         </div>
-        <div className="pt-8 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+        <div className="pt-8 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500">
           <p>© {new Date().getFullYear()} Cogpite. All rights reserved.</p>
           <div className="flex gap-6">
             <a href={SITE.twitter} rel="me noopener" target="_blank" className="hover:text-slate-900">X (Twitter)</a>
