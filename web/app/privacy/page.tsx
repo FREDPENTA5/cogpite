@@ -29,7 +29,7 @@ export default function PrivacyPage() {
               'Billing details: your plan, payment status and (when paying by mobile money) the phone number used to approve the prompt. Card payments are processed by Bachs and Uganda mobile money payments are processed by MarzPay; we do not receive or store full card numbers or Mobile Money PINs.',
               'Messages: what you send us by email, including demo requests.',
               'Technical data: IP address, browser, device and server logs recorded by our hosting providers for security and troubleshooting.',
-              'Website usage: the pages you view, your approximate location and your device and browser type, collected by Google Analytics to understand how the site is used.',
+              'Website usage: the pages you view, your approximate location and your device and browser type, collected by Google Analytics and Amplitude to understand how the site is used.',
             ],
             'Tender information on Cogpite comes from public procurement notices. Some notices name contact officers at public bodies; we show that information only as it was published.',
           ],
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           heading: 'Cookies',
           body: [
             'We use a session cookie to keep you signed in to your workspace. It expires after 30 days or when you sign out.',
-            'Our website also uses Google Analytics cookies to count visits and see which pages are read. They do not identify you by name. You can block them in your browser settings or with Google\'s opt-out browser add-on. We do not use advertising cookies.',
+            'Our website also uses Google Analytics and Amplitude cookies to count visits and see which pages are read. They do not identify you by name. You can block them in your browser settings or with Google\'s opt-out browser add-on. We do not use advertising cookies.',
           ],
         },
         {
@@ -61,6 +61,7 @@ export default function PrivacyPage() {
             [
               'Vercel (website hosting)',
               'Google (website analytics)',
+              'Amplitude (website analytics)',
               'Render (application servers)',
               'Supabase (database hosting)',
               'Bachs (card payments)',
