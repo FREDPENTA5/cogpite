@@ -16,7 +16,7 @@ export const SITE = {
   // its own without a code change.
   gaId: process.env.NEXT_PUBLIC_GA_ID || 'G-98FLEWZEX5',
   // Amplitude browser keys are public: they can send events but not read data.
-  amplitudeKey: process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY || 'dff3d2f37e5a98f69d6738af4c540f2f',
+  amplitudeKey: process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY || 'f1afafd33cf23cf062ff757a3aae2d07',
   country: 'Uganda',
   countryCode: 'UG',
   twitter: 'https://twitter.com/cogpite',
