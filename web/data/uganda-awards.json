@@ -1,7 +1,22 @@
 {
-  "updatedAt": "2026-12-22T11:01:38.117Z",
+  "updatedAt": "2026-12-23T11:12:59.569Z",
   "source": "PPDA Government Procurement Portal, open contracting data (ODC-By)",
   "awards": [
+    {
+      "id": "ocds-rdvc92-341797928825/174666",
+      "title": "PREVENTIVE AND CORRECTIVE MAINTENANCE OF ICT CORE INFRASTRUCTURE",
+      "buyer": "Uganda National Examinations Board",
+      "suppliers": [
+        "Cub Solutions Limited"
+      ],
+      "amount": 98000000,
+      "currency": "UGX",
+      "date": "2026-12-22T08:52:29.000Z",
+      "method": "open",
+      "tags": [
+        "ict"
+      ]
+    },
     {
       "id": "ocds-rdvc92-441797492666/174576",
       "title": "Supply and Delivery of Desktops for Regional Offices to support IRIMS Rollout.",
@@ -6180,22 +6195,6 @@
       "tags": [
         "ict",
         "software-development"
-      ]
-    },
-    {
-      "id": "ocds-rdvc92-19d42f24a041/166316",
-      "title": "Supply of Spare limit switches for the travelling bridges at NNWTP under reservation scheme",
-      "buyer": "National Water & Sewerage Corporation",
-      "suppliers": [
-        "Acquire 360 Ventures Ltd"
-      ],
-      "amount": 4289600,
-      "currency": "UGX",
-      "date": "2026-02-11T11:30:14.000Z",
-      "method": "open",
-      "tags": [
-        "networking",
-        "ict"
       ]
     }
   ]

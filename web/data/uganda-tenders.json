@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-22T11:01:38.117Z",
+  "updatedAt": "2026-12-23T11:12:59.569Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
       "ok": true,
-      "count": 9
+      "count": 7
     },
     "wb": {
       "ok": true,
@@ -16,35 +16,6 @@
     }
   },
   "tenders": [
-    {
-      "id": "egp:212823",
-      "title": "ICT Hardware and Software Solutions - Deploy & maintain CCTV &access Control system",
-      "buyer": "Uganda Civil Aviation Authority",
-      "category": "Supplies",
-      "deadline": "2026-12-22T20:59:59.000Z",
-      "published": "2026-12-04T05:50:56.000Z",
-      "url": "https://egpuganda.go.ug/index/431179398_egp",
-      "tags": [
-        "ict",
-        "software-development",
-        "hardware"
-      ],
-      "source": "egp"
-    },
-    {
-      "id": "egp:211985",
-      "title": "Repair of photocopiers and scanners under framework contract for three years",
-      "buyer": "Parliament of Uganda",
-      "category": "Non Consultancy Services",
-      "deadline": "2026-12-22T20:59:59.000Z",
-      "published": "2026-12-08T06:02:48.000Z",
-      "url": "https://egpuganda.go.ug/index/429481610_egp",
-      "tags": [
-        "hardware",
-        "ict"
-      ],
-      "source": "egp"
-    },
     {
       "id": "egp:213702",
       "title": "Procurement of a consultant to upgrade the Labour Administration Management Information System (LAMIS) to support the Labour, Employment and Productivity Reporting Programme(LEAP)",
@@ -107,7 +78,7 @@
       "buyer": "Ministry of Energy & Mineral Development",
       "category": "Consultancy Services",
       "deadline": "2027-01-14T20:59:59.000Z",
-      "published": "2026-12-22T11:00:24.000Z",
+      "published": "2026-12-22T11:36:31.000Z",
       "url": "https://egpuganda.go.ug/index/433487012_egp",
       "tags": [
         "ict",
