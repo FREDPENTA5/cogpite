@@ -10,6 +10,7 @@
     "test:feed": "node --test scripts/uganda-feed/feed.test.mjs"
   },
   "dependencies": {
+    "@amplitude/analytics-browser": "^2.55.3",
     "date-fns": "^3.6.0",
     "lucide-react": "^0.383.0",
     "marked": "^12.0.2",

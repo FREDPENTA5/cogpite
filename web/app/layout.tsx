@@ -73,6 +73,7 @@ export const viewport = {
 
 import { ToastProvider } from "@/components/ui/Toast";
 import Analytics from "@/components/site/Analytics";
+import Amplitude from "@/components/site/Amplitude";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </ToastProvider>
         <Analytics />
+        <Amplitude />
       </body>
     </html>
   );
