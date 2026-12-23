@@ -45,6 +45,18 @@ const nextConfig = {
             key: 'Referrer-Policy',
             value: 'origin-when-cross-origin',
           },
+          {
+            key: 'Strict-Transport-Security',
+            value: "max-age=63072000",
+          },
+          {
+            key: 'Cross-Origin-Opener-Policy',
+            value: "same-origin-allow-popups",
+          },
+          {
+            key: 'Content-Security-Policy',
+            value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'",
+          },
         ],
       },
     ];
