@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T11:12:59.569Z",
+  "updatedAt": "2026-12-24T11:12:07.790Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
@@ -16,21 +16,6 @@
     }
   },
   "tenders": [
-    {
-      "id": "egp:213702",
-      "title": "Procurement of a consultant to upgrade the Labour Administration Management Information System (LAMIS) to support the Labour, Employment and Productivity Reporting Programme(LEAP)",
-      "buyer": "Ministry of Gender, Labour and Social Development",
-      "category": "Consultancy Services",
-      "deadline": "2026-12-23T20:59:59.000Z",
-      "published": "2026-12-09T08:11:08.000Z",
-      "url": "https://egpuganda.go.ug/index/432960252_egp",
-      "tags": [
-        "ict",
-        "software-development",
-        "ict-consultancy"
-      ],
-      "source": "egp"
-    },
     {
       "id": "egp:215024",
       "title": "Supply, Installation and Commissioning of Network Core Switches for the Main ICT Data Center",
@@ -98,6 +83,22 @@
         "ict",
         "software-development",
         "hardware"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:216537",
+      "title": "Computer programming and software development - Webstore, Digital Standards Library & Document Management System",
+      "buyer": "Uganda National Bureau of Standards",
+      "category": "Non Consultancy Services",
+      "deadline": "2027-01-15T20:59:59.000Z",
+      "published": "2026-12-23T13:16:35.000Z",
+      "url": "https://egpuganda.go.ug/index/438703962_egp",
+      "tags": [
+        "ict",
+        "software-development",
+        "hardware",
+        "e-government"
       ],
       "source": "egp"
     },

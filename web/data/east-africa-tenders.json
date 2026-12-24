@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-22T11:01:38.117Z",
+  "updatedAt": "2026-12-24T11:12:07.790Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-22T11:01:38.117Z",
+      "updatedAt": "2026-12-24T11:12:07.790Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
           "ok": false,
-          "count": 25
+          "count": 23
         },
         "wb": {
           "ok": true,
@@ -15,35 +15,6 @@
         }
       },
       "tenders": [
-        {
-          "id": "ppip:317731",
-          "title": "INSTALLATION, TESTING AND COMMISSIONING OF CCTV SURVEILLANCE ALONG GALANA CATHOLIC ROAD",
-          "buyer": "Makueni County Government",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2026-12-24T07:00:00.000Z",
-          "published": "2026-12-16T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317731",
-          "tags": [
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:317142",
-          "title": "PROVISION OF PORTABLE 5G ROUTERS, SIM CONNECTIVITY AND AIRTIME PACKAGE",
-          "buyer": "Nairobi County Government",
-          "method": "Open Tender",
-          "category": "Non Consultancy Services",
-          "deadline": "2026-12-24T08:30:00.000Z",
-          "published": "2026-12-10T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317142",
-          "tags": [
-            "networking",
-            "ict"
-          ],
-          "source": "ppip"
-        },
         {
           "id": "ppip:317150",
           "title": "NCWSC/43/2026 - PROVISION OF AUDIO-VISUAL PRODUCTION SERVICES FOR THREE (3) TELEVISION COMMERCIALS (TVC’S) FOR BRAND PUBLICITY FOR NAIROBI CITY WATER AND SEWERAGE COMPANY LTD",
