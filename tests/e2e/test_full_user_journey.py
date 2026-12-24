@@ -54,14 +54,15 @@ def test_full_user_journey_e2e():
 
             page.goto(f"{BASE_URL}/blog", wait_until="domcontentloaded")
             assert page.get_by_role("tab", name="Uganda eGP & PPDA").first.is_visible()
+            assert ".md" not in page.locator("article h2").first.inner_text()
             page.get_by_role("tab", name="AI & RFP Intelligence").first.click()
             page.get_by_role("tab", name="All").first.click()
 
-            page.goto(f"{BASE_URL}/pricing", wait_until="domcontentloaded")
+            page.goto(f"{BASE_URL}/pricing", wait_until="networkidle")
             assert page.get_by_text("Local Scout").first.is_visible()
             assert page.get_by_text("Enterprise Hunter").first.is_visible()
             page.get_by_role("tab", name="UGX · Mobile Money").click()
-            assert page.get_by_text("UGX 365k").first.is_visible()
+            page.get_by_text("UGX 365k").first.wait_for(timeout=10000)
             page.get_by_role("tab", name="USD · Card").click()
 
             # Mobile responsiveness check (zero horizontal overflow at 390x844)

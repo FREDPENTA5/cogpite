@@ -29,14 +29,15 @@ function contentDir() {
 }
 
 function parseFrontmatter(src: string) {
-  const m = src.match(/^---\n([\s\S]*?)\n---\n?/)
+  const normalized = src.replace(/\r\n/g, '\n')
+  const m = normalized.match(/^---\n([\s\S]*?)\n---\n?/)
   const data: Record<string, string> = {}
-  if (!m) return { data, body: src }
+  if (!m) return { data, body: normalized }
   for (const line of m[1].split('\n')) {
     const kv = line.match(/^(\w+):\s*"?(.*?)"?\s*$/)
     if (kv) data[kv[1]] = kv[2].replace(/\\"/g, '"')
   }
-  return { data, body: src.slice(m[0].length) }
+  return { data, body: normalized.slice(m[0].length) }
 }
 
 export const slugify = (s: string) =>
