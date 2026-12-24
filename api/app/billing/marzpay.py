@@ -229,16 +229,34 @@ def verify_webhook_signature(
     secret: str,
     max_age_seconds: int = 300,
 ) -> bool:
-    """Verify MarzPay's HMAC-SHA256 webhook signature."""
+    """Verify MarzPay's HMAC-SHA256 webhook signature.
+
+    MarzPay sends `X-MarzPay-Timestamp` and `X-MarzPay-Signature` in the format
+    `t={timestamp},v1={hex}` (signing `{timestamp}.{raw_body}` with HMAC-SHA256).
+    Also supports legacy `sha256={hex}` or bare `{hex}` headers.
+    """
     lower = {k.lower(): v for k, v in headers.items()}
-    sig = (lower.get("x-marzpay-signature") or "").strip()
-    if not sig or not secret:
+    sig_header = (lower.get("x-marzpay-signature") or "").strip()
+    if not sig_header or not secret:
         return False
 
-    if sig.lower().startswith("sha256="):
-        sig = sig[7:].strip()
-
     ts = (lower.get("x-marzpay-timestamp") or "").strip()
+    candidates: list[str] = []
+
+    if "v1=" in sig_header:
+        for part in sig_header.split(","):
+            part = part.strip()
+            if part.startswith("t=") and not ts:
+                ts = part[2:].strip()
+            elif part.startswith("v1="):
+                candidates.append(part[3:].strip().lower())
+    else:
+        sig = sig_header[7:].strip() if sig_header.lower().startswith("sha256=") else sig_header
+        candidates.append(sig.lower())
+
+    if not candidates:
+        return False
+
     secret_bytes = secret.encode("utf-8")
 
     if ts:
@@ -246,11 +264,11 @@ def verify_webhook_signature(
             return False
         signed_payload = ts.encode("utf-8") + b"." + raw_body
         expected_ts = hmac.new(secret_bytes, signed_payload, hashlib.sha256).hexdigest()
-        if hmac.compare_digest(expected_ts, sig.lower()):
+        if any(hmac.compare_digest(expected_ts, c) for c in candidates):
             return True
 
     expected_raw = hmac.new(secret_bytes, raw_body, hashlib.sha256).hexdigest()
-    return hmac.compare_digest(expected_raw, sig.lower())
+    return any(hmac.compare_digest(expected_raw, c) for c in candidates)
 
 
 async def apply_mobile_money_status(
