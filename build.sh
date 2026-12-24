@@ -4,15 +4,23 @@ set -e
 echo "Installing dependencies..."
 pip install -r requirements.txt
 
-echo "Fetching Prisma query engine binary into project directory..."
-prisma py fetch
-# Render does not preserve ~/.cache between build and runtime; copy the engine into the project root
-# (the first path prisma-client-py checks at runtime).
-find "${HOME}/.cache/prisma-python" -maxdepth 4 -type f -name "prisma-query-engine-*" -exec cp -f {} ./ \; 2>/dev/null || true
-chmod +x ./prisma-query-engine-* 2>/dev/null || true
-
 echo "Generating Prisma client..."
 prisma generate
+
+echo "Copying Prisma query engine binary into project root..."
+python -c "
+import shutil
+from pathlib import Path
+from prisma.client import BINARY_PATHS
+from prisma.engine.utils import ensure, query_engine_name
+
+src = ensure(BINARY_PATHS.query_engine)
+dst = Path.cwd() / query_engine_name()
+if src.resolve() != dst.resolve():
+    shutil.copy2(src, dst)
+    dst.chmod(0o755)
+print(f'Copied query engine: {src} -> {dst}')
+"
 
 echo "Running database migrations..."
 prisma migrate deploy
