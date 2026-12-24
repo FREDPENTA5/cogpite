@@ -13,6 +13,7 @@ import {
   type Member,
   type WorkspaceRole,
 } from "@/lib/api";
+import { track } from "@/lib/analytics";
 
 type Tab = "profile" | "workspace" | "team" | "notifications" | "billing";
 
@@ -354,6 +355,7 @@ function BillingTab() {
           setMomoPending(null);
           setMomoSuccess(true);
           setMomoMessage("");
+          track("purchase_completed", { plan: "ENTERPRISE_HUNTER", method: "mobile_money", provider: "marzpay" });
           const updated = await api.getWorkspace();
           if (!cancelled) setWs(updated);
           return;
@@ -389,17 +391,22 @@ function BillingTab() {
     }
   };
 
-  const handleUpgrade = () => redirectTo(() => api.checkout("ENTERPRISE_HUNTER"), "Could not start checkout. Try again.");
+  const handleUpgrade = () => {
+    track("checkout_started", { plan: "ENTERPRISE_HUNTER", method: "card", provider: "bachs" });
+    return redirectTo(() => api.checkout("ENTERPRISE_HUNTER"), "Could not start checkout. Try again.");
+  };
   const handlePortal = () => redirectTo(() => api.portal(), "Could not open the billing portal. Try again.");
 
   const handleMobileMoneyPay = async () => {
     setError("");
     setMomoSuccess(false);
     setLoading(true);
+    track("checkout_started", { plan: "ENTERPRISE_HUNTER", method: "mobile_money", provider: "marzpay" });
     try {
       const res = await api.mobileMoneyCheckout("ENTERPRISE_HUNTER", phone);
       if (res.status === "COMPLETED") {
         setMomoSuccess(true);
+        track("purchase_completed", { plan: "ENTERPRISE_HUNTER", method: "mobile_money", provider: "marzpay" });
         setWs(await api.getWorkspace());
       } else {
         setMomoPending(res);
@@ -420,6 +427,7 @@ function BillingTab() {
       if (res.status === "COMPLETED") {
         setMomoPending(null);
         setMomoSuccess(true);
+        track("purchase_completed", { plan: "ENTERPRISE_HUNTER", method: "mobile_money", provider: "marzpay" });
         setWs(await api.getWorkspace());
       } else if (res.status === "FAILED") {
         setMomoPending(null);

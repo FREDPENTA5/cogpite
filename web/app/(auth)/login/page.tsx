@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api, ApiError, type AuthConfig } from "@/lib/api";
 import { safeNext, setSession } from "@/lib/auth";
+import { track } from "@/lib/analytics";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { GoogleButton, linkClass, Notice, OrDivider, PasswordField, SubmitButton, TextField } from "@/components/auth/ui";
 
@@ -46,6 +47,7 @@ function LoginForm() {
     try {
       const session = await api.login(email.trim(), password);
       setSession(session.token);
+      track("login", { method: "email" });
       router.replace(next);
     } catch (err) {
       setFormError(err instanceof ApiError ? err.message : "Something went wrong. Try again.");

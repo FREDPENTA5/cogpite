@@ -27,7 +27,7 @@ function Finish() {
       return;
     }
     setSession(token);
-    if (isNew) track("sign_up", { method: "google" });
+    track(isNew ? "sign_up" : "login", { method: "google" });
     router.replace(next);
   }, [router, next, isNew]);
 
