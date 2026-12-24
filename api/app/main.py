@@ -61,10 +61,15 @@ ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
 ]
-# Add the production frontend URL from env if set
+# Add the production frontend URL from env if set (plus www/apex sibling)
 frontend_url = os.environ.get("FRONTEND_URL")
 if frontend_url:
+    frontend_url = frontend_url.rstrip("/")
     ALLOWED_ORIGINS.append(frontend_url)
+    if frontend_url.startswith("https://www."):
+        ALLOWED_ORIGINS.append("https://" + frontend_url[len("https://www."):])
+    elif frontend_url.startswith("https://"):
+        ALLOWED_ORIGINS.append("https://www." + frontend_url[len("https://"):])
 
 app.add_middleware(
     CORSMiddleware,
