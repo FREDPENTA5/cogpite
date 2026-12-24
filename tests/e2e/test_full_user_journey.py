@@ -50,7 +50,7 @@ def test_full_user_journey_e2e():
             # 1. Public pages: Home, Blog Hub (Cognite-style), & Pricing (USD/UGX toggle)
             page.goto(f"{BASE_URL}/", wait_until="domcontentloaded")
             assert "Cogpite" in page.title()
-            assert page.get_by_text("AI Procurement & Tender Intelligence").first.is_visible()
+            assert page.get_by_text("AI for Procurement").first.is_visible()
 
             page.goto(f"{BASE_URL}/blog", wait_until="domcontentloaded")
             assert page.get_by_role("tab", name="Uganda eGP & PPDA").first.is_visible()
@@ -61,7 +61,7 @@ def test_full_user_journey_e2e():
             assert page.get_by_text("Local Scout").first.is_visible()
             assert page.get_by_text("Enterprise Hunter").first.is_visible()
             page.get_by_role("tab", name="UGX · Mobile Money").click()
-            assert page.get_by_text("UGX 365,000").first.is_visible()
+            assert page.get_by_text("UGX 365k").first.is_visible()
             page.get_by_role("tab", name="USD · Card").click()
 
             # Mobile responsiveness check (zero horizontal overflow at 390x844)

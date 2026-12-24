@@ -48,28 +48,35 @@ const COLUMNS = [
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-white border-t border-slate-100 pt-14 md:pt-20 pb-10">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
+    <footer className="bg-white border-t border-[#e7e9f0] pt-14 md:pt-20 pb-10">
+      <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-10 mb-12">
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-2 mb-5" aria-label="Cogpite home">
-              <img src="/cogpite-icon.png" alt="" width={24} height={24} className="h-6 w-6" />
-              <span className="text-lg font-medium text-slate-900 tracking-tight">Cogpite</span>
+            <Link href="/" className="inline-flex items-center gap-2.5 mb-5" aria-label="Cogpite home">
+              <img src="/cogpite-icon.png" alt="" width={26} height={26} className="h-[26px] w-[26px]" />
+              <div className="flex flex-col leading-none">
+                <span className="text-[15px] font-semibold text-[#0b0c10] tracking-[0.06em] uppercase">
+                  COGPITE
+                </span>
+                <span className="mt-[3px] text-[8.5px] font-medium text-[#5d606e] tracking-[0.14em] uppercase">
+                  AI for Procurement
+                </span>
+              </div>
             </Link>
-            <p className="text-sm text-slate-500 leading-relaxed">
+            <p className="text-[13.5px] text-[#5d606e] leading-[1.6]">
               Procurement intelligence for ICT firms in East Africa. Based in {SITE.city}, {SITE.country}.
             </p>
-            <a href={`mailto:${SITE.email}`} className="block mt-4 text-sm text-slate-700 hover:text-black">
+            <a href={`mailto:${SITE.email}`} className="block mt-4 text-[13.5px] text-[#0b0c10] hover:text-[#4b55f6] transition-colors">
               {SITE.email}
             </a>
           </div>
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <h2 className="text-slate-900 font-semibold mb-5 text-sm">{col.title}</h2>
-              <ul className="space-y-3 text-sm text-slate-500">
+              <h2 className="text-[#0b0c10] font-medium mb-4 text-[13.5px]">{col.title}</h2>
+              <ul className="space-y-2.5 text-[13.5px] text-[#5d606e]">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="hover:text-slate-900 transition-colors">
+                    <Link href={l.href} className="hover:text-[#0b0c10] transition-colors">
                       {l.label}
                     </Link>
                   </li>
@@ -78,11 +85,11 @@ export default function SiteFooter() {
             </div>
           ))}
         </div>
-        <div className="pt-8 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+        <div className="pt-8 border-t border-[#e7e9f0] flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#5d606e]">
           <p>© {new Date().getFullYear()} Cogpite. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href={SITE.twitter} rel="me noopener" target="_blank" className="hover:text-slate-900">X (Twitter)</a>
-            <a href={SITE.linkedin} rel="me noopener" target="_blank" className="hover:text-slate-900">LinkedIn</a>
+            <a href={SITE.twitter} rel="me noopener" target="_blank" className="hover:text-[#0b0c10] transition-colors">X (Twitter)</a>
+            <a href={SITE.linkedin} rel="me noopener" target="_blank" className="hover:text-[#0b0c10] transition-colors">LinkedIn</a>
           </div>
         </div>
       </div>

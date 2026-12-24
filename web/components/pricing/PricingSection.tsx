@@ -2,78 +2,29 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Check, ArrowRight, ShieldCheck, CreditCard, Smartphone } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 
 type Currency = 'USD' | 'UGX'
 
-const TIERS = [
-  {
-    id: 'LOCAL_SCOUT',
-    name: 'Local Scout',
-    badge: null as string | null,
-    blurb: 'For ICT firms bidding consistently in one East African market.',
-    usd: '$99',
-    usdUnit: '/month',
-    ugx: 'UGX 365,000',
-    ugxUnit: '/30 days',
-    cta: 'Start with Local Scout',
-    href: '/signup?plan=local',
-    highlighted: false,
-    features: [
-      'Live tender feed for 1 country (e.g. Uganda)',
-      'Standard search & budget/deadline filters',
-      '3 custom alert rules',
-      '2 team seats & 50 saved tenders',
-      'Deadline countdown & tracking',
-    ],
-  },
-  {
-    id: 'ENTERPRISE_HUNTER',
-    name: 'Enterprise Hunter',
-    badge: 'Most popular',
-    blurb: 'For growing firms and integrators winning contracts across East Africa.',
-    usd: '$499',
-    usdUnit: '/month',
-    ugx: 'UGX 1,850,000',
-    ugxUnit: '/30 days',
-    cta: 'Get Enterprise Hunter',
-    href: '/signup?plan=enterprise',
-    highlighted: true,
-    features: [
-      'Everything in Local Scout',
-      'All 4 markets: Uganda, Kenya, Rwanda & Tanzania',
-      'AI extraction of tech stack, budget tier & complexity',
-      'Real-time email & webhook alerts',
-      'Unlimited alert rules, team seats & saved tenders',
-      'REST API access & priority bid-team support',
-    ],
-  },
-] as const
-
-export default function PricingSection({ compact = false }: { compact?: boolean }) {
+export default function PricingSection() {
   const [currency, setCurrency] = useState<Currency>('USD')
 
   return (
     <div className="w-full">
-      {/* Currency / Payment Rail Toggle */}
-      <div className={`flex flex-col items-center ${compact ? 'mb-10' : 'mb-12'}`}>
-        <div
-          role="tablist"
-          aria-label="Billing currency"
-          className="inline-flex items-center p-1 rounded-full bg-[#f1f3f6] border border-[#e6e8ec]"
-        >
+      {/* Subtle inline currency toggle — zero bloated pill chrome */}
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div className="inline-flex items-center gap-1 border border-[#e7e9f0] bg-white p-1 rounded-[6px]" role="tablist" aria-label="Billing currency">
           <button
             type="button"
             role="tab"
             aria-selected={currency === 'USD'}
             onClick={() => setCurrency('USD')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium transition-all ${
+            className={`px-3.5 py-1.5 text-[13px] font-medium rounded-[4px] transition-colors ${
               currency === 'USD'
-                ? 'bg-white text-[#111827] shadow-[0_1px_3px_rgba(15,23,42,0.08)]'
-                : 'text-[#6b7280] hover:text-[#111827]'
+                ? 'bg-[#0b0c10] text-white'
+                : 'text-[#5d606e] hover:text-[#0b0c10]'
             }`}
           >
-            <CreditCard className="w-3.5 h-3.5" />
             USD · Card
           </button>
           <button
@@ -81,103 +32,113 @@ export default function PricingSection({ compact = false }: { compact?: boolean 
             role="tab"
             aria-selected={currency === 'UGX'}
             onClick={() => setCurrency('UGX')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium transition-all ${
+            className={`px-3.5 py-1.5 text-[13px] font-medium rounded-[4px] transition-colors ${
               currency === 'UGX'
-                ? 'bg-white text-[#111827] shadow-[0_1px_3px_rgba(15,23,42,0.08)]'
-                : 'text-[#6b7280] hover:text-[#111827]'
+                ? 'bg-[#0b0c10] text-white'
+                : 'text-[#5d606e] hover:text-[#0b0c10]'
             }`}
           >
-            <Smartphone className="w-3.5 h-3.5" />
             UGX · Mobile Money
           </button>
         </div>
-        <p className="mt-3 text-[12.5px] text-[#6b7280] text-center">
+        <p className="text-[13px] text-[#5d606e]">
           {currency === 'USD'
-            ? 'Billed monthly in USD via Visa or Mastercard (powered by Bachs).'
-            : 'Pay in Uganda Shillings with MTN MoMo or Airtel Money (powered by MarzPay).'}
+            ? 'Visa & Mastercard monthly billing via Bachs'
+            : 'MTN MoMo & Airtel Money (30-day access) via MarzPay'}
         </p>
       </div>
 
-      {/* Plan Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto items-stretch">
-        {TIERS.map((tier) => {
-          const dark = tier.highlighted
-          const price = currency === 'USD' ? tier.usd : tier.ugx
-          const unit = currency === 'USD' ? tier.usdUnit : tier.ugxUnit
-
-          return (
-            <section
-              key={tier.id}
-              className={`relative rounded-2xl p-7 sm:p-8 flex flex-col transition-all ${
-                dark
-                  ? 'bg-[#111827] text-white border border-[#1f2937] shadow-[0_20px_50px_rgba(15,23,42,0.16)]'
-                  : 'bg-white text-[#111827] border border-[#e6e8ec] shadow-[0_2px_12px_rgba(15,23,42,0.03)]'
-              }`}
-            >
-              <div className="flex items-center justify-between gap-3 mb-2">
-                <h3 className="text-[20px] font-semibold tracking-[-0.02em]">{tier.name}</h3>
-                {tier.badge && (
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide bg-[#2563eb] text-white">
-                    {tier.badge}
-                  </span>
-                )}
+      {/* Bachs-inspired Split Architectural Card */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#e7e9f0] rounded-[8px] overflow-hidden bg-white">
+        {/* Left 2/3: Two transparent plans side-by-side */}
+        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e9f0]">
+          {/* Local Scout */}
+          <div className="p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <p className="text-[13px] font-medium text-[#5d606e] mb-5">Local Scout</p>
+              <div className="flex items-baseline gap-1.5 mb-3">
+                <span className="text-[36px] sm:text-[44px] font-normal text-[#0b0c10] tracking-[-0.04em] leading-none tabular-nums">
+                  {currency === 'USD' ? '$99' : 'UGX 365k'}
+                </span>
+                <span className="text-[14px] text-[#5d606e]">
+                  {currency === 'USD' ? '/mo' : '/30 days'}
+                </span>
               </div>
-
-              <p className={`text-[14px] leading-relaxed mb-7 ${dark ? 'text-slate-300' : 'text-[#6b7280]'}`}>
-                {tier.blurb}
+              <p className="text-[13.5px] text-[#5d606e] leading-relaxed mb-7">
+                1 country of coverage, 3 alert rules, 2 team seats, and up to 50 saved tenders.
               </p>
-
-              <div className="mb-7 pb-7 border-b border-current/10">
-                <div className="flex items-baseline gap-1.5 flex-wrap">
-                  <span className="text-[36px] sm:text-[42px] font-semibold tracking-[-0.03em] tabular-nums leading-none">
-                    {price}
-                  </span>
-                  <span className={`text-[14px] ${dark ? 'text-slate-400' : 'text-[#6b7280]'}`}>
-                    {unit}
-                  </span>
-                </div>
-              </div>
-
-              <ul className="space-y-3.5 mb-8 flex-1 text-[14px]">
-                {tier.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-3">
-                    <span
-                      className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${
-                        dark ? 'bg-emerald-500/15 text-emerald-400' : 'bg-[#f1f3f6] text-[#111827]'
-                      }`}
-                    >
-                      <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                    </span>
-                    <span className={dark ? 'text-slate-200' : 'text-[#374151]'}>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-
+            </div>
+            <div className="flex items-center gap-4 pt-2">
               <Link
-                href={tier.href}
-                className={`inline-flex items-center justify-center gap-2 w-full py-3 px-5 rounded-[10px] text-[14px] font-medium transition-colors ${
-                  dark
-                    ? 'bg-white text-[#111827] hover:bg-slate-100'
-                    : 'bg-[#111827] text-white hover:bg-black'
-                }`}
+                href="/signup?plan=local"
+                className="inline-flex items-center gap-1.5 bg-[#4b55f6] hover:bg-[#3b45e6] text-white text-[13.5px] font-medium px-4 py-2.5 rounded-[6px] transition-colors"
               >
-                {tier.cta}
-                <ArrowRight className="w-4 h-4" />
+                Get started
+                <ChevronRight className="w-4 h-4" />
               </Link>
-            </section>
-          )
-        })}
-      </div>
+              <Link href="/pricing#compare" className="text-[13.5px] font-medium text-[#4b55f6] hover:underline">
+                See details
+              </Link>
+            </div>
+          </div>
 
-      {/* Trust Strip */}
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12.5px] text-[#6b7280]">
-        <span className="inline-flex items-center gap-1.5">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" />
-          Instant workspace activation
-        </span>
-        <span>Visa &amp; Mastercard via Bachs</span>
-        <span>MTN MoMo &amp; Airtel Money via MarzPay</span>
-        <span>Cancel or switch anytime</span>
+          {/* Enterprise Hunter */}
+          <div className="p-7 sm:p-9 flex flex-col justify-between bg-[#fafbfe]">
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <p className="text-[13px] font-medium text-[#0b0c10]">Enterprise Hunter</p>
+                <span className="text-[11px] font-medium text-[#4b55f6] uppercase tracking-[0.08em]">Recommended</span>
+              </div>
+              <div className="flex items-baseline gap-1.5 mb-3">
+                <span className="text-[36px] sm:text-[44px] font-normal text-[#0b0c10] tracking-[-0.04em] leading-none tabular-nums">
+                  {currency === 'USD' ? '$499' : 'UGX 1.85M'}
+                </span>
+                <span className="text-[14px] text-[#5d606e]">
+                  {currency === 'USD' ? '/mo' : '/30 days'}
+                </span>
+              </div>
+              <p className="text-[13.5px] text-[#5d606e] leading-relaxed mb-7">
+                Uganda, Kenya, Rwanda &amp; Tanzania, AI tech-stack &amp; budget extraction, real-time alerts, unlimited seats, and API access.
+              </p>
+            </div>
+            <div className="flex items-center gap-4 pt-2">
+              <Link
+                href="/signup?plan=enterprise"
+                className="inline-flex items-center gap-1.5 bg-[#0b0c10] hover:bg-black text-white text-[13.5px] font-medium px-4 py-2.5 rounded-[6px] transition-colors"
+              >
+                Upgrade to Hunter
+                <ChevronRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Right 1/3: Signature Bachs Cobalt Custom Panel */}
+        <div
+          className="lg:col-span-4 p-7 sm:p-9 flex flex-col justify-between text-white"
+          style={{
+            backgroundColor: '#4b55f6',
+            backgroundImage:
+              'linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)',
+            backgroundSize: '28px 28px',
+          }}
+        >
+          <div>
+            <p className="text-[13px] font-medium text-white/80 mb-5">Custom</p>
+            <p className="text-[20px] sm:text-[22px] font-normal leading-[1.35] tracking-[-0.02em] text-white mb-8">
+              Dedicated portal scrapers, custom ERP/CRM webhooks, and multi-entity seats for large bid teams.
+            </p>
+          </div>
+          <div>
+            <Link
+              href="/demo"
+              className="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-[#0b0c10] text-[13.5px] font-medium px-4 py-2.5 rounded-[6px] transition-colors"
+            >
+              Talk to us
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   )

@@ -1,20 +1,30 @@
 import type { Metadata } from 'next'
-import Page, { JsonLd, CtaBox } from '@/components/site/Page'
+import Link from 'next/link'
+import Page, { JsonLd } from '@/components/site/Page'
 import PricingSection from '@/components/pricing/PricingSection'
 import { PLANS, SITE } from '@/lib/site'
 import { ChevronRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Pricing: Local Scout $99 and Enterprise Hunter $499 a month',
+  title: 'Pricing — Cogpite',
   description:
     'Cogpite pricing for East Africa tender intelligence: Local Scout ($99/mo or UGX 365,000) and Enterprise Hunter ($499/mo or UGX 1,850,000). Pay by card or Mobile Money.',
   alternates: { canonical: '/pricing' },
   openGraph: {
     url: '/pricing',
-    title: 'Cogpite pricing',
+    title: 'Pricing — Cogpite',
     description: 'Local Scout $99/month. Enterprise Hunter $499/month. Pay with USD cards or MTN & Airtel Mobile Money.',
   },
 }
+
+const INCLUDED = [
+  'Daily portal scraping (e-GP Uganda, Kenya PPIP, World Bank)',
+  'Structured deadline countdowns',
+  'Workspace saved tender pipeline & team notes',
+  'Search by agency, keyword, and sector',
+  'USD card billing via Bachs & UGX Mobile Money via MarzPay',
+  'Cancel or switch plans anytime',
+]
 
 const COMPARE: [string, string, string][] = [
   ['Markets covered', '1 country', 'Uganda, Kenya, Rwanda & Tanzania'],
@@ -34,15 +44,15 @@ const FAQS = [
   },
   {
     q: 'What payment methods are accepted?',
-    a: 'You can pay monthly in USD with Visa or Mastercard via Bachs, or pay in Uganda Shillings with MTN MoMo and Airtel Money via MarzPay directly from Settings > Billing.',
+    a: 'Pay monthly in USD with Visa or Mastercard via Bachs, or pay in Uganda Shillings with MTN MoMo and Airtel Money via MarzPay directly from Settings > Billing.',
   },
   {
     q: 'Can I upgrade or cancel anytime?',
-    a: 'Yes. Start on Local Scout and upgrade to Enterprise Hunter whenever you expand into more East African markets or need unlimited seats and AI extraction. Card subscriptions can be managed or canceled anytime from your billing portal.',
+    a: 'Yes. Start on Local Scout and upgrade to Enterprise Hunter whenever you expand into more East African markets. Card subscriptions can be managed or canceled anytime from your billing portal.',
   },
   {
-    q: 'Do you offer a live demo before I pay?',
-    a: `Yes. Book a short demo and we will walk you through live tenders matching your firm's stack. You can also email ${SITE.email}.`,
+    q: 'Do you offer a demo before I pay?',
+    a: `Yes. Book a 15-minute walkthrough and we will show you live tenders matching your firm. You can also email ${SITE.email}.`,
   },
 ]
 
@@ -82,80 +92,97 @@ export default function PricingPage() {
         }}
       />
 
-      <header className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
-        <span className="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-medium bg-[#f1f3f6] text-[#374151] mb-4">
-          Simple, predictable pricing
-        </span>
-        <h1 className="text-[32px] sm:text-[42px] md:text-[52px] font-medium text-[#111827] leading-[1.08] tracking-[-0.03em] mb-4">
-          One won tender pays for years of Cogpite.
+      {/* Bachs-style Left-Aligned Header */}
+      <header className="max-w-2xl mb-10 md:mb-12">
+        <h1 className="text-[36px] sm:text-[48px] md:text-[56px] font-normal text-[#0b0c10] leading-[1.04] tracking-[-0.04em] mb-4">
+          Simple, transparent pricing.
         </h1>
-        <p className="text-[15px] sm:text-[17px] text-[#6b7280] leading-relaxed">
-          Two clear plans built for East African ICT firms. Pay in USD with cards or in UGX with MTN MoMo &amp; Airtel Money.
+        <p className="text-[16px] text-[#5d606e] leading-relaxed">
+          No setup fees. Choose your market coverage and pay with USD cards or Uganda Mobile Money.
         </p>
       </header>
 
       <PricingSection />
 
+      {/* Included in every plan — Bachs hairline 3-col grid */}
+      <section className="mt-16 pt-12 border-t border-[#e7e9f0]">
+        <h2 className="text-[22px] sm:text-[26px] font-normal text-[#0b0c10] tracking-[-0.03em] mb-6">
+          Included in every plan
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#e7e9f0]">
+          {INCLUDED.map((item) => (
+            <div key={item} className="p-5 border-r border-b border-[#e7e9f0] text-[14px] text-[#374151] bg-white">
+              {item}
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Clean Comparison Table */}
-      <section className="max-w-4xl mx-auto mt-20">
-        <h2 className="text-[22px] sm:text-[28px] font-medium text-[#111827] tracking-[-0.02em] mb-6">
+      <section id="compare" className="mt-16 pt-12 border-t border-[#e7e9f0]">
+        <h2 className="text-[22px] sm:text-[26px] font-normal text-[#0b0c10] tracking-[-0.03em] mb-6">
           Compare plans
         </h2>
-        <div className="rounded-2xl border border-[#e6e8ec] bg-white overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[540px]">
+        <div className="border border-[#e7e9f0] rounded-[8px] bg-white overflow-x-auto">
+          <table className="w-full text-left border-collapse min-w-[520px]">
             <thead>
-              <tr className="border-b border-[#e6e8ec] bg-[#f8f9fb]">
-                <th scope="col" className="py-3.5 px-5 text-[12px] font-semibold uppercase tracking-wider text-[#6b7280]">
-                  Feature
+              <tr className="border-b border-[#e7e9f0] bg-[#f7f8fb]">
+                <th scope="col" className="py-3.5 px-5 text-[12px] font-medium uppercase tracking-[0.06em] text-[#5d606e]">
+                  Capability
                 </th>
-                <th scope="col" className="py-3.5 px-5 text-[13px] font-semibold text-[#111827]">
+                <th scope="col" className="py-3.5 px-5 text-[13px] font-medium text-[#0b0c10]">
                   Local Scout
                 </th>
-                <th scope="col" className="py-3.5 px-5 text-[13px] font-semibold text-[#2563eb]">
+                <th scope="col" className="py-3.5 px-5 text-[13px] font-medium text-[#4b55f6]">
                   Enterprise Hunter
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#f1f3f6] text-[14px]">
+            <tbody className="divide-y divide-[#e7e9f0] text-[14px]">
               {COMPARE.map(([feature, local, enterprise]) => (
-                <tr key={feature} className="hover:bg-[#fafbfc]">
-                  <th scope="row" className="py-3.5 px-5 font-medium text-[#374151]">
-                    {feature}
-                  </th>
-                  <td className="py-3.5 px-5 text-[#6b7280]">{local}</td>
-                  <td className="py-3.5 px-5 font-medium text-[#111827]">{enterprise}</td>
+                <tr key={feature}>
+                  <th scope="row" className="py-3.5 px-5 font-normal text-[#374151]">{feature}</th>
+                  <td className="py-3.5 px-5 text-[#5d606e]">{local}</td>
+                  <td className="py-3.5 px-5 font-medium text-[#0b0c10]">{enterprise}</td>
                 </tr>
               ))}
-              <tr className="bg-[#f8f9fb] font-medium">
-                <th scope="row" className="py-4 px-5 text-[#111827]">Monthly price</th>
-                <td className="py-4 px-5 text-[#111827] tabular-nums">$99/mo · UGX 365k</td>
-                <td className="py-4 px-5 text-[#2563eb] tabular-nums">$499/mo · UGX 1.85M</td>
-              </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      {/* Accordion FAQs */}
-      <section className="max-w-3xl mx-auto mt-20">
-        <h2 className="text-[22px] sm:text-[28px] font-medium text-[#111827] tracking-[-0.02em] mb-6">
-          Pricing questions
+      {/* Questions */}
+      <section className="mt-16 pt-12 border-t border-[#e7e9f0] max-w-3xl">
+        <h2 className="text-[22px] sm:text-[26px] font-normal text-[#0b0c10] tracking-[-0.03em] mb-6">
+          Questions
         </h2>
-        <div className="divide-y divide-[#e6e8ec] border-y border-[#e6e8ec]">
+        <div className="divide-y divide-[#e7e9f0] border-y border-[#e7e9f0]">
           {FAQS.map((f, idx) => (
             <details key={f.q} className="group py-5" open={idx === 0}>
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
-                <h3 className="text-[15.5px] font-medium text-[#111827]">{f.q}</h3>
-                <ChevronRight className="w-4 h-4 text-[#9ca3af] transition-transform group-open:rotate-90 flex-shrink-0" />
+                <h3 className="text-[15px] font-medium text-[#0b0c10]">{f.q}</h3>
+                <ChevronRight className="w-4 h-4 text-[#5d606e] transition-transform group-open:rotate-90 shrink-0" />
               </summary>
-              <p className="mt-3 text-[14.5px] text-[#4b5563] leading-relaxed">{f.a}</p>
+              <p className="mt-3 text-[14.5px] text-[#5d606e] leading-relaxed">{f.a}</p>
             </details>
           ))}
         </div>
-        <CtaBox
-          title="Not sure which plan fits your team?"
-          text="Book a 15-minute walkthrough and we will show you live tenders matching your firm before you subscribe."
-        />
+
+        <div className="mt-12 flex flex-wrap items-center gap-3">
+          <Link
+            href="/signup"
+            className="inline-flex items-center gap-1.5 bg-[#0b0c10] text-white text-[14px] font-medium px-5 py-2.5 rounded-[6px] hover:bg-black transition-colors"
+          >
+            Get started
+            <ChevronRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href="/demo"
+            className="inline-flex items-center gap-1.5 bg-white text-[#0b0c10] text-[14px] font-medium px-5 py-2.5 rounded-[6px] border border-[#d5d9e2] hover:border-[#0b0c10] transition-colors"
+          >
+            Talk to sales
+          </Link>
+        </div>
       </section>
     </Page>
   )
