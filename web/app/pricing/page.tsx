@@ -1,44 +1,48 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { CheckCircle2 } from 'lucide-react'
 import Page, { JsonLd, CtaBox } from '@/components/site/Page'
+import PricingSection from '@/components/pricing/PricingSection'
 import { PLANS, SITE } from '@/lib/site'
+import { ChevronRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Pricing: Local Scout $99 and Hunter $499 a month',
+  title: 'Pricing: Local Scout $99 and Enterprise Hunter $499 a month',
   description:
-    'Cogpite pricing for East Africa tender alerts: Local Scout ($99/mo, 1 country) and Enterprise Hunter ($499/mo, all 4 markets with AI extraction).',
+    'Cogpite pricing for East Africa tender intelligence: Local Scout ($99/mo or UGX 365,000) and Enterprise Hunter ($499/mo or UGX 1,850,000). Pay by card or Mobile Money.',
   alternates: { canonical: '/pricing' },
-  openGraph: { url: '/pricing', title: 'Cogpite pricing', description: 'Local Scout $99/month. Enterprise Hunter $499/month.' },
+  openGraph: {
+    url: '/pricing',
+    title: 'Cogpite pricing',
+    description: 'Local Scout $99/month. Enterprise Hunter $499/month. Pay with USD cards or MTN & Airtel Mobile Money.',
+  },
 }
 
 const COMPARE: [string, string, string][] = [
-  ['Countries covered', 'One', 'Uganda, Kenya, Rwanda, Tanzania'],
-  ['Alert rules', '3', 'Unlimited'],
-  ['Team seats', '2', 'Unlimited'],
-  ['Saved tenders', '50', 'Unlimited'],
-  ['AI extraction (tech stack, budget tier, complexity)', 'No', 'Yes'],
-  ['Real-time email and webhook alerts', 'No', 'Yes'],
-  ['API access', 'No', 'Yes'],
-  ['Priority support', 'No', 'Yes'],
+  ['Markets covered', '1 country', 'Uganda, Kenya, Rwanda & Tanzania'],
+  ['Alert rules', '3 rules', 'Unlimited'],
+  ['Team seats', '2 seats', 'Unlimited'],
+  ['Saved tenders', '50 tenders', 'Unlimited'],
+  ['AI extraction (tech stack, budget tier, complexity)', '—', 'Included'],
+  ['Real-time email & webhook alerts', '—', 'Included'],
+  ['REST API access', '—', 'Included'],
+  ['Priority bid-team support', '—', 'Included'],
 ]
 
 const FAQS = [
   {
     q: 'How much does Cogpite cost?',
-    a: 'Local Scout costs $99 a month and covers one country with 3 alert rules, 2 team seats and up to 50 saved tenders. Enterprise Hunter costs $499 a month and covers Uganda, Kenya, Rwanda and Tanzania with AI extraction, unlimited alerts, unlimited seats and API access.',
+    a: 'Local Scout costs $99/month (or UGX 365,000 for 30 days) and covers one country with 3 alert rules, 2 team seats, and up to 50 saved tenders. Enterprise Hunter costs $499/month (or UGX 1,850,000 for 30 days) and covers Uganda, Kenya, Rwanda, and Tanzania with AI extraction, unlimited alerts, unlimited seats, and API access.',
   },
   {
-    q: 'How is billing handled?',
-    a: 'Pay monthly by card in US dollars through Bachs, or pay in Ugandan shillings with MTN Mobile Money and Airtel Money through MarzPay. You can upgrade, renew or manage your subscription from the billing page in your dashboard.',
+    q: 'What payment methods are accepted?',
+    a: 'You can pay monthly in USD with Visa or Mastercard via Bachs, or pay in Uganda Shillings with MTN MoMo and Airtel Money via MarzPay directly from Settings > Billing.',
   },
   {
-    q: 'Can I change plans later?',
-    a: 'Yes. Start on Local Scout and upgrade to Enterprise Hunter when you want more countries, more alerts or more seats.',
+    q: 'Can I upgrade or cancel anytime?',
+    a: 'Yes. Start on Local Scout and upgrade to Enterprise Hunter whenever you expand into more East African markets or need unlimited seats and AI extraction. Card subscriptions can be managed or canceled anytime from your billing portal.',
   },
   {
-    q: 'Do you offer a demo before I pay?',
-    a: `Yes. Book a demo and we will walk you through live tenders that match your firm. You can also email ${SITE.email}.`,
+    q: 'Do you offer a live demo before I pay?',
+    a: `Yes. Book a short demo and we will walk you through live tenders matching your firm's stack. You can also email ${SITE.email}.`,
   },
 ]
 
@@ -78,86 +82,80 @@ export default function PricingPage() {
         }}
       />
 
-      <header className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
-        <h1 className="text-[34px] md:text-[52px] font-light text-[#111] leading-[1.1] tracking-[-0.02em] mb-4">Simple pricing</h1>
-        <p className="text-[16px] md:text-[17px] text-slate-500 font-light leading-relaxed">
-          Two plans, billed monthly in US dollars. Pick the one that matches how many markets you bid in.
+      <header className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
+        <span className="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-medium bg-[#f1f3f6] text-[#374151] mb-4">
+          Simple, predictable pricing
+        </span>
+        <h1 className="text-[32px] sm:text-[42px] md:text-[52px] font-medium text-[#111827] leading-[1.08] tracking-[-0.03em] mb-4">
+          One won tender pays for years of Cogpite.
+        </h1>
+        <p className="text-[15px] sm:text-[17px] text-[#6b7280] leading-relaxed">
+          Two clear plans built for East African ICT firms. Pay in USD with cards or in UGX with MTN MoMo &amp; Airtel Money.
         </p>
       </header>
 
-      <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        {PLANS.map((p, i) => {
-          const dark = i === 1
-          return (
-            <section
-              key={p.id}
-              className={`rounded-3xl p-7 md:p-9 flex flex-col ${dark ? 'bg-slate-900 text-white shadow-[0_20px_50px_rgba(15,23,42,0.25)]' : 'bg-white ring-1 ring-slate-900/10'}`}
-            >
-              <h2 className="text-xl font-bold tracking-tight mb-1">{p.name}</h2>
-              <p className={`text-sm mb-6 ${dark ? 'text-slate-400' : 'text-slate-500'}`}>{p.blurb}</p>
-              <p className="mb-7">
-                <span className="text-5xl font-extrabold tracking-tighter">${p.price}</span>
-                <span className={`text-base ml-1 ${dark ? 'text-slate-400' : 'text-slate-500'}`}>/month</span>
-              </p>
-              <ul className="space-y-3.5 mb-9 flex-1 text-[14px]">
-                {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3">
-                    <CheckCircle2 className={`w-5 h-5 flex-shrink-0 ${dark ? 'text-emerald-400' : 'text-[#6b8f71]'}`} />
-                    <span className={dark ? 'text-slate-200' : 'text-slate-700'}>{f}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href={p.href}
-                className={`block text-center font-semibold rounded-full py-3 ${dark ? 'bg-white text-slate-900 hover:bg-slate-100' : 'bg-slate-900 text-white hover:bg-black'}`}
-              >
-                {p.cta}
-              </Link>
-            </section>
-          )
-        })}
-      </div>
+      <PricingSection />
 
+      {/* Clean Comparison Table */}
       <section className="max-w-4xl mx-auto mt-20">
-        <h2 className="text-[24px] md:text-[30px] font-normal tracking-tight mb-6">Compare plans</h2>
-        <div className="table-wrap">
-          <table className="compare">
+        <h2 className="text-[22px] sm:text-[28px] font-medium text-[#111827] tracking-[-0.02em] mb-6">
+          Compare plans
+        </h2>
+        <div className="rounded-2xl border border-[#e6e8ec] bg-white overflow-x-auto">
+          <table className="w-full text-left border-collapse min-w-[540px]">
             <thead>
-              <tr>
-                <th scope="col">Feature</th>
-                <th scope="col">Local Scout</th>
-                <th scope="col">Enterprise Hunter</th>
+              <tr className="border-b border-[#e6e8ec] bg-[#f8f9fb]">
+                <th scope="col" className="py-3.5 px-5 text-[12px] font-semibold uppercase tracking-wider text-[#6b7280]">
+                  Feature
+                </th>
+                <th scope="col" className="py-3.5 px-5 text-[13px] font-semibold text-[#111827]">
+                  Local Scout
+                </th>
+                <th scope="col" className="py-3.5 px-5 text-[13px] font-semibold text-[#2563eb]">
+                  Enterprise Hunter
+                </th>
               </tr>
             </thead>
-            <tbody>
-              {COMPARE.map(([f, a, b]) => (
-                <tr key={f}>
-                  <th scope="row">{f}</th>
-                  <td>{a}</td>
-                  <td>{b}</td>
+            <tbody className="divide-y divide-[#f1f3f6] text-[14px]">
+              {COMPARE.map(([feature, local, enterprise]) => (
+                <tr key={feature} className="hover:bg-[#fafbfc]">
+                  <th scope="row" className="py-3.5 px-5 font-medium text-[#374151]">
+                    {feature}
+                  </th>
+                  <td className="py-3.5 px-5 text-[#6b7280]">{local}</td>
+                  <td className="py-3.5 px-5 font-medium text-[#111827]">{enterprise}</td>
                 </tr>
               ))}
-              <tr>
-                <th scope="row">Price</th>
-                <td>$99 per month</td>
-                <td>$499 per month</td>
+              <tr className="bg-[#f8f9fb] font-medium">
+                <th scope="row" className="py-4 px-5 text-[#111827]">Monthly price</th>
+                <td className="py-4 px-5 text-[#111827] tabular-nums">$99/mo · UGX 365k</td>
+                <td className="py-4 px-5 text-[#2563eb] tabular-nums">$499/mo · UGX 1.85M</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
+      {/* Accordion FAQs */}
       <section className="max-w-3xl mx-auto mt-20">
-        <h2 className="text-[24px] md:text-[30px] font-normal tracking-tight mb-4">Pricing questions</h2>
-        <div className="divide-y divide-slate-100">
-          {FAQS.map((f) => (
-            <div key={f.q} className="py-5">
-              <h3 className="text-[16px] font-semibold mb-2">{f.q}</h3>
-              <p className="text-[15px] text-slate-600 leading-relaxed">{f.a}</p>
-            </div>
+        <h2 className="text-[22px] sm:text-[28px] font-medium text-[#111827] tracking-[-0.02em] mb-6">
+          Pricing questions
+        </h2>
+        <div className="divide-y divide-[#e6e8ec] border-y border-[#e6e8ec]">
+          {FAQS.map((f, idx) => (
+            <details key={f.q} className="group py-5" open={idx === 0}>
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
+                <h3 className="text-[15.5px] font-medium text-[#111827]">{f.q}</h3>
+                <ChevronRight className="w-4 h-4 text-[#9ca3af] transition-transform group-open:rotate-90 flex-shrink-0" />
+              </summary>
+              <p className="mt-3 text-[14.5px] text-[#4b5563] leading-relaxed">{f.a}</p>
+            </details>
           ))}
         </div>
-        <CtaBox title="Not sure which plan fits?" text="Book a short demo and we will show you live tenders that match your firm before you pay." />
+        <CtaBox
+          title="Not sure which plan fits your team?"
+          text="Book a 15-minute walkthrough and we will show you live tenders matching your firm before you subscribe."
+        />
       </section>
     </Page>
   )

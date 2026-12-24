@@ -47,13 +47,30 @@ def test_full_user_journey_e2e():
             page.set_default_timeout(30000)
             page.on("pageerror", lambda err: page_errors.append(str(err)))
 
-            # 1. Public pages: Home & Pricing
+            # 1. Public pages: Home, Blog Hub (Cognite-style), & Pricing (USD/UGX toggle)
             page.goto(f"{BASE_URL}/", wait_until="domcontentloaded")
             assert "Cogpite" in page.title()
+            assert page.get_by_text("AI Procurement & Tender Intelligence").first.is_visible()
+
+            page.goto(f"{BASE_URL}/blog", wait_until="domcontentloaded")
+            assert page.get_by_role("tab", name="Uganda eGP & PPDA").first.is_visible()
+            page.get_by_role("tab", name="AI & RFP Intelligence").first.click()
+            page.get_by_role("tab", name="All").first.click()
 
             page.goto(f"{BASE_URL}/pricing", wait_until="domcontentloaded")
             assert page.get_by_text("Local Scout").first.is_visible()
             assert page.get_by_text("Enterprise Hunter").first.is_visible()
+            page.get_by_role("tab", name="UGX · Mobile Money").click()
+            assert page.get_by_text("UGX 365,000").first.is_visible()
+            page.get_by_role("tab", name="USD · Card").click()
+
+            # Mobile responsiveness check (zero horizontal overflow at 390x844)
+            page.set_viewport_size({"width": 390, "height": 844})
+            for path in ("/", "/blog", "/pricing", "/login"):
+                page.goto(f"{BASE_URL}{path}", wait_until="domcontentloaded")
+                overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+                assert overflow <= 2, f"Horizontal overflow on mobile for {path}: {overflow}px"
+            page.set_viewport_size({"width": 1440, "height": 900})
 
             # 2. Sign up and land on Dashboard with live East Africa tenders
             page.goto(f"{BASE_URL}/signup", wait_until="networkidle")

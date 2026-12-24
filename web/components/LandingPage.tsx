@@ -18,6 +18,7 @@ import {
 import "@/app/landing.css";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
+import PricingSection from "@/components/pricing/PricingSection";
 
 export default function LandingPage() {
   return (
@@ -88,33 +89,49 @@ export default function LandingPage() {
       <main>
 
       {/* ═══════════════════════════════════════════════════════════
-          HERO — Thin headline, tight subtitle, two pill buttons
+          HERO — Preserved editorial illustration + crystal-clear positioning
       ═══════════════════════════════════════════════════════════ */}
-      <section className="relative pt-[120px] md:pt-[160px] pb-0 overflow-hidden bg-[#f7f7f7]">
-        <div className="relative max-w-3xl mx-auto px-4 text-center z-20">
-          <h1 className="text-[32px] md:text-[56px] lg:text-[68px] font-light text-[#111] leading-[1.08] tracking-[-0.02em] mb-5">
+      <section className="relative pt-[104px] sm:pt-[124px] md:pt-[152px] pb-0 overflow-hidden bg-[#f7f7f7]">
+        <div className="relative max-w-3xl mx-auto px-5 sm:px-6 text-center z-20">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#e6e8ec] shadow-[0_1px_2px_rgba(15,23,42,0.04)] text-[12px] sm:text-[12.5px] font-medium text-[#374151] mb-6">
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            AI Procurement &amp; Tender Intelligence · East Africa
+          </div>
+
+          <h1 className="text-[32px] sm:text-[44px] md:text-[58px] lg:text-[66px] font-light text-[#111] leading-[1.08] tracking-[-0.025em] mb-5">
             Know exactly which{'\u00A0'}
             <br className="hidden md:block" />
             tenders match you.
           </h1>
           
-          <p className="text-[15px] md:text-[17px] font-light text-[#666] max-w-[460px] mx-auto mb-9 leading-[1.65]">
-            Know exactly where your next bid is. Get a clearer pipeline
-            and spend less time chasing what still needs your attention.
+          <p className="text-[15px] sm:text-[16.5px] md:text-[17.5px] font-light text-[#555] max-w-[540px] mx-auto mb-8 leading-[1.65]">
+            Cogpite monitors government and donor procurement portals across Uganda, Kenya, Rwanda, and Tanzania—extracting requirements with AI so your team bids only on contracts you can win.
           </p>
           
-          <div className="flex items-center justify-center gap-3">
-            <Link href="/signup" className="bg-[#111] text-white font-normal text-[14px] px-6 py-[11px] rounded-[10px] hover:bg-black transition-colors">
-              Get Started
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-[340px] sm:max-w-none mx-auto">
+            <Link href="/signup" className="bg-[#111] text-white font-medium text-[14px] px-6 py-[12px] rounded-[10px] hover:bg-black transition-colors text-center">
+              Get Started Free
             </Link>
-            <Link href="/demo" className="bg-white text-[#111] font-normal text-[14px] px-6 py-[11px] rounded-[10px] border border-[#d4d4d4] hover:border-[#999] transition-colors">
-              Request Access
+            <Link href="/demo" className="bg-white text-[#111] font-medium text-[14px] px-6 py-[12px] rounded-[10px] border border-[#d4d4d4] hover:border-[#999] transition-colors text-center">
+              Book a Demo
             </Link>
+          </div>
+
+          {/* Mobile-only compact portal pills so mobile visitors immediately see coverage */}
+          <div className="flex md:hidden flex-wrap items-center justify-center gap-2 mt-6">
+            {["PPDA Uganda", "PPRA Kenya", "RPPA Rwanda", "World Bank"].map((portal) => (
+              <span
+                key={portal}
+                className="px-3 py-1 rounded-full bg-white/90 border border-[#e6e8ec] text-[11.5px] font-medium text-[#4b5563]"
+              >
+                {portal}
+              </span>
+            ))}
           </div>
         </div>
 
         {/* ─── Hero Illustration ─── */}
-        <div className="relative mt-8 max-w-[1100px] mx-auto h-[420px] md:h-[620px] z-10 pointer-events-none select-none overflow-hidden">
+        <div className="relative mt-6 sm:mt-8 max-w-[1100px] mx-auto h-[350px] sm:h-[420px] md:h-[620px] z-10 pointer-events-none select-none overflow-hidden">
           
           {/* Background Glow (The Ring) */}
           <div className="absolute top-[45%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#dcf2e1] opacity-75 blur-[70px] rounded-[100%] z-0"></div>
@@ -405,37 +422,44 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-16 md:py-32 bg-[#fafafa]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-20">
-            <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">Trusted by Forward-Thinking IT Firms</h2>
-            <p className="text-slate-500 text-lg font-light">See what our partners are achieving.</p>
+      {/* Testimonials — Calm editorial cards */}
+      <section className="py-16 md:py-24 bg-white border-t border-[#e6e8ec]/70">
+        <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-medium bg-[#f1f3f6] text-[#374151] mb-3">
+              Customer outcomes
+            </span>
+            <h2 className="text-[26px] sm:text-[34px] md:text-[40px] font-medium text-[#111827] mb-3 tracking-[-0.025em] leading-[1.15]">
+              Trusted by East African ICT bid teams
+            </h2>
+            <p className="text-[15.5px] text-[#6b7280] font-light">
+              Less time digging through portals, more time writing winning proposals.
+            </p>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow hover:shadow-[0_20px_40px_rgb(0,0,0,0.06)]">
-              <p className="text-base text-slate-700 mb-8 leading-relaxed font-medium">
-                "Before Cogpite, we were missing about 60% of the relevant government IT tenders in Uganda because we couldn't check every district website. Now, we get an email as soon as a Next.js/React project is posted. It's paid for itself 100x."
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-[#f8f9fb] rounded-2xl p-7 sm:p-8 border border-[#e6e8ec]">
+              <p className="text-[15px] text-[#374151] mb-7 leading-relaxed">
+                &ldquo;Before Cogpite, we were missing about 60% of the relevant government IT tenders in Uganda because we couldn&apos;t check every district website. Now we get notified as soon as a web or infrastructure project is posted.&rdquo;
               </p>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-white rounded-full shadow-[0_4px_14px_rgb(0,0,0,0.06)] ring-1 ring-slate-900/5 flex items-center justify-center text-slate-900 font-bold text-sm tracking-tight">DM</div>
+              <div className="flex items-center gap-3.5">
+                <div className="w-10 h-10 bg-white rounded-full border border-[#e6e8ec] flex items-center justify-center text-[#111827] font-semibold text-xs">DM</div>
                 <div>
-                  <p className="text-slate-900 font-bold text-sm tracking-tight">David M.</p>
-                  <p className="text-xs text-slate-500">CTO, Kampala Solutions</p>
+                  <p className="text-[#111827] font-medium text-[14px]">David M.</p>
+                  <p className="text-[12.5px] text-[#6b7280]">CTO, Kampala Solutions</p>
                 </div>
               </div>
             </div>
             
-            <div className="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow hover:shadow-[0_20px_40px_rgb(0,0,0,0.06)]">
-              <p className="text-base text-slate-700 mb-8 leading-relaxed font-medium">
-                "The AI extraction is magic. Instead of downloading a 100-page PPRA tender document just to find out the budget is too small for us, Cogpite tells us instantly that it's a Tier 1 budget with Java backend requirements. Unbelievable time saver."
+            <div className="bg-[#f8f9fb] rounded-2xl p-7 sm:p-8 border border-[#e6e8ec]">
+              <p className="text-[15px] text-[#374151] mb-7 leading-relaxed">
+                &ldquo;Instead of downloading a 100-page PPRA tender document just to find out the scope doesn&apos;t fit, Cogpite surfaces the budget tier, tech requirements, and deadline immediately. Huge time saver for our BD team.&rdquo;
               </p>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-white rounded-full shadow-[0_4px_14px_rgb(0,0,0,0.06)] ring-1 ring-slate-900/5 flex items-center justify-center text-slate-900 font-bold text-sm tracking-tight">SK</div>
+              <div className="flex items-center gap-3.5">
+                <div className="w-10 h-10 bg-white rounded-full border border-[#e6e8ec] flex items-center justify-center text-[#111827] font-semibold text-xs">SK</div>
                 <div>
-                  <p className="text-slate-900 font-bold text-sm tracking-tight">Sarah K.</p>
-                  <p className="text-xs text-slate-500">BD Manager, Nairobi Tech</p>
+                  <p className="text-[#111827] font-medium text-[14px]">Sarah K.</p>
+                  <p className="text-[12.5px] text-[#6b7280]">BD Manager, Nairobi Tech</p>
                 </div>
               </div>
             </div>
@@ -443,87 +467,36 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section id="pricing" className="py-16 md:py-32 bg-white border-t border-slate-100/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-20">
-            <h2 className="text-2xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">Simple, Transparent Pricing</h2>
-            <p className="text-lg text-slate-500 font-light">Choose the plan that fits your firm's ambition.</p>
+      {/* Pricing — Unified Bachs-inspired PricingSection with USD & UGX toggle */}
+      <section id="pricing" className="py-16 md:py-24 bg-[#f8f9fb] border-t border-[#e6e8ec]/70">
+        <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-medium bg-white border border-[#e6e8ec] text-[#374151] mb-3">
+              Transparent pricing
+            </span>
+            <h2 className="text-[26px] sm:text-[34px] md:text-[42px] font-medium text-[#111827] mb-3 tracking-[-0.025em] leading-[1.15]">
+              Simple pricing for growing bid teams
+            </h2>
+            <p className="text-[15.5px] text-[#6b7280] font-light">
+              Pay in USD with cards or in UGX with MTN MoMo &amp; Airtel Money.
+            </p>
           </div>
-          
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto items-center">
-            {/* Local Scout */}
-            <div className="bg-white rounded-3xl p-6 md:p-10 flex flex-col shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-shadow duration-300 ring-1 ring-slate-900/5">
-              <h3 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">Local Scout</h3>
-              <p className="text-slate-500 text-sm mb-8">For small firms getting started.</p>
-              <div className="text-5xl font-extrabold text-slate-900 mb-8 tracking-tighter">$99<span className="text-lg font-medium text-slate-500 tracking-normal">/mo</span></div>
-              
-              <ul className="space-y-4 mb-10 flex-1 text-sm">
-                <li className="flex items-center gap-3 text-slate-600">
-                  <CheckCircle2 className="w-5 h-5 text-slate-300" /> Basic RFP Search
-                </li>
-                <li className="flex items-center gap-3 text-slate-600">
-                  <CheckCircle2 className="w-5 h-5 text-slate-300" /> 1 Country Coverage (e.g. Uganda)
-                </li>
-                <li className="flex items-center gap-3 text-slate-600">
-                  <CheckCircle2 className="w-5 h-5 text-slate-300" /> Standard Filters (Budget & Date)
-                </li>
-                <li className="flex items-center gap-3 text-slate-500">
-                  <span className="w-5 h-5 rounded-full bg-slate-50 flex items-center justify-center flex-shrink-0 text-[10px] text-slate-300 ring-1 ring-slate-200/50">-</span> No AI Extraction
-                </li>
-              </ul>
-              
-              <Link href="/signup?plan=local" className="block w-full py-3 px-4 bg-white hover:bg-slate-50 text-slate-900 text-center font-semibold rounded-full transition-all shadow-[0_4px_14px_rgb(0,0,0,0.05)] ring-1 ring-slate-900/5 hover:shadow-[0_6px_20px_rgb(0,0,0,0.08)]">
-                Start with Local Scout
-              </Link>
-            </div>
-            
-            {/* Paid Tier */}
-            <div className="bg-slate-900 rounded-3xl p-6 md:p-10 flex flex-col relative shadow-[0_20px_50px_rgba(15,23,42,0.3)] md:scale-105 z-10">
-              <div className="absolute -top-4 left-0 right-0 flex justify-center">
-                <span className="bg-blue-600 text-white px-4 py-1 text-xs font-bold rounded-full uppercase tracking-widest shadow-sm">
-                  Most Popular
-                </span>
-              </div>
-              <h3 className="text-xl font-bold text-white mb-2 tracking-tight">Enterprise Hunter</h3>
-              <p className="text-slate-400 text-sm mb-8">For aggressive growth across East Africa.</p>
-              <div className="text-5xl font-extrabold text-white mb-8 tracking-tighter">$499<span className="text-lg font-medium text-slate-400 tracking-normal">/mo</span></div>
-              
-              <ul className="space-y-4 mb-10 flex-1 text-sm">
-                <li className="flex items-center gap-3 text-white font-medium">
-                  <CheckCircle2 className="w-5 h-5 text-blue-400" /> Everything in Local Scout
-                </li>
-                <li className="flex items-center gap-3 text-slate-300">
-                  <CheckCircle2 className="w-5 h-5 text-blue-400" /> All East African Portals
-                </li>
-                <li className="flex items-center gap-3 text-slate-300">
-                  <CheckCircle2 className="w-5 h-5 text-blue-400" /> AI Tech Stack Extraction
-                </li>
-                <li className="flex items-center gap-3 text-slate-300">
-                  <CheckCircle2 className="w-5 h-5 text-blue-400" /> Real-time Email & Webhook Alerts
-                </li>
-                <li className="flex items-center gap-3 text-slate-300">
-                  <CheckCircle2 className="w-5 h-5 text-blue-400" /> Unlimited Team Seats and Alerts
-                </li>
-              </ul>
-              
-              <Link href="/signup?plan=enterprise" className="block w-full py-3 px-4 bg-white hover:bg-slate-50 text-slate-900 text-center font-semibold rounded-full transition-all shadow-[0_4px_14px_rgb(0,0,0,0.1)] hover:shadow-[0_6px_20px_rgb(0,0,0,0.15)]">
-                Upgrade to Hunter
-              </Link>
-            </div>
-          </div>
+
+          <PricingSection compact />
         </div>
       </section>
 
       {/* FAQ Section — Critical for AI Overview & Featured Snippets */}
-      <section id="faq" className="py-16 md:py-28 bg-white border-t border-slate-100/50">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">Frequently Asked Questions</h2>
-            <p className="text-slate-500 text-lg font-light">Everything you need to know about Cogpite.</p>
+      <section id="faq" className="py-16 md:py-24 bg-white border-t border-[#e6e8ec]/70">
+        <div className="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-[26px] sm:text-[34px] font-medium text-[#111827] mb-3 tracking-[-0.025em]">
+              Frequently asked questions
+            </h2>
+            <p className="text-[15.5px] text-[#6b7280] font-light">Everything you need to know about Cogpite.</p>
           </div>
           
-          <div className="space-y-0 divide-y divide-slate-100">
+          <div className="space-y-0 divide-y divide-[#e6e8ec] border-y border-[#e6e8ec]">
             <details className="group py-6" open>
               <summary className="flex items-center justify-between cursor-pointer list-none">
                 <h3 className="text-[16px] font-semibold text-slate-900 pr-4">What is Cogpite?</h3>
@@ -588,18 +561,20 @@ export default function LandingPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-[#fafafa] border-t border-slate-100/50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">Ready to Win More Contracts?</h2>
-          <p className="text-lg text-slate-500 mb-10 font-light">
-            Join the smartest ICT firms in East Africa automating their procurement pipeline.
+      <section className="py-16 md:py-24 bg-[#f8f9fb] border-t border-[#e6e8ec]/70">
+        <div className="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-[28px] sm:text-[38px] md:text-[44px] font-medium text-[#111827] mb-4 tracking-[-0.025em] leading-[1.12]">
+            Ready to win more contracts?
+          </h2>
+          <p className="text-[15.5px] sm:text-[17px] text-[#6b7280] mb-8 font-light max-w-xl mx-auto">
+            Join East African ICT firms automating tender discovery, qualification, and bid alerts.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/signup" className="w-full sm:w-auto px-8 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-full transition-all shadow-[0_4px_14px_rgb(0,0,0,0.1)] hover:shadow-[0_6px_20px_rgb(0,0,0,0.15)]">
-              Create Your Account
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-[340px] sm:max-w-none mx-auto">
+            <Link href="/signup" className="px-7 py-3 bg-[#111827] hover:bg-black text-white text-[14.5px] font-medium rounded-[10px] transition-colors text-center">
+              Create your account
             </Link>
-            <Link href="/demo" className="w-full sm:w-auto px-8 py-3.5 bg-white hover:bg-slate-50 text-slate-900 font-medium rounded-full transition-all shadow-[0_4px_14px_rgb(0,0,0,0.05)] ring-1 ring-slate-900/5 hover:shadow-[0_6px_20px_rgb(0,0,0,0.08)]">
-              Book a Demo
+            <Link href="/demo" className="px-7 py-3 bg-white hover:bg-[#f8f9fb] text-[#111827] text-[14.5px] font-medium rounded-[10px] border border-[#d1d5db] transition-colors text-center">
+              Book a demo
             </Link>
           </div>
         </div>
