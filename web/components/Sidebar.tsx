@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { api } from "@/lib/api";
-import { clearSession } from "@/lib/auth";
-import { 
-  Activity, Bookmark, FileText, Bell, 
+import { api, type Workspace } from "@/lib/api";
+import { clearSession, getToken } from "@/lib/auth";
+import {
+  Activity, Bookmark, FileText, Bell,
   Settings, CreditCard, Tag, LogOut, Menu, X
 } from "lucide-react";
 
@@ -28,14 +28,32 @@ export function Sidebar() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [workspace, setWorkspace] = useState<Workspace | null>(null);
+
+  useEffect(() => {
+    // Re-sync session cookie from localStorage backup when returning to tab or switching desktop/mobile view.
+    const sync = () => { getToken(); };
+    sync();
+    window.addEventListener("pageshow", sync);
+    document.addEventListener("visibilitychange", sync);
+    api.getWorkspace().then(setWorkspace).catch(() => {});
+    return () => {
+      window.removeEventListener("pageshow", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
 
   const isActive = (href: string) => {
     if (href === "/dashboard") return pathname === "/dashboard";
     const onBilling = pathname === "/dashboard/settings" && searchParams.get("tab") === "billing";
     if (href === "/dashboard/settings?tab=billing") return onBilling;
-    if (href === "/dashboard/settings") return pathname === href && !onBilling; // Billing has its own item
+    if (href === "/dashboard/settings") return pathname === href && !onBilling;
     return pathname.startsWith(href);
   };
+
+  const wsName = workspace?.name || "Cogpite";
+  const wsInitial = wsName.trim().charAt(0).toUpperCase() || "C";
+  const planLabel = workspace?.plan === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout";
 
   return (
     <>
@@ -55,9 +73,32 @@ export function Sidebar() {
       />
 
       <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
-        <div className="logo" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <img src="/cogpite-icon.png" alt="" style={{ height: 22, width: 22 }} />
-          <span style={{ fontSize: 16, fontWeight: 600, letterSpacing: '-0.02em' }}>Cogpite</span>
+        <div className="logo" style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: 16 }}>
+          <div
+            style={{
+              width: 30,
+              height: 30,
+              borderRadius: 8,
+              background: "var(--gray-900)",
+              color: "#fff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 13,
+              fontWeight: 600,
+              flexShrink: 0,
+            }}
+          >
+            {wsInitial}
+          </div>
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div style={{ fontSize: 14, fontWeight: 600, letterSpacing: "-0.015em", color: "var(--gray-900)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+              {wsName}
+            </div>
+            <div style={{ fontSize: 11, color: "var(--gray-500)", lineHeight: 1.2 }}>
+              {planLabel}
+            </div>
+          </div>
         </div>
 
         <nav className="nav" style={{ flex: 1 }}>
@@ -86,12 +127,12 @@ export function Sidebar() {
               {item.label}
             </Link>
           ))}
-          
-          <button 
-            className="nav-item" 
-            style={{ width: '100%', textAlign: 'left', border: 'none', background: 'none', cursor: 'pointer' }}
+
+          <button
+            className="nav-item"
+            style={{ width: "100%", textAlign: "left", border: "none", background: "none", cursor: "pointer" }}
             onClick={async () => {
-              // Revoke the session on the server first, then drop the local cookie either way.
+              // Revoke the session on the server first, then drop local session state either way.
               try { await api.logout(); } catch { /* already signed out or offline */ }
               clearSession();
               router.push("/login");

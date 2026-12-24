@@ -36,15 +36,41 @@ function missingRouteMessage(): string {
   return `The sign in service could not be reached (404 from ${host}). If you run this site, check that the API is deployed and that NEXT_PUBLIC_API_URL points to it.`;
 }
 
+let redirectingToLogin = false;
+
+async function fetchWithRetry(url: string, init: RequestInit, retries: number): Promise<Response> {
+  let lastErr: unknown;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(url, init);
+      if ((res.status === 502 || res.status === 503 || res.status === 504) && attempt < retries) {
+        await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
+        continue;
+      }
+      return res;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < retries) {
+        await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
+        continue;
+      }
+    }
+  }
+  throw lastErr;
+}
+
 async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   if (init.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
   const token = getToken();
   if (token && !headers.has("Authorization")) headers.set("Authorization", `Bearer ${token}`);
 
+  const method = (init.method ?? "GET").toUpperCase();
+  const retries = method === "GET" ? 2 : path.startsWith("/auth/") ? 1 : 0;
+
   let res: Response;
   try {
-    res = await fetch(`${BASE}${path}`, { ...init, headers });
+    res = await fetchWithRetry(`${BASE}${path}`, { ...init, headers }, retries);
   } catch {
     throw new ApiError(0, "Cannot reach Cogpite right now. Check your connection and try again.");
   }
@@ -53,10 +79,15 @@ async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
     let body: unknown = null;
     try { body = await res.json(); } catch { /* non-JSON error body */ }
     if (res.status === 401 && typeof window !== "undefined" && !NO_REDIRECT_ON_401.includes(path)) {
-      clearSession();
-      const here = window.location.pathname + window.location.search;
-      if (!window.location.pathname.startsWith("/login")) {
-        window.location.assign(`/login?next=${encodeURIComponent(here)}`);
+      // Only clear if the failed token is still the active session (prevents race conditions).
+      const current = getToken();
+      if (!token || current === token) {
+        clearSession();
+        const here = window.location.pathname + window.location.search;
+        if (!redirectingToLogin && !window.location.pathname.startsWith("/login")) {
+          redirectingToLogin = true;
+          window.location.assign(`/login?next=${encodeURIComponent(here)}`);
+        }
       }
     }
     const { message, field } = parseDetail(body, res.status);

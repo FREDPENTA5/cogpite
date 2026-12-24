@@ -4,9 +4,10 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api, ApiError, type AuthConfig } from "@/lib/api";
-import { safeNext, setSession } from "@/lib/auth";
+import { clearSession, getToken, safeNext, setSession } from "@/lib/auth";
 import { track } from "@/lib/analytics";
 import { AuthShell } from "@/components/auth/AuthShell";
+import { CogpiteLoader } from "@/components/ui/CogpiteLoader";
 import { GoogleButton, linkClass, Notice, OrDivider, PasswordField, SubmitButton, TextField } from "@/components/auth/ui";
 
 const URL_ERRORS: Record<string, string> = {
@@ -26,11 +27,32 @@ function LoginForm() {
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [formError, setFormError] = useState(urlError ?? "");
   const [loading, setLoading] = useState(false);
+  const [checkingSession, setCheckingSession] = useState(true);
   const [config, setConfig] = useState<AuthConfig | null>(null);
 
   useEffect(() => {
+    let active = true;
+    const existing = getToken();
+    if (existing) {
+      api
+        .getProfile()
+        .then(() => {
+          if (active) router.replace(next);
+        })
+        .catch(() => {
+          clearSession();
+          if (active) setCheckingSession(false);
+        });
+    } else {
+      setCheckingSession(false);
+    }
     api.authConfig().then(setConfig).catch(() => setConfig({ googleEnabled: false, resetEnabled: false }));
-  }, []);
+    return () => { active = false; };
+  }, [next, router]);
+
+  if (checkingSession) {
+    return <CogpiteLoader fullScreen label="Resuming your workspace" sublabel="Checking your session…" />;
+  }
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -8,13 +8,13 @@ interface LoadingSkeletonProps {
 export function LoadingSkeleton({ variant, className = "" }: LoadingSkeletonProps) {
   if (variant === "card") {
     return (
-      <div className={`skeleton-card ${className}`}>
-        <div className="skeleton-title" style={{ height: 24, width: '60%', background: 'var(--gray-200)', borderRadius: 4, marginBottom: 12 }} />
-        <div className="skeleton-line" style={{ height: 16, width: '90%', background: 'var(--gray-200)', borderRadius: 4, marginBottom: 8 }} />
-        <div className="skeleton-line" style={{ height: 16, width: '70%', background: 'var(--gray-200)', borderRadius: 4, marginBottom: 16 }} />
-        <div className="skeleton-footer" style={{ display: 'flex', gap: 8 }}>
-          <div className="skeleton-tag" style={{ height: 24, width: 64, background: 'var(--gray-200)', borderRadius: 12 }} />
-          <div className="skeleton-tag" style={{ height: 24, width: 80, background: 'var(--gray-200)', borderRadius: 12 }} />
+      <div className={`skeleton-card ${className}`} aria-hidden="true">
+        <div className="cogpite-shimmer" style={{ height: 18, width: "62%", borderRadius: 6, marginBottom: 12 }} />
+        <div className="cogpite-shimmer" style={{ height: 13, width: "92%", borderRadius: 5, marginBottom: 8 }} />
+        <div className="cogpite-shimmer" style={{ height: 13, width: "74%", borderRadius: 5, marginBottom: 16 }} />
+        <div style={{ display: "flex", gap: 8 }}>
+          <div className="cogpite-shimmer" style={{ height: 22, width: 68, borderRadius: 999 }} />
+          <div className="cogpite-shimmer" style={{ height: 22, width: 84, borderRadius: 999 }} />
         </div>
       </div>
     );
@@ -22,29 +22,28 @@ export function LoadingSkeleton({ variant, className = "" }: LoadingSkeletonProp
 
   if (variant === "stat") {
     return (
-      <div className={`skeleton-stat ${className}`} style={{ padding: 16, border: '1px solid var(--gray-200)', borderRadius: 8 }}>
-        <div className="skeleton-stat-title" style={{ height: 12, width: 80, background: 'var(--gray-200)', borderRadius: 4, marginBottom: 8 }} />
-        <div className="skeleton-stat-value" style={{ height: 28, width: 40, background: 'var(--gray-200)', borderRadius: 4 }} />
+      <div className={`stat-card ${className}`} aria-hidden="true">
+        <div className="cogpite-shimmer" style={{ height: 11, width: 76, borderRadius: 4, marginBottom: 10 }} />
+        <div className="cogpite-shimmer" style={{ height: 26, width: 52, borderRadius: 6 }} />
       </div>
     );
   }
 
-  return <div className={`skeleton-line ${className}`} style={{ height: 16, width: '100%', background: 'var(--gray-200)', borderRadius: 4 }} />;
+  return <div className={`cogpite-shimmer ${className}`} style={{ height: 14, width: "100%", borderRadius: 5 }} />;
 }
 
 export function TextSkeleton({ lines = 3 }: { lines?: number }) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-3" aria-hidden="true">
       {Array.from({ length: lines }).map((_, i) => (
-        <div 
-          key={i} 
-          className="skeleton-line" 
-          style={{ 
-            height: 16, 
-            width: i === lines - 1 ? '70%' : '100%', 
-            background: 'var(--gray-200)', 
-            borderRadius: 4 
-          }} 
+        <div
+          key={i}
+          className="cogpite-shimmer"
+          style={{
+            height: 14,
+            width: i === lines - 1 ? "68%" : "100%",
+            borderRadius: 5,
+          }}
         />
       ))}
     </div>

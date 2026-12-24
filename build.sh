@@ -25,4 +25,7 @@ print(f'Copied query engine: {src} -> {dst}')
 echo "Running database migrations..."
 prisma migrate deploy
 
+echo "Refreshing live East Africa tender feed in database..."
+python api/scripts/seed_live_tenders.py || true
+
 echo "Build complete!"

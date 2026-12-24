@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, type RfpFilters } from "@/lib/api";
 import { RfpSummaryCard } from "@/components/RfpSummaryCard";
 import { RfpDetailPane } from "@/components/RfpDetailPane";
 import { NotificationBell } from "@/components/NotificationBell";
 import { LoadingSkeleton } from "@/components/ui/LoadingSkeleton";
+import { CogpiteLoader } from "@/components/ui/CogpiteLoader";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Search, X } from "lucide-react";
 
@@ -55,15 +56,27 @@ export default function DashboardPage() {
   const [selectedRfpId, setSelectedRfpId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState("all");
+  const [selectedCountry, setSelectedCountry] = useState<string>("All");
   const [isMobileView, setIsMobileView] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     const checkMobile = () => {
       setIsMobileView(window.matchMedia("(max-width: 768px)").matches);
     };
     checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    window.addEventListener("resize", checkMobile);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "/" && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("resize", checkMobile);
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, []);
 
   const load = (active: RfpFilters) => {
@@ -71,7 +84,14 @@ export default function DashboardPage() {
     setLoadFailed(false);
     api
       .listRfps(active)
-      .then((res) => { setRfps((res.data ?? []) as any); setNextCursor(res.nextCursor ?? null); })
+      .then((res) => {
+        const items = (res.data ?? []) as any;
+        setRfps(items);
+        setNextCursor(res.nextCursor ?? null);
+        if (items.length > 0 && !window.matchMedia("(max-width: 768px)").matches) {
+          setSelectedRfpId((prev) => prev ?? items[0].id);
+        }
+      })
       .catch(() => { setRfps([]); setNextCursor(null); setLoadFailed(true); })
       .finally(() => setLoading(false));
   };
@@ -120,13 +140,21 @@ export default function DashboardPage() {
   };
 
   const filteredRfps = rfps.filter(rfp => {
-    const matchesSearch = rfp.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          (rfp.summary && rfp.summary.toLowerCase().includes(searchQuery.toLowerCase()));
-    
-    if (activeTab === "saved") return matchesSearch && (rfp.saved || rfp.isSaved);
-    if (activeTab === "active") return matchesSearch && new Date(rfp.deadline) > new Date();
-    
-    return matchesSearch;
+    const q = searchQuery.toLowerCase();
+    const matchesSearch =
+      !q ||
+      rfp.title.toLowerCase().includes(q) ||
+      (rfp.summary && rfp.summary.toLowerCase().includes(q)) ||
+      (rfp.issuingAgency && rfp.issuingAgency.toLowerCase().includes(q));
+    const matchesCountry =
+      selectedCountry === "All" ||
+      (rfp.country || "").toLowerCase() === selectedCountry.toLowerCase();
+
+    if (!matchesSearch || !matchesCountry) return false;
+    if (activeTab === "saved") return Boolean(rfp.saved || rfp.isSaved);
+    if (activeTab === "active") return !rfp.deadline || new Date(rfp.deadline) > new Date();
+
+    return true;
   });
 
   const totalRfps = rfps.length;
@@ -195,6 +223,7 @@ export default function DashboardPage() {
               style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: 'var(--gray-400)' }} 
             />
             <input 
+              ref={searchInputRef}
               type="text" 
               className="input" 
               placeholder="Search RFPs, agencies, or keywords... (Press '/')" 
@@ -232,6 +261,32 @@ export default function DashboardPage() {
           </div>
         </div>
 
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' }} role="group" aria-label="Filter by country">
+          {["All", "Uganda", "Kenya", "Rwanda", "Tanzania"].map((country) => {
+            const active = selectedCountry === country;
+            return (
+              <button
+                key={country}
+                type="button"
+                onClick={() => setSelectedCountry(country)}
+                style={{
+                  padding: '6px 14px',
+                  borderRadius: '999px',
+                  fontSize: '13px',
+                  fontWeight: active ? 600 : 500,
+                  border: active ? '1px solid var(--gray-900)' : '1px solid var(--gray-200)',
+                  background: active ? 'var(--gray-900)' : 'var(--white)',
+                  color: active ? 'var(--white)' : 'var(--gray-600)',
+                  cursor: 'pointer',
+                  transition: 'var(--transition)',
+                }}
+              >
+                {country === "All" ? "All markets" : country}
+              </button>
+            );
+          })}
+        </div>
+
         {activeFilters.length > 0 && (
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '20px', fontSize: '13px', color: 'var(--gray-600)' }}>
             <span>Filtered by</span>
@@ -248,7 +303,10 @@ export default function DashboardPage() {
           <div style={{ flex: isMobileView ? '1' : '0 0 45%', minWidth: isMobileView ? '0' : '450px', maxWidth: isMobileView ? '100%' : '600px' }}>
             {loading ? (
               <div className="projects-grid">
-                {Array.from({ length: 5 }).map((_, i) => (
+                <div style={{ display: 'flex', justifyContent: 'center', padding: '16px 0 20px' }}>
+                  <CogpiteLoader size="sm" label="Loading live tenders" />
+                </div>
+                {Array.from({ length: 4 }).map((_, i) => (
                   <LoadingSkeleton key={i} variant="card" className="mb-4" />
                 ))}
               </div>
@@ -256,9 +314,12 @@ export default function DashboardPage() {
               <EmptyState 
                 title={loadFailed ? "Could not load RFPs" : "No RFPs found"}
                 description={
-                  loadFailed ? "Check your connection and refresh the page."
-                  : searchQuery || activeFilters.length ? "Try adjusting your search or filters."
+                  loadFailed ? "Check your connection and try again."
+                  : searchQuery || selectedCountry !== "All" || activeFilters.length ? "Try adjusting your search or market filter."
                   : "New procurement opportunities will appear here as they are discovered."
+                }
+                action={
+                  loadFailed ? { label: "Retry", onClick: () => load(filters) } : undefined
                 }
               />
             ) : (
