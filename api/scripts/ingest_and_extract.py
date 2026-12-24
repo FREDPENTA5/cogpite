@@ -30,7 +30,7 @@ from api.scripts.seed_live_tenders import (
     _parse_iso,
 )
 
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
 GEMINI_ENDPOINT = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
 
 VALID_BUDGET_TIERS = {"SMALL", "MEDIUM", "LARGE", "ENTERPRISE"}
@@ -73,7 +73,7 @@ async def extract_with_gemini(client: httpx.AsyncClient, api_key: str, item: dic
     try:
         resp = await client.post(
             GEMINI_ENDPOINT,
-            params={"key": api_key},
+            headers={"x-goog-api-key": api_key},
             json={
                 "contents": [{"parts": [{"text": prompt}]}],
                 "generationConfig": {
