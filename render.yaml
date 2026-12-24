@@ -35,6 +35,8 @@ services:
         value: "365000"
       - key: MARZPAY_AMOUNT_ENTERPRISE_HUNTER_UGX
         value: "1850000"
+      - key: MARZPAY_PROXY_URL
+        sync: false  # optional static-IP proxy URL for MarzPay IP whitelist
       - key: SUPABASE_API_KEY
         sync: false
       - key: SUPABASE_AUTH_TOKEN

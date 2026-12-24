@@ -46,6 +46,12 @@ def get_base_url() -> str:
     return os.environ.get("MARZPAY_BASE_URL", DEFAULT_BASE_URL).strip().rstrip("/")
 
 
+def get_proxy_url() -> str | None:
+    """Optional static-IP HTTP/HTTPS/SOCKS5 proxy URL (e.g. Fixie, QuotaGuard, or VPS proxy)."""
+    val = os.environ.get("MARZPAY_PROXY_URL", "").strip()
+    return val or None
+
+
 def marzpay_configured() -> bool:
     """True when MarzPay API credentials are set in this environment."""
     return bool(get_api_key() and get_api_secret())
@@ -118,15 +124,19 @@ def _auth_header() -> str:
 
 
 def _make_http_client() -> httpx.AsyncClient:
-    return httpx.AsyncClient(
-        base_url=get_base_url(),
-        timeout=30.0,
-        headers={
+    kwargs: dict[str, Any] = {
+        "base_url": get_base_url(),
+        "timeout": 30.0,
+        "headers": {
             "Authorization": _auth_header(),
             "Content-Type": "application/json",
             "Accept": "application/json",
         },
-    )
+    }
+    proxy_url = get_proxy_url()
+    if proxy_url:
+        kwargs["proxy"] = proxy_url
+    return httpx.AsyncClient(**kwargs)
 
 
 def _extract_error_message(body: Any, fallback: str) -> str:
