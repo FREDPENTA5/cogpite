@@ -54,7 +54,7 @@ def test_full_user_journey_e2e():
 
             page.goto(f"{BASE_URL}/blog", wait_until="domcontentloaded")
             assert page.get_by_role("tab", name="Uganda eGP & PPDA").first.is_visible()
-            assert ".md" not in page.locator("article h2").first.inner_text()
+            assert ".md" not in page.locator("main h2").first.inner_text()
             page.get_by_role("tab", name="AI & RFP Intelligence").first.click()
             page.get_by_role("tab", name="All").first.click()
 
