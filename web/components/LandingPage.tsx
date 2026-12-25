@@ -19,6 +19,8 @@ import "@/app/landing.css";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import PricingSection from "@/components/pricing/PricingSection";
+import PhoneHero from "@/components/landing/PhoneHero";
+import Reveal from "@/components/landing/Reveal";
 
 export default function LandingPage() {
   return (
@@ -92,7 +94,7 @@ export default function LandingPage() {
           HERO — Clean original editorial hero (no eyebrow pills)
       ═══════════════════════════════════════════════════════════ */}
       <section className="relative pt-[112px] sm:pt-[132px] md:pt-[156px] pb-0 overflow-hidden bg-[#f7f8fb]">
-        <div className="relative max-w-3xl mx-auto px-5 sm:px-6 text-center z-20">
+        <div className="relative hero-in max-w-3xl mx-auto px-5 sm:px-6 text-center z-20">
           <h1 className="text-[32px] sm:text-[46px] md:text-[58px] lg:text-[66px] font-light text-[#0b0c10] leading-[1.08] tracking-[-0.03em] mb-5">
             Know exactly which{'\u00A0'}
             <br className="hidden md:block" />
@@ -114,167 +116,12 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* ─── Hero Illustration ─── */}
-        <div className="relative mt-6 sm:mt-8 max-w-[1100px] mx-auto h-[350px] sm:h-[420px] md:h-[620px] z-10 pointer-events-none select-none overflow-hidden">
-          
-          {/* Background Glow (The Ring) */}
-          <div className="absolute top-[45%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#dcf2e1] opacity-75 blur-[70px] rounded-[100%] z-0"></div>
-          <div className="absolute top-[45%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[550px] h-[300px] bg-[#c5e6ce] opacity-70 blur-[50px] rounded-[100%] z-0"></div>
-          <div className="absolute top-[45%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[240px] h-[340px] bg-[#f7f7f7] opacity-90 blur-[30px] rounded-[100%] z-0"></div>
-
-          {/* Sweeping Circular Arc */}
-          <svg className="hidden md:block absolute top-0 left-0 w-full h-[600px] z-10" viewBox="0 0 1100 600" fill="none">
-            <path id="arcPath" d="M 100,500 A 450 350 0 0 1 1000,500" fill="none" stroke="#e2e8f0" strokeWidth="1.2" />
-            {/* Arc top → Phone top (center dashed) */}
-            <path d="M 550,150 L 550,230" fill="none" stroke="#cbd5e1" strokeWidth="1.5" strokeDasharray="3 4" />
-            {/* Arc → PPRA Kenya pill (upper-left on arc) */}
-            <path d="M 350,195 L 352,145" fill="none" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="3 4" />
-            {/* Arc → RPPA Rwanda pill (upper-right on arc) */}
-            <path d="M 700,195 L 693,145" fill="none" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="3 4" />
-            {/* Arc → Min. of Health card (left side) */}
-            <path d="M 170,385 L 100,195" fill="none" stroke="#e2e8f0" strokeWidth="1" />
-            {/* Arc → Nairobi City card (right side) */}
-            <path d="M 880,340 L 830,300" fill="none" stroke="#e2e8f0" strokeWidth="1" />
-          </svg>
-
-          {/* ─── Floating Pills (Scrape Sources) — sit ON the arc ─── */}
-          <div className="hidden md:flex absolute top-[50%] left-[5%] z-20 px-4 py-1.5 bg-white/90 backdrop-blur rounded-[10px] shadow-[0_2px_15px_rgb(0,0,0,0.06)] border border-[#f1f1f1] text-[13px] font-normal text-[#555] items-center gap-2">
-            <img width={16} height={16} src="https://www.google.com/s2/favicons?domain=ppda.go.ug&sz=32" alt="" className="w-4 h-4 rounded-sm" />
-            PPDA Uganda
-          </div>
-          <div className="hidden md:flex absolute top-[22%] left-[32%] z-20 px-4 py-1.5 bg-white/90 backdrop-blur rounded-[10px] shadow-[0_2px_15px_rgb(0,0,0,0.06)] border border-[#f1f1f1] text-[13px] font-normal text-[#555] items-center gap-2">
-            <img width={16} height={16} src="https://www.google.com/s2/favicons?domain=ppra.go.ke&sz=32" alt="" className="w-4 h-4 rounded-sm" />
-            PPRA Kenya
-          </div>
-          <div className="hidden md:flex absolute top-[22%] left-[63%] z-20 px-4 py-1.5 bg-white/90 backdrop-blur rounded-[10px] shadow-[0_2px_15px_rgb(0,0,0,0.06)] border border-[#f1f1f1] text-[13px] font-normal text-[#555] items-center gap-2">
-            <img width={16} height={16} src="https://www.google.com/s2/favicons?domain=rppa.gov.rw&sz=32" alt="" className="w-4 h-4 rounded-sm" />
-            RPPA Rwanda
-          </div>
-          <div className="hidden md:flex absolute top-[80%] left-[75%] z-20 px-4 py-1.5 bg-white/90 backdrop-blur rounded-[10px] shadow-[0_2px_15px_rgb(0,0,0,0.06)] border border-[#f1f1f1] text-[13px] font-normal text-[#555] items-center gap-2">
-            <img width={16} height={16} src="https://www.google.com/s2/favicons?domain=devex.com&sz=32" alt="" className="w-4 h-4 rounded-sm" />
-            DevEx Tenders
-          </div>
-
-          {/* ─── Floating Card 1 (Upper-Left, outside phone) ─── */}
-          <div className="hidden md:block absolute top-[30%] left-[3%] z-20 w-[220px] bg-white/90 backdrop-blur p-3 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-[#f1f1f1]">
-            <div className="flex justify-between items-center mb-1">
-              <div className="flex items-center gap-2">
-                <img width={20} height={20} src="https://www.google.com/s2/favicons?domain=health.go.ug&sz=32" alt="" className="w-5 h-5 rounded" />
-                <span className="font-semibold text-[12px] text-[#222]">Min. of Health</span>
-              </div>
-              <span className="text-[9px] text-[#666]">now</span>
-            </div>
-            <p className="text-[10px] text-[#666] leading-[1.5]">
-              Core Infrastructure Upgrade RFP published. Enterprise tier budget.
-            </p>
-          </div>
-
-          {/* ─── Floating Card 2 (Lower-Left, below the arc) ─── */}
-          <div className="hidden md:block absolute top-[62%] left-[2%] z-20 w-[220px] bg-white/90 backdrop-blur p-3 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-[#f1f1f1]">
-            <div className="flex justify-between items-center mb-1">
-              <div className="flex items-center gap-2">
-                <img width={20} height={20} src="https://www.google.com/s2/favicons?domain=gov.rw&sz=32" alt="" className="w-5 h-5 rounded" />
-                <span className="font-semibold text-[12px] text-[#222]">Rwanda Gov</span>
-              </div>
-              <span className="text-[9px] text-[#666]">6m ago</span>
-            </div>
-            <p className="text-[10px] text-[#666] leading-[1.5]">
-              Payment Portal Redesign matched your Next.js/Python tech stack.
-            </p>
-          </div>
-
-          {/* ─── Floating Card 3 (Right, mid-height) ─── */}
-          <div className="hidden md:block absolute top-[48%] left-[73%] z-20 w-[220px] bg-white/90 backdrop-blur p-3 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-[#f1f1f1]">
-            <div className="flex justify-between items-center mb-1">
-              <div className="flex items-center gap-2">
-                <img width={20} height={20} src="https://www.google.com/s2/favicons?domain=nairobi.go.ke&sz=32" alt="" className="w-5 h-5 rounded" />
-                <span className="font-semibold text-[12px] text-[#222]">Nairobi City</span>
-              </div>
-              <span className="text-[9px] text-[#666]">10m ago</span>
-            </div>
-            <p className="text-[10px] text-[#666] leading-[1.5]">
-              Municipal Parking AI RFP deadline extended by 14 days.
-            </p>
-          </div>
-
-          {/* ─── Central Phone ─── */}
-          <div className="absolute top-[15%] md:top-[32%] left-1/2 -translate-x-1/2 w-[240px] md:w-[280px] z-30">
-            <div className="bg-[#0a0a0a] rounded-[42px] shadow-[0_30px_60px_rgb(0,0,0,0.2)] border-[6px] border-[#161616] ring-1 ring-black/5 overflow-hidden">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[100px] h-[22px] bg-[#161616] rounded-b-[16px] z-40"></div>
-
-              <div className="flex items-center justify-between px-6 pt-3 pb-1">
-                <span className="text-[10px] text-white/80 font-medium">9:41</span>
-                <div className="flex items-center gap-1">
-                  <span className="text-[8px] text-white/70">●●●</span>
-                  <div className="w-1.5 h-1.5 bg-white/50 rounded-full"></div>
-                  <div className="w-5 h-2.5 border border-white/50 rounded-[3px] relative">
-                    <div className="absolute inset-[1px] right-[2px] bg-white/70 rounded-[2px]"></div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="px-3 pb-3 pt-6 flex flex-col gap-2.5">
-                
-                {/* Primary notification */}
-                <div className="bg-[#1c1c1e] rounded-2xl p-4 relative overflow-hidden">
-                  <div className="absolute bottom-0 left-0 right-0 h-24 bg-[radial-gradient(ellipse_at_bottom_right,rgba(111,179,129,0.4)_0%,transparent_70%)]"></div>
-                  <div className="absolute top-1/2 left-0 right-0 h-16 bg-[radial-gradient(ellipse_at_center,rgba(111,179,129,0.3)_0%,transparent_80%)] -skew-y-12 blur-md"></div>
-                  
-                  <div className="relative z-10">
-                    <div className="flex items-center gap-1.5 mb-2.5">
-                      <div className="w-4 h-4 bg-white/10 rounded"></div>
-                      <span className="text-[10px] text-white/70 font-medium tracking-wide">COGPITE</span>
-                      <span className="text-[9px] text-white/60 ml-auto">now</span>
-                    </div>
-                    <p className="text-white text-[14px] font-semibold mb-1 leading-tight">High Confidence Match!</p>
-                    <p className="text-white/70 text-[12px] leading-tight mb-4">
-                      Min. of Health Core Infrastructure<br/>94% match with your AWS/React stack.
-                    </p>
-                    <div className="flex gap-2.5">
-                      <span className="flex-1 bg-[#477a56] hover:bg-[#528a62] transition-colors text-white text-[12px] font-medium py-2.5 rounded-[8px] text-center">Qualify Bid</span>
-                      <span className="flex-1 bg-transparent text-white/70 text-[12px] font-medium py-2.5 rounded-[8px] border border-white/15 text-center hover:bg-white/5 transition-colors">Dismiss</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Second notification */}
-                <div className="bg-[#1c1c1e]/80 rounded-2xl p-4 border border-white/5">
-                  <div className="flex items-center gap-1.5 mb-2">
-                    <div className="w-4 h-4 bg-white/5 rounded"></div>
-                    <span className="text-[10px] text-white/60 font-medium tracking-wide">COGPITE</span>
-                    <span className="text-[9px] text-white/60 ml-auto">now</span>
-                  </div>
-                  <p className="text-white/80 text-[13px] font-semibold mb-0.5">2 RFPs closing this week</p>
-                  <p className="text-white/70 text-[11px] leading-tight">Public Works Payment Portal (Rwanda)<br/>Tech Ministry Data Center (Kenya)</p>
-                </div>
-
-                {/* Third notification */}
-                <div className="bg-[#1c1c1e]/60 rounded-2xl p-4 border border-white/5">
-                  <div className="flex items-center gap-1.5 mb-2">
-                    <div className="w-4 h-4 bg-white/5 rounded"></div>
-                    <span className="text-[10px] text-white/60 font-medium tracking-wide">COGPITE</span>
-                    <span className="text-[9px] text-white/60 ml-auto">now</span>
-                  </div>
-                  <p className="text-white/60 text-[13px] font-semibold mb-0.5">New source added</p>
-                  <p className="text-white/60 text-[11px] leading-tight">We are now scraping PPDA Uganda daily.<br/>14 new RFPs found for you.</p>
-                </div>
-              </div>
-            </div>
-            
-            {/* Phone Hardware Side Buttons */}
-            <div className="absolute top-[130px] -left-[8px] w-[2px] h-[20px] bg-[#1a1a1a] rounded-l-md"></div>
-            <div className="absolute top-[170px] -left-[8px] w-[2px] h-[40px] bg-[#1a1a1a] rounded-l-md"></div>
-            <div className="absolute top-[230px] -left-[8px] w-[2px] h-[40px] bg-[#1a1a1a] rounded-l-md"></div>
-            <div className="absolute top-[190px] -right-[8px] w-[2px] h-[60px] bg-[#1a1a1a] rounded-r-md"></div>
-          </div>
-
-          {/* Bottom fade */}
-          <div className="absolute bottom-0 left-0 right-0 h-[180px] bg-gradient-to-t from-[#f7f7f7] via-[#f7f7f7]/90 to-transparent z-40 pointer-events-none"></div>
-        </div>
+        <PhoneHero />
       </section>
 
       {/* Social Proof / Trusted By */}
       <section className="py-12 bg-[#f7f7f7]">
+        <Reveal>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-center text-[11px] font-medium text-[#4d6b53] uppercase tracking-[0.2em] mb-8">
             Aggregating RFPs from East Africa's top procurement portals
@@ -298,10 +145,12 @@ export default function LandingPage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* Feature Showcase — Bachs Architectural Hairline Grid */}
       <section id="features" className="py-16 md:py-24 bg-white border-t border-[#e7e9f0]">
+        <Reveal>
         <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10">
           <div className="max-w-2xl mb-12 md:mb-16">
             <h2 className="text-[28px] sm:text-[38px] md:text-[44px] font-normal text-[#0b0c10] mb-4 leading-[1.1] tracking-[-0.03em]">
@@ -357,10 +206,12 @@ export default function LandingPage() {
             </Link>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* Problem / Solution Image-text block — Bachs Hairline Canvas */}
       <section className="py-16 md:py-24 bg-[#f7f8fb] border-t border-[#e7e9f0]">
+        <Reveal>
         <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-5">
@@ -407,10 +258,12 @@ export default function LandingPage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* Testimonials — Bachs Hairline 2-Column Split */}
       <section className="py-16 md:py-24 bg-white border-t border-[#e7e9f0]">
+        <Reveal>
         <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10">
           <div className="max-w-2xl mb-12">
             <h2 className="text-[28px] sm:text-[36px] md:text-[40px] font-normal text-[#0b0c10] mb-3 tracking-[-0.03em] leading-[1.12]">
@@ -449,10 +302,12 @@ export default function LandingPage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* Pricing — Unified Bachs Split Architectural PricingSection */}
       <section id="pricing" className="py-16 md:py-24 bg-[#f7f8fb] border-t border-[#e7e9f0]">
+        <Reveal>
         <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10">
           <div className="max-w-2xl mb-10">
             <h2 className="text-[28px] sm:text-[38px] md:text-[44px] font-normal text-[#0b0c10] mb-3 tracking-[-0.03em] leading-[1.1]">
@@ -465,10 +320,12 @@ export default function LandingPage() {
 
           <PricingSection />
         </div>
+        </Reveal>
       </section>
 
       {/* FAQ Section — Critical for AI Overview & Featured Snippets */}
       <section id="faq" className="py-16 md:py-24 bg-white border-t border-[#e7e9f0]">
+        <Reveal>
         <div className="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="mb-10">
             <h2 className="text-[28px] sm:text-[34px] font-normal text-[#0b0c10] mb-2 tracking-[-0.03em]">
@@ -539,10 +396,12 @@ export default function LandingPage() {
             </details>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* CTA Section */}
       <section className="py-16 md:py-24 bg-[#f7f8fb] border-t border-[#e7e9f0]">
+        <Reveal>
         <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10">
           <h2 className="text-[28px] sm:text-[40px] md:text-[46px] font-normal text-[#0b0c10] mb-3 tracking-[-0.03em] leading-[1.1]">
             Start winning more contracts.
@@ -559,6 +418,7 @@ export default function LandingPage() {
             </Link>
           </div>
         </div>
+        </Reveal>
       </section>
 
       </main>

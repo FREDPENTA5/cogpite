@@ -19,3 +19,20 @@
 .delay-300 { animation-delay: 300ms; }
 .delay-400 { animation-delay: 400ms; }
 .delay-500 { animation-delay: 500ms; }
+
+
+/* Scroll reveals */
+.reveal-waiting { opacity: 0; transform: translateY(18px); }
+.reveal-shown { opacity: 1; transform: none; transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Hero motion */
+@keyframes notif-in { from { opacity: 0; transform: translateY(-22px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .notif-in { animation: notif-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hero-in { animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .phone-rise { animation: fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both; }
+  .source-chip { animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .source-float { animation: float 7s ease-in-out infinite; }
+}
