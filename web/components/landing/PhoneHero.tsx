@@ -115,16 +115,19 @@ function Phone() {
 
 export default function PhoneHero() {
   return (
-    <div className="relative mx-auto mt-6 h-[580px] max-w-[1100px] select-none overflow-hidden sm:mt-8 sm:h-[660px] md:h-[850px] lg:h-[890px]">
-      <div className="absolute left-1/2 top-[280px] h-[400px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-[100%] bg-[#e1e3fd] opacity-75 blur-[70px]" />
-      <div className="absolute left-1/2 top-[280px] h-[300px] w-[550px] -translate-x-1/2 -translate-y-1/2 rounded-[100%] bg-[#ccd0fc] opacity-70 blur-[50px]" />
+    <div className="relative mt-6 sm:mt-8">
+      {/* Full width, so the glow is never clipped and melts into the white section below */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_640px_340px_at_50%_340px,rgba(75,85,246,0.14),rgba(75,85,246,0.06)_50%,transparent_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-[220px] bg-gradient-to-b from-transparent to-white" />
 
+      <div className="relative mx-auto h-[580px] max-w-[1100px] select-none overflow-hidden sm:h-[660px] md:h-[850px] lg:h-[890px]">
       <SourceOrbit />
 
       <div className="absolute left-1/2 top-4 z-30 origin-top -translate-x-1/2 scale-[0.9] sm:scale-100 md:top-[198px] lg:top-[240px]">
         <div className="phone-rise">
           <Phone />
         </div>
+      </div>
       </div>
     </div>
   );

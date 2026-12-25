@@ -12,7 +12,7 @@ const PORTALS = [
 
 export default function SourceStrip() {
   return (
-    <section className="border-t border-[#e7e9f0] bg-white py-14 md:py-20" aria-labelledby="sources-heading">
+    <section className="bg-white py-14 md:py-20" aria-labelledby="sources-heading">
       <div className="mx-auto max-w-[1100px] px-5 sm:px-6 lg:px-10">
         <Reveal className="mb-8 md:mb-10">
           <h2 id="sources-heading" className="mb-3 text-[26px] font-normal leading-[1.15] tracking-[-0.03em] text-[#0b0c10] sm:text-[34px]">
