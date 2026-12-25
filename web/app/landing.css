@@ -26,13 +26,11 @@
 .reveal-shown { opacity: 1; transform: none; transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
 
 /* Hero motion */
+@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes notif-in { from { opacity: 0; transform: translateY(-22px) scale(0.94); } to { opacity: 1; transform: none; } }
-@keyframes orbit { from { transform: rotate(0deg) translateX(7px) rotate(0deg); } to { transform: rotate(360deg) translateX(7px) rotate(-360deg); } }
-
 @media (prefers-reduced-motion: no-preference) {
   .notif-in { animation: notif-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .hero-in { animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
   .phone-rise { animation: fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both; }
-  .hero-sources { animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both; }
-  .orbit { animation: orbit 14s linear infinite; }
+  .hero-sources { animation: hero-fade 0.9s ease 0.4s both; }
 }

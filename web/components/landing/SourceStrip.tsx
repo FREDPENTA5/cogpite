@@ -16,7 +16,7 @@ export default function SourceStrip() {
       <div className="mx-auto max-w-[1100px] px-5 sm:px-6 lg:px-10">
         <Reveal className="mb-8 md:mb-10">
           <h2 id="sources-heading" className="mb-3 text-[26px] font-normal leading-[1.15] tracking-[-0.03em] text-[#0b0c10] sm:text-[34px]">
-            Straight from the portals you already trust.
+            Where your tenders come from
           </h2>
           <p className="max-w-xl text-[15px] leading-[1.65] text-[#5d606e]">
             Cogpite gathers RFPs from East Africa&apos;s top procurement portals into one feed.
