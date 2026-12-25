@@ -128,6 +128,8 @@ export interface Rfp {
   status: RfpStatus;
   saved?: boolean;
   isSaved?: boolean;
+  /** Unpaid workspace: only teaser fields are sent. */
+  locked?: boolean;
 }
 
 export interface SavedRfp {
@@ -172,6 +174,8 @@ export interface Workspace {
   billingProvider?: string | null;
   planExpiresAt?: string | null;
   bachsCustomerId?: string | null;
+  paid?: boolean;
+  locked?: boolean;
 }
 
 export interface BillingOptions {

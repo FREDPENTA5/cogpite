@@ -113,6 +113,33 @@ export function RfpDetailPane({ rfpId, onSaveChange }: { rfpId: string | null; o
 
   if (!rfp) return <div className="detail-pane">Error loading RFP details.</div>;
 
+  if (rfp.locked) {
+    return (
+      <div className="detail-pane">
+        <div className="detail-header">
+          <h2 className="detail-title">{rfp.title}</h2>
+          <div className="detail-agency">{rfp.country}{rfp.region && ` (${rfp.region})`}</div>
+        </div>
+        <div className="detail-metrics-grid">
+          <div className="metric-box">
+            <span className="metric-label">Deadline</span>
+            <span className="metric-value">{rfp.deadline ? formatDate(rfp.deadline) : 'N/A'}</span>
+          </div>
+        </div>
+        <div className="detail-section">
+          <h3 className="section-title">Details locked</h3>
+          <p className="detail-summary-text">Subscribe to see the agency, budget, summary, requirements and source link.</p>
+        </div>
+        <div className="detail-actions">
+          <a className="btn-primary" href="/dashboard/settings?tab=billing">Subscribe to unlock</a>
+          <button className="btn-primary" onClick={handleToggleSave}>
+            {rfp.isSaved || rfp.saved ? "Unsave Opportunity" : "Save Opportunity"}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   const confScore = rfp.confidenceScore ?? rfp.confidence ?? 0;
 
   return (

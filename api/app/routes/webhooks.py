@@ -52,10 +52,10 @@ async def bachs_webhook(request: Request):
             if subscription_id:
                 await db.workspace.update_many(
                     where={"bachsSubscriptionId": subscription_id},
-                    data={"plan": "LOCAL_SCOUT"},
+                    data={"plan": "LOCAL_SCOUT", "billingProvider": None},
                 )
             elif workspace_id:
-                await db.workspace.update(where={"id": workspace_id}, data={"plan": "LOCAL_SCOUT"})
+                await db.workspace.update(where={"id": workspace_id}, data={"plan": "LOCAL_SCOUT", "billingProvider": None})
             return {"received": True}
 
         if status in ACTIVE_SUBSCRIPTION_STATUSES and plan in PLANS:
@@ -80,10 +80,10 @@ async def bachs_webhook(request: Request):
         if subscription_id:
             await db.workspace.update_many(
                 where={"bachsSubscriptionId": subscription_id},
-                data={"plan": "LOCAL_SCOUT"},
+                data={"plan": "LOCAL_SCOUT", "billingProvider": None},
             )
         elif workspace_id:
-            await db.workspace.update(where={"id": workspace_id}, data={"plan": "LOCAL_SCOUT"})
+            await db.workspace.update(where={"id": workspace_id}, data={"plan": "LOCAL_SCOUT", "billingProvider": None})
 
     return {"received": True}
 

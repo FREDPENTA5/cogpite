@@ -162,6 +162,13 @@ model ScrapeSource {
   createdAt     DateTime   @default(now())
 }
 
+model FeatureFlag {
+  key       String   @id
+  enabled   Boolean  @default(false)
+  onFor     String[] @default([])
+  offFor    String[] @default([])
+}
+
 enum PlanTier {
   LOCAL_SCOUT
   ENTERPRISE_HUNTER

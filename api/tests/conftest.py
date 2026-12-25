@@ -95,8 +95,8 @@ class Table:
 
     find_first = find_unique
 
-    async def find_many(self, where=None, order=None, take=None, skip=0, cursor=None, **_):
-        rows = [r for r in self.rows if _matches(r, where)]
+    async def find_many(self, where=None, order=None, take=None, skip=0, cursor=None, include=None, **_):
+        rows = [self._hydrate(r, include) for r in self.rows if _matches(r, where)]
         if order and list(order.values()) == ["desc"]:
             rows.reverse()  # rows are stored oldest first
         if cursor:
@@ -137,7 +137,7 @@ class Table:
 
 class FakeDB:
     def __init__(self):
-        for name in ("user", "workspace", "session", "alert", "notification", "savedrfp", "rfp", "mobilemoneypayment"):
+        for name in ("user", "workspace", "session", "alert", "notification", "savedrfp", "rfp", "mobilemoneypayment", "featureflag"):
             setattr(self, name, Table(self, name))
         self.raw_results = []
 
@@ -156,7 +156,7 @@ sys.modules["api.db.client"] = _module
 def clean_state(monkeypatch):
     from api.app.security import limiter
 
-    for name in ("user", "workspace", "session", "alert", "notification", "savedrfp", "rfp", "mobilemoneypayment"):
+    for name in ("user", "workspace", "session", "alert", "notification", "savedrfp", "rfp", "mobilemoneypayment", "featureflag"):
         getattr(fake_db, name).rows.clear()
     fake_db.raw_results.clear()
     limiter.clear()

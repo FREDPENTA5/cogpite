@@ -54,6 +54,7 @@ export function RfpSummaryCard({ rfp, selected = false, onClick, onSave }: RfpSu
 
       <div className="rfp-card-body">
         <h3 className="rfp-card-title">{rfp.title}</h3>
+        {rfp.locked && <p className="rfp-card-summary">Subscribe to see the details of this tender.</p>}
         {rfp.summary && <p className="rfp-card-summary">{rfp.summary}</p>}
       </div>
 
@@ -65,6 +66,7 @@ export function RfpSummaryCard({ rfp, selected = false, onClick, onSave }: RfpSu
           </div>
         </div>
         
+        {!rfp.locked && (<>
         <div className="rfp-card-metric">
           <div className="rfp-card-metric-label">Budget</div>
           <div>
@@ -83,6 +85,7 @@ export function RfpSummaryCard({ rfp, selected = false, onClick, onSave }: RfpSu
             </div>
           </div>
         </div>
+        </>)}
       </div>
 
       {rfp.techStack && rfp.techStack.length > 0 && (
