@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-24T11:12:07.790Z",
+  "updatedAt": "2026-12-25T11:21:26.142Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-24T11:12:07.790Z",
+      "updatedAt": "2026-12-25T11:21:26.142Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
-          "ok": false,
-          "count": 23
+          "ok": true,
+          "count": 29
         },
         "wb": {
           "ok": true,
@@ -15,20 +15,6 @@
         }
       },
       "tenders": [
-        {
-          "id": "ppip:317150",
-          "title": "NCWSC/43/2026 - PROVISION OF AUDIO-VISUAL PRODUCTION SERVICES FOR THREE (3) TELEVISION COMMERCIALS (TVC’S) FOR BRAND PUBLICITY FOR NAIROBI CITY WATER AND SEWERAGE COMPANY LTD",
-          "buyer": "Nairobi City Water & Sewerage Company LTD",
-          "method": "Open Tender",
-          "category": "Non Consultancy Services",
-          "deadline": "2026-12-25T09:00:00.000Z",
-          "published": "2026-12-10T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317150",
-          "tags": [
-            "ict"
-          ],
-          "source": "ppip"
-        },
         {
           "id": "ppip:317200",
           "title": "SUPPLY AND DELIVERY OF 2(TWO) LAPTOPS AND 2(TWO) TABLETS",
@@ -91,21 +77,6 @@
           "source": "ppip"
         },
         {
-          "id": "ppip:317765",
-          "title": "SUPPLY, INSTALLATION, CONFIGURATION AND SUPPORT OF A DDOS MITIGATION AND APPLICATION DELIVERY CONTROLLER (ADC) / WEB APPLICATION FIREWALL (WAF) SOLUTION FOR THE CBK-IMS TIER IV DATA CENTRE FOR CENTRAL BANK OF KENYA",
-          "buyer": "Central Bank of Kenya",
-          "method": "Open Tender",
-          "category": "Non Consultancy Services",
-          "deadline": "2026-12-29T07:30:00.000Z",
-          "published": "2026-12-17T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317765",
-          "tags": [
-            "ict",
-            "cybersecurity"
-          ],
-          "source": "ppip"
-        },
-        {
           "id": "ppip:317112",
           "title": "SUPPLY, INSTALLATION, CONFIGURATION AND COMMISSIONING OF NETWORK SWITCHES AND WIRELESS ACCESS POINTS FOR KENYATTA NATIONAL HOSPITAL",
           "buyer": "Kenyatta National Hospital",
@@ -132,6 +103,51 @@
           "tags": [
             "ict",
             "cybersecurity"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:318581",
+          "title": "Tender for the supply and delivery of assorted modest ICT Equipment",
+          "buyer": "Nakuru County Government",
+          "method": "Open Tender",
+          "category": "Goods",
+          "deadline": "2027-01-05T07:00:00.000Z",
+          "published": "2026-12-23T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/318581",
+          "tags": [
+            "ict",
+            "hardware"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:318087",
+          "title": "Procurement of works for Rehabilitation, Civil Works And Last Mile Connectivity For Nyandiwa Spring Water Supply Project",
+          "buyer": "Lake Victoria South Water Services Board",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2027-01-05T07:00:00.000Z",
+          "published": "2026-12-21T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/318087",
+          "tags": [
+            "networking",
+            "ict"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:318084",
+          "title": "Procurement of works for Pipeline Extension, Civil Works And Last Mile Connectivity For Kasgunga Water Supply Project Phase Iii",
+          "buyer": "Lake Victoria South Water Services Board",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2027-01-05T07:00:00.000Z",
+          "published": "2026-12-21T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/318084",
+          "tags": [
+            "networking",
+            "ict"
           ],
           "source": "ppip"
         },
@@ -307,6 +323,66 @@
           "source": "wb"
         },
         {
+          "id": "ppip:318226",
+          "title": "SUPPLY AND DELIVERY OF DIGITIZATION EQUIPMENT (FRAMEWORK AGREEMENT OF THREE FINANCIAL YEARS)",
+          "buyer": "Ministry of Lands and Physical Planning",
+          "method": "Framework Agreements",
+          "category": "Goods",
+          "deadline": "2027-01-11T08:00:00.000Z",
+          "published": "2026-12-21T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/318226",
+          "tags": [
+            "e-government",
+            "ict"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:318088",
+          "title": "Procurement of works for Solarization Of Atemo Intake, Civil Works And Last Mile Connectivity For Oyugis Water Supply – Got Sengre",
+          "buyer": "Lake Victoria South Water Services Board",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2027-01-12T07:00:00.000Z",
+          "published": "2026-12-21T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/318088",
+          "tags": [
+            "networking",
+            "ict"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:318081",
+          "title": "Procurement of works for Improvement Of Gwasi Cluster Water Supply And Last Mile Connectivity – Lot 1",
+          "buyer": "Lake Victoria South Water Services Board",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2027-01-12T07:00:00.000Z",
+          "published": "2026-12-21T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/318081",
+          "tags": [
+            "networking",
+            "ict"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:318063",
+          "title": "Procurement of works for Solarization and Last Mile Connectivity for Sindo Water Supply Project.",
+          "buyer": "Lake Victoria South Water Services Board",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2027-01-12T07:00:00.000Z",
+          "published": "2026-12-21T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/318063",
+          "tags": [
+            "networking",
+            "ict"
+          ],
+          "source": "ppip"
+        },
+        {
           "id": "ppip:316028",
           "title": "SUPPLY OF GLOBAL POSITIONING SYSTEM (GPS) HARDWARE FOR FLEET TRACKING AND MONITORING SYSTEM",
           "buyer": "Kenya Power & Lighting Company",
@@ -318,6 +394,21 @@
           "tags": [
             "ict",
             "hardware"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317765",
+          "title": "SUPPLY, INSTALLATION, CONFIGURATION AND SUPPORT OF A DDOS MITIGATION AND APPLICATION DELIVERY CONTROLLER (ADC) / WEB APPLICATION FIREWALL (WAF) SOLUTION FOR THE CBK-IMS TIER IV DATA CENTRE FOR CENTRAL BANK OF KENYA",
+          "buyer": "Central Bank of Kenya",
+          "method": "Open Tender",
+          "category": "Non Consultancy Services",
+          "deadline": "2027-01-12T07:30:00.000Z",
+          "published": "2026-12-17T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317765",
+          "tags": [
+            "ict",
+            "cybersecurity"
           ],
           "source": "ppip"
         },
