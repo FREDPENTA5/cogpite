@@ -6,7 +6,7 @@ import { User, Building2, Users, Bell, CreditCard, Smartphone, Loader2, Trash2, 
 import {
   api,
   ApiError,
-  type BillingOptions,
+  type BillingOptions, type PlanTier,
   type MobileMoneyCheckoutResult,
   type UserProfile,
   type Workspace,
@@ -319,6 +319,7 @@ function BillingTab() {
   const [options, setOptions] = useState<BillingOptions | null>(null);
   const [method, setMethod] = useState<"mobile_money" | "card">("mobile_money");
   const [phone, setPhone] = useState("");
+  const [choice, setChoice] = useState<PlanTier>("LOCAL_SCOUT");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [momoPending, setMomoPending] = useState<MobileMoneyCheckoutResult | null>(null);
@@ -335,7 +336,7 @@ function BillingTab() {
         .then((w) => {
           if (cancelled) return;
           setWs(w);
-          if (returned === "success" && w.plan !== "ENTERPRISE_HUNTER" && tries++ < 5) setTimeout(load, 2500);
+          if (returned === "success" && !w.paid && tries++ < 5) setTimeout(load, 2500);
         })
         .catch(() => {});
     };
@@ -355,7 +356,7 @@ function BillingTab() {
           setMomoPending(null);
           setMomoSuccess(true);
           setMomoMessage("");
-          track("purchase_completed", { plan: "ENTERPRISE_HUNTER", method: "mobile_money", provider: "marzpay" });
+          track("purchase_completed", { plan: res.plan, method: "mobile_money", provider: "marzpay" });
           const updated = await api.getWorkspace();
           if (!cancelled) setWs(updated);
           return;
@@ -379,6 +380,8 @@ function BillingTab() {
     };
   }, [momoPending]);
 
+  const target: PlanTier = ws?.plan === "ENTERPRISE_HUNTER" ? "ENTERPRISE_HUNTER" : choice;
+
   const redirectTo = async (start: () => Promise<{ url: string }>, fallback: string) => {
     setLoading(true);
     setError("");
@@ -392,8 +395,8 @@ function BillingTab() {
   };
 
   const handleUpgrade = () => {
-    track("checkout_started", { plan: "ENTERPRISE_HUNTER", method: "card", provider: "bachs" });
-    return redirectTo(() => api.checkout("ENTERPRISE_HUNTER"), "Could not start checkout. Try again.");
+    track("checkout_started", { plan: target, method: "card", provider: "bachs" });
+    return redirectTo(() => api.checkout(target), "Could not start checkout. Try again.");
   };
   const handlePortal = () => redirectTo(() => api.portal(), "Could not open the billing portal. Try again.");
 
@@ -401,12 +404,12 @@ function BillingTab() {
     setError("");
     setMomoSuccess(false);
     setLoading(true);
-    track("checkout_started", { plan: "ENTERPRISE_HUNTER", method: "mobile_money", provider: "marzpay" });
+    track("checkout_started", { plan: target, method: "mobile_money", provider: "marzpay" });
     try {
-      const res = await api.mobileMoneyCheckout("ENTERPRISE_HUNTER", phone);
+      const res = await api.mobileMoneyCheckout(target, phone);
       if (res.status === "COMPLETED") {
         setMomoSuccess(true);
-        track("purchase_completed", { plan: "ENTERPRISE_HUNTER", method: "mobile_money", provider: "marzpay" });
+        track("purchase_completed", { plan: target, method: "mobile_money", provider: "marzpay" });
         setWs(await api.getWorkspace());
       } else {
         setMomoPending(res);
@@ -427,7 +430,7 @@ function BillingTab() {
       if (res.status === "COMPLETED") {
         setMomoPending(null);
         setMomoSuccess(true);
-        track("purchase_completed", { plan: "ENTERPRISE_HUNTER", method: "mobile_money", provider: "marzpay" });
+        track("purchase_completed", { plan: target, method: "mobile_money", provider: "marzpay" });
         setWs(await api.getWorkspace());
       } else if (res.status === "FAILED") {
         setMomoPending(null);
@@ -442,7 +445,10 @@ function BillingTab() {
 
   const isEnterprise = ws?.plan === "ENTERPRISE_HUNTER";
   const isMarzPayWorkspace = ws?.billingProvider === "MARZPAY";
-  const enterpriseUgx = options?.mobileMoney.plans.ENTERPRISE_HUNTER?.amountUgx ?? 1_850_000;
+  const priceUgx = options?.mobileMoney.plans[target]?.amountUgx;
+  const priceLabel = priceUgx ? formatUgx(priceUgx) : "UGX ...";
+  const priceUsd = target === "ENTERPRISE_HUNTER" ? "$499" : "$99";
+  const planName = target === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout";
   const detectedNetwork = detectUgNetwork(phone);
   const formattedExpiry = ws?.planExpiresAt
     ? new Date(ws.planExpiresAt).toLocaleDateString("en-UG", { year: "numeric", month: "short", day: "numeric" })
@@ -472,7 +478,7 @@ function BillingTab() {
         <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-1">Current plan</h2>
         <div className="flex flex-wrap items-center gap-2">
           <span className={`inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold ${isEnterprise ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}`}>
-            {isEnterprise ? "Enterprise Hunter — $499/mo" : "Local Scout — $99/mo"}
+            {isEnterprise ? "Enterprise Hunter" : ws?.paid ? "Local Scout" : "Local Scout (not paid)"}
           </span>
           {isEnterprise && formattedExpiry && (
             <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -512,12 +518,23 @@ function BillingTab() {
         <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-4">
           <div>
             <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-              {isEnterprise ? "Renew Enterprise Hunter" : "Choose how to subscribe to Enterprise Hunter"}
+              {isEnterprise ? "Renew Enterprise Hunter" : `Choose how to subscribe to ${planName}`}
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Pay locally with Uganda Mobile Money (MTN MoMo or Airtel Money) or with a bank card in USD.
             </p>
           </div>
+
+          {!isEnterprise && (
+            <div className="flex flex-wrap gap-2">
+              {(["LOCAL_SCOUT", "ENTERPRISE_HUNTER"] as PlanTier[]).map((p) => (
+                <button key={p} type="button" disabled={!!momoPending} onClick={() => setChoice(p)}
+                  className={`px-3 py-1.5 text-sm rounded-lg border ${target === p ? "border-indigo-600 text-indigo-700 dark:text-indigo-300" : "border-slate-200 dark:border-slate-700"}`}>
+                  {p === "LOCAL_SCOUT" ? "Local Scout" : "Enterprise Hunter"}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button
@@ -532,7 +549,7 @@ function BillingTab() {
               <Smartphone className={`h-4 w-4 mt-0.5 shrink-0 ${method === "mobile_money" ? "text-indigo-600 dark:text-indigo-400" : "text-slate-400"}`} />
               <div>
                 <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Mobile Money (Uganda)</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">MTN MoMo · Airtel Money · {formatUgx(enterpriseUgx)} / 30 days</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">MTN MoMo · Airtel Money · {priceLabel} / 30 days</p>
               </div>
             </button>
 
@@ -548,7 +565,7 @@ function BillingTab() {
               <CreditCard className={`h-4 w-4 mt-0.5 shrink-0 ${method === "card" ? "text-indigo-600 dark:text-indigo-400" : "text-slate-400"}`} />
               <div>
                 <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Card (USD)</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Visa · Mastercard via Bachs · $499/mo</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Visa · Mastercard via Bachs · {priceUsd}/mo</p>
               </div>
             </button>
           </div>
@@ -610,8 +627,8 @@ function BillingTab() {
                   {loading
                     ? "Sending prompt..."
                     : isEnterprise
-                      ? `Extend 30 days — ${formatUgx(enterpriseUgx)}`
-                      : `Pay ${formatUgx(enterpriseUgx)} with Mobile Money`}
+                      ? `Extend 30 days — ${priceLabel}`
+                      : `Pay ${priceLabel} with Mobile Money`}
                 </button>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   Powered by MarzPay. You will receive a USSD PIN prompt on your phone to approve the 30-day subscription.

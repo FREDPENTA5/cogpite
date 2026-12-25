@@ -5,7 +5,7 @@ from bachs import BachsError
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
-from api.app.billing import bachs_setup, marzpay
+from api.app.billing import access, bachs_setup, marzpay
 from api.app.middleware.auth import get_current_user, require_admin
 from api.db.client import db
 
@@ -54,7 +54,7 @@ async def billing_options(user=Depends(get_current_user)):
             "periodDays": marzpay.SUBSCRIPTION_PERIOD_DAYS,
             "networks": ["MTN MoMo", "Airtel Money"],
             "plans": {
-                plan: {"amountUgx": marzpay.get_plan_amount_ugx(plan)}
+                plan: {"amountUgx": await access.mobile_money_amount(plan, user.workspaceId)}
                 for plan in bachs_setup.PLANS
             },
         },
@@ -99,7 +99,7 @@ async def mobile_money_checkout(body: MobileMoneyCheckoutRequest, user=Depends(r
     except ValueError as exc:
         raise HTTPException(status_code=422, detail={"field": "phone_number", "message": str(exc)})
 
-    amount_ugx = marzpay.get_plan_amount_ugx(plan)
+    amount_ugx = await access.mobile_money_amount(plan, user.workspaceId)
     reference = str(uuid.uuid4())
     detected_provider = marzpay.detect_uganda_provider(phone)
     plan_label = "Enterprise Hunter" if plan == "ENTERPRISE_HUNTER" else "Local Scout"

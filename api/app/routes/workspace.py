@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from api.app import mailer
+from api.app.billing.access import is_locked, is_paid
 from api.app.middleware.auth import get_workspace_id, require_admin, role_name
 from api.app.routes.auth import INVITE_TTL_SECONDS, field_error, make_password_token, password_link
 from api.app.security import auth_secret, is_valid_email, normalize_email, slugify
@@ -42,7 +43,7 @@ async def get_workspace(workspace_id: str = Depends(get_workspace_id)):
     ws = await db.workspace.find_unique(where={"id": workspace_id})
     if not ws:
         raise HTTPException(status_code=404, detail="Workspace not found")
-    return ws
+    return {**ws.model_dump(), "paid": is_paid(ws), "locked": await is_locked(workspace_id)}
 
 
 @router.patch("")
