@@ -116,8 +116,8 @@ function Phone() {
 export default function PhoneHero() {
   return (
     <div className="relative mx-auto mt-6 h-[580px] max-w-[1100px] select-none overflow-hidden sm:mt-8 sm:h-[660px] md:h-[850px] lg:h-[890px]">
-      <div className="absolute left-1/2 top-[280px] h-[400px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-[100%] bg-[#dcf2e1] opacity-75 blur-[70px]" />
-      <div className="absolute left-1/2 top-[280px] h-[300px] w-[550px] -translate-x-1/2 -translate-y-1/2 rounded-[100%] bg-[#c5e6ce] opacity-70 blur-[50px]" />
+      <div className="absolute left-1/2 top-[280px] h-[400px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-[100%] bg-[#e1e3fd] opacity-75 blur-[70px]" />
+      <div className="absolute left-1/2 top-[280px] h-[300px] w-[550px] -translate-x-1/2 -translate-y-1/2 rounded-[100%] bg-[#ccd0fc] opacity-70 blur-[50px]" />
 
       <SourceOrbit />
 
