@@ -21,6 +21,7 @@ import SiteFooter from "@/components/site/SiteFooter";
 import PricingSection from "@/components/pricing/PricingSection";
 import PhoneHero from "@/components/landing/PhoneHero";
 import Reveal from "@/components/landing/Reveal";
+import SourceStrip from "@/components/landing/SourceStrip";
 
 export default function LandingPage() {
   return (
@@ -119,34 +120,7 @@ export default function LandingPage() {
         <PhoneHero />
       </section>
 
-      {/* Social Proof / Trusted By */}
-      <section className="py-12 bg-[#f7f7f7]">
-        <Reveal>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-[11px] font-medium text-[#4d6b53] uppercase tracking-[0.2em] mb-8">
-            Aggregating RFPs from East Africa's top procurement portals
-          </p>
-          <div className="flex flex-wrap justify-center items-center gap-10 lg:gap-20 text-[#666]">
-            <div className="flex items-center gap-2.5 hover:text-[#555] transition-colors">
-              <img width={20} height={20} src="https://www.google.com/s2/favicons?domain=ppda.go.ug&sz=32" alt="" className="w-5 h-5 grayscale" />
-              <span className="font-medium text-[15px] tracking-tight">PPDA Uganda</span>
-            </div>
-            <div className="flex items-center gap-2.5 hover:text-[#555] transition-colors">
-              <img width={20} height={20} src="https://www.google.com/s2/favicons?domain=ppra.go.ke&sz=32" alt="" className="w-5 h-5 grayscale" />
-              <span className="font-medium text-[15px] tracking-tight">PPRA Kenya</span>
-            </div>
-            <div className="flex items-center gap-2.5 hover:text-[#555] transition-colors">
-              <img width={20} height={20} src="https://www.google.com/s2/favicons?domain=rppa.gov.rw&sz=32" alt="" className="w-5 h-5 grayscale" />
-              <span className="font-medium text-[15px] tracking-tight">RPPA Rwanda</span>
-            </div>
-            <div className="flex items-center gap-2.5 hover:text-[#555] transition-colors">
-              <img width={20} height={20} src="https://www.google.com/s2/favicons?domain=devex.com&sz=32" alt="" className="w-5 h-5 grayscale" />
-              <span className="font-medium text-[15px] tracking-tight">DevEx</span>
-            </div>
-          </div>
-        </div>
-        </Reveal>
-      </section>
+      <SourceStrip />
 
       {/* Feature Showcase — Bachs Architectural Hairline Grid */}
       <section id="features" className="py-16 md:py-24 bg-white border-t border-[#e7e9f0]">
