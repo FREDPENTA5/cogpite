@@ -169,6 +169,12 @@ model FeatureFlag {
   offFor    String[] @default([])
 }
 
+model DigestSubscriber {
+  email     String   @id
+  market    String
+  createdAt DateTime @default(now())
+}
+
 enum PlanTier {
   LOCAL_SCOUT
   ENTERPRISE_HUNTER

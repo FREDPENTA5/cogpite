@@ -137,7 +137,7 @@ class Table:
 
 class FakeDB:
     def __init__(self):
-        for name in ("user", "workspace", "session", "alert", "notification", "savedrfp", "rfp", "mobilemoneypayment", "featureflag"):
+        for name in ("user", "workspace", "session", "alert", "notification", "savedrfp", "rfp", "mobilemoneypayment", "featureflag", "digestsubscriber"):
             setattr(self, name, Table(self, name))
         self.raw_results = []
 
@@ -156,7 +156,7 @@ sys.modules["api.db.client"] = _module
 def clean_state(monkeypatch):
     from api.app.security import limiter
 
-    for name in ("user", "workspace", "session", "alert", "notification", "savedrfp", "rfp", "mobilemoneypayment", "featureflag"):
+    for name in ("user", "workspace", "session", "alert", "notification", "savedrfp", "rfp", "mobilemoneypayment", "featureflag", "digestsubscriber"):
         getattr(fake_db, name).rows.clear()
     fake_db.raw_results.clear()
     limiter.clear()
@@ -182,6 +182,7 @@ def client():
     from api.app.routes.alerts import router as alerts
     from api.app.routes.auth import router as auth
     from api.app.routes.billing import router as billing
+    from api.app.routes.digest import router as digest
     from api.app.routes.meta import router as meta
     from api.app.routes.notifications import router as notifications
     from api.app.routes.rfps import router as rfps
@@ -190,7 +191,7 @@ def client():
     from api.app.routes.workspace import router as workspace
 
     app = FastAPI()
-    for r in (auth, workspace, alerts, notifications, meta, rfps, billing, webhooks, tenders):
+    for r in (auth, workspace, alerts, notifications, meta, rfps, billing, webhooks, tenders, digest):
         app.include_router(r)
     return TestClient(app, follow_redirects=False)
 

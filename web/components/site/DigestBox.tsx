@@ -1,19 +1,21 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
+import { api, ApiError } from '@/lib/api'
 import { track } from '@/lib/analytics'
 
 const MARKETS = ['Uganda', 'Kenya', 'Rwanda', 'Tanzania', 'All East Africa'] as const
 
 export default function DigestBox({ market = 'Uganda', className = '' }: { market?: string; className?: string }) {
-  const router = useRouter()
   const initialMarket = MARKETS.includes(market as (typeof MARKETS)[number]) ? market : 'Uganda'
   const [email, setEmail] = useState('')
   const [selectedMarket, setSelectedMarket] = useState(initialMarket)
   const [error, setError] = useState('')
+  const [sending, setSending] = useState(false)
+  const [done, setDone] = useState(false)
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     const trimmed = email.trim()
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
@@ -22,8 +24,16 @@ export default function DigestBox({ market = 'Uganda', className = '' }: { marke
     }
     setError('')
     track('digest_signup_intent', { market: selectedMarket })
-    const params = new URLSearchParams({ email: trimmed, market: selectedMarket, intent: 'digest' })
-    router.push(`/signup?${params.toString()}`)
+    setSending(true)
+    try {
+      await api.subscribeDigest(trimmed, selectedMarket)
+      track('digest_subscribed', { market: selectedMarket })
+      setDone(true)
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Could not subscribe you. Try again.')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -40,6 +50,12 @@ export default function DigestBox({ market = 'Uganda', className = '' }: { marke
         </div>
       </div>
 
+      {done ? (
+        <p role="status" className="text-[14px] text-slate-700">
+          You&apos;re subscribed. Want saved tenders and alerts too?{' '}
+          <Link href="/signup" className="font-semibold underline">Create an account</Link> (optional).
+        </p>
+      ) : (<>
       <form onSubmit={submit} className="flex flex-col sm:flex-row gap-2.5" noValidate>
         <label className="sr-only" htmlFor={`digest-email-${initialMarket}`}>Work email</label>
         <input
@@ -65,12 +81,14 @@ export default function DigestBox({ market = 'Uganda', className = '' }: { marke
         </select>
         <button
           type="submit"
+          disabled={sending}
           className="bg-[#111] text-white text-[14px] font-medium px-5 py-2.5 rounded-[10px] hover:bg-black transition-colors whitespace-nowrap"
         >
-          Start alerts
+          {sending ? 'Subscribing...' : 'Start alerts'}
         </button>
       </form>
       {error && <p className="mt-2 text-[13px] text-red-600">{error}</p>}
+      </>)}
     </aside>
   )
 }

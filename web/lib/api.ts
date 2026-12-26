@@ -375,6 +375,10 @@ export const api = {
     apiFetch<AuthSession>("/auth/reset", { method: "POST", body: JSON.stringify({ token, password }) }),
   googleUrl: (next?: string) => `${BASE}/auth/google${next ? `?next=${encodeURIComponent(next)}` : ""}`,
 
+  // Public digest signup (no account needed)
+  subscribeDigest: (email: string, market: string) =>
+    apiFetch<{ subscribed: boolean }>("/digest/subscribe", { method: "POST", body: JSON.stringify({ email, market }) }),
+
   // Billing
   billingOptions: () => apiFetch<BillingOptions>("/billing/options"),
   checkout: (plan: PlanTier) =>

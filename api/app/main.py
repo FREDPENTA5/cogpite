@@ -14,6 +14,7 @@ from api.app.routes.workspace import router as workspace_router
 from api.app.routes.ws import router as ws_router
 from api.app.routes.auth import router as auth_router
 from api.app.routes.tenders import router as tenders_router
+from api.app.routes.digest import router as digest_router
 
 
 def load_dotenv(dotenv_path: Path) -> None:
@@ -89,6 +90,7 @@ app.include_router(workspace_router)
 app.include_router(ws_router)
 app.include_router(auth_router)
 app.include_router(tenders_router)
+app.include_router(digest_router)
 
 
 @app.get("/health")
