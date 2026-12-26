@@ -36,6 +36,7 @@ DEFAULTS = {
                            "providerReference": None, "failureReason": None, "completedAt": None},
     "rfp": {"status": "COMPLETE", "categories": [], "techStack": [], "rawText": "full tender text", "country": None,
             "budgetTier": None, "complexity": None, "deadline": None},
+    "digestsubscriber": {"unsubscribeToken": "tok", "unsubscribedAt": None, "lastSentAt": None},
     "notification": {"read": False, "userId": None, "alertId": None, "rfpId": None, "body": None},
 }
 

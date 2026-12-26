@@ -45,7 +45,7 @@ export default function DigestBox({ market = 'Uganda', className = '' }: { marke
             Get matching {selectedMarket} ICT tenders in your inbox
           </h2>
           <p className="text-[14px] text-slate-600 mt-1">
-            Receive open tenders, deadlines, and scope summaries without checking portals manually.
+            Receive open tenders and their deadlines without checking portals manually.
           </p>
         </div>
       </div>

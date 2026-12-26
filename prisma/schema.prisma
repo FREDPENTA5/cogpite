@@ -171,8 +171,11 @@ model FeatureFlag {
 
 model DigestSubscriber {
   email     String   @id
-  market    String
-  createdAt DateTime @default(now())
+  market           String
+  createdAt        DateTime  @default(now())
+  unsubscribeToken String    @unique @default(dbgenerated("gen_random_uuid()::text"))
+  unsubscribedAt   DateTime?
+  lastSentAt       DateTime?
 }
 
 enum PlanTier {

@@ -1,0 +1,35 @@
+# Emails the weekly tender digest, Mondays 08:00 Kampala. Sends nothing unless the
+# weekly-digest feature flag is on. Run it by hand with test_email for a single test.
+name: Weekly digest
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      test_email:
+        description: Send one test digest to this subscribed address only
+        required: false
+
+concurrency:
+  group: weekly-digest
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install asyncpg httpx
+      - name: Send digest
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          FRONTEND_URL: https://cogpite.com
+          DIGEST_ONLY_TO: ${{ inputs.test_email }}
+          PYTHONPATH: .
+        run: python api/scripts/send_digest.py

@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
@@ -30,7 +32,22 @@ async def subscribe(body: SubscribeBody, request: Request):
 
     existing = await db.digestsubscriber.find_unique(where={"email": email})
     if existing:
-        await db.digestsubscriber.update(where={"email": email}, data={"market": body.market})
+        await db.digestsubscriber.update(where={"email": email}, data={"market": body.market, "unsubscribedAt": None})
     else:
         await db.digestsubscriber.create(data={"email": email, "market": body.market})
     return {"subscribed": True}
+
+
+class UnsubscribeBody(BaseModel):
+    token: str
+
+
+@router.post("/unsubscribe")
+async def unsubscribe(body: UnsubscribeBody):
+    """Public, keyed by the secret token in the email. POST only, so link scanners cannot unsubscribe anyone."""
+    token = body.token.strip()
+    if token:
+        await db.digestsubscriber.update_many(
+            where={"unsubscribeToken": token}, data={"unsubscribedAt": datetime.now(timezone.utc)}
+        )
+    return {"unsubscribed": True}

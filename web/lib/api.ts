@@ -379,6 +379,9 @@ export const api = {
   subscribeDigest: (email: string, market: string) =>
     apiFetch<{ subscribed: boolean }>("/digest/subscribe", { method: "POST", body: JSON.stringify({ email, market }) }),
 
+  unsubscribeDigest: (token: string) =>
+    apiFetch<{ unsubscribed: boolean }>("/digest/unsubscribe", { method: "POST", body: JSON.stringify({ token }) }),
+
   // Billing
   billingOptions: () => apiFetch<BillingOptions>("/billing/options"),
   checkout: (plan: PlanTier) =>
