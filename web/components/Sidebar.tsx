@@ -5,29 +5,27 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { api, type Workspace } from "@/lib/api";
 import { clearSession, getToken } from "@/lib/auth";
-import {
-  Activity, FileText, Bell, Sun, Columns3,
-  Settings, CreditCard, LogOut, Menu, X
-} from "lucide-react";
+import { BarChart3, Bell, Columns3, CreditCard, Ellipsis, LogOut, Search, Settings, Sun, type LucideIcon } from "lucide-react";
 
-const NAV_ITEMS = [
-  { label: "Today", href: "/dashboard", icon: <Sun size={18} /> },
-  { label: "Pipeline", href: "/dashboard/pipeline", icon: <Columns3 size={18} /> },
-  { label: "All tenders", href: "/dashboard/all", icon: <FileText size={18} /> },
-  { label: "Alerts", href: "/dashboard/alerts", icon: <Bell size={18} /> },
-  { label: "Insights", href: "/dashboard/analytics", icon: <Activity size={18} /> },
+type Item = { label: string; short?: string; href: string; icon: LucideIcon };
+
+const MAIN: Item[] = [
+  { label: "Today", href: "/dashboard", icon: Sun },
+  { label: "Pipeline", href: "/dashboard/pipeline", icon: Columns3 },
+  { label: "All tenders", short: "Search", href: "/dashboard/all", icon: Search },
+  { label: "Alerts", href: "/dashboard/alerts", icon: Bell },
 ];
-
-const BOTTOM_NAV_ITEMS = [
-  { label: "Settings", href: "/dashboard/settings", icon: <Settings size={18} /> },
-  { label: "Billing", href: "/dashboard/settings?tab=billing", icon: <CreditCard size={18} /> },
+const MORE: Item[] = [
+  { label: "Insights", href: "/dashboard/analytics", icon: BarChart3 },
+  { label: "Settings", href: "/dashboard/settings", icon: Settings },
+  { label: "Billing", href: "/dashboard/settings?tab=billing", icon: CreditCard },
 ];
 
 export function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [more, setMore] = useState(false);
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
 
   useEffect(() => {
@@ -43,6 +41,8 @@ export function Sidebar() {
     };
   }, []);
 
+  useEffect(() => setMore(false), [pathname, searchParams]);
+
   const isActive = (href: string) => {
     if (href === "/dashboard") return pathname === "/dashboard";
     const onBilling = pathname === "/dashboard/settings" && searchParams.get("tab") === "billing";
@@ -51,98 +51,87 @@ export function Sidebar() {
     return pathname.startsWith(href);
   };
 
+  const signOut = async () => {
+    // Revoke the session on the server first, then drop local session state either way.
+    try { await api.logout(); } catch { /* already signed out or offline */ }
+    clearSession();
+    router.push("/login");
+  };
+
   const wsName = workspace?.name || "Cogpite";
-  const wsInitial = wsName.trim().charAt(0).toUpperCase() || "C";
-  const planLabel = workspace?.locked ? "Free plan" : workspace?.plan === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout";
+  const planLabel = !workspace ? "" : workspace.locked ? "Free plan" : workspace.plan === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout";
+
+  const row = (item: Item) => {
+    const on = isActive(item.href);
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        aria-current={on ? "page" : undefined}
+        className={`flex h-11 items-center gap-3 rounded-2xl px-3.5 text-[15px] font-semibold ${on ? "bg-ink text-white" : "text-ink hover:bg-fill"}`}
+      >
+        <item.icon size={19} strokeWidth={2.25} aria-hidden />
+        {item.label}
+      </Link>
+    );
+  };
+
+  const signOutRow = (
+    <button type="button" className="flex h-11 w-full items-center gap-3 rounded-2xl px-3.5 text-[15px] font-semibold text-ink hover:bg-fill" onClick={signOut}>
+      <LogOut size={19} strokeWidth={2.25} aria-hidden />
+      Sign out
+    </button>
+  );
+
+  const identity = (
+    <div className="flex items-center gap-3 px-1.5">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-ink text-lg font-bold text-white" aria-hidden>
+        {wsName.trim().charAt(0).toUpperCase() || "C"}
+      </span>
+      <span className="min-w-0">
+        <span className="block truncate text-[15px] font-bold leading-tight">{wsName}</span>
+        <span className="block text-[13px] font-medium text-muted">{planLabel}</span>
+      </span>
+    </div>
+  );
 
   return (
     <>
-      {/* Mobile menu button */}
-      <button
-        className="mobile-menu-btn"
-        onClick={() => setSidebarOpen(!sidebarOpen)}
-        aria-label="Toggle menu"
-      >
-        {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
-
-      {/* Mobile overlay */}
-      <div
-        className={`sidebar-overlay ${sidebarOpen ? "open" : ""}`}
-        onClick={() => setSidebarOpen(false)}
-      />
-
-      <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
-        <div className="logo" style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: 16 }}>
-          <div
-            style={{
-              width: 30,
-              height: 30,
-              borderRadius: 8,
-              background: "var(--gray-900)",
-              color: "#fff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 13,
-              fontWeight: 600,
-              flexShrink: 0,
-            }}
-          >
-            {wsInitial}
-          </div>
-          <div style={{ minWidth: 0, flex: 1 }}>
-            <div style={{ fontSize: 14, fontWeight: 600, letterSpacing: "-0.015em", color: "var(--gray-900)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-              {wsName}
-            </div>
-            <div style={{ fontSize: 11, color: "var(--gray-500)", lineHeight: 1.2 }}>
-              {planLabel}
-            </div>
-          </div>
-        </div>
-
-        <nav className="nav" style={{ flex: 1 }}>
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`nav-item ${isActive(item.href) ? "active" : ""}`}
-              onClick={() => setSidebarOpen(false)}
-            >
-              {item.icon}
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <nav className="nav" style={{ borderTop: "1px solid var(--gray-200)", paddingTop: "var(--space-4)" }}>
-          {BOTTOM_NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`nav-item ${isActive(item.href) ? "active" : ""}`}
-              onClick={() => setSidebarOpen(false)}
-            >
-              {item.icon}
-              {item.label}
-            </Link>
-          ))}
-
-          <button
-            className="nav-item"
-            style={{ width: "100%", textAlign: "left", border: "none", background: "none", cursor: "pointer" }}
-            onClick={async () => {
-              // Revoke the session on the server first, then drop local session state either way.
-              try { await api.logout(); } catch { /* already signed out or offline */ }
-              clearSession();
-              router.push("/login");
-            }}
-          >
-            <LogOut size={18} />
-            Sign out
-          </button>
+      <aside className="hidden w-[232px] shrink-0 flex-col gap-6 overflow-y-auto px-3 py-5 md:flex">
+        {identity}
+        <nav className="flex flex-col gap-1" aria-label="Main">{MAIN.map(row)}</nav>
+        <nav className="mt-auto flex flex-col gap-1" aria-label="Account">
+          {MORE.map(row)}
+          {signOutRow}
         </nav>
       </aside>
+
+      {/* Phone: tabs at the bottom, where the thumb is. */}
+      {more && (
+        <>
+          <button type="button" className="fixed inset-0 z-[95] bg-black/60 md:hidden" aria-label="Close menu" onClick={() => setMore(false)} />
+          <div className="fixed inset-x-3 bottom-[calc(84px+env(safe-area-inset-bottom))] z-[96] flex flex-col gap-1 rounded-3xl bg-white p-3 md:hidden">
+            <div className="pb-3 pt-1">{identity}</div>
+            {MORE.map(row)}
+            {signOutRow}
+          </div>
+        </>
+      )}
+      <nav className="fixed inset-x-0 bottom-0 z-[100] flex bg-white px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-1px_0_#dcdcd6] md:hidden" aria-label="Main">
+        {MAIN.map((item) => {
+          const on = isActive(item.href) && !more;
+          return (
+            <Link key={item.href} href={item.href} aria-current={on ? "page" : undefined} className="flex flex-1 flex-col items-center gap-1 py-2">
+              <span className={`flex h-8 w-14 items-center justify-center rounded-full ${on ? "bg-ink text-white" : "text-ink"}`}><item.icon size={20} strokeWidth={2.25} aria-hidden /></span>
+              <span className={`text-xs ${on ? "font-bold text-ink" : "font-semibold text-muted"}`}>{item.short ?? item.label}</span>
+            </Link>
+          );
+        })}
+        <button type="button" aria-expanded={more} onClick={() => setMore((v) => !v)} className="flex flex-1 flex-col items-center gap-1 py-2">
+          <span className={`flex h-8 w-14 items-center justify-center rounded-full ${more ? "bg-ink text-white" : "text-ink"}`}><Ellipsis size={20} strokeWidth={2.25} aria-hidden /></span>
+          <span className={`text-xs ${more ? "font-bold text-ink" : "font-semibold text-muted"}`}>More</span>
+        </button>
+      </nav>
     </>
   );
 }

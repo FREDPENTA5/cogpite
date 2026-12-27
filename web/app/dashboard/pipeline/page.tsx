@@ -1,14 +1,27 @@
 "use client";
 
-import { tidy } from "@/lib/title";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Download } from "lucide-react";
 import { api, type SavedRfp, type Stage } from "@/lib/api";
-import { CogpiteLoader } from "@/components/ui/CogpiteLoader";
 import { STAGES } from "@/components/dashboard/stages";
-import { Due, PAGE, PANEL, PRIMARY, QUIET, daysUntil, formatDay } from "@/components/dashboard/shared";
+import { BigCount, H2, Loading, NARROW, PANEL, PRIMARY, SECONDARY, TenderRow } from "@/components/dashboard/shared";
 
 const OPEN: Stage[] = ["REVIEWING", "PREPARING"];
+
+function exportCsv(rows: SavedRfp[]) {
+  const headers = ["Title", "Buyer", "Country", "Deadline", "Stage", "Source", "Notes"];
+  const lines = rows.map((s) => [
+    s.rfp.title, s.rfp.issuingAgency, s.rfp.country, s.rfp.deadline, s.stage ?? "REVIEWING",
+    (s.rfp as { sourceUrl?: string }).sourceUrl, s.notes,
+  ]);
+  // A leading =, +, - or @ would run as a formula in a spreadsheet.
+  const cell = (v: unknown) => `"${String(v ?? "").replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([[headers, ...lines].map((r) => r.map(cell).join(",")).join("\n")], { type: "text/csv" }));
+  a.download = "cogpite-pipeline.csv";
+  a.click();
+}
 
 export default function PipelinePage() {
   const [rows, setRows] = useState<SavedRfp[] | null>(null);
@@ -28,57 +41,66 @@ export default function PipelinePage() {
     }
   };
 
-  if (!rows) return <div className="flex justify-center py-24"><CogpiteLoader label="Loading pipeline" /></div>;
+  if (!rows) return <Loading label="Loading pipeline" />;
 
+  const active = rows.filter((r) => OPEN.includes(r.stage ?? "REVIEWING")).length;
   const groups = STAGES.map((s) => ({
     ...s,
     rows: rows
       .filter((r) => (r.stage ?? "REVIEWING") === s.id)
       .sort((a, b) => (a.rfp.deadline ?? "9").localeCompare(b.rfp.deadline ?? "9")),
-  })).filter((g) => g.rows.length);
+  }));
 
   return (
-    <div className={PAGE}>
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-[28px]">Pipeline</h1>
-          <p className="mt-1 text-sm text-slate-600">Every bid you are working on, nearest deadline first.</p>
+    <div className={NARROW}>
+      <header className={PANEL}>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <BigCount value={active}>{active === 1 ? "bid in progress" : "bids in progress"}</BigCount>
+          {rows.length > 0 && (
+            <button type="button" className={SECONDARY} onClick={() => exportCsv(rows)}>
+              <Download size={18} strokeWidth={2.5} aria-hidden /> Export CSV
+            </button>
+          )}
         </div>
-        {rows.length > 0 && <Link href="/dashboard/saved" className={QUIET}>Export list</Link>}
+        {rows.length > 0 && (
+          <ul className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-5" aria-label="Bids by stage">
+            {groups.map((g) => (
+              <li key={g.id} className={`rounded-2xl p-2 sm:p-3 ${g.id === "WON" && g.rows.length ? "bg-brand text-white" : g.rows.length ? "bg-ink text-white" : "bg-fill text-ink"}`}>
+                <span className="block text-2xl font-bold leading-none sm:text-3xl">{g.rows.length}</span>
+                <span className="mt-1 block truncate text-[11px] font-bold sm:text-[13px]">{g.label.replace(" bid", "")}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </header>
-      {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-3 rounded-2xl bg-urgent px-4 py-3 font-bold text-white">{error}</p>}
 
       {rows.length === 0 && !error && (
-        <div className={`${PANEL} mt-6 p-8 text-center`}>
-          <p className="text-sm text-slate-600">Nothing here yet. Choose Pursue on a tender and track it from review to result.</p>
-          <Link href="/dashboard" className={`${PRIMARY} mt-4`}>See your matches</Link>
+        <div className={`${PANEL} mt-4`}>
+          <p className="text-lg font-bold">No bids yet. Choose Pursue on a tender, then track it here from review to result.</p>
+          <Link href="/dashboard" className={`${PRIMARY} mt-5`}>See your matches</Link>
         </div>
       )}
 
-      {groups.map((g) => (
-        <section key={g.id} className="mt-8">
-          <h2 className="text-sm font-semibold text-slate-900">{g.label} <span className="font-normal text-slate-400">{g.rows.length}</span></h2>
-          <ul className={`${PANEL} mt-3 divide-y divide-slate-100`}>
+      {groups.filter((g) => g.rows.length).map((g) => (
+        <section key={g.id} className={`${PANEL} mt-4`}>
+          <h2 className={H2}>{g.label}</h2>
+          <ul className="mt-2">
             {g.rows.map((r) => (
-              <li key={r.id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center">
-                <div className="min-w-0 flex-1">
-                  <Link href={`/dashboard/tender/${r.rfp.id}`} className="line-clamp-2 text-[15px] font-medium text-slate-900 hover:underline">{tidy(r.rfp.title)}</Link>
-                  <p className="mt-1 text-[13px] text-slate-500">
-                    {[r.rfp.issuingAgency, r.rfp.country, `Closes ${formatDay(r.rfp.deadline)}`].filter(Boolean).join(" · ")}
-                  </p>
-                </div>
-                <div className="flex shrink-0 items-center gap-3">
-                  {OPEN.includes(g.id) && <Due days={daysUntil(r.rfp.deadline)} />}
+              <TenderRow
+                key={r.id}
+                tender={r.rfp}
+                extra={
                   <select
                     aria-label={`Stage of ${r.rfp.title}`}
-                    className="h-9 rounded-lg border border-slate-300 bg-white px-2 text-base text-slate-900 sm:text-sm"
+                    className="mb-3 ml-[68px] h-10 rounded-xl border-0 bg-fill px-3 text-base font-bold text-ink sm:mb-0 sm:ml-0 sm:text-sm"
                     value={g.id}
                     onChange={(e) => move(r.rfp.id, e.target.value as Stage)}
                   >
                     {STAGES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
                   </select>
-                </div>
-              </li>
+                }
+              />
             ))}
           </ul>
         </section>

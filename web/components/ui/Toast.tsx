@@ -53,7 +53,6 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             className={`toast ${t.type}${t.exiting ? " exiting" : ""}`}
             onClick={() => remove(t.id)}
           >
-            <span>{t.type === "success" ? "✓" : t.type === "error" ? "✕" : "ℹ"}</span>
             {t.message}
           </div>
         ))}

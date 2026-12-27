@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Sidebar } from "@/components/Sidebar";
 import { ToastProvider } from "@/components/ui/Toast";
 import { WelcomeCard } from "@/components/WelcomeCard";
+import { productFont } from "@/app/fonts/product";
 
 export default function DashboardLayout({
   children,
@@ -12,7 +13,7 @@ export default function DashboardLayout({
 }) {
   return (
     <ToastProvider>
-      <div className="app">
+      <div className={`app product ${productFont.variable}`}>
         <Suspense fallback={null}>
           <Sidebar />
         </Suspense>

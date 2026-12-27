@@ -1,7 +1,5 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import TenderDashboard from '@/components/TenderDashboard';
-
-export default function TendersPage() {
-  return <TenderDashboard />;
+export default function Moved() {
+  redirect("/dashboard/all");
 }

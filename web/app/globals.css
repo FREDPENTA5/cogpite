@@ -1800,3 +1800,30 @@ table.compare tbody th { color: #111; font-weight: 500; width: 40%; }
 @keyframes auth-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .auth-fade { animation: auth-fade 0.25s ease both; }
 @media (prefers-reduced-motion: reduce) { .auth-fade { animation: none; } }
+
+/* ── Product (signed in) ──────────────────────────────────────
+   The dashboard has its own type and palette. The website is untouched. */
+.product {
+  --primary: #0b0c10;
+  --primary-dark: #000000;
+  --gray-50: #ededea;
+  height: 100dvh;
+  font-family: var(--font-product), system-ui, sans-serif;
+  background: #ededea;
+  color: #0b0c10;
+}
+
+.product .main {
+  background: #ededea;
+}
+
+.product :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #1f45d6;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .product .main {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}

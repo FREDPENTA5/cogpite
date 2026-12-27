@@ -1,14 +1,15 @@
 "use client";
 
-import { tidy } from "@/lib/title";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { api, ApiError, type TodayResponse, type TodayTender } from "@/lib/api";
 import { NotificationBell } from "@/components/NotificationBell";
-import { CogpiteLoader } from "@/components/ui/CogpiteLoader";
 import { ProfileForm } from "@/components/dashboard/ProfileForm";
-import { Due, LEVEL, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, TenderRow, formatDay } from "@/components/dashboard/shared";
+import { Focus, ON_INK, UnlockLink } from "@/components/dashboard/Focus";
+import { BigCount, H2, Loading, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, TenderRow, byWeek } from "@/components/dashboard/shared";
+
+const list = (words: string[]) => (words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}` : words[0]);
 
 export default function TodayPage() {
   const router = useRouter();
@@ -16,6 +17,7 @@ export default function TodayPage() {
   const [failed, setFailed] = useState(false);
   const [editing, setEditing] = useState(false);
   const [showOthers, setShowOthers] = useState(false);
+  const [picked, setPicked] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ text: string; undo?: string } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
 
@@ -51,6 +53,7 @@ export default function TodayPage() {
     try {
       await api.skipRfp(id, undo);
       setNotice(undo ? null : { text: "Removed from your matches.", undo: id });
+      setPicked(null);
       await load();
     } catch {
       setNotice({ text: "That did not work. Try again." });
@@ -60,106 +63,110 @@ export default function TodayPage() {
   if (failed) {
     return (
       <div className={PAGE}>
-        <p className="text-sm text-slate-600">Could not load your tenders. Check your connection.</p>
-        <button type="button" className={`${SECONDARY} mt-3`} onClick={load}>Try again</button>
+        <div className={PANEL}>
+          <p className="text-lg font-bold">Could not load your tenders.</p>
+          <p className="mt-1 font-medium text-muted">Check your connection, then try again.</p>
+          <button type="button" className={`${PRIMARY} mt-5`} onClick={load}>Try again</button>
+        </div>
       </div>
     );
   }
-  if (!data) return <div className="flex justify-center py-24"><CogpiteLoader label="Finding your tenders" /></div>;
+  if (!data) return <Loading label="Finding your tenders" />;
 
   const hasProfile = data.profile.services.length > 0;
-  const [top, ...rest] = data.matches;
+  const asking = !hasProfile || editing;
+  const othersOpen = showOthers || !hasProfile || data.matches.length === 0;
+  const visible = [...data.matches, ...(othersOpen ? data.others : [])];
+  const best = data.matches[0];
+  const focused = visible.find((t) => t.id === picked) ?? best ?? visible[0];
   const sells = data.services.filter((s) => data.profile.services.includes(s.id)).map((s) => s.label.toLowerCase());
-  const unlockHref = "/dashboard/settings?tab=billing";
+
+  const actions = (t: TodayTender) => (
+    <>
+      <button type="button" className={ON_INK.primary} disabled={busy === t.id} onClick={() => pursue(t)}>
+        {t.saved ? "Continue the bid" : "Pursue this"}
+      </button>
+      {t.locked ? <UnlockLink /> : <Link href={`/dashboard/tender/${t.id}`} className={ON_INK.secondary}>Read the brief</Link>}
+      {t.fit.level && <button type="button" className={`${ON_INK.quiet} ml-auto py-2`} onClick={() => skip(t.id)}>Not for us</button>}
+    </>
+  );
+
+  const rows = (items: TodayTender[]) => (
+    <ul className="mt-2">
+      {items.map((t) => <TenderRow key={t.id} tender={t} selected={focused?.id === t.id} onPick={() => setPicked(t.id)} />)}
+    </ul>
+  );
 
   return (
-    <div className={PAGE}>
-      <header className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm text-slate-500">{new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900 sm:text-[28px]">
-            {!hasProfile ? "Let's find your tenders"
-              : data.counts.matches === 0 ? "No matches open right now"
-              : `${data.counts.matches} ${data.counts.matches === 1 ? "tender fits" : "tenders fit"} your company`}
-          </h1>
-          {hasProfile && !editing && (
-            <p className="mt-2 text-sm text-slate-600">
-              {data.counts.closingThisWeek > 0 && <strong className="font-semibold text-slate-900">{data.counts.closingThisWeek} closing this week. </strong>}
-              You sell {sells.join(", ")}{data.profile.countries.length > 0 && ` in ${data.profile.countries.join(", ")}`}.{" "}
-              <button type="button" className="underline underline-offset-4 hover:text-slate-900" onClick={() => setEditing(true)}>Change</button>
+    <div className={`${PAGE} lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start lg:gap-4`}>
+      <div className="min-w-0">
+        <section className={PANEL}>
+          <header>
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-[15px] font-semibold text-muted">{new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p>
+              <NotificationBell />
+            </div>
+            <div className="mt-3">
+              {!hasProfile
+                ? <h1 className="text-4xl font-bold leading-tight tracking-[-0.03em]">Let&rsquo;s find your tenders</h1>
+                : <BigCount value={data.counts.matches}>{data.counts.matches === 1 ? "tender fits your company" : "tenders fit your company"}</BigCount>}
+            </div>
+            {hasProfile && !editing && (
+              <p className="mt-4 text-[15px] font-medium leading-relaxed text-muted">
+                You sell {list(sells)}{data.profile.countries.length > 0 && ` in ${list(data.profile.countries)}`}.{" "}
+                <button type="button" className={`${QUIET} text-ink`} onClick={() => setEditing(true)}>Change</button>
+              </p>
+            )}
+          </header>
+
+          {notice && (
+            <p role="status" className="mt-5 flex items-center justify-between gap-4 rounded-2xl bg-ink px-4 py-3 text-[15px] font-semibold text-white">
+              {notice.text}
+              {notice.undo && <button type="button" className={ON_INK.quiet} onClick={() => skip(notice.undo!, true)}>Undo</button>}
             </p>
           )}
-        </div>
-        <NotificationBell />
-      </header>
 
-      {notice && (
-        <p role="status" className="mt-4 rounded-lg bg-slate-900 px-4 py-2.5 text-sm text-white">
-          {notice.text}{" "}
-          {notice.undo && <button type="button" className="ml-2 font-semibold underline" onClick={() => skip(notice.undo!, true)}>Undo</button>}
-        </p>
-      )}
-
-      {(!hasProfile || editing) && (
-        <div className="mt-6">
-          <ProfileForm data={data} onCancel={hasProfile ? () => setEditing(false) : undefined} onSaved={() => { setEditing(false); load(); }} />
-        </div>
-      )}
-
-      {hasProfile && top && (
-        <section className={`${PANEL} mt-6 p-5 sm:p-7`} aria-label="Best match">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-800">{LEVEL[top.fit.level ?? "possible"]}</span>
-            <Due days={top.fit.daysLeft} />
-            {top.freeThisWeek && <span className="text-xs font-medium text-slate-500">Free to read this week</span>}
-          </div>
-          <h2 className="mt-3 text-xl font-semibold leading-snug text-slate-900">
-            <Link href={`/dashboard/tender/${top.id}`} className="hover:underline">{tidy(top.title)}</Link>
-          </h2>
-          <p className="mt-1.5 text-sm text-slate-500">{[top.issuingAgency, top.country, `Closes ${formatDay(top.deadline)}`].filter(Boolean).join(" · ")}</p>
-          <ul className="mt-4 space-y-1.5 text-sm">
-            {top.fit.reasons.map((r) => <li key={r} className="flex gap-2 text-slate-700"><span className="text-emerald-600" aria-hidden>✓</span>{r}</li>)}
-            {top.fit.cautions.map((c) => <li key={c} className="flex gap-2 text-amber-800"><span aria-hidden>!</span>{c}</li>)}
-          </ul>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button type="button" className={PRIMARY} disabled={busy === top.id} onClick={() => pursue(top)}>
-              {top.saved ? "Continue" : "Pursue this"}
-            </button>
-            {top.locked
-              ? <Link href={unlockHref} className={SECONDARY}>Unlock details</Link>
-              : <Link href={`/dashboard/tender/${top.id}`} className={SECONDARY}>Read the brief</Link>}
-            <button type="button" className={`${QUIET} ml-auto`} onClick={() => skip(top.id)}>Not for us</button>
-          </div>
-        </section>
-      )}
-
-      {hasProfile && rest.length > 0 && (
-        <section className="mt-8">
-          <h2 className="text-sm font-semibold text-slate-900">Also worth a look</h2>
-          <ul className={`${PANEL} mt-3 divide-y divide-slate-100`}>
-            {rest.map((t) => (
-              <TenderRow key={t.id} tender={t}>
-                <button type="button" className={QUIET} onClick={() => skip(t.id)}>Not for us</button>
-              </TenderRow>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {data.others.length > 0 && (
-        <section className="mt-8">
-          {hasProfile && (
-            <button type="button" className={QUIET} aria-expanded={showOthers || !top} onClick={() => setShowOthers((v) => !v)}>
-              {showOthers ? "Hide" : "Show"} other open tenders
-            </button>
+          {asking && (
+            <div className="mt-7">
+              <ProfileForm data={data} onCancel={hasProfile ? () => setEditing(false) : undefined} onSaved={() => { setEditing(false); load(); }} />
+            </div>
           )}
-          {(showOthers || !hasProfile || !top) && (
-            <ul className={`${PANEL} mt-3 divide-y divide-slate-100`}>
-              {data.others.map((t) => <TenderRow key={t.id} tender={t} />)}
-            </ul>
+
+          {/* On a phone there is no side panel, so the best match leads. */}
+          {hasProfile && best && !asking && <div className="mt-7 lg:hidden"><Focus tender={best}>{actions(best)}</Focus></div>}
+
+          {hasProfile && byWeek(data.matches).map((g) => (
+            <section key={g.label} className="mt-8">
+              <h2 className={H2}>{g.label}</h2>
+              {rows(g.rows)}
+            </section>
+          ))}
+
+          {hasProfile && data.matches.length === 0 && !asking && (
+            <p className="mt-6 text-lg font-bold">Nothing open fits right now. New tenders show up here as they are published.</p>
           )}
-          <p className="mt-4"><Link href="/dashboard/all" className={QUIET}>Search all tenders</Link></p>
         </section>
+
+        {data.others.length > 0 && (
+          <section className={`${PANEL} mt-4`}>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className={H2}>Other open tenders</h2>
+              {hasProfile && data.matches.length > 0 && (
+                <button type="button" className={SECONDARY} aria-expanded={showOthers} onClick={() => setShowOthers((v) => !v)}>
+                  {showOthers ? "Hide them" : "Show them"}
+                </button>
+              )}
+            </div>
+            {othersOpen && <div className="mt-2">{rows(data.others)}</div>}
+            <p className="mt-4"><Link href="/dashboard/all" className={QUIET}>Search all tenders</Link></p>
+          </section>
+        )}
+      </div>
+
+      {focused && (
+        <aside className="sticky top-5 hidden max-h-[calc(100dvh-40px)] overflow-y-auto rounded-[28px] lg:block" aria-label="Selected tender">
+          <Focus tender={focused}>{actions(focused)}</Focus>
+        </aside>
       )}
     </div>
   );

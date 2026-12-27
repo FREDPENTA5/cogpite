@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api, type PlanTier } from "@/lib/api";
-import { Zap } from "lucide-react";
 
 interface PlanGateProps {
   feature: string;
@@ -27,23 +26,13 @@ export function PlanGate({ feature, requiredPlan, children }: PlanGateProps) {
   if (hasAccess) return <>{children}</>;
 
   return (
-    <div className="rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-4 flex items-start gap-3">
-      <div className="rounded-full bg-amber-100 dark:bg-amber-900 p-1.5 shrink-0">
-        <Zap className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+    <div className="flex flex-wrap items-center gap-4 rounded-[28px] bg-ink p-5 text-white">
+      <div className="min-w-0 flex-1">
+        <p className="text-base font-bold">{feature} needs Enterprise Hunter</p>
+        <p className="mt-0.5 text-sm text-onink">It includes unlimited alerts, seats and API access.</p>
       </div>
-      <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-amber-900 dark:text-amber-100">
-          {feature} requires Enterprise Hunter
-        </p>
-        <p className="text-xs text-amber-700 dark:text-amber-300 mt-0.5">
-          Upgrade to unlock unlimited alerts, seats, and API access.
-        </p>
-      </div>
-      <button
-        onClick={() => router.push("/billing")}
-        className="shrink-0 text-xs font-medium px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg transition-colors"
-      >
-        Upgrade
+      <button type="button" onClick={() => router.push("/dashboard/settings?tab=billing")} className="h-11 rounded-2xl bg-white px-5 text-[15px] font-bold text-ink">
+        See plans
       </button>
     </div>
   );
