@@ -112,7 +112,7 @@ export function PasswordField({
       <TextField
         {...props}
         type={visible ? "text" : "password"}
-        hint={s ? undefined : hint}
+        hint={s && props.value ? undefined : hint}
         trailing={
           <button
             type="button"
@@ -125,7 +125,7 @@ export function PasswordField({
           </button>
         }
       />
-      {s && !props.error && (
+      {s && props.value && !props.error && (
         <div className="mt-2" id={`${id}-strength`}>
           <div className="flex gap-1.5" aria-hidden>
             {[1, 2, 3, 4].map((i) => (

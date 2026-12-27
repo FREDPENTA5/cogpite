@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 import { Sidebar } from "@/components/Sidebar";
 import { ToastProvider } from "@/components/ui/Toast";
+import { WelcomeCard } from "@/components/WelcomeCard";
 
 export default function DashboardLayout({
   children,
@@ -15,7 +16,10 @@ export default function DashboardLayout({
         <Suspense fallback={null}>
           <Sidebar />
         </Suspense>
-        <main className="main">{children}</main>
+        <main className="main">
+          <WelcomeCard />
+          {children}
+        </main>
       </div>
     </ToastProvider>
   );

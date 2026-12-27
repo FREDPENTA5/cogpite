@@ -6,11 +6,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { api, ApiError, type AuthConfig } from "@/lib/api";
 import { clearSession, getToken, safeNext, setSession } from "@/lib/auth";
 import { track } from "@/lib/analytics";
+import { askForProfile } from "@/components/WelcomeCard";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { CogpiteLoader } from "@/components/ui/CogpiteLoader";
 import { GoogleButton, linkClass, Notice, OrDivider, PasswordField, SubmitButton, TextField } from "@/components/auth/ui";
 
-type Field = "name" | "email" | "password" | "workspaceName";
+type Field = "email" | "password";
 
 function SignupForm() {
   const router = useRouter();
@@ -20,7 +21,7 @@ function SignupForm() {
   // Links from the tender pages and the digest form arrive with ?email=&market=&intent=digest.
   const digestMarket = params.get("intent") === "digest" ? params.get("market") || "East Africa" : null;
 
-  const [form, setForm] = useState({ name: "", email: params.get("email") ?? "", password: "", workspaceName: "" });
+  const [form, setForm] = useState({ email: params.get("email") ?? "", password: "" });
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -55,7 +56,6 @@ function SignupForm() {
 
   const validate = () => {
     const found: Partial<Record<Field, string>> = {};
-    if (!form.name.trim()) found.name = "Enter your name.";
     if (!form.email.trim()) found.email = "Enter your email address.";
     else if (!form.email.includes("@")) found.email = "Enter a valid email address.";
     if (form.password.length < 8) found.password = "Use at least 8 characters.";
@@ -73,12 +73,13 @@ function SignupForm() {
     setLoading(true);
     try {
       const session = await api.signup({
-        name: form.name.trim(),
+        // A stand-in until they tell us their name on the dashboard.
+        name: form.email.trim().split("@")[0].slice(0, 100),
         email: form.email.trim(),
         password: form.password,
-        workspaceName: form.workspaceName.trim() || undefined,
       });
       setSession(session.token);
+      askForProfile();
       track("sign_up", { method: "email" });
       router.replace(next);
     } catch (err) {
@@ -95,8 +96,8 @@ function SignupForm() {
 
   return (
     <AuthShell
-      title="Create your workspace"
-      subtitle="Track East African ICT tenders in minutes."
+      title="Create your free account"
+      subtitle="Follow East African ICT tenders. No card needed."
       banner={
         digestMarket ? (
           <Notice tone="info">
@@ -120,8 +121,7 @@ function SignupForm() {
 
       <form onSubmit={submit} noValidate className="space-y-5">
         {formError && <Notice>{formError}</Notice>}
-        <TextField label="Full name" name="name" value={form.name} onChange={set("name")} error={errors.name} autoComplete="name" autoFocus required />
-        <TextField label="Work email" name="email" type="email" value={form.email} onChange={set("email")} error={errors.email} autoComplete="email" inputMode="email" required />
+        <TextField label="Work email" name="email" type="email" value={form.email} onChange={set("email")} error={errors.email} autoComplete="email" inputMode="email" autoFocus required />
         <PasswordField
           label="Password"
           name="password"
@@ -132,15 +132,6 @@ function SignupForm() {
           hint="Use at least 8 characters."
           showStrength
           required
-        />
-        <TextField
-          label="Company or workspace name"
-          name="organization"
-          value={form.workspaceName}
-          onChange={set("workspaceName")}
-          error={errors.workspaceName}
-          autoComplete="organization"
-          optional
         />
         <SubmitButton loading={loading} loadingText="Creating your workspace">Create account</SubmitButton>
         <p className="text-center text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
