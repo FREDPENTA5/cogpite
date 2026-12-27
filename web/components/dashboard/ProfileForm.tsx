@@ -28,7 +28,7 @@ export function ProfileForm({ data, onSaved, onCancel }: { data: TodayResponse; 
   return (
     <section>
       <h2 className={H2}>What does your company sell?</h2>
-      <p className="mt-1 text-[15px] font-medium text-muted">Pick all that apply. Tenders you can bid for go to the top.</p>
+      <p className="mt-1 text-body font-medium text-muted">Pick all that apply. Tenders you can bid for go to the top.</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {data.services.map((s) => (
           <button key={s.id} type="button" aria-pressed={services.includes(s.id)} className={chip(services.includes(s.id))} onClick={() => toggle(services, setServices, s.id)}>
@@ -36,7 +36,7 @@ export function ProfileForm({ data, onSaved, onCancel }: { data: TodayResponse; 
           </button>
         ))}
       </div>
-      <h3 className={`${H2} mt-7`}>Where do you bid?</h3>
+      <h3 className={`${H2} mt-5`}>Where do you bid?</h3>
       <div className="mt-4 flex flex-wrap gap-2">
         {data.countries.map((c) => (
           <button key={c} type="button" aria-pressed={countries.includes(c)} className={chip(countries.includes(c))} onClick={() => toggle(countries, setCountries, c)}>
@@ -44,8 +44,8 @@ export function ProfileForm({ data, onSaved, onCancel }: { data: TodayResponse; 
           </button>
         ))}
       </div>
-      {error && <p className="mt-4 text-[15px] font-bold text-urgent">{error}</p>}
-      <div className="mt-7 flex items-center gap-5">
+      {error && <p className="mt-4 text-body font-bold text-urgent">{error}</p>}
+      <div className="mt-5 flex items-center gap-5">
         <button type="button" className={PRIMARY} disabled={saving || !services.length} onClick={save}>
           {saving ? "Saving" : "Show my matches"}
         </button>

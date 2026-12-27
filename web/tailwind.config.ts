@@ -32,6 +32,17 @@ export default {
           other: "#53555c",
         },
       },
+      // Product type scale and corner radii. See components/dashboard/DESIGN.md.
+      fontSize: {
+        meta: ["12px", "16px"],
+        small: ["13px", "18px"],
+        body: ["14px", "20px"],
+        title: ["15px", "20px"],
+        lead: ["18px", "24px"],
+        page: ["22px", "28px"],
+        figure: ["40px", "40px"],
+      },
+      borderRadius: { control: "8px", tile: "10px", panel: "14px" },
       fontFamily: {
         sans: ["var(--font-onest)", "var(--font-manrope)", "system-ui", "-apple-system", "sans-serif"],
         mono: ["JetBrains Mono", "Fira Code", "Consolas", "monospace"],

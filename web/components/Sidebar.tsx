@@ -68,36 +68,36 @@ export function Sidebar() {
         key={item.href}
         href={item.href}
         aria-current={on ? "page" : undefined}
-        className={`flex h-11 items-center gap-3 rounded-2xl px-3.5 text-[15px] font-semibold ${on ? "bg-ink text-white" : "text-ink hover:bg-fill"}`}
+        className={`flex h-9 items-center gap-3 rounded-control px-3.5 text-body font-semibold ${on ? "bg-ink text-white" : "text-ink hover:bg-fill"}`}
       >
-        <item.icon size={19} strokeWidth={2.25} aria-hidden />
+        <item.icon size={17} strokeWidth={2.25} aria-hidden />
         {item.label}
       </Link>
     );
   };
 
   const signOutRow = (
-    <button type="button" className="flex h-11 w-full items-center gap-3 rounded-2xl px-3.5 text-[15px] font-semibold text-ink hover:bg-fill" onClick={signOut}>
-      <LogOut size={19} strokeWidth={2.25} aria-hidden />
+    <button type="button" className="flex h-9 w-full items-center gap-3 rounded-control px-3.5 text-body font-semibold text-ink hover:bg-fill" onClick={signOut}>
+      <LogOut size={17} strokeWidth={2.25} aria-hidden />
       Sign out
     </button>
   );
 
   const identity = (
     <div className="flex items-center gap-3 px-1.5">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-ink text-lg font-bold text-white" aria-hidden>
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-ink text-title font-bold text-white" aria-hidden>
         {wsName.trim().charAt(0).toUpperCase() || "C"}
       </span>
       <span className="min-w-0">
-        <span className="block truncate text-[15px] font-bold leading-tight">{wsName}</span>
-        <span className="block text-[13px] font-medium text-muted">{planLabel}</span>
+        <span className="block truncate text-body font-bold leading-tight">{wsName}</span>
+        <span className="block text-small font-medium text-muted">{planLabel}</span>
       </span>
     </div>
   );
 
   return (
     <>
-      <aside className="hidden w-[232px] shrink-0 flex-col gap-6 overflow-y-auto px-3 py-5 md:flex">
+      <aside className="hidden w-[208px] shrink-0 flex-col gap-6 overflow-y-auto px-3 py-5 md:flex">
         {identity}
         <nav className="flex flex-col gap-1" aria-label="Main">{MAIN.map(row)}</nav>
         <nav className="mt-auto flex flex-col gap-1" aria-label="Account">
@@ -110,7 +110,7 @@ export function Sidebar() {
       {more && (
         <>
           <button type="button" className="fixed inset-0 z-[95] bg-black/60 md:hidden" aria-label="Close menu" onClick={() => setMore(false)} />
-          <div className="fixed inset-x-3 bottom-[calc(84px+env(safe-area-inset-bottom))] z-[96] flex flex-col gap-1 rounded-3xl bg-white p-3 md:hidden">
+          <div className="fixed inset-x-3 bottom-[calc(84px+env(safe-area-inset-bottom))] z-[96] flex flex-col gap-1 rounded-panel bg-white p-3 md:hidden">
             <div className="pb-3 pt-1">{identity}</div>
             {MORE.map(row)}
             {signOutRow}
@@ -123,13 +123,13 @@ export function Sidebar() {
           return (
             <Link key={item.href} href={item.href} aria-current={on ? "page" : undefined} className="flex flex-1 flex-col items-center gap-1 py-2">
               <span className={`flex h-8 w-14 items-center justify-center rounded-full ${on ? "bg-ink text-white" : "text-ink"}`}><item.icon size={20} strokeWidth={2.25} aria-hidden /></span>
-              <span className={`text-xs ${on ? "font-bold text-ink" : "font-semibold text-muted"}`}>{item.short ?? item.label}</span>
+              <span className={`text-meta ${on ? "font-bold text-ink" : "font-semibold text-muted"}`}>{item.short ?? item.label}</span>
             </Link>
           );
         })}
         <button type="button" aria-expanded={more} onClick={() => setMore((v) => !v)} className="flex flex-1 flex-col items-center gap-1 py-2">
           <span className={`flex h-8 w-14 items-center justify-center rounded-full ${more ? "bg-ink text-white" : "text-ink"}`}><Ellipsis size={20} strokeWidth={2.25} aria-hidden /></span>
-          <span className={`text-xs ${more ? "font-bold text-ink" : "font-semibold text-muted"}`}>More</span>
+          <span className={`text-meta ${more ? "font-bold text-ink" : "font-semibold text-muted"}`}>More</span>
         </button>
       </nav>
     </>

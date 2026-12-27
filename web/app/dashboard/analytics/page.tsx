@@ -15,8 +15,8 @@ function Ranked({ title, rows }: { title: string; rows: { label: string; count: 
         {top.map((r, i) => (
           <li key={r.label}>
             <div className="flex items-baseline justify-between gap-3">
-              <span className="min-w-0 truncate text-[15px] font-semibold" title={r.label}>{r.label}</span>
-              <span className="text-lg font-bold">{r.count}</span>
+              <span className="min-w-0 truncate text-body font-semibold" title={r.label}>{r.label}</span>
+              <span className="text-title font-bold">{r.count}</span>
             </div>
             <div className={`mt-1.5 h-2.5 rounded-full ${i === 0 ? "bg-brand" : "bg-ink"}`} style={{ width: `${(r.count / top[0].count) * 100}%` }} />
           </li>
@@ -34,14 +34,14 @@ export default function InsightsPage() {
     api.getAnalytics().then(setData).catch(() => setFailed(true));
   }, []);
 
-  if (failed) return <div className={NARROW}><p className={`${PANEL} text-lg font-semibold`}>Could not load insights. Refresh the page to try again.</p></div>;
+  if (failed) return <div className={NARROW}><p className={`${PANEL} text-title font-semibold`}>Could not load insights. Refresh the page to try again.</p></div>;
   if (!data) return <Loading label="Loading insights" />;
 
   return (
     <div className={NARROW}>
       <header className={PANEL}>
         <BigCount value={data.total_complete}>tenders tracked</BigCount>
-        <p className="mt-4 text-[15px] text-muted">
+        <p className="mt-4 text-body text-muted">
           <strong className="font-bold text-ink">{data.deadline_this_week}</strong> {data.deadline_this_week === 1 ? "closes" : "close"} this week.
         </p>
       </header>

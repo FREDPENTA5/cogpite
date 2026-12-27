@@ -96,16 +96,16 @@ export default function AllTendersPage() {
   });
 
   return (
-    <div className={`${PAGE} lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start lg:gap-4`}>
+    <div className={`${PAGE} lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-4`}>
       <div className="min-w-0">
         <section className={PANEL}>
           <header className="flex items-center justify-between gap-4">
-            <h1 className="text-4xl font-bold tracking-[-0.035em]">All tenders</h1>
+            <h1 className="text-page font-bold tracking-tight">All tenders</h1>
             <NotificationBell />
           </header>
           <div className="relative mt-5">
-            <Search size={20} strokeWidth={2.5} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2" aria-hidden />
-            <input ref={searchRef} className={`${INPUT} pl-12`} placeholder="Search by name or buyer" aria-label="Search tenders" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <Search size={16} strokeWidth={2.5} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden />
+            <input ref={searchRef} className={`${INPUT} pl-9`} placeholder="Search by name or buyer" aria-label="Search tenders" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Country">
             {["All", "Uganda", "Kenya", "Rwanda", "Tanzania"].map((c) => (
@@ -113,7 +113,7 @@ export default function AllTendersPage() {
             ))}
           </div>
           {activeFilters.length > 0 && (
-            <p className="mt-4 flex flex-wrap items-center gap-2 text-sm font-bold">
+            <p className="mt-4 flex flex-wrap items-center gap-2 text-small font-bold">
               {activeFilters.map((label) => (
                 <span key={label} className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-white">{label}</span>
               ))}
@@ -122,7 +122,7 @@ export default function AllTendersPage() {
           )}
 
           {byWeek(shown).map((g) => (
-            <section key={g.label} className="mt-8">
+            <section key={g.label} className="mt-5">
               <h2 className={H2}>{g.label}</h2>
               <ul className="mt-2">
                 {g.rows.map((r) => <TenderRow key={r.id} tender={r} selected={focused?.id === r.id} onPick={() => setPicked(r.id)} />)}
@@ -131,15 +131,15 @@ export default function AllTendersPage() {
           ))}
 
           {shown.length === 0 && (
-            <div className="mt-8">
-              <p className="text-lg font-bold">{failed ? "Could not load tenders." : q || country !== "All" || activeFilters.length ? "Nothing matches that." : "No open tenders yet."}</p>
+            <div className="mt-5">
+              <p className="text-title font-bold">{failed ? "Could not load tenders." : q || country !== "All" || activeFilters.length ? "Nothing matches that." : "No open tenders yet."}</p>
               {failed
                 ? <button type="button" className={`${PRIMARY} mt-4`} onClick={() => load(filters)}>Try again</button>
                 : (q || country !== "All" || activeFilters.length > 0) && <button type="button" className={`${PRIMARY} mt-4`} onClick={clear}>Show everything</button>}
             </div>
           )}
           {cursor && (
-            <button type="button" className={`${SECONDARY} mt-6 w-full`} onClick={loadMore} disabled={loadingMore}>
+            <button type="button" className={`${SECONDARY} mt-4 w-full`} onClick={loadMore} disabled={loadingMore}>
               {loadingMore ? "Loading" : "Load more"}
             </button>
           )}
@@ -147,7 +147,7 @@ export default function AllTendersPage() {
       </div>
 
       {focused && (
-        <aside className="sticky top-5 hidden max-h-[calc(100dvh-40px)] overflow-y-auto rounded-[28px] lg:block" aria-label="Selected tender">
+        <aside className="sticky top-5 hidden max-h-[calc(100dvh-40px)] overflow-y-auto rounded-panel lg:block" aria-label="Selected tender">
           <Focus tender={focused}>
             <button type="button" className={ON_INK.primary} onClick={() => save(focused.id)}>
               {focused.saved || focused.isSaved ? "Remove from pipeline" : "Pursue this"}

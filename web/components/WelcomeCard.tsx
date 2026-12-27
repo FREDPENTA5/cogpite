@@ -45,11 +45,11 @@ export function WelcomeCard() {
   };
 
   return (
-    <form onSubmit={save} className="relative m-3 rounded-[28px] bg-white p-5 md:ml-2">
-      <button type="button" onClick={dismiss} aria-label="Dismiss" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-2xl bg-fill">
+    <form onSubmit={save} className="relative m-3 rounded-panel bg-white p-5 md:ml-2">
+      <button type="button" onClick={dismiss} aria-label="Dismiss" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-control bg-fill">
         <X size={18} />
       </button>
-      <p className="pr-12 text-xl font-bold tracking-tight">What should we call you?</p>
+      <p className="pr-12 text-title font-bold tracking-tight">What should we call you?</p>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         <input className={`${INPUT} shrink-0 sm:flex-1 sm:shrink`} value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" aria-label="Full name" autoComplete="name" maxLength={100} />
         <input className={`${INPUT} shrink-0 sm:flex-1 sm:shrink`} value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Company (optional)" aria-label="Company" autoComplete="organization" maxLength={80} />
@@ -57,7 +57,7 @@ export function WelcomeCard() {
           {saving ? "Saving" : "Save"}
         </button>
       </div>
-      {error && <p className="mt-2 text-sm font-semibold text-urgent">{error}</p>}
+      {error && <p className="mt-2 text-small font-semibold text-urgent">{error}</p>}
     </form>
   );
 }

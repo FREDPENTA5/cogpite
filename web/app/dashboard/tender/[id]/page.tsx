@@ -26,7 +26,7 @@ export default function TenderPage({ params }: { params: { id: string } }) {
 
   if (!tender) {
     return error
-      ? <div className={NARROW}><div className={PANEL}><p className="text-lg font-bold">{error}</p><Link href="/dashboard" className={`${SECONDARY} mt-5`}>Back to Today</Link></div></div>
+      ? <div className={NARROW}><div className={PANEL}><p className="text-title font-bold">{error}</p><Link href="/dashboard" className={`${SECONDARY} mt-5`}>Back to Today</Link></div></div>
       : <Loading label="Opening tender" />;
   }
 
@@ -83,7 +83,7 @@ export default function TenderPage({ params }: { params: { id: string } }) {
         )}
         {tender.locked && <UnlockLink />}
       </Focus>
-      {error && <p className="mt-3 rounded-2xl bg-urgent px-4 py-3 font-bold text-white">{error}</p>}
+      {error && <p className="mt-3 rounded-control bg-urgent px-4 py-3 font-bold text-white">{error}</p>}
 
       {saved && (
         <section className={`${PANEL} mt-4`}>
@@ -94,26 +94,26 @@ export default function TenderPage({ params }: { params: { id: string } }) {
               return <button key={s.id} type="button" aria-pressed={on} className={chip(on)} onClick={() => run(() => api.setStage(tender.id, s.id))}>{s.label}</button>;
             })}
           </div>
-          <button type="button" className="mt-5 text-[15px] font-bold text-urgent underline decoration-2 underline-offset-4" onClick={toggle}>Remove from pipeline</button>
+          <button type="button" className="mt-5 text-body font-bold text-urgent underline decoration-2 underline-offset-4" onClick={toggle}>Remove from pipeline</button>
         </section>
       )}
 
       {(tender.summary || facts.length > 0) && (
         <section className={`${PANEL} mt-4`}>
           <h2 className={H2}>The brief</h2>
-          {tender.summary && <p className="mt-3 max-w-[68ch] text-base leading-relaxed">{tender.summary}</p>}
+          {tender.summary && <p className="mt-3 max-w-[68ch] text-body leading-relaxed">{tender.summary}</p>}
           {facts.length > 0 && (
             <dl className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
               {facts.map(([label, value]) => (
                 <div key={label}>
-                  <dt className="text-sm font-semibold text-muted">{label}</dt>
-                  <dd className="mt-0.5 text-lg font-bold">{value}</dd>
+                  <dt className="text-small font-semibold text-muted">{label}</dt>
+                  <dd className="mt-0.5 text-title font-bold">{value}</dd>
                 </div>
               ))}
             </dl>
           )}
-          <p className="mt-6 rounded-2xl bg-fill p-4 text-[15px] font-semibold">Before you commit, check the eligibility rules and bid security in the official notice.</p>
-          <p className="mt-4 text-sm font-medium text-muted">Full title: {tidy(tender.title)}</p>
+          <p className="mt-4 rounded-control bg-fill p-4 text-body font-semibold">Before you commit, check the eligibility rules and bid security in the official notice.</p>
+          <p className="mt-4 text-small font-medium text-muted">Full title: {tidy(tender.title)}</p>
         </section>
       )}
 
@@ -124,14 +124,14 @@ export default function TenderPage({ params }: { params: { id: string } }) {
           <label htmlFor="notes" className={H2}>Team notes</label>
           <textarea
             id="notes"
-            className="mt-4 min-h-[130px] w-full rounded-2xl border-2 border-fill p-4 text-base font-medium outline-none placeholder:text-muted focus:border-ink"
+            className="mt-4 min-h-[130px] w-full rounded-control border border-fill p-4 text-body font-medium outline-none placeholder:text-muted focus:border-ink"
             placeholder="Who is preparing the bid, what is missing, questions to ask the buyer"
             value={notes}
             maxLength={10000}
             onChange={(e) => { setNotes(e.target.value); setNotesState(""); }}
             onBlur={saveNotes}
           />
-          <p className="mt-2 text-sm font-semibold text-muted" aria-live="polite">{notesState}</p>
+          <p className="mt-2 text-small font-semibold text-muted" aria-live="polite">{notesState}</p>
         </section>
       )}
     </div>

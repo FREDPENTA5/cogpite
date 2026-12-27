@@ -26,12 +26,12 @@ export function PlanGate({ feature, requiredPlan, children }: PlanGateProps) {
   if (hasAccess) return <>{children}</>;
 
   return (
-    <div className="flex flex-wrap items-center gap-4 rounded-[28px] bg-ink p-5 text-white">
+    <div className="flex flex-wrap items-center gap-4 rounded-panel bg-ink p-5 text-white">
       <div className="min-w-0 flex-1">
-        <p className="text-base font-bold">{feature} needs Enterprise Hunter</p>
-        <p className="mt-0.5 text-sm text-onink">It includes unlimited alerts, seats and API access.</p>
+        <p className="text-body font-bold">{feature} needs Enterprise Hunter</p>
+        <p className="mt-0.5 text-small text-onink">It includes unlimited alerts, seats and API access.</p>
       </div>
-      <button type="button" onClick={() => router.push("/dashboard/settings?tab=billing")} className="h-11 rounded-2xl bg-white px-5 text-[15px] font-bold text-ink">
+      <button type="button" onClick={() => router.push("/dashboard/settings?tab=billing")} className="h-9 rounded-control bg-white px-5 text-body font-bold text-ink">
         See plans
       </button>
     </div>

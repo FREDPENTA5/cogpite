@@ -63,21 +63,21 @@ export default function PipelinePage() {
           )}
         </div>
         {rows.length > 0 && (
-          <ul className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-5" aria-label="Bids by stage">
+          <ul className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5" aria-label="Bids by stage">
             {groups.map((g) => (
-              <li key={g.id} className={`rounded-2xl p-2 sm:p-3 ${g.id === "WON" && g.rows.length ? "bg-brand text-white" : g.rows.length ? "bg-ink text-white" : "bg-fill text-ink"}`}>
-                <span className="block text-2xl font-bold leading-none sm:text-3xl">{g.rows.length}</span>
-                <span className="mt-1 block truncate text-[11px] font-bold sm:text-[13px]">{g.label.replace(" bid", "")}</span>
+              <li key={g.id} className={`rounded-control p-2 sm:p-3 ${g.id === "WON" && g.rows.length ? "bg-brand text-white" : g.rows.length ? "bg-ink text-white" : "bg-fill text-ink"}`}>
+                <span className="block text-lead font-bold leading-none sm:text-page">{g.rows.length}</span>
+                <span className="mt-1 block truncate text-meta font-bold sm:text-small">{g.label.replace(" bid", "")}</span>
               </li>
             ))}
           </ul>
         )}
       </header>
-      {error && <p className="mt-3 rounded-2xl bg-urgent px-4 py-3 font-bold text-white">{error}</p>}
+      {error && <p className="mt-3 rounded-control bg-urgent px-4 py-3 font-bold text-white">{error}</p>}
 
       {rows.length === 0 && !error && (
         <div className={`${PANEL} mt-4`}>
-          <p className="text-lg font-bold">No bids yet. Choose Pursue on a tender, then track it here from review to result.</p>
+          <p className="text-title font-bold">No bids yet. Choose Pursue on a tender, then track it here from review to result.</p>
           <Link href="/dashboard" className={`${PRIMARY} mt-5`}>See your matches</Link>
         </div>
       )}
@@ -93,7 +93,7 @@ export default function PipelinePage() {
                 extra={
                   <select
                     aria-label={`Stage of ${r.rfp.title}`}
-                    className="mb-3 ml-[68px] h-10 rounded-xl border-0 bg-fill px-3 text-base font-bold text-ink sm:mb-0 sm:ml-0 sm:text-sm"
+                    className="mb-2 ml-12 h-9 rounded-control border-0 bg-fill px-3 text-body font-bold text-ink sm:mb-0 sm:ml-0 sm:text-small"
                     value={g.id}
                     onChange={(e) => move(r.rfp.id, e.target.value as Stage)}
                   >

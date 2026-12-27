@@ -29,7 +29,7 @@ const TABS: { key: Tab; label: string; icon: React.ElementType }[] = [
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="mb-2 block text-sm font-semibold">{label}</label>
+      <label className="mb-2 block text-small font-semibold">{label}</label>
       {children}
     </div>
   );
@@ -85,7 +85,7 @@ function ProfileTab() {
     finally { setPwSaving(false); }
   };
 
-  if (!profile) return <div className="h-32 animate-pulse rounded-2xl bg-fill motion-reduce:animate-none" />;
+  if (!profile) return <div className="h-32 animate-pulse rounded-control bg-fill motion-reduce:animate-none" />;
 
   return (
     <div className="space-y-8">
@@ -103,7 +103,7 @@ function ProfileTab() {
         <Field label="Current password"><Input type="password" value={currentPw} onChange={setCurrentPw} /></Field>
         <Field label="New password"><Input type="password" value={newPw} onChange={setNewPw} /></Field>
         <Field label="Confirm new password"><Input type="password" value={confirmPw} onChange={setConfirmPw} /></Field>
-        {pwError && <p className="text-xs font-semibold text-urgent">{pwError}</p>}
+        {pwError && <p className="text-meta font-semibold text-urgent">{pwError}</p>}
         <button onClick={handlePasswordChange} disabled={!currentPw || !newPw || pwSaving}
           className={PRIMARY}>
           {pwSaving ? "Updating..." : "Update password"}
@@ -129,7 +129,7 @@ function WorkspaceTab() {
     setTimeout(() => setSaved(false), 2000);
   };
 
-  if (!ws) return <div className="h-32 animate-pulse rounded-2xl bg-fill motion-reduce:animate-none" />;
+  if (!ws) return <div className="h-32 animate-pulse rounded-control bg-fill motion-reduce:animate-none" />;
 
   return (
     <div className="space-y-4 max-w-md">
@@ -137,12 +137,12 @@ function WorkspaceTab() {
       <Field label="Workspace name"><Input value={name} onChange={setName} /></Field>
       <Field label="Slug (URL identifier)">
         <div className="flex items-center gap-2">
-          <span className="text-sm text-muted shrink-0">cogpite.com/</span>
+          <span className="text-small text-muted shrink-0">cogpite.com/</span>
           <Input value={slug} onChange={(v) => setSlug(v.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} />
         </div>
       </Field>
       <Field label="Plan">
-        <span className={`inline-flex items-center rounded-full px-3 py-1.5 text-sm font-bold text-white ${ws.plan === "ENTERPRISE_HUNTER" ? "bg-brand" : "bg-ink"}`}>
+        <span className={`inline-flex items-center rounded-full px-3 py-1.5 text-small font-bold text-white ${ws.plan === "ENTERPRISE_HUNTER" ? "bg-brand" : "bg-ink"}`}>
           {ws.plan === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout"}
         </span>
       </Field>
@@ -203,7 +203,7 @@ function TeamTab() {
           <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="colleague@company.com" type="email"
             className={`${INPUT} flex-1`} />
           <select value={role} onChange={(e) => setRole(e.target.value as WorkspaceRole)}
-            className="h-12 rounded-2xl border-0 bg-fill px-3 text-base font-semibold">
+            className="h-9 rounded-control border-0 bg-fill px-3 text-body font-semibold">
             <option value="MEMBER">Member</option>
             <option value="ADMIN">Admin</option>
           </select>
@@ -212,11 +212,11 @@ function TeamTab() {
             {inviting ? "Inviting..." : "Invite"}
           </button>
         </div>
-        {error && <p className="text-xs font-semibold text-urgent">{error}</p>}
-        {inviteNote && <p className="text-xs text-muted">{inviteNote}</p>}
+        {error && <p className="text-meta font-semibold text-urgent">{error}</p>}
+        {inviteNote && <p className="text-meta text-muted">{inviteNote}</p>}
         {inviteLink && (
           <input readOnly value={inviteLink} onFocus={(e) => e.currentTarget.select()}
-            className="w-full rounded-2xl bg-fill px-4 py-3 font-mono text-xs" />
+            className="w-full rounded-control bg-fill px-4 py-3 font-mono text-meta" />
         )}
       </div>}
 
@@ -226,19 +226,19 @@ function TeamTab() {
           {members.map((member, i) => (
             <div key={member.id}
               className="flex items-center gap-3 py-2">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-ink text-base font-bold text-white">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-ink text-body font-bold text-white">
                 {(member.name ?? member.email)[0].toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-ink truncate">{member.name ?? "No name yet"}</p>
-                <p className="text-xs text-muted truncate">{member.email}</p>
+                <p className="text-small font-medium text-ink truncate">{member.name ?? "No name yet"}</p>
+                <p className="text-meta text-muted truncate">{member.email}</p>
               </div>
-              <span className="text-sm font-semibold capitalize text-muted">
+              <span className="text-small font-semibold capitalize text-muted">
                 {member.role.toLowerCase()}
               </span>
               {canManage && profile?.id !== member.id && member.role !== "OWNER" && (
                 <button onClick={() => handleRemove(member.id)}
-                  aria-label="Remove member" className="flex h-11 w-11 items-center justify-center rounded-2xl bg-fill hover:bg-urgent hover:text-white">
+                  aria-label="Remove member" className="flex h-9 w-9 items-center justify-center rounded-control bg-fill hover:bg-urgent hover:text-white">
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
               )}
@@ -268,22 +268,22 @@ function NotificationsTab() {
       <h2 className={H2}>Email preferences</h2>
 
       <div>
-        <p className="text-xs font-medium text-muted mb-2">Email digest frequency</p>
+        <p className="text-meta font-medium text-muted mb-2">Email digest frequency</p>
         <div className="space-y-2">
           {([["off","Off"],["daily","Daily summary"],["weekly","Weekly summary"]] as const).map(([v, label]) => (
             <label key={v} className="flex items-center gap-2.5 cursor-pointer">
               <input type="radio" name="digest" checked={digest === v} onChange={() => setDigest(v)}
                 className="h-5 w-5 accent-ink" />
-              <span className="text-sm text-ink">{label}</span>
+              <span className="text-small text-ink">{label}</span>
             </label>
           ))}
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-4 rounded-2xl bg-fill p-4">
+      <div className="flex items-center justify-between gap-4 rounded-control bg-fill p-4">
         <div>
-          <p className="text-sm font-medium text-ink">Alert match emails</p>
-          <p className="text-xs text-muted">Get emailed when an alert matches a new RFP</p>
+          <p className="text-small font-medium text-ink">Alert match emails</p>
+          <p className="text-meta text-muted">Get emailed when an alert matches a new RFP</p>
         </div>
         <button onClick={() => setAlertEmails((v) => !v)}
           role="switch" aria-checked={alertEmails} aria-label="Alert match emails" className={`relative inline-flex h-7 w-12 shrink-0 rounded-full ${alertEmails ? "bg-brand" : "bg-muted"}`}>
@@ -461,23 +461,23 @@ function BillingTab() {
   return (
     <div className="space-y-6 max-w-2xl">
       {(returned === "success" || momoSuccess) && (
-        <p role="status" className="rounded-2xl bg-brand px-4 py-3 font-semibold text-white">
+        <p role="status" className="rounded-control bg-brand px-4 py-3 font-semibold text-white">
           {isEnterprise ? "You are on Enterprise Hunter. Thank you." : "Thanks. Your upgrade is being confirmed and can take a few seconds to show here."}
         </p>
       )}
       {returned === "canceled" && (
-        <p role="status" className="rounded-2xl bg-fill px-4 py-3 font-semibold">
+        <p role="status" className="rounded-control bg-fill px-4 py-3 font-semibold">
           Checkout was canceled. Your plan has not changed.
         </p>
       )}
       <div>
         <h2 className={`${H2} mb-3`}>Current plan</h2>
         <div className="flex flex-wrap items-center gap-2">
-          <span className={`text-4xl font-bold tracking-tight ${isEnterprise ? "text-brand" : "text-ink"}`}>
+          <span className={`text-page font-bold tracking-tight ${isEnterprise ? "text-brand" : "text-ink"}`}>
             {isEnterprise ? "Enterprise Hunter" : ws?.paid ? "Local Scout" : "Local Scout (not paid)"}
           </span>
           {isEnterprise && formattedExpiry && (
-            <span className="text-xs text-muted">
+            <span className="text-meta text-muted">
               Active until {formattedExpiry} (Mobile Money)
             </span>
           )}
@@ -485,12 +485,12 @@ function BillingTab() {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-sm border-collapse">
+        <table className="w-full text-small border-collapse">
           <thead>
             <tr>
-              <th className="text-left text-sm font-semibold text-muted pb-2 pr-4">Feature</th>
-              <th className="text-center text-sm font-semibold text-muted pb-2 px-4">Local Scout</th>
-              <th className="text-center text-sm font-semibold text-brand pb-2 px-4">Enterprise Hunter</th>
+              <th className="text-left text-small font-semibold text-muted pb-2 pr-4">Feature</th>
+              <th className="text-center text-small font-semibold text-muted pb-2 px-4">Local Scout</th>
+              <th className="text-center text-small font-semibold text-brand pb-2 px-4">Enterprise Hunter</th>
             </tr>
           </thead>
           <tbody className="divide-y-2 divide-fill">
@@ -511,12 +511,12 @@ function BillingTab() {
           {loading ? "Redirecting..." : "Manage subscription"}
         </button>
       ) : (
-        <div className="space-y-4 rounded-3xl border-2 border-fill p-4 sm:p-5">
+        <div className="space-y-4 rounded-panel border border-fill p-4 sm:p-5">
           <div>
             <h3 className={H2}>
               {isEnterprise ? "Renew Enterprise Hunter" : `Choose how to subscribe to ${planName}`}
             </h3>
-            <p className="text-xs text-muted mt-0.5">
+            <p className="text-meta text-muted mt-0.5">
               Pay locally with Uganda Mobile Money (MTN MoMo or Airtel Money) or with a bank card in USD.
             </p>
           </div>
@@ -536,50 +536,50 @@ function BillingTab() {
             <button
               type="button"
               onClick={() => { setMethod("mobile_money"); setError(""); }}
-              className={`flex items-start gap-3 rounded-2xl p-4 text-left ${method === "mobile_money" ? "bg-ink text-white" : "bg-fill"}`}
+              className={`flex items-start gap-3 rounded-control p-4 text-left ${method === "mobile_money" ? "bg-ink text-white" : "bg-fill"}`}
             >
               <Smartphone className="mt-0.5 h-5 w-5 shrink-0" />
               <div>
-                <p className="text-[15px] font-bold">Mobile Money (Uganda)</p>
-                <p className="mt-0.5 text-sm">MTN or Airtel, {priceLabel} for 30 days</p>
+                <p className="text-body font-bold">Mobile Money (Uganda)</p>
+                <p className="mt-0.5 text-small">MTN or Airtel, {priceLabel} for 30 days</p>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => { setMethod("card"); setError(""); }}
-              className={`flex items-start gap-3 rounded-2xl p-4 text-left ${method === "card" ? "bg-ink text-white" : "bg-fill"}`}
+              className={`flex items-start gap-3 rounded-control p-4 text-left ${method === "card" ? "bg-ink text-white" : "bg-fill"}`}
             >
               <CreditCard className="mt-0.5 h-5 w-5 shrink-0" />
               <div>
-                <p className="text-[15px] font-bold">Card (USD)</p>
-                <p className="mt-0.5 text-sm">Visa or Mastercard through Bachs, {priceUsd} a month</p>
+                <p className="text-body font-bold">Card (USD)</p>
+                <p className="mt-0.5 text-small">Visa or Mastercard through Bachs, {priceUsd} a month</p>
               </div>
             </button>
           </div>
 
           {method === "mobile_money" ? (
             momoPending ? (
-              <div role="status" className="space-y-3 rounded-2xl bg-ink p-4 text-white">
+              <div role="status" className="space-y-3 rounded-control bg-ink p-4 text-white">
                 <div className="flex items-start gap-2.5">
                   <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin" />
-                  <div className="text-sm">
+                  <div className="text-small">
                     <p className="font-semibold">Waiting for Mobile Money PIN approval</p>
-                    <p className="text-xs mt-1">{momoMessage}</p>
+                    <p className="text-meta mt-1">{momoMessage}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={handleCheckStatusNow}
-                    className="rounded-xl bg-white px-4 py-2 text-sm font-bold text-ink"
+                    className="rounded-control bg-white px-4 py-2 text-small font-bold text-ink"
                   >
                     Check status now
                   </button>
                   <button
                     type="button"
                     onClick={() => { setMomoPending(null); setMomoMessage(""); }}
-                    className="text-sm font-semibold text-white underline underline-offset-4"
+                    className="text-small font-semibold text-white underline underline-offset-4"
                   >
                     Use another number
                   </button>
@@ -596,7 +596,7 @@ function BillingTab() {
                       placeholder="0772 123 456 or +256701123456"
                     />
                     {detectedNetwork && (
-                      <span className="shrink-0 rounded-full bg-ink px-3 py-1.5 text-sm font-bold text-white">
+                      <span className="shrink-0 rounded-full bg-ink px-3 py-1.5 text-small font-bold text-white">
                         {detectedNetwork}
                       </span>
                     )}
@@ -614,7 +614,7 @@ function BillingTab() {
                       ? `Add 30 days for ${priceLabel}`
                       : `Pay ${priceLabel} with Mobile Money`}
                 </button>
-                <p className="text-xs text-muted">
+                <p className="text-meta text-muted">
                   Powered by MarzPay. You will receive a USSD PIN prompt on your phone to approve the 30-day subscription.
                 </p>
               </div>
@@ -625,14 +625,14 @@ function BillingTab() {
                 className={PRIMARY}>
                 {loading ? "Redirecting..." : `Pay ${priceUsd} a month by card`}
               </button>
-              <p className="text-xs text-muted">
+              <p className="text-meta text-muted">
                 Recurring monthly card billing in USD powered by Bachs. Cancel anytime from the billing portal.
               </p>
             </div>
           )}
         </div>
       )}
-      {error && <p role="alert" className="text-sm font-semibold text-urgent">{error}</p>}
+      {error && <p role="alert" className="text-small font-semibold text-urgent">{error}</p>}
     </div>
   );
 }
@@ -652,13 +652,13 @@ function SettingsContent() {
     <div>
       <div className={PAGE}>
         <div className="mb-4 px-2">
-          <h1 className="text-4xl font-bold tracking-tight">Settings</h1>
+          <h1 className="text-page font-bold tracking-tight">Settings</h1>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
           <nav className="flex flex-row gap-2 overflow-x-auto sm:w-48 sm:shrink-0 sm:flex-col sm:gap-1">
             {TABS.map(({ key, label, icon: Icon }) => (
               <button key={key} onClick={() => setTab(key)}
-                className={`flex h-11 items-center gap-2.5 whitespace-nowrap rounded-2xl px-4 text-left text-[15px] font-semibold sm:w-full ${tab === key ? "bg-ink text-white" : "bg-white hover:bg-fill"}`}>
+                className={`flex h-9 items-center gap-2.5 whitespace-nowrap rounded-control px-4 text-left text-body font-semibold sm:w-full ${tab === key ? "bg-ink text-white" : "bg-white hover:bg-fill"}`}>
                 <Icon className="h-4 w-4 shrink-0" />
                 {label}
               </button>
