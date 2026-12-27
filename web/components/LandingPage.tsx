@@ -95,24 +95,23 @@ export default function LandingPage() {
           HERO — Clean original editorial hero (no eyebrow pills)
       ═══════════════════════════════════════════════════════════ */}
       <section className="relative pt-[112px] sm:pt-[132px] md:pt-[156px] pb-0 overflow-hidden bg-[#f7f8fb]">
-        <div className="relative hero-in max-w-3xl mx-auto px-5 sm:px-6 text-center z-20">
-          <h1 className="text-[32px] sm:text-[46px] md:text-[58px] lg:text-[66px] font-light text-[#0b0c10] leading-[1.08] tracking-[-0.03em] mb-5">
+        <div className="relative max-w-3xl mx-auto px-5 sm:px-6 text-center z-20">
+          <h1 className="hero-in text-[32px] sm:text-[46px] md:text-[58px] lg:text-[66px] font-light text-[#0b0c10] leading-[1.08] tracking-[-0.03em] mb-5">
             Know exactly which{'\u00A0'}
             <br className="hidden md:block" />
             tenders match you.
           </h1>
           
-          <p className="text-[15px] sm:text-[16.5px] md:text-[17px] font-normal text-[#5d606e] max-w-[490px] mx-auto mb-8 leading-[1.65]">
-            Know exactly where your next bid is. Get a clearer pipeline
-            and spend less time chasing what still needs your attention.
+          <p className="hero-in delay-100 text-[15px] sm:text-[16.5px] md:text-[17px] font-normal text-[#5d606e] max-w-[490px] mx-auto mb-8 leading-[1.65]">
+            Cogpite checks East Africa&apos;s procurement portals daily and alerts you to the tenders that fit your firm.
           </p>
           
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-[320px] sm:max-w-none mx-auto">
-            <Link href="/signup" className="bg-[#0b0c10] text-white font-medium text-[14px] px-6 py-[11px] rounded-[6px] hover:bg-black transition-colors text-center">
+          <div className="hero-in delay-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-6 max-w-[320px] sm:max-w-none mx-auto">
+            <Link href="/signup" className="bg-[#0b0c10] text-white font-medium text-[15.5px] px-9 py-[14px] rounded-[6px] hover:bg-black transition-colors text-center">
               Get Started
             </Link>
-            <Link href="/demo" className="bg-white text-[#0b0c10] font-medium text-[14px] px-6 py-[11px] rounded-[6px] border border-[#d5d9e2] hover:border-[#0b0c10] transition-colors text-center">
-              Request Access
+            <Link href="/demo" className="text-[#0b0c10] font-medium text-[14px] py-[11px] underline underline-offset-4 decoration-[#d5d9e2] hover:decoration-[#0b0c10] transition-colors text-center">
+              Book a demo
             </Link>
           </div>
         </div>
@@ -135,9 +134,9 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 border border-[#e7e9f0] rounded-[8px] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[#e7e9f0] bg-white">
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e7e9f0] bg-white">
             {/* 01 — Discover */}
-            <div className="p-7 sm:p-8 flex flex-col justify-between">
+            <div className="py-7 md:px-8 md:py-2 md:first:pl-0 md:last:pr-0 flex flex-col justify-between">
               <div>
                 <div className="text-[12px] font-medium text-[#5d606e] tracking-[0.06em] mb-6">01 · DISCOVERY</div>
                 <div className="text-[32px] font-normal text-[#0b0c10] tracking-[-0.03em] mb-2 tabular-nums">15+ portals</div>
@@ -149,7 +148,7 @@ export default function LandingPage() {
             </div>
             
             {/* 02 — Extract */}
-            <div className="p-7 sm:p-8 flex flex-col justify-between">
+            <div className="py-7 md:px-8 md:py-2 md:first:pl-0 md:last:pr-0 flex flex-col justify-between">
               <div>
                 <div className="text-[12px] font-medium text-[#5d606e] tracking-[0.06em] mb-6">02 · AI EXTRACTION</div>
                 <div className="text-[32px] font-normal text-[#0b0c10] tracking-[-0.03em] mb-2 tabular-nums">Seconds</div>
@@ -161,7 +160,7 @@ export default function LandingPage() {
             </div>
             
             {/* 03 — Alerts */}
-            <div className="p-7 sm:p-8 flex flex-col justify-between">
+            <div className="py-7 md:px-8 md:py-2 md:first:pl-0 md:last:pr-0 flex flex-col justify-between">
               <div>
                 <div className="text-[12px] font-medium text-[#5d606e] tracking-[0.06em] mb-6">03 · ALERTS &amp; PIPELINE</div>
                 <div className="text-[32px] font-normal text-[#0b0c10] tracking-[-0.03em] mb-2">Real-time</div>
@@ -189,9 +188,6 @@ export default function LandingPage() {
         <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-5">
-              <div className="text-[12px] font-medium text-[#5d606e] tracking-[0.06em] uppercase mb-4">
-                Built for capture teams
-              </div>
               <h2 className="text-[28px] sm:text-[36px] font-normal text-[#0b0c10] mb-4 tracking-[-0.03em] leading-[1.12]">
                 The operating system for East African GovCon.
               </h2>
@@ -225,7 +221,7 @@ export default function LandingPage() {
             
             <div className="lg:col-span-7">
               <div className="rounded-[8px] bg-white p-1.5 border border-[#e7e9f0] shadow-[0_12px_36px_rgba(11,12,16,0.06)]">
-                <div className="rounded-[6px] overflow-hidden bg-[#f7f8fb] border border-[#f0f1f5]">
+                <div className="rounded-[6px] overflow-hidden bg-[#f7f8fb]">
                   <img width={1440} height={900} src="/screenshots/dashboard-detail.png" alt="Cogpite AI tender dashboard showing extracted budget, tech stack, and match score" className="w-full h-auto block" loading="lazy" />
                 </div>
               </div>

@@ -31,6 +31,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .notif-in { animation: notif-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .hero-in { animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .hero-in.delay-100 { animation-delay: 100ms; }
+  .hero-in.delay-200 { animation-delay: 200ms; }
   .phone-rise { animation: fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both; }
   .hero-sources { animation: hero-fade 0.9s ease 0.4s both; }
 }
