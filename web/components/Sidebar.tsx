@@ -6,16 +6,16 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { api, type Workspace } from "@/lib/api";
 import { clearSession, getToken } from "@/lib/auth";
 import {
-  Activity, Bookmark, FileText, Bell,
-  Settings, CreditCard, Tag, LogOut, Menu, X
+  Activity, FileText, Bell, Sun, Columns3,
+  Settings, CreditCard, LogOut, Menu, X
 } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Feed", href: "/dashboard", icon: <FileText size={18} /> },
-  { label: "Saved RFPs", href: "/dashboard/saved", icon: <Bookmark size={18} /> },
-  { label: "Analytics", href: "/dashboard/analytics", icon: <Activity size={18} /> },
+  { label: "Today", href: "/dashboard", icon: <Sun size={18} /> },
+  { label: "Pipeline", href: "/dashboard/pipeline", icon: <Columns3 size={18} /> },
+  { label: "All tenders", href: "/dashboard/all", icon: <FileText size={18} /> },
   { label: "Alerts", href: "/dashboard/alerts", icon: <Bell size={18} /> },
-  { label: "Categories", href: "/dashboard/categories", icon: <Tag size={18} /> },
+  { label: "Insights", href: "/dashboard/analytics", icon: <Activity size={18} /> },
 ];
 
 const BOTTOM_NAV_ITEMS = [
@@ -53,7 +53,7 @@ export function Sidebar() {
 
   const wsName = workspace?.name || "Cogpite";
   const wsInitial = wsName.trim().charAt(0).toUpperCase() || "C";
-  const planLabel = workspace?.plan === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout";
+  const planLabel = workspace?.locked ? "Free plan" : workspace?.plan === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout";
 
   return (
     <>

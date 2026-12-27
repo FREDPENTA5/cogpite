@@ -210,7 +210,7 @@ export default function AlertsPage() {
     if (filters.country) p.set("country", filters.country);
     filters.techStack?.forEach((t) => p.append("techStack", t));
     filters.categories?.forEach((c) => p.append("categories", c));
-    return `/dashboard?${p.toString()}`;
+    return `/dashboard/all?${p.toString()}`;
   };
 
   return (

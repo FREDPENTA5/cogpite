@@ -132,7 +132,35 @@ export interface Rfp {
   locked?: boolean;
 }
 
+export type Stage = "REVIEWING" | "PREPARING" | "SUBMITTED" | "WON" | "LOST";
+
+export interface Fit {
+  level: "strong" | "good" | "possible" | null;
+  score: number;
+  reasons: string[];
+  cautions: string[];
+  daysLeft: number | null;
+}
+
+export type TodayTender = Rfp & { fit: Fit; freeThisWeek?: boolean };
+
+export interface MatchProfile {
+  services: string[];
+  countries: string[];
+}
+
+export interface TodayResponse {
+  profile: MatchProfile;
+  services: { id: string; label: string }[];
+  countries: string[];
+  matches: TodayTender[];
+  others: TodayTender[];
+  counts: { matches: number; open: number; closingThisWeek: number };
+  locked: boolean;
+}
+
 export interface SavedRfp {
+  stage?: Stage;
   id: string;
   rfp: Rfp;
   notes: string | null;
@@ -313,6 +341,13 @@ export const api = {
   saveRfp: (id: string) => apiFetch<{ saved: boolean }>(`/rfps/${id}/save`, { method: "POST" }),
   updateNotes: (id: string, notes: string) =>
     apiFetch<{ notes: string | null }>(`/rfps/${id}/notes`, { method: "PATCH", body: JSON.stringify({ notes }) }),
+  today: () => apiFetch<TodayResponse>("/rfps/today"),
+  setMatchProfile: (data: MatchProfile) =>
+    apiFetch<MatchProfile>("/rfps/profile", { method: "PUT", body: JSON.stringify(data) }),
+  skipRfp: (id: string, undo = false) =>
+    apiFetch<{ skipped: boolean }>(`/rfps/${id}/skip${undo ? "?undo=true" : ""}`, { method: "POST" }),
+  setStage: (id: string, stage: Stage) =>
+    apiFetch<{ stage: Stage }>(`/rfps/${id}/stage`, { method: "PATCH", body: JSON.stringify({ stage }) }),
   listSaved: (sort?: string) =>
     apiFetch<SavedRfp[]>(`/rfps/saved/list${sort ? `?sort=${sort}` : ""}`),
 

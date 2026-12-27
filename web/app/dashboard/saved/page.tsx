@@ -100,7 +100,7 @@ export default function SavedPage() {
             icon={<Bookmark size={48} color="var(--gray-300)" />}
             title="No saved RFPs"
             description="Bookmark opportunities from the feed to track them here."
-            action={{ label: "Browse feed", onClick: () => router.push("/dashboard") }}
+            action={{ label: "Browse feed", onClick: () => router.push("/dashboard/all") }}
           />
         ) : (
           <div className="space-y-3">
@@ -108,7 +108,7 @@ export default function SavedPage() {
               <div key={s.id}>
                 <RfpSummaryCard
                   rfp={{ ...s.rfp, isSaved: true }}
-                  onClick={() => router.push(`/dashboard?rfp=${s.rfp.id}`)}
+                  onClick={() => router.push(`/dashboard/tender/${s.rfp.id}`)}
                   onSave={() => handleUnsave(s.rfp.id)}
                 />
                 {s.notes && (

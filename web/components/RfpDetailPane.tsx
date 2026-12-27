@@ -21,12 +21,6 @@ function formatDate(iso: string) {
   } catch { return iso; }
 }
 
-function getConfidenceColor(score: number) {
-  if (score >= 0.8) return "var(--emerald-500)";
-  if (score >= 0.5) return "var(--amber-500)";
-  return "var(--rose-500)";
-}
-
 export function RfpDetailPane({ rfpId, onSaveChange }: { rfpId: string | null; onSaveChange?: (id: string, saved: boolean) => void }) {
   const [rfp, setRfp] = useState<any>(null);
   const [loading, setLoading] = useState(false);
@@ -96,7 +90,7 @@ export function RfpDetailPane({ rfpId, onSaveChange }: { rfpId: string | null; o
       <div className="detail-pane empty">
         <EmptyState
           title="Select an Opportunity"
-          description="Click on any RFP in the feed to view full details, requirements, and AI match analysis."
+          description="Click on any RFP in the feed to view full details, requirements, and summary."
         />
       </div>
     );
@@ -140,8 +134,6 @@ export function RfpDetailPane({ rfpId, onSaveChange }: { rfpId: string | null; o
     );
   }
 
-  const confScore = rfp.confidenceScore ?? rfp.confidence ?? 0;
-
   return (
     <div className="detail-pane">
       <div className="detail-header">
@@ -168,19 +160,11 @@ export function RfpDetailPane({ rfpId, onSaveChange }: { rfpId: string | null; o
           <span className="metric-label">Complexity</span>
           <span className="metric-value">{rfp.complexity || 'Unknown'}</span>
         </div>
-        <div className="metric-box">
-          <span className="metric-label">Match Confidence</span>
-          <div className="detail-confidence">
-            <span style={{ color: getConfidenceColor(confScore), fontWeight: 700 }}>
-              {Math.round(confScore * 100)}%
-            </span>
-          </div>
-        </div>
       </div>
 
       <div className="detail-section" style={{ background: 'var(--ai-bg)', padding: '24px', borderRadius: '12px', border: '1px solid rgba(2, 132, 199, 0.2)' }}>
         <h3 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--ai-text)', marginBottom: '12px' }}>
-          AI Deal Match Analysis
+          Summary
         </h3>
         <p className="detail-summary-text" style={{ color: 'var(--gray-800)', fontSize: '15px', lineHeight: 1.6 }}>{rfp.summary}</p>
       </div>

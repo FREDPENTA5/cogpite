@@ -21,6 +21,14 @@ if "prisma.models" not in sys.modules:
         sys.modules["prisma.models"] = _models
 
 
+# The fake stores JSON columns as plain dicts.
+try:
+    import prisma as _prisma
+except ImportError:
+    _prisma = sys.modules.setdefault("prisma", types.ModuleType("prisma"))
+_prisma.Json = lambda value: value
+
+
 class Row:
     def __init__(self, **fields):
         self.__dict__.update(fields)
@@ -31,7 +39,8 @@ class Row:
 
 DEFAULTS = {
     "user": {"name": None, "passwordHash": None, "role": "MEMBER", "notificationPrefs": None, "lastSeenAt": None},
-    "workspace": {"plan": "LOCAL_SCOUT", "billingProvider": None, "planExpiresAt": None},
+    "workspace": {"plan": "LOCAL_SCOUT", "billingProvider": None, "planExpiresAt": None, "matchProfile": None},
+    "savedrfp": {"stage": "REVIEWING", "notes": None},
     "mobilemoneypayment": {"currency": "UGX", "status": "PENDING", "provider": None, "transactionUuid": None,
                            "providerReference": None, "failureReason": None, "completedAt": None},
     "rfp": {"status": "COMPLETE", "categories": [], "techStack": [], "rawText": "full tender text", "country": None,
@@ -58,6 +67,9 @@ def _matches(row, where):
                     return False
             elif "has_some" in expected:
                 if not set(actual or []) & set(expected["has_some"]):
+                    return False
+            elif "gt" in expected:
+                if actual is None or not actual > expected["gt"]:
                     return False
             elif "lte" in expected:
                 if actual is None or actual > expected["lte"]:

@@ -58,6 +58,23 @@ async def list_rfps(
     )
 
 
+async def list_open(now, take: int = 300) -> list[Rfp]:
+    """Every tender still open, soonest deadline first."""
+    return await db.rfp.find_many(
+        where={"status": "COMPLETE", "deadline": {"gt": now}}, order={"deadline": "asc"}, take=take
+    )
+
+
+async def set_stage(rfp_id: str, workspace_id: str, stage: str) -> bool:
+    existing = await db.savedrfp.find_unique(
+        where={"rfpId_workspaceId": {"rfpId": rfp_id, "workspaceId": workspace_id}}
+    )
+    if not existing:
+        return False
+    await db.savedrfp.update(where={"id": existing.id}, data={"stage": stage})
+    return True
+
+
 async def get_rfp(rfp_id: str) -> Rfp | None:
     return await db.rfp.find_unique(where={"id": rfp_id})
 

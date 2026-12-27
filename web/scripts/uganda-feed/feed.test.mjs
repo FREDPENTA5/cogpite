@@ -150,3 +150,7 @@ test('fetchWithRetry retries transient 503 and succeeds', async () => {
   assert.equal(calls, 2)
   assert.equal(res.status, 200)
 })
+
+test('water project hookups are not ICT', () => {
+  assert.deepEqual(tagsFor({ title: 'Pipeline extension, civil works and last mile connectivity for Kasgunga water supply project' }), [])
+})

@@ -39,7 +39,7 @@ export function RfpSummaryCard({ rfp, selected = false, onClick, onSave }: RfpSu
           <span className="rfp-card-agency-icon">
              <Landmark size={12} />
           </span>
-          {(rfp.issuingAgency || rfp.agency)} {rfp.country && `· ${rfp.country}`}
+          {[rfp.issuingAgency || rfp.agency, rfp.country].filter(Boolean).join(" · ")}
         </div>
         <button
           onClick={(e) => {
@@ -76,15 +76,6 @@ export function RfpSummaryCard({ rfp, selected = false, onClick, onSave }: RfpSu
           </div>
         </div>
 
-        <div className="rfp-card-metric">
-          <div className="rfp-card-metric-label">AI Match</div>
-          <div className="rfp-card-confidence">
-            <span className="rfp-card-metric-value">{Math.round(rfp.confidence ?? (rfp.confidenceScore ? rfp.confidenceScore * 100 : 0))}%</span>
-            <div className="confidence-track">
-              <div className="confidence-fill" style={{ width: `${Math.round(rfp.confidence ?? (rfp.confidenceScore ? rfp.confidenceScore * 100 : 0))}%`, background: 'var(--gray-400)' }} />
-            </div>
-          </div>
-        </div>
         </>)}
       </div>
 

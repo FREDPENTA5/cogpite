@@ -1,395 +1,166 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { api, type RfpFilters } from "@/lib/api";
-import { RfpSummaryCard } from "@/components/RfpSummaryCard";
-import { RfpDetailPane } from "@/components/RfpDetailPane";
+import { tidy } from "@/lib/title";
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { api, ApiError, type TodayResponse, type TodayTender } from "@/lib/api";
 import { NotificationBell } from "@/components/NotificationBell";
-import { LoadingSkeleton } from "@/components/ui/LoadingSkeleton";
 import { CogpiteLoader } from "@/components/ui/CogpiteLoader";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { Search, X } from "lucide-react";
+import { ProfileForm } from "@/components/dashboard/ProfileForm";
+import { Due, LEVEL, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, TenderRow, formatDay } from "@/components/dashboard/shared";
 
-interface Rfp {
-  id: string;
-  title: string;
-  agency?: string;
-  issuingAgency?: string;
-  country: string;
-  region?: string;
-  summary: string;
-  deadline: string;
-  budgetTier: string;
-  complexity: string;
-  techStack: string[];
-  categories?: string[];
-  confidence?: number;
-  confidenceScore?: number;
-  saved: boolean;
-  isSaved?: boolean;
-  sourceUrl?: string;
-}
+export default function TodayPage() {
+  const router = useRouter();
+  const [data, setData] = useState<TodayResponse | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [showOthers, setShowOthers] = useState(false);
+  const [notice, setNotice] = useState<{ text: string; undo?: string } | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
 
-// Links from Categories and Alerts open the feed pre-filtered, e.g. /dashboard?categories=Cloud
-const FILTER_KEYS = ["budgetTier", "complexity", "country", "categories", "techStack"] as const;
-const FILTER_LABELS: Record<(typeof FILTER_KEYS)[number], string> = {
-  budgetTier: "Budget", complexity: "Complexity", country: "Country", categories: "Category", techStack: "Tech",
-};
-
-function filtersFromUrl(): RfpFilters {
-  const params = new URLSearchParams(window.location.search);
-  const out: RfpFilters = {};
-  for (const key of FILTER_KEYS) {
-    const values = params.getAll(key).filter(Boolean);
-    if (values.length) out[key] = values;
-  }
-  return out;
-}
-
-export default function DashboardPage() {
-  const [rfps, setRfps] = useState<Rfp[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadFailed, setLoadFailed] = useState(false);
-  const [filters, setFilters] = useState<RfpFilters>({});
-  const [nextCursor, setNextCursor] = useState<string | null>(null);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [selectedRfpId, setSelectedRfpId] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activeTab, setActiveTab] = useState("all");
-  const [selectedCountry, setSelectedCountry] = useState<string>("All");
-  const [isMobileView, setIsMobileView] = useState(false);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobileView(window.matchMedia("(max-width: 768px)").matches);
-    };
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "/" && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") {
-        e.preventDefault();
-        searchInputRef.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.removeEventListener("resize", checkMobile);
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, []);
-
-  const load = (active: RfpFilters) => {
-    setLoading(true);
-    setLoadFailed(false);
-    api
-      .listRfps(active)
-      .then((res) => {
-        const items = (res.data ?? []) as any;
-        setRfps(items);
-        setNextCursor(res.nextCursor ?? null);
-        if (items.length > 0 && !window.matchMedia("(max-width: 768px)").matches) {
-          setSelectedRfpId((prev) => prev ?? items[0].id);
-        }
-      })
-      .catch(() => { setRfps([]); setNextCursor(null); setLoadFailed(true); })
-      .finally(() => setLoading(false));
-  };
-
-  useEffect(() => {
-    const fromUrl = filtersFromUrl();
-    setFilters(fromUrl);
-    load(fromUrl);
-  }, []);
-
-  const loadMore = () => {
-    if (!nextCursor) return;
-    setLoadingMore(true);
-    api
-      .listRfps({ ...filters, cursor: nextCursor })
-      .then((res) => {
-        setRfps((prev) => [...prev, ...((res.data ?? []) as any)]);
-        setNextCursor(res.nextCursor ?? null);
-      })
-      .catch(() => {})
-      .finally(() => setLoadingMore(false));
-  };
-
-  const clearFilters = () => {
-    window.history.replaceState(null, "", window.location.pathname);
-    setFilters({});
-    load({});
-  };
-
-  const activeFilters = FILTER_KEYS.flatMap((key) => {
-    const value = filters[key];
-    const list = Array.isArray(value) ? value : value ? [value] : [];
-    return list.length ? [`${FILTER_LABELS[key]}: ${list.join(", ")}`] : [];
-  });
-
-  const setSavedFlag = (id: string, saved: boolean) =>
-    setRfps((prev) => prev.map((r) => (r.id === id ? { ...r, saved, isSaved: saved } : r)));
-
-  const handleSave = async (id: string) => {
+  const load = useCallback(async () => {
     try {
-      const res = await api.saveRfp(id);
-      setSavedFlag(id, res.saved);
-    } catch {
-      // silently fail
+      setData(await api.today());
+      setFailed(false);
+    } catch (err) {
+      // The API deploys a few minutes behind the site. The full list still works meanwhile.
+      if (err instanceof ApiError && err.status === 404) router.replace("/dashboard/all");
+      else setFailed(true);
+    }
+  }, [router]);
+
+  useEffect(() => {
+    // Older alert and email links carried filters on /dashboard.
+    if (window.location.search) router.replace(`/dashboard/all${window.location.search}`);
+    else load();
+  }, [load, router]);
+
+  const pursue = async (t: TodayTender) => {
+    setBusy(t.id);
+    try {
+      if (!t.saved) await api.saveRfp(t.id);
+      router.push(`/dashboard/tender/${t.id}`);
+    } catch (err) {
+      setNotice({ text: err instanceof Error ? err.message : "That did not work. Try again." });
+      setBusy(null);
     }
   };
 
-  const filteredRfps = rfps.filter(rfp => {
-    const q = searchQuery.toLowerCase();
-    const matchesSearch =
-      !q ||
-      rfp.title.toLowerCase().includes(q) ||
-      (rfp.summary && rfp.summary.toLowerCase().includes(q)) ||
-      (rfp.issuingAgency && rfp.issuingAgency.toLowerCase().includes(q));
-    const matchesCountry =
-      selectedCountry === "All" ||
-      (rfp.country || "").toLowerCase() === selectedCountry.toLowerCase();
+  const skip = async (id: string, undo = false) => {
+    try {
+      await api.skipRfp(id, undo);
+      setNotice(undo ? null : { text: "Removed from your matches.", undo: id });
+      await load();
+    } catch {
+      setNotice({ text: "That did not work. Try again." });
+    }
+  };
 
-    if (!matchesSearch || !matchesCountry) return false;
-    if (activeTab === "saved") return Boolean(rfp.saved || rfp.isSaved);
-    if (activeTab === "active") return !rfp.deadline || new Date(rfp.deadline) > new Date();
+  if (failed) {
+    return (
+      <div className={PAGE}>
+        <p className="text-sm text-slate-600">Could not load your tenders. Check your connection.</p>
+        <button type="button" className={`${SECONDARY} mt-3`} onClick={load}>Try again</button>
+      </div>
+    );
+  }
+  if (!data) return <div className="flex justify-center py-24"><CogpiteLoader label="Finding your tenders" /></div>;
 
-    return true;
-  });
-
-  const totalRfps = rfps.length;
-  const activeRfps = rfps.filter(
-    (r) => new Date(r.deadline) > new Date()
-  ).length;
-  const avgConfidence =
-    totalRfps > 0
-      ? Math.round(
-          rfps.reduce((acc, r) => acc + (r.confidence ?? (r.confidenceScore ? r.confidenceScore * 100 : 0)), 0) / totalRfps
-        )
-      : 0;
+  const hasProfile = data.profile.services.length > 0;
+  const [top, ...rest] = data.matches;
+  const sells = data.services.filter((s) => data.profile.services.includes(s.id)).map((s) => s.label.toLowerCase());
+  const unlockHref = "/dashboard/settings?tab=billing";
 
   return (
-    <>
-      <div className="header">
-        <div className="header-inner" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-          <div>
-            <h1 className="header-title">RFP Feed</h1>
-            <p className="header-subtitle">
-              Latest procurement opportunities across East Africa
+    <div className={PAGE}>
+      <header className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-sm text-slate-500">{new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900 sm:text-[28px]">
+            {!hasProfile ? "Let's find your tenders"
+              : data.counts.matches === 0 ? "No matches open right now"
+              : `${data.counts.matches} ${data.counts.matches === 1 ? "tender fits" : "tenders fit"} your company`}
+          </h1>
+          {hasProfile && !editing && (
+            <p className="mt-2 text-sm text-slate-600">
+              {data.counts.closingThisWeek > 0 && <strong className="font-semibold text-slate-900">{data.counts.closingThisWeek} closing this week. </strong>}
+              You sell {sells.join(", ")}{data.profile.countries.length > 0 && ` in ${data.profile.countries.join(", ")}`}.{" "}
+              <button type="button" className="underline underline-offset-4 hover:text-slate-900" onClick={() => setEditing(true)}>Change</button>
             </p>
-          </div>
-          <div>
-            <NotificationBell />
-          </div>
-        </div>
-
-        {loading ? (
-          <div className="stats-grid mt-4">
-            <LoadingSkeleton variant="stat" />
-            <LoadingSkeleton variant="stat" />
-            <LoadingSkeleton variant="stat" />
-            <LoadingSkeleton variant="stat" />
-          </div>
-        ) : (
-          <div className="stats-grid mt-4">
-            <div className="stat-card">
-              <div className="stat-label">Total RFPs</div>
-              <div className="stat-value">{totalRfps}</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-label">Active</div>
-              <div className="stat-value">{activeRfps}</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-label">Avg Confidence</div>
-              <div className="stat-value">{avgConfidence}%</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-label">System Status</div>
-              <div className="stat-value" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.25rem' }}>
-                <div style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: 'var(--primary)' }}></div>
-                Active
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="content">
-        <div style={{ display: 'flex', gap: '24px', flexDirection: isMobileView ? 'column' : 'row', alignItems: isMobileView ? 'stretch' : 'center', marginBottom: '32px' }}>
-          <div className="search-bar" style={{ flex: 1, maxWidth: isMobileView ? '100%' : '600px', position: 'relative' }}>
-            <Search 
-              size={18} 
-              style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: 'var(--gray-400)' }} 
-            />
-            <input 
-              ref={searchInputRef}
-              type="text" 
-              className="input" 
-              placeholder="Search RFPs, agencies, or keywords... (Press '/')" 
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              style={{ width: '100%', paddingLeft: '44px', height: '48px', fontSize: 'var(--text-base)', borderRadius: '12px', background: 'var(--white)', border: '1px solid var(--gray-200)', boxShadow: 'var(--shadow-sm)', transition: 'var(--transition)' }}
-            />
-            <div style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'var(--gray-100)', padding: '2px 6px', borderRadius: '4px', fontSize: '11px', color: 'var(--gray-500)', fontWeight: 600, fontFamily: 'monospace' }}>
-              /
-            </div>
-          </div>
-          
-          <div className="tabs" style={{ display: 'flex', gap: '8px' }}>
-            <button 
-              className={`btn btn-ghost ${activeTab === 'all' ? 'active' : ''}`}
-              onClick={() => setActiveTab('all')}
-              style={{ border: '1px solid var(--gray-200)' }}
-            >
-              All RFPs
-            </button>
-            <button 
-              className={`btn btn-ghost ${activeTab === 'active' ? 'active' : ''}`}
-              onClick={() => setActiveTab('active')}
-              style={{ border: '1px solid var(--gray-200)' }}
-            >
-              Active
-            </button>
-            <button 
-              className={`btn btn-ghost ${activeTab === 'saved' ? 'active' : ''}`}
-              onClick={() => setActiveTab('saved')}
-              style={{ border: '1px solid var(--gray-200)' }}
-            >
-              Saved
-            </button>
-          </div>
-        </div>
-
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' }} role="group" aria-label="Filter by country">
-          {["All", "Uganda", "Kenya", "Rwanda", "Tanzania"].map((country) => {
-            const active = selectedCountry === country;
-            return (
-              <button
-                key={country}
-                type="button"
-                onClick={() => setSelectedCountry(country)}
-                style={{
-                  padding: '6px 14px',
-                  borderRadius: '999px',
-                  fontSize: '13px',
-                  fontWeight: active ? 600 : 500,
-                  border: active ? '1px solid var(--gray-900)' : '1px solid var(--gray-200)',
-                  background: active ? 'var(--gray-900)' : 'var(--white)',
-                  color: active ? 'var(--white)' : 'var(--gray-600)',
-                  cursor: 'pointer',
-                  transition: 'var(--transition)',
-                }}
-              >
-                {country === "All" ? "All markets" : country}
-              </button>
-            );
-          })}
-        </div>
-
-        {activeFilters.length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '20px', fontSize: '13px', color: 'var(--gray-600)' }}>
-            <span>Filtered by</span>
-            {activeFilters.map((label) => (
-              <span key={label} style={{ padding: '4px 10px', borderRadius: '999px', border: '1px solid var(--gray-200)', background: 'var(--white)' }}>{label}</span>
-            ))}
-            <button type="button" onClick={clearFilters} style={{ background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', color: 'inherit', fontSize: 'inherit' }}>
-              Clear filters
-            </button>
-          </div>
-        )}
-
-        <div style={{ display: 'flex', gap: '24px', position: 'relative', alignItems: 'flex-start' }}>
-          <div style={{ flex: isMobileView ? '1' : '0 0 45%', minWidth: isMobileView ? '0' : '450px', maxWidth: isMobileView ? '100%' : '600px' }}>
-            {loading ? (
-              <div className="projects-grid">
-                <div style={{ display: 'flex', justifyContent: 'center', padding: '16px 0 20px' }}>
-                  <CogpiteLoader size="sm" label="Loading live tenders" />
-                </div>
-                {Array.from({ length: 4 }).map((_, i) => (
-                  <LoadingSkeleton key={i} variant="card" className="mb-4" />
-                ))}
-              </div>
-            ) : filteredRfps.length === 0 ? (
-              <EmptyState 
-                title={loadFailed ? "Could not load RFPs" : "No RFPs found"}
-                description={
-                  loadFailed ? "Check your connection and try again."
-                  : searchQuery || selectedCountry !== "All" || activeFilters.length ? "Try adjusting your search or market filter."
-                  : "New procurement opportunities will appear here as they are discovered."
-                }
-                action={
-                  loadFailed ? { label: "Retry", onClick: () => load(filters) } : undefined
-                }
-              />
-            ) : (
-              <div className="projects-grid">
-                {filteredRfps.map((rfp) => (
-                  <RfpSummaryCard 
-                    key={rfp.id} 
-                    rfp={rfp} 
-                    selected={selectedRfpId === rfp.id}
-                    onClick={() => setSelectedRfpId(rfp.id)}
-                    onSave={handleSave}
-                  />
-                ))}
-                {nextCursor && (
-                  <button type="button" className="btn btn-ghost" onClick={loadMore} disabled={loadingMore}
-                    style={{ border: '1px solid var(--gray-200)', width: '100%', marginTop: '8px' }}>
-                    {loadingMore ? "Loading..." : "Load more"}
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
-
-          {!isMobileView && (
-            <div style={{ flex: '1 1 auto', position: 'sticky', top: '24px', height: 'calc(100vh - 200px)' }}>
-              <div style={{ height: '100%', overflowY: 'hidden', borderRadius: '12px', border: '1px solid var(--border)', background: 'white' }}>
-                <RfpDetailPane rfpId={selectedRfpId} onSaveChange={setSavedFlag} />
-              </div>
-            </div>
           )}
         </div>
+        <NotificationBell />
+      </header>
 
-        {isMobileView && selectedRfpId && (
-          <div style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: 'var(--white)',
-            zIndex: 100,
-            display: 'flex',
-            flexDirection: 'column'
-          }}>
-            <button 
-              onClick={() => setSelectedRfpId(null)}
-              style={{
-                position: 'absolute',
-                top: '16px',
-                right: '16px',
-                zIndex: 101,
-                background: 'var(--gray-100)',
-                border: 'none',
-                borderRadius: '50%',
-                padding: '8px',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: 'var(--shadow-sm)'
-              }}
-            >
-              <X size={20} />
-            </button>
-            <div style={{ paddingTop: '60px', flex: 1, overflowY: 'auto' }}>
-              <RfpDetailPane rfpId={selectedRfpId} onSaveChange={setSavedFlag} />
-            </div>
+      {notice && (
+        <p role="status" className="mt-4 rounded-lg bg-slate-900 px-4 py-2.5 text-sm text-white">
+          {notice.text}{" "}
+          {notice.undo && <button type="button" className="ml-2 font-semibold underline" onClick={() => skip(notice.undo!, true)}>Undo</button>}
+        </p>
+      )}
+
+      {(!hasProfile || editing) && (
+        <div className="mt-6">
+          <ProfileForm data={data} onCancel={hasProfile ? () => setEditing(false) : undefined} onSaved={() => { setEditing(false); load(); }} />
+        </div>
+      )}
+
+      {hasProfile && top && (
+        <section className={`${PANEL} mt-6 p-5 sm:p-7`} aria-label="Best match">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-md bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-800">{LEVEL[top.fit.level ?? "possible"]}</span>
+            <Due days={top.fit.daysLeft} />
+            {top.freeThisWeek && <span className="text-xs font-medium text-slate-500">Free to read this week</span>}
           </div>
-        )}
-      </div>
-    </>
+          <h2 className="mt-3 text-xl font-semibold leading-snug text-slate-900">
+            <Link href={`/dashboard/tender/${top.id}`} className="hover:underline">{tidy(top.title)}</Link>
+          </h2>
+          <p className="mt-1.5 text-sm text-slate-500">{[top.issuingAgency, top.country, `Closes ${formatDay(top.deadline)}`].filter(Boolean).join(" · ")}</p>
+          <ul className="mt-4 space-y-1.5 text-sm">
+            {top.fit.reasons.map((r) => <li key={r} className="flex gap-2 text-slate-700"><span className="text-emerald-600" aria-hidden>✓</span>{r}</li>)}
+            {top.fit.cautions.map((c) => <li key={c} className="flex gap-2 text-amber-800"><span aria-hidden>!</span>{c}</li>)}
+          </ul>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <button type="button" className={PRIMARY} disabled={busy === top.id} onClick={() => pursue(top)}>
+              {top.saved ? "Continue" : "Pursue this"}
+            </button>
+            {top.locked
+              ? <Link href={unlockHref} className={SECONDARY}>Unlock details</Link>
+              : <Link href={`/dashboard/tender/${top.id}`} className={SECONDARY}>Read the brief</Link>}
+            <button type="button" className={`${QUIET} ml-auto`} onClick={() => skip(top.id)}>Not for us</button>
+          </div>
+        </section>
+      )}
+
+      {hasProfile && rest.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-sm font-semibold text-slate-900">Also worth a look</h2>
+          <ul className={`${PANEL} mt-3 divide-y divide-slate-100`}>
+            {rest.map((t) => (
+              <TenderRow key={t.id} tender={t}>
+                <button type="button" className={QUIET} onClick={() => skip(t.id)}>Not for us</button>
+              </TenderRow>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {data.others.length > 0 && (
+        <section className="mt-8">
+          {hasProfile && (
+            <button type="button" className={QUIET} aria-expanded={showOthers || !top} onClick={() => setShowOthers((v) => !v)}>
+              {showOthers ? "Hide" : "Show"} other open tenders
+            </button>
+          )}
+          {(showOthers || !hasProfile || !top) && (
+            <ul className={`${PANEL} mt-3 divide-y divide-slate-100`}>
+              {data.others.map((t) => <TenderRow key={t.id} tender={t} />)}
+            </ul>
+          )}
+          <p className="mt-4"><Link href="/dashboard/all" className={QUIET}>Search all tenders</Link></p>
+        </section>
+      )}
+    </div>
   );
 }

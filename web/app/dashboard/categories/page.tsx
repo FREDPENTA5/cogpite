@@ -63,7 +63,7 @@ export default function CategoriesPage() {
 
   const navigateToSector = (sector: SectorData) => {
     const cats = sector.categories.slice(0, 3).join(",");
-    router.push(`/dashboard?categories=${encodeURIComponent(cats)}`);
+    router.push(`/dashboard/all?categories=${encodeURIComponent(cats)}`);
   };
 
   return (
@@ -118,7 +118,7 @@ export default function CategoriesPage() {
               {topStats.map((stat) => (
                 <button
                   key={stat.category}
-                  onClick={() => router.push(`/dashboard?categories=${encodeURIComponent(stat.category)}`)}
+                  onClick={() => router.push(`/dashboard/all?categories=${encodeURIComponent(stat.category)}`)}
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
                 >
                   {stat.category}

@@ -9,6 +9,7 @@ from api.db.client import db
 
 LOCK_UNPAID = "lock-unpaid"
 LOCAL_SCOUT_200K = "local-scout-200k"
+WEEKLY_UNLOCK = "weekly-unlock"  # off unless a row turns it on
 PROMO_LOCAL_SCOUT_UGX = 200_000
 
 log = logging.getLogger(__name__)

@@ -52,7 +52,7 @@ export function NotificationBell() {
     await api.markNotificationRead(n.id);
     setNotifications((prev) => prev.map((x) => x.id === n.id ? { ...x, read: true } : x));
     setOpen(false);
-    if (n.rfpId) router.push(`/dashboard?rfp=${n.rfpId}`);
+    if (n.rfpId) router.push(`/dashboard/tender/${n.rfpId}`);
   };
 
   const handleMarkAll = async () => {

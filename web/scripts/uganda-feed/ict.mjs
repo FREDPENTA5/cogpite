@@ -19,6 +19,8 @@ export const RULES = {
 // cannot make a tender look like ICT, while a title that also names real
 // ICT items ("computers, toner and cartridges") still matches on those.
 const NOT_ICT = [
+  // Water and power projects describe household hookups this way.
+  /\blast[\s-]+mile\s+connectivity\b/gi,
   /\b(?:road|roads|water|power|electricity|electrical|irrigation|sewer(?:age)?|distribution|transmission|drainage|pipe|pipeline|rail|railway|transport|supply|market|highway|street|feeder)\s+networks?\b/gi,
   /\bnetworks?\s+of\s+(?:roads?|water|pipes?)\b/gi,
   /\b(?:building|plumbing|electrical|paints?|ironmongery|agricultural|timber|construction)\s+(?:materials?\s*(?:,|and|&)\s*)?hardware\b/gi,
