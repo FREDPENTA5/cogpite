@@ -49,6 +49,8 @@ services:
         sync: false
       - key: GOOGLE_CLIENT_SECRET
         sync: false
+      - key: PLATFORM_ADMIN_EMAILS
+        sync: false  # comma separated; who may trigger tender syncs
       - key: USE_TOR
         value: "false"
       - key: PYTHON_VERSION

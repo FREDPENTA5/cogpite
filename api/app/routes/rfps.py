@@ -3,6 +3,7 @@ from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from api.app.billing.access import is_locked
+from api.app.billing.limits import enforce_limit
 from api.app.middleware.auth import get_current_user
 from api.db import RLS
 
@@ -119,6 +120,8 @@ async def get_rfp(rfp_id: str, user=Depends(get_current_user)):
 async def save_rfp(rfp_id: str, user=Depends(get_current_user)):
     if not await RLS.get_rfp(rfp_id):
         raise HTTPException(status_code=404, detail="RFP not found")
+    if not await RLS.saved_rows(user.workspaceId, [rfp_id]):  # unsaving is always allowed
+        await enforce_limit("savedrfp", user.workspaceId)
     return await RLS.toggle_save(rfp_id, user.workspaceId, user.id)
 
 

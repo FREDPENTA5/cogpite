@@ -1,7 +1,7 @@
 def test_subscribe_saves_once_without_an_account(client, db):
     for market in ("Uganda", "Kenya"):
         res = client.post("/digest/subscribe", json={"email": " Jane@Example.com ", "market": market})
-        assert res.json() == {"subscribed": True}
+        assert res.json() == {"subscribed": True, "emailEnabled": False}
     assert [(r.email, r.market) for r in db.digestsubscriber.rows] == [("jane@example.com", "Kenya")]
     assert db.user.rows == []
 
@@ -21,6 +21,8 @@ def test_unsubscribe_and_resubscribe(client, db):
     client.post("/digest/unsubscribe", json={"token": "tok"})
     assert db.digestsubscriber.rows[0].unsubscribedAt
     client.post("/digest/subscribe", json={"email": "a@b.co"})
+    assert db.digestsubscriber.rows[0].unsubscribedAt
+    client.post("/digest/confirm", json={"token": "tok"})
     assert db.digestsubscriber.rows[0].unsubscribedAt is None
 
 

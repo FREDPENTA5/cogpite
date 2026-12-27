@@ -175,6 +175,7 @@ model DigestSubscriber {
   createdAt        DateTime  @default(now())
   unsubscribeToken String    @unique @default(dbgenerated("gen_random_uuid()::text"))
   unsubscribedAt   DateTime?
+  confirmedAt      DateTime?
   lastSentAt       DateTime?
 }
 

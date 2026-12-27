@@ -65,6 +65,21 @@ def _button_page(heading: str, intro: str, label: str, url: str, footer: str) ->
     )
 
 
+async def send_digest_confirmation(to: str, link: str) -> bool:
+    return await send_email(
+        to,
+        "Confirm your Cogpite tender digest",
+        f"Confirm that you want the weekly tender digest:\n\n{link}\n\nIf you did not ask for this, ignore this email.",
+        _button_page(
+            "Confirm your digest",
+            "Confirm that you want Cogpite's weekly tender digest.",
+            "Confirm",
+            link,
+            "If you did not ask for this, ignore this email and you will not get the digest.",
+        ),
+    )
+
+
 async def send_reset_email(to: str, link: str) -> bool:
     return await send_email(
         to,

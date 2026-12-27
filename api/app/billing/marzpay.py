@@ -155,6 +155,12 @@ def _extract_error_message(body: Any, fallback: str) -> str:
     return fallback
 
 
+def describe_failure(result: dict[str, Any]) -> str:
+    """MarzPay's reason, or failing that its message, so a failed payment can be diagnosed."""
+    raw = result.get("raw") or {}
+    return str(result.get("failure_reason") or _extract_error_message(raw, "") or f"No reason given: {raw}")[:500]
+
+
 def _extract_transaction(payload: dict[str, Any]) -> dict[str, Any]:
     data = payload.get("data") if isinstance(payload.get("data"), dict) else payload
     tx = data.get("transaction") if isinstance(data.get("transaction"), dict) else {}

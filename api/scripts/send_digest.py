@@ -52,7 +52,7 @@ async def run(conn, send=mailer.send_email, only_to: str = "") -> int:
         return 0
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     people = await conn.fetch(
-        'SELECT email, market, "unsubscribeToken", "lastSentAt" FROM "DigestSubscriber" WHERE "unsubscribedAt" IS NULL'
+        'SELECT email, market, "unsubscribeToken", "lastSentAt" FROM "DigestSubscriber" WHERE "unsubscribedAt" IS NULL AND "confirmedAt" IS NOT NULL'
     )
     sent = failed = 0
     for person in people:

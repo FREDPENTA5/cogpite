@@ -5,6 +5,7 @@ from pydantic import BaseModel
 
 from api.app import mailer
 from api.app.billing.access import is_locked, is_paid
+from api.app.billing.limits import enforce_limit
 from api.app.middleware.auth import get_workspace_id, require_admin, role_name
 from api.app.routes.auth import INVITE_TTL_SECONDS, field_error, make_password_token, password_link
 from api.app.security import auth_secret, is_valid_email, normalize_email, slugify
@@ -89,6 +90,7 @@ async def invite_member(data: InviteMember, user=Depends(require_admin)):
     if await db.user.find_unique(where={"email": email}):
         raise field_error("email", "That email already has an account.", 409)
 
+    await enforce_limit("user", user.workspaceId)
     invited = await db.user.create(
         data={"email": email, "name": email.split("@")[0], "role": role, "workspaceId": user.workspaceId}
     )

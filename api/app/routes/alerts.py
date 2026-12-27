@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Body
 from typing import List, Dict, Any, Optional
 from pydantic import BaseModel, field_validator
+from api.app.billing.limits import enforce_limit
 from api.app.middleware.auth import get_workspace_id
 from api.db.client import db
 
@@ -77,6 +78,7 @@ async def create_alert(
     alert_data: AlertCreate,
     workspace_id: str = Depends(get_workspace_id)
 ):
+    await enforce_limit("alert", workspace_id)
     alert = await db.alert.create(
         data={
             "workspaceId": workspace_id,

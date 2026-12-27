@@ -377,8 +377,10 @@ export const api = {
 
   // Public digest signup (no account needed)
   subscribeDigest: (email: string, market: string) =>
-    apiFetch<{ subscribed: boolean }>("/digest/subscribe", { method: "POST", body: JSON.stringify({ email, market }) }),
+    apiFetch<{ subscribed: boolean; emailEnabled: boolean }>("/digest/subscribe", { method: "POST", body: JSON.stringify({ email, market }) }),
 
+  confirmDigest: (token: string) =>
+    apiFetch<{ confirmed: boolean }>("/digest/confirm", { method: "POST", body: JSON.stringify({ token }) }),
   unsubscribeDigest: (token: string) =>
     apiFetch<{ unsubscribed: boolean }>("/digest/unsubscribe", { method: "POST", body: JSON.stringify({ token }) }),
 

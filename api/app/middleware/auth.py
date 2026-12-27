@@ -6,6 +6,7 @@ from an `Authorization: Bearer` header (what the web app sends) or a `session_to
 """
 from __future__ import annotations
 
+import os
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
@@ -68,6 +69,14 @@ async def get_workspace_id(user=Depends(get_current_user)) -> str:
 async def require_admin(user=Depends(get_current_user)):
     if role_name(user.role) not in ADMIN_ROLES:
         raise HTTPException(status_code=403, detail="You need to be a workspace admin to do that.")
+    return user
+
+
+async def require_platform_admin(user=Depends(get_current_user)):
+    """Cogpite operators only. Every signup owns a workspace, so a workspace role is not enough."""
+    allowed = {e.strip().lower() for e in os.environ.get("PLATFORM_ADMIN_EMAILS", "").split(",") if e.strip()}
+    if user.email.lower() not in allowed:
+        raise HTTPException(status_code=403, detail="Only Cogpite staff can do that.")
     return user
 
 

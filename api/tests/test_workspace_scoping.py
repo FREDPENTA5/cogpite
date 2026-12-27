@@ -61,6 +61,7 @@ def test_invite_flow_roles_and_acceptance(client, make_account, db, monkeypatch)
     res = client.post("/workspace/invite", json={"email": "m@example.com", "role": "MEMBER"}, headers=owner["headers"])
     assert res.status_code == 503 and not any(u.email == "m@example.com" for u in db.user.rows)
 
+    next(w for w in db.workspace.rows if w.id == owner["user"]["workspaceId"]).plan = "ENTERPRISE_HUNTER"  # more than 2 seats
     sent = []
     enable_email(monkeypatch, sent)
     res = client.post("/workspace/invite", json={"email": "Admin@Example.com", "role": "admin"}, headers=owner["headers"])

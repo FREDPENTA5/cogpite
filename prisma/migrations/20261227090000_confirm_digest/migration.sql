@@ -1,0 +1,1 @@
+ALTER TABLE "DigestSubscriber" ADD COLUMN IF NOT EXISTS "confirmedAt" TIMESTAMP(3);

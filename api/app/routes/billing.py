@@ -143,6 +143,8 @@ async def mobile_money_checkout(body: MobileMoneyCheckoutRequest, user=Depends(r
     update_fields = {"provider": provider, "status": status}
     if tx_uuid:
         update_fields["transactionUuid"] = tx_uuid
+    if status == "FAILED":
+        update_fields["failureReason"] = marzpay.describe_failure(result)
     payment = await db.mobilemoneypayment.update(where={"id": payment.id}, data=update_fields)
 
     if status == "COMPLETED":
@@ -181,7 +183,7 @@ async def mobile_money_status(reference: str, user=Depends(require_admin)):
                 status=remote["status"],
                 provider_reference=remote.get("provider_reference"),
                 provider=remote.get("provider"),
-                failure_reason=remote.get("failure_reason"),
+                failure_reason=marzpay.describe_failure(remote) if remote["status"] == "FAILED" else None,
             )
         except marzpay.MarzPayError:
             pass

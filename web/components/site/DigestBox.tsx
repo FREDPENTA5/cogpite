@@ -14,6 +14,7 @@ export default function DigestBox({ market = 'Uganda', className = '' }: { marke
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
   const [done, setDone] = useState(false)
+  const [emailed, setEmailed] = useState(false)
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -26,7 +27,8 @@ export default function DigestBox({ market = 'Uganda', className = '' }: { marke
     track('digest_signup_intent', { market: selectedMarket })
     setSending(true)
     try {
-      await api.subscribeDigest(trimmed, selectedMarket)
+      const res = await api.subscribeDigest(trimmed, selectedMarket)
+      setEmailed(res.emailEnabled)
       track('digest_subscribed', { market: selectedMarket })
       setDone(true)
     } catch (err) {
@@ -52,7 +54,7 @@ export default function DigestBox({ market = 'Uganda', className = '' }: { marke
 
       {done ? (
         <p role="status" className="text-[14px] text-slate-700">
-          You&apos;re subscribed. Want saved tenders and alerts too?{' '}
+          {emailed ? 'Check your inbox to confirm your subscription.' : 'Thanks, we saved your email.'} Want saved tenders and alerts too?{' '}
           <Link href="/signup" className="font-semibold underline">Create an account</Link> (optional).
         </p>
       ) : (<>
