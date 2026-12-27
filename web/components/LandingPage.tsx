@@ -108,7 +108,7 @@ export default function LandingPage() {
           
           <div className="hero-in delay-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-6 max-w-[320px] sm:max-w-none mx-auto">
             <Link href="/signup" className="bg-[#0b0c10] text-white font-medium text-[15.5px] px-9 py-[14px] rounded-[6px] hover:bg-black transition-colors text-center">
-              Get Started
+              Get started
             </Link>
             <Link href="/demo" className="text-[#0b0c10] font-medium text-[14px] py-[11px] underline underline-offset-4 decoration-[#d5d9e2] hover:decoration-[#0b0c10] transition-colors text-center">
               Book a demo
@@ -139,10 +139,10 @@ export default function LandingPage() {
             <div className="py-7 md:px-8 md:py-2 md:first:pl-0 md:last:pr-0 flex flex-col justify-between">
               <div>
                 <div className="text-[12px] font-medium text-[#5d606e] tracking-[0.06em] mb-6">01 · DISCOVERY</div>
-                <div className="text-[32px] font-normal text-[#0b0c10] tracking-[-0.03em] mb-2 tabular-nums">15+ portals</div>
+                <div className="text-[32px] font-normal text-[#0b0c10] tracking-[-0.03em] mb-2">15+ portals</div>
                 <h3 className="text-[15.5px] font-medium text-[#0b0c10] mb-2">Continuous portal scraping</h3>
                 <p className="text-[14px] text-[#5d606e] leading-[1.65]">
-                  e-GP Uganda, Kenya PPIP, RPPA Rwanda, World Bank, and PPDA open data—monitored automatically every day.
+                  e-GP Uganda, Kenya PPIP, RPPA Rwanda, World Bank, and PPDA open data, monitored automatically every day.
                 </p>
               </div>
             </div>

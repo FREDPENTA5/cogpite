@@ -32,6 +32,15 @@ function useNotifications() {
   return items;
 }
 
+/** The visitor's own date. Empty in the server HTML so a cached page never shows an old day. */
+function useToday() {
+  const [today, setToday] = useState("");
+  useEffect(() => {
+    setToday(new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }));
+  }, []);
+  return today;
+}
+
 function StatusIcons() {
   return (
     <div className="flex items-center gap-[5px]" aria-hidden="true">
@@ -57,6 +66,7 @@ function StatusIcons() {
 
 function Phone() {
   const items = useNotifications();
+  const today = useToday();
   return (
     <div className="relative h-[620px] w-[300px]">
       {/* Side buttons, seated against the frame */}
@@ -77,7 +87,7 @@ function Phone() {
             </div>
 
             <div className="mt-[18px] text-center">
-              <p className="text-[13px] font-medium text-[#5d606e]">Monday, 9 June</p>
+              <p className="h-[20px] text-[13px] font-medium text-[#5d606e]">{today}</p>
               <p className="text-[68px] font-semibold leading-[1.05] tracking-[-0.03em] tabular-nums">9:41</p>
             </div>
 
@@ -115,7 +125,7 @@ function Phone() {
 
 export default function PhoneHero() {
   return (
-    <div className="relative mt-6 sm:mt-8">
+    <div className="relative mt-6 sm:mt-8 lg:-mt-10">
       {/* Full width, so the glow is never clipped and melts into the white section below */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_640px_340px_at_50%_340px,rgba(75,85,246,0.14),rgba(75,85,246,0.06)_50%,transparent_100%)]" />
       <div className="absolute inset-x-0 bottom-0 h-[220px] bg-gradient-to-b from-transparent to-white" />
@@ -123,7 +133,7 @@ export default function PhoneHero() {
       <div className="relative mx-auto h-[580px] max-w-[1100px] select-none overflow-hidden sm:h-[660px] md:h-[850px] lg:h-[890px]">
       <SourceOrbit />
 
-      <div className="absolute left-1/2 top-4 z-30 origin-top -translate-x-1/2 scale-[0.9] sm:scale-100 md:top-[198px] lg:top-[240px]">
+      <div className="absolute left-1/2 top-4 z-30 origin-top -translate-x-1/2 scale-[0.9] sm:scale-100 md:top-[100px] lg:top-[240px]">
         <div className="phone-rise">
           <Phone />
         </div>
