@@ -161,6 +161,33 @@ def describe_failure(result: dict[str, Any]) -> str:
     return str(result.get("failure_reason") or _extract_error_message(raw, "") or f"No reason given: {raw}")[:500]
 
 
+_FRIENDLY_FAILURE_REASONS: dict[str, str] = {
+    "LOW_BALANCE_OR_PAYEE_LIMIT_REACHED_OR_NOT_ALLOWED": (
+        "Insufficient Mobile Money balance or wallet transaction limit reached."
+    ),
+    "NOT_ENOUGH_FUNDS": "Insufficient Mobile Money balance.",
+    "INSUFFICIENT_FUNDS": "Insufficient Mobile Money balance.",
+    "APPROVAL_REJECTED": "Payment was declined on the Mobile Money prompt.",
+    "PAYER_NOT_FOUND": "This phone number is not registered for Mobile Money.",
+    "EXPIRED": "Payment prompt timed out before PIN confirmation.",
+    "NO RESPONSE FROM PROVIDER": "Payment prompt timed out before PIN confirmation.",
+}
+
+
+def _extract_failure_reason(tx: dict[str, Any], col: dict[str, Any], data: dict[str, Any]) -> str | None:
+    raw_reason = tx.get("failure_reason") or data.get("failure_reason") or data.get("reason")
+    if not raw_reason:
+        desc = col.get("description") or data.get("description") or ""
+        if isinstance(desc, str) and "Failed:" in desc:
+            raw_reason = desc.rsplit("Failed:", 1)[1].strip()
+    if not raw_reason or not isinstance(raw_reason, str):
+        return None
+    cleaned = raw_reason.strip()
+    if not cleaned:
+        return None
+    return _FRIENDLY_FAILURE_REASONS.get(cleaned.upper(), cleaned)
+
+
 def _extract_transaction(payload: dict[str, Any]) -> dict[str, Any]:
     data = payload.get("data") if isinstance(payload.get("data"), dict) else payload
     tx = data.get("transaction") if isinstance(data.get("transaction"), dict) else {}
@@ -171,7 +198,7 @@ def _extract_transaction(payload: dict[str, Any]) -> dict[str, Any]:
         "status": map_status(tx.get("status") or data.get("status")),
         "provider_reference": tx.get("provider_reference") or data.get("provider_reference"),
         "provider": col.get("provider") or data.get("provider"),
-        "failure_reason": tx.get("failure_reason") or data.get("failure_reason") or data.get("reason"),
+        "failure_reason": _extract_failure_reason(tx, col, data),
         "raw": payload,
     }
 
