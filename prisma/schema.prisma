@@ -20,6 +20,7 @@ model Workspace {
   billingProvider      String?
   planExpiresAt        DateTime?
   seats                Int                  @default(1)
+  matchProfile         Json?
   createdAt            DateTime             @default(now())
   users                User[]
   savedRfps            SavedRfp[]
@@ -133,6 +134,7 @@ model SavedRfp {
   savedById   String
   savedBy     User      @relation(fields: [savedById], references: [id])
   notes       String?   @db.Text
+  stage       String    @default("REVIEWING")
   createdAt   DateTime  @default(now())
   @@unique([rfpId, workspaceId])
   @@index([workspaceId])
