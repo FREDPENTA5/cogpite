@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from "lucide-react";
 import { api, type BudgetTier, type Complexity, type Rfp, type RfpFilters } from "@/lib/api";
 import { useToast } from "@/components/ui/Toast";
 import { Focus, UnlockLink } from "@/components/dashboard/Focus";
@@ -40,8 +40,9 @@ export default function AllTendersPage() {
   const [fetching, setFetching] = useState(false);
   const [failed, setFailed] = useState(false);
   const [filters, setFilters] = useState<RfpFilters>({});
-  const [cursor, setCursor] = useState<string | null>(null);
-  const [loadingMore, setLoadingMore] = useState(false);
+  const [page, setPage] = useState(0);
+  const [cursors, setCursors] = useState<(string | null)[]>([null]);
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -50,6 +51,7 @@ export default function AllTendersPage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [initialized, setInitialized] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
+  const tableTopRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const { filters: initialFilters, q, country: initialCountry } = filtersFromUrl();
@@ -81,27 +83,47 @@ export default function AllTendersPage() {
     return params;
   }, [filters, debouncedQuery, country]);
 
-  const load = useCallback((params: RfpFilters) => {
+  const load = useCallback((params: RfpFilters, pageCursor: string | null = null) => {
     setFailed(false);
     setFetching(true);
-    api.listRfps(params)
-      .then((res) => { setRfps(res.data ?? []); setCursor(res.nextCursor ?? null); })
-      .catch(() => { setRfps([]); setCursor(null); setFailed(true); })
+    api.listRfps(pageCursor ? { ...params, cursor: pageCursor } : params)
+      .then((res) => {
+        setRfps(res.data ?? []);
+        setNextCursor(res.nextCursor ?? null);
+        setPicked(null);
+      })
+      .catch(() => { setRfps([]); setNextCursor(null); setFailed(true); })
       .finally(() => setFetching(false));
   }, []);
 
   useEffect(() => {
     if (!initialized) return;
-    load(buildRequestParams());
+    setPage(0);
+    setCursors([null]);
+    load(buildRequestParams(), null);
   }, [initialized, buildRequestParams, load]);
 
-  const loadMore = () => {
-    if (!cursor) return;
-    setLoadingMore(true);
-    api.listRfps({ ...buildRequestParams(), cursor })
-      .then((res) => { setRfps((prev) => [...(prev ?? []), ...(res.data ?? [])]); setCursor(res.nextCursor ?? null); })
-      .catch(() => toast("Could not load more tenders.", "error"))
-      .finally(() => setLoadingMore(false));
+  const goToPage = (targetPage: number, targetCursor: string | null) => {
+    setPage(targetPage);
+    load(buildRequestParams(), targetCursor);
+    tableTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const goNext = () => {
+    if (!nextCursor || fetching) return;
+    const nextIdx = page + 1;
+    setCursors((prev) => {
+      const copy = prev.slice(0, nextIdx);
+      copy[nextIdx] = nextCursor;
+      return copy;
+    });
+    goToPage(nextIdx, nextCursor);
+  };
+
+  const goPrev = () => {
+    if (page === 0 || fetching) return;
+    const prevIdx = page - 1;
+    goToPage(prevIdx, cursors[prevIdx] ?? null);
   };
 
   const toggleFilterValue = (key: "budgetTier" | "complexity", value: string) => {
@@ -176,10 +198,12 @@ export default function AllTendersPage() {
 
   return (
     <div className={`${PAGE} animate-panel-in lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-4`}>
-      <div className="min-w-0">
+      <div className="min-w-0" ref={tableTopRef}>
         <div className="mb-3 flex items-center justify-between gap-3">
           <h1 className="text-page font-semibold tracking-[-0.02em]">All tenders</h1>
-          {fetching && <span className="text-meta text-muted">Updating...</span>}
+          <span className="text-meta tabular-nums text-muted">
+            {fetching ? "Updating..." : page > 0 ? `Page ${page + 1}` : ""}
+          </span>
         </div>
         {isLocked && <UnlockBanner />}
         <div>
@@ -284,14 +308,33 @@ export default function AllTendersPage() {
             <div className="mt-5">
               <p className="text-title font-semibold">{failed ? "Could not load tenders." : hasAnyFilter ? "Nothing matches that." : "No open tenders yet."}</p>
               {failed
-                ? <button type="button" className={`${PRIMARY} mt-4`} onClick={() => load(buildRequestParams())}>Try again</button>
+                ? <button type="button" className={`${PRIMARY} mt-4`} onClick={() => load(buildRequestParams(), cursors[page] ?? null)}>Try again</button>
                 : hasAnyFilter && <button type="button" className={`${PRIMARY} mt-4`} onClick={clear}>Show everything</button>}
             </div>
           )}
-          {cursor && (
-            <button type="button" className={`${SECONDARY} mt-4 w-full`} onClick={loadMore} disabled={loadingMore}>
-              {loadingMore ? "Loading" : "Load more"}
-            </button>
+
+          {(page > 0 || nextCursor) && (
+            <nav aria-label="Pagination" className="mt-4 flex items-center justify-between gap-3 rounded-panel bg-white px-4 py-3 shadow-card">
+              <button
+                type="button"
+                onClick={goPrev}
+                disabled={page === 0 || fetching}
+                className={SECONDARY}
+              >
+                <ChevronLeft size={16} strokeWidth={2} aria-hidden /> Previous
+              </button>
+              <span className="text-small font-medium tabular-nums text-muted">
+                Page {page + 1}
+              </span>
+              <button
+                type="button"
+                onClick={goNext}
+                disabled={!nextCursor || fetching}
+                className={SECONDARY}
+              >
+                Next <ChevronRight size={16} strokeWidth={2} aria-hidden />
+              </button>
+            </nav>
           )}
         </div>
       </div>
