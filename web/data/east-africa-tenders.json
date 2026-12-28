@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-26T10:50:04.178Z",
+  "updatedAt": "2026-12-28T12:50:09.566Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-26T10:50:04.178Z",
+      "updatedAt": "2026-12-28T12:50:09.566Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
           "ok": false,
-          "count": 29
+          "count": 25
         },
         "wb": {
           "ok": true,
@@ -15,67 +15,6 @@
         }
       },
       "tenders": [
-        {
-          "id": "ppip:317200",
-          "title": "SUPPLY AND DELIVERY OF 2(TWO) LAPTOPS AND 2(TWO) TABLETS",
-          "buyer": "Makueni County Government",
-          "method": "Open Tender",
-          "category": "Goods",
-          "deadline": "2026-12-28T07:00:00.000Z",
-          "published": "2026-12-13T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317200",
-          "tags": [
-            "ict",
-            "hardware"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:317115",
-          "title": "SUPPLY, DELIVERY, INSTALLATION, CONFIGURATION, TESTING AND COMMISSIONING OF ENTERPRISE SERVER INFRASTRUCTURE,SERVER VIRTUALIZATION SOLUTION,HEAVY_DUTY MULTIFUNCTIONAL PRINTING AND COPYING EQUIPMENT,AND ASSOCIATED ICT ACCESSORIES AT KISII TEACHING AND REFERRAL HOSPITAL",
-          "buyer": "Kisii County Government",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2026-12-28T08:00:00.000Z",
-          "published": "2026-12-09T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317115",
-          "tags": [
-            "ict",
-            "hardware"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:317113",
-          "title": "SUPPLY, INSTALLATION, CONFIGURATION, TESTING AND COMMISSIONING OF WIRELESS AND STRUCTURED NETWORK INFRASTRUCTURE AND ENDPOINT SECURITY AT KTRH",
-          "buyer": "Kisii County Government",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2026-12-28T08:00:00.000Z",
-          "published": "2026-12-09T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317113",
-          "tags": [
-            "ict",
-            "cybersecurity",
-            "networking"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:317110",
-          "title": "SUPPLY, INSTALLATION, CONFIGURATION,INTEGRATION,TESTING,TRAINING AND COMMISSIONING OF COMPREHENSIVE DIGITAL PATIENT QUEUE AND FLOW MANAGEMENT SYSTEM,BIOMETRIC STAFF DATA CAPTURE,STAFF TIME AND ATTENDANCE MANAGEMENT SYSTEM AND IP CCTV SURVEILLANCE SYSTEM",
-          "buyer": "Kisii County Government",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2026-12-28T08:00:00.000Z",
-          "published": "2026-12-09T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317110",
-          "tags": [
-            "ict",
-            "software-development"
-          ],
-          "source": "ppip"
-        },
         {
           "id": "ppip:317112",
           "title": "SUPPLY, INSTALLATION, CONFIGURATION AND COMMISSIONING OF NETWORK SWITCHES AND WIRELESS ACCESS POINTS FOR KENYATTA NATIONAL HOSPITAL",
