@@ -7,7 +7,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import { api, type BudgetTier, type Complexity, type Rfp, type RfpFilters } from "@/lib/api";
 import { useToast } from "@/components/ui/Toast";
 import { Focus, UnlockLink } from "@/components/dashboard/Focus";
-import { Loading, PAGE, PRIMARY, QUIET, SECONDARY, INPUT, TenderRow, TABLE, TableHead, GroupLabel, byWeek, chip, daysUntil } from "@/components/dashboard/shared";
+import { Loading, PAGE, PRIMARY, QUIET, SECONDARY, INPUT, TenderRow, TABLE, TableHead, GroupLabel, UnlockBanner, byWeek, chip, daysUntil, tenderHref } from "@/components/dashboard/shared";
 
 // Links from Alerts open the list already filtered, e.g. /dashboard/all?country=Kenya
 const FILTER_KEYS = ["budgetTier", "complexity", "country", "categories", "techStack"] as const;
@@ -123,7 +123,7 @@ export default function AllTendersPage() {
     setBusyId(r.id);
     try {
       if (!r.saved && !r.isSaved) await api.saveRfp(r.id);
-      router.push(`/dashboard/tender/${r.id}`);
+      router.push(tenderHref(r.id));
     } catch (err) {
       toast(err instanceof Error ? err.message : "That did not work. Try again.", "error");
       setBusyId(null);
@@ -133,6 +133,7 @@ export default function AllTendersPage() {
   if (!rfps) return <Loading label="Loading tenders" />;
 
   const shown = rfps.filter((r) => (daysUntil(r.deadline) ?? 1) >= 0);
+  const isLocked = rfps.some((r) => r.locked);
   const focused = shown.find((r) => r.id === picked) ?? byWeek(shown)[0]?.rows[0];
   const activeFilters = FILTER_KEYS.flatMap((key) => {
     const value = key === "country" ? (country !== "All" ? country : undefined) : filters[key];
@@ -147,6 +148,7 @@ export default function AllTendersPage() {
     <div className={`${PAGE} lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-4`}>
       <div className="min-w-0">
         <h1 className="mb-3 text-page font-semibold tracking-[-0.02em]">All tenders</h1>
+        {isLocked && <UnlockBanner />}
         <div>
           <div className="flex gap-2">
             <div className="relative flex-1">
@@ -172,21 +174,27 @@ export default function AllTendersPage() {
           </div>
           {showMoreFilters && (
             <div className="mt-3 space-y-3 rounded-panel bg-white p-4 shadow-card">
-              <div>
+              {isLocked && (
+                <p className="text-small text-muted">
+                  Budget and complexity filters unlock with a plan.{" "}
+                  <Link href="/dashboard/settings?tab=billing" className={`${QUIET} text-small text-ink`}>See plans</Link>
+                </p>
+              )}
+              <div className={isLocked ? "opacity-50" : ""}>
                 <p className="mb-2 text-small font-medium text-muted">Budget</p>
                 <div className="flex flex-wrap gap-2">
                   {BUDGETS.map((b) => (
-                    <button key={b} type="button" aria-pressed={selectedBudgets.includes(b)} className={chip(selectedBudgets.includes(b))} onClick={() => toggleFilterValue("budgetTier", b)}>
+                    <button key={b} type="button" disabled={isLocked} aria-pressed={selectedBudgets.includes(b)} className={chip(selectedBudgets.includes(b))} onClick={() => toggleFilterValue("budgetTier", b)}>
                       {titleCase(b)}
                     </button>
                   ))}
                 </div>
               </div>
-              <div>
+              <div className={isLocked ? "opacity-50" : ""}>
                 <p className="mb-2 text-small font-medium text-muted">Complexity</p>
                 <div className="flex flex-wrap gap-2">
                   {COMPLEXITIES.map((c) => (
-                    <button key={c} type="button" aria-pressed={selectedComplexities.includes(c)} className={chip(selectedComplexities.includes(c))} onClick={() => toggleFilterValue("complexity", c)}>
+                    <button key={c} type="button" disabled={isLocked} aria-pressed={selectedComplexities.includes(c)} className={chip(selectedComplexities.includes(c))} onClick={() => toggleFilterValue("complexity", c)}>
                       {titleCase(c)}
                     </button>
                   ))}
@@ -239,7 +247,7 @@ export default function AllTendersPage() {
             <button type="button" className={PRIMARY} disabled={busyId === focused.id} onClick={() => pursue(focused)}>
               {focused.saved || focused.isSaved ? "Continue the bid" : "Pursue this"}
             </button>
-            {focused.locked ? <UnlockLink /> : <Link href={`/dashboard/tender/${focused.id}`} className={SECONDARY}>Read the brief</Link>}
+            {focused.locked ? <UnlockLink /> : <Link href={tenderHref(focused.id)} className={SECONDARY}>Read the brief</Link>}
           </Focus>
         </aside>
       )}

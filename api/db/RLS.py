@@ -19,6 +19,7 @@ async def list_rfps(
     country: str | None = None,
     categories: list[str] | None = None,
     tech_stack: list[str] | None = None,
+    title_only: bool = False,
 ) -> list[Rfp]:
     where: dict = {"status": "COMPLETE"}
     if budget_tier:
@@ -36,17 +37,36 @@ async def list_rfps(
 
     if q:
         # Full text search picks the candidates, then every other filter still applies to them.
-        hits = await db.query_raw(
-            """
-            SELECT id FROM "Rfp"
-            WHERE status = 'COMPLETE'
-            AND to_tsvector('english', coalesce(title,'') || ' ' || coalesce(summary,''))
-                @@ plainto_tsquery('english', $1)
-            ORDER BY "createdAt" DESC
-            LIMIT $2
-            """,
-            q, SEARCH_CANDIDATES,
-        )
+        if title_only:
+            hits = await db.query_raw(
+                """
+                SELECT id FROM "Rfp"
+                WHERE status = 'COMPLETE'
+                AND (
+                    to_tsvector('english', coalesce(title,'')) @@ plainto_tsquery('english', $1)
+                    OR title ILIKE '%' || $1 || '%'
+                )
+                ORDER BY "createdAt" DESC
+                LIMIT $2
+                """,
+                q, SEARCH_CANDIDATES,
+            )
+        else:
+            hits = await db.query_raw(
+                """
+                SELECT id FROM "Rfp"
+                WHERE status = 'COMPLETE'
+                AND (
+                    to_tsvector('english', coalesce(title,'') || ' ' || coalesce(summary,'') || ' ' || coalesce("issuingAgency",''))
+                        @@ plainto_tsquery('english', $1)
+                    OR title ILIKE '%' || $1 || '%'
+                    OR "issuingAgency" ILIKE '%' || $1 || '%'
+                )
+                ORDER BY "createdAt" DESC
+                LIMIT $2
+                """,
+                q, SEARCH_CANDIDATES,
+            )
         where["id"] = {"in": [h["id"] for h in hits]}
 
     return await db.rfp.find_many(

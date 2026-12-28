@@ -24,6 +24,40 @@ export function formatDay(iso: string | null): string {
   return iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "No deadline given";
 }
 
+export const tenderHref = (id: string) => `/dashboard/tender?id=${encodeURIComponent(id)}`;
+
+export function isFresh(iso?: string | null): boolean {
+  if (!iso) return false;
+  const ageMs = Date.now() - new Date(iso).getTime();
+  return ageMs >= 0 && ageMs <= 48 * 3_600_000;
+}
+
+export function publishedAgo(iso?: string | null): string | null {
+  if (!iso) return null;
+  const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
+  if (days < 0) return null;
+  if (days === 0) return "Posted today";
+  if (days === 1) return "Posted yesterday";
+  if (days < 14) return `Posted ${days}d ago`;
+  return `Posted ${formatDay(iso)}`;
+}
+
+export function UnlockBanner() {
+  return (
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-panel bg-white px-4 py-3 shadow-card">
+      <p className="flex items-center gap-2.5 text-small text-ink">
+        <Lock size={15} strokeWidth={2} className="shrink-0 text-muted" aria-hidden />
+        <span>
+          <strong className="font-medium">Preview mode.</strong> Subscribe to unlock buyer names, budgets, tech stacks, and official tender notices.
+        </span>
+      </p>
+      <Link href="/dashboard/settings?tab=billing" className={`${PRIMARY} h-8 min-h-8 px-3 text-small`}>
+        See plans
+      </Link>
+    </div>
+  );
+}
+
 export function daysUntil(iso: string | null): number | null {
   return iso ? Math.ceil((new Date(iso).getTime() - Date.now()) / 86_400_000) : null;
 }
@@ -66,6 +100,7 @@ type Listed = {
   title: string;
   issuingAgency: string | null;
   country: string | null;
+  publishedAt?: string | null;
   deadline: string | null;
   locked?: boolean;
   budgetMin?: number | null;
@@ -121,6 +156,8 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table }: 
 }) {
   const name = shortName(tender.title, tender.issuingAgency);
   const budget = budgetOf(tender);
+  const fresh = isFresh(tender.publishedAt);
+  const posted = publishedAgo(tender.publishedAt);
   const tags = (tender.techStack?.length ? tender.techStack : tender.categories ?? []).slice(0, 3);
   const moreTags = (tender.techStack?.length ? tender.techStack.length : tender.categories?.length ?? 0) - tags.length;
   const matchLabel = tender.fit?.level
@@ -132,7 +169,7 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table }: 
   return (
     <li className={`${wideOnly ? "hidden lg:flex" : "flex"} flex-wrap items-center gap-x-3 rounded-control px-3 transition-colors ${selected ? "lg:bg-fill" : "hover:bg-canvas"}`}>
       <Link
-        href={`/dashboard/tender/${tender.id}`}
+        href={tenderHref(tender.id)}
         aria-current={selected ? "true" : undefined}
         className={`flex min-w-0 flex-1 items-start gap-3 py-3 lg:items-center ${table ? COLUMNS : ""} ${extra ? "basis-full sm:basis-0" : ""}`}
         onClick={(e) => {
@@ -144,11 +181,14 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table }: 
       >
         <span className="mt-0.5 lg:mt-0"><KindIcon title={tender.title} /></span>
         <span className="min-w-0 flex-1">
-          <span className={`line-clamp-2 text-body font-medium leading-snug ${table ? "lg:line-clamp-1" : ""}`} title={name}>{name}</span>
-          <span className={`mt-0.5 block truncate text-small text-muted ${table ? "lg:hidden" : ""}`}>
-            {buyerOf(tender)}{budget ? ` · ${budget}` : ""}
+          <span className="flex items-center gap-2">
+            <span className={`line-clamp-2 text-body font-medium leading-snug ${table ? "lg:line-clamp-1" : ""}`} title={name}>{name}</span>
+            {fresh && <span className="shrink-0 rounded-full bg-brand px-1.5 py-0.5 text-[11px] font-medium leading-none text-white">New</span>}
           </span>
-          {(tags.length > 0 || matchLabel || tender.complexity) && (
+          <span className={`mt-0.5 block truncate text-small text-muted ${table ? "lg:hidden" : ""}`}>
+            {buyerOf(tender)}{budget ? ` · ${budget}` : ""}{posted ? ` · ${posted}` : ""}
+          </span>
+          {(tags.length > 0 || matchLabel || tender.complexity || posted) && (
             <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
               {matchLabel && (
                 <span className="rounded-control bg-brand/10 px-1.5 py-0.5 text-meta font-medium text-brand">
@@ -166,6 +206,7 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table }: 
                 </span>
               ))}
               {moreTags > 0 && <span className="text-meta text-muted">+{moreTags}</span>}
+              {posted && <span className="hidden text-meta text-muted lg:inline">· {posted}</span>}
             </span>
           )}
         </span>
@@ -175,8 +216,8 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table }: 
             {budget ? (
               budget
             ) : tender.locked ? (
-              <span className="inline-flex items-center gap-1 text-meta text-muted">
-                <Lock size={12} strokeWidth={2} aria-hidden /> Locked
+              <span className="inline-flex items-center gap-1 text-meta text-muted" title="Subscribe to unlock budget">
+                <Lock size={12} strokeWidth={2} aria-hidden /> Unlock
               </span>
             ) : (
               <span className="text-muted">—</span>

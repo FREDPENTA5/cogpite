@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Download } from "lucide-react";
+import { Download, Trash2 } from "lucide-react";
 import { api, type SavedRfp, type Stage } from "@/lib/api";
 import { useToast } from "@/components/ui/Toast";
 import { STAGES } from "@/components/dashboard/stages";
-import { BigCount, GroupLabel, TABLE, Loading, NARROW, PANEL, PRIMARY, QUIET, SECONDARY, TenderRow } from "@/components/dashboard/shared";
+import { BigCount, GroupLabel, TABLE, Loading, NARROW, PANEL, PRIMARY, QUIET, SECONDARY, TenderRow, daysUntil } from "@/components/dashboard/shared";
 
 const OPEN: Stage[] = ["REVIEWING", "PREPARING"];
 
@@ -28,6 +28,8 @@ export default function PipelinePage() {
   const { toast } = useToast();
   const [rows, setRows] = useState<SavedRfp[] | null>(null);
   const [stageFilter, setStageFilter] = useState<Stage | null>(null);
+  const [confirmRemoveId, setConfirmRemoveId] = useState<string | null>(null);
+  const [removingId, setRemovingId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -46,9 +48,25 @@ export default function PipelinePage() {
     }
   };
 
+  const remove = async (rfpId: string) => {
+    setError("");
+    setRemovingId(rfpId);
+    try {
+      await api.saveRfp(rfpId);
+      setRows((list) => list?.filter((r) => r.rfp.id !== rfpId) ?? null);
+      setConfirmRemoveId(null);
+      toast("Removed from pipeline", "info");
+    } catch {
+      setError("Could not remove this bid. Try again.");
+    } finally {
+      setRemovingId(null);
+    }
+  };
+
   if (!rows) return <Loading label="Loading pipeline" />;
 
-  const active = rows.filter((r) => OPEN.includes(r.stage ?? "REVIEWING")).length;
+  const active = rows.filter((r) => OPEN.includes(r.stage ?? "REVIEWING") && (daysUntil(r.rfp.deadline) ?? 1) >= 0).length;
+  const expiredActive = rows.filter((r) => OPEN.includes(r.stage ?? "REVIEWING") && (daysUntil(r.rfp.deadline) ?? 1) < 0).length;
   const groups = STAGES.map((s) => ({
     ...s,
     rows: rows
@@ -61,7 +79,14 @@ export default function PipelinePage() {
     <div className={NARROW}>
       <header className={PANEL}>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <BigCount value={active}>{active === 1 ? "bid in progress" : "bids in progress"}</BigCount>
+          <div>
+            <BigCount value={active}>{active === 1 ? "bid in progress" : "bids in progress"}</BigCount>
+            {expiredActive > 0 && (
+              <p className="mt-1 text-small text-urgent">
+                {expiredActive} {expiredActive === 1 ? "bid in Reviewing/Preparing has" : "bids in Reviewing/Preparing have"} passed deadline.
+              </p>
+            )}
+          </div>
           {rows.length > 0 && (
             <button type="button" className={SECONDARY} onClick={() => exportCsv(rows)}>
               <Download size={18} strokeWidth={2} aria-hidden /> Export CSV
@@ -116,22 +141,59 @@ export default function PipelinePage() {
         <section key={g.id} className={`${TABLE} mt-4`}>
           <GroupLabel>{g.label}</GroupLabel>
           <ul>
-            {g.rows.map((r) => (
-              <TenderRow
-                key={r.id}
-                tender={r.rfp}
-                extra={
-                  <select
-                    aria-label={`Stage of ${r.rfp.title}`}
-                    className="mb-2 ml-8 h-8 rounded-control border-0 bg-white px-2 shadow-control text-small text-ink sm:mb-0 sm:ml-0"
-                    value={g.id}
-                    onChange={(e) => move(r.rfp.id, e.target.value as Stage)}
-                  >
-                    {STAGES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-                  </select>
-                }
-              />
-            ))}
+            {g.rows.map((r) => {
+              const expired = OPEN.includes(g.id) && (daysUntil(r.rfp.deadline) ?? 1) < 0;
+              const confirming = confirmRemoveId === r.rfp.id;
+              return (
+                <TenderRow
+                  key={r.id}
+                  tender={r.rfp}
+                  extra={
+                    <div className="mb-2 ml-8 flex items-center gap-2 sm:mb-0 sm:ml-0">
+                      {expired && (
+                        <span className="rounded-full bg-urgent/10 px-2 py-0.5 text-meta font-medium text-urgent">
+                          Expired
+                        </span>
+                      )}
+                      {confirming ? (
+                        <>
+                          <button
+                            type="button"
+                            disabled={removingId === r.rfp.id}
+                            onClick={() => remove(r.rfp.id)}
+                            className="inline-flex h-8 items-center justify-center rounded-control bg-urgent px-2.5 text-meta font-medium text-white disabled:opacity-40"
+                          >
+                            {removingId === r.rfp.id ? "Removing..." : "Remove"}
+                          </button>
+                          <button type="button" onClick={() => setConfirmRemoveId(null)} className="text-meta font-medium text-muted hover:text-ink">
+                            Cancel
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <select
+                            aria-label={`Stage of ${r.rfp.title}`}
+                            className="h-8 rounded-control border-0 bg-white px-2 shadow-control text-small text-ink"
+                            value={g.id}
+                            onChange={(e) => move(r.rfp.id, e.target.value as Stage)}
+                          >
+                            {STAGES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+                          </select>
+                          <button
+                            type="button"
+                            aria-label={`Remove ${r.rfp.title} from pipeline`}
+                            onClick={() => setConfirmRemoveId(r.rfp.id)}
+                            className="flex h-8 w-8 items-center justify-center rounded-control bg-white text-muted shadow-control hover:bg-urgent hover:text-white"
+                          >
+                            <Trash2 size={14} strokeWidth={2} aria-hidden />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  }
+                />
+              );
+            })}
           </ul>
         </section>
       ))}

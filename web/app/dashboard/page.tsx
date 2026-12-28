@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { api, ApiError, type TodayResponse, type TodayTender } from "@/lib/api";
 import { ProfileForm } from "@/components/dashboard/ProfileForm";
 import { Focus, UnlockLink } from "@/components/dashboard/Focus";
-import { BigCount, GroupLabel, H2, Loading, NARROW, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, TABLE, TableHead, TenderRow, byWeek } from "@/components/dashboard/shared";
+import { BigCount, GroupLabel, H2, Loading, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, TABLE, TableHead, TenderRow, UnlockBanner, byWeek, tenderHref } from "@/components/dashboard/shared";
 
 const list = (words: string[]) => (words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}` : words[0]);
 
@@ -41,7 +41,7 @@ export default function TodayPage() {
     setBusy(t.id);
     try {
       if (!t.saved) await api.saveRfp(t.id);
-      router.push(`/dashboard/tender/${t.id}`);
+      router.push(tenderHref(t.id));
     } catch (err) {
       setNotice({ text: err instanceof Error ? err.message : "That did not work. Try again." });
       setBusy(null);
@@ -86,7 +86,7 @@ export default function TodayPage() {
       <button type="button" className={PRIMARY} disabled={busy === t.id} onClick={() => pursue(t)}>
         {t.saved ? "Continue the bid" : "Pursue this"}
       </button>
-      {t.locked ? <UnlockLink /> : <Link href={`/dashboard/tender/${t.id}`} className={SECONDARY}>Read the brief</Link>}
+      {t.locked ? <UnlockLink /> : <Link href={tenderHref(t.id)} className={SECONDARY}>Read the brief</Link>}
       {t.fit.level && <button type="button" className="!flex-none !basis-full py-1 text-center text-small font-normal text-muted hover:text-ink" onClick={() => skip(t.id)}>Not for us</button>}
     </>
   );
@@ -107,7 +107,7 @@ export default function TodayPage() {
   );
 
   return (
-    <div className={asking ? NARROW : PAGE}>
+    <div className={PAGE}>
       <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           {!hasProfile
@@ -122,6 +122,8 @@ export default function TodayPage() {
         {hasProfile && !editing && <button type="button" className={SECONDARY} onClick={() => setEditing(true)}>Edit what you sell</button>}
       </header>
 
+      {data.locked && <UnlockBanner />}
+
       {notice && (
         <p role="status" className="mb-4 flex items-center justify-between gap-4 rounded-control bg-ink px-4 py-3 text-body text-white">
           {notice.text}
@@ -130,7 +132,7 @@ export default function TodayPage() {
       )}
 
       {asking && (
-        <section className={`${PANEL} mb-4`}>
+        <section className={`${PANEL} mb-4 max-w-[760px]`}>
           <ProfileForm data={data} onCancel={hasProfile ? () => setEditing(false) : undefined} onSaved={() => { setEditing(false); load(); }} />
         </section>
       )}

@@ -5,13 +5,14 @@ import { Lock } from "lucide-react";
 import type { Fit } from "@/lib/api";
 import { shortName } from "@/lib/tender";
 import { tidy } from "@/lib/title";
-import { KindIcon, LEVEL, SECONDARY, budgetOf, buyerOf, daysUntil, dueText, formatDay } from "./shared";
+import { KindIcon, LEVEL, SECONDARY, budgetOf, buyerOf, daysUntil, dueText, formatDay, publishedAgo, tenderHref } from "./shared";
 
 type Focused = {
   id: string;
   title: string;
   issuingAgency: string | null;
   country: string | null;
+  publishedAt?: string | null;
   deadline: string | null;
   summary?: string | null;
   fit?: Fit;
@@ -58,6 +59,7 @@ export function Focus({ tender, children, heading = "h2" }: { tender: Focused; c
   ].filter((x): x is [string, string] => Boolean(x));
 
   const tags = tender.techStack?.length ? tender.techStack : tender.categories ?? [];
+  const posted = publishedAgo(tender.publishedAt);
 
   return (
     <article className="rounded-panel bg-white p-5 text-ink shadow-card sm:p-6">
@@ -66,14 +68,16 @@ export function Focus({ tender, children, heading = "h2" }: { tender: Focused; c
         <div className="min-w-0">
           {heading === "h2" ? (
             <Title className="text-lead font-semibold leading-tight tracking-[-0.02em]">
-              <Link href={`/dashboard/tender/${tender.id}`} className="hover:underline">
+              <Link href={tenderHref(tender.id)} className="hover:underline">
                 {name}
               </Link>
             </Title>
           ) : (
             <Title className="text-lead font-semibold leading-tight tracking-[-0.02em]">{name}</Title>
           )}
-          <p className="mt-1 text-body font-medium text-muted">{buyerOf(tender)}</p>
+          <p className="mt-1 text-body font-medium text-muted">
+            {buyerOf(tender)}{posted ? ` · ${posted}` : ""}
+          </p>
         </div>
       </div>
 

@@ -84,8 +84,8 @@ async def list_rfps(
     user=Depends(get_current_user),
 ):
     locked = await is_locked(user.workspaceId)
-    if locked:  # filtering or searching on hidden fields would reveal them
-        budget_tier = complexity = tech_stack = q = None
+    if locked:  # filtering on hidden fields would reveal them; title search is public
+        budget_tier = complexity = tech_stack = None
     rfps = await RLS.list_rfps(
         workspace_id=user.workspaceId,
         budget_tier=_only(budget_tier, RLS.BUDGET_TIERS, "budgetTier"),
@@ -97,6 +97,7 @@ async def list_rfps(
         country=(country or "").strip() or None,
         categories=_clean(categories),
         tech_stack=_clean(tech_stack),
+        title_only=locked,
     )
     saved = await RLS.saved_rows(user.workspaceId, [r.id for r in rfps])
     next_cursor = rfps[-1].id if len(rfps) == PAGE_SIZE else None
