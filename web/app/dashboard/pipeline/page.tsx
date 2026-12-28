@@ -65,7 +65,7 @@ export default function PipelinePage() {
         {rows.length > 0 && (
           <ul className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5" aria-label="Bids by stage">
             {groups.map((g) => (
-              <li key={g.id} className="rounded-control border border-line p-2.5">
+              <li key={g.id} className="rounded-tile bg-canvas p-3">
                 <span className={`block text-lead font-semibold tabular-nums leading-none ${g.id === "WON" && g.rows.length ? "text-brand" : g.rows.length ? "" : "text-muted"}`}>{g.rows.length}</span>
                 <span className="mt-1 block truncate text-meta text-muted">{g.label.replace(" bid", "")}</span>
               </li>
@@ -93,7 +93,7 @@ export default function PipelinePage() {
                 extra={
                   <select
                     aria-label={`Stage of ${r.rfp.title}`}
-                    className="mb-2 ml-8 h-8 rounded-control border border-line bg-white px-2 text-small text-ink sm:mb-0 sm:ml-0"
+                    className="mb-2 ml-8 h-8 rounded-control border-0 bg-white px-2 shadow-control text-small text-ink sm:mb-0 sm:ml-0"
                     value={g.id}
                     onChange={(e) => move(r.rfp.id, e.target.value as Stage)}
                   >

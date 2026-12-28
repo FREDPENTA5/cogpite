@@ -27,7 +27,7 @@ export function Focus({ tender, children, heading = "h2" }: { tender: Focused; c
   const showOfficial = heading === "h1" && name.toLowerCase() !== tender.title.trim().toLowerCase();
 
   return (
-    <article className="rounded-panel border border-line bg-white p-4 text-ink sm:p-5">
+    <article className="rounded-panel bg-white p-5 text-ink shadow-card sm:p-6">
       <div className="flex items-start gap-3">
         <span className="mt-0.5"><KindIcon title={tender.title} /></span>
         <div className="min-w-0">

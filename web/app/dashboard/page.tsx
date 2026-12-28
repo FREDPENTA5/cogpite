@@ -126,7 +126,7 @@ export default function TodayPage() {
         </section>
       )}
 
-      <div className={asking ? "" : "lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-4"}>
+      <div className={asking ? "" : "lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-5"}>
         <div className="min-w-0">
           {/* On a phone there is no side panel, so the best match leads. */}
           {hasProfile && best && !asking && <div className="mb-4 lg:hidden"><Focus tender={best}>{actions(best)}</Focus></div>}
@@ -149,7 +149,7 @@ export default function TodayPage() {
 
           {data.others.length > 0 && (
             <section className={`${TABLE} mt-4`}>
-              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-2">
                 <h2 className={H2}>Other open tenders</h2>
                 <span className="flex items-center gap-4">
                   <Link href="/dashboard/all" className={QUIET}>Search all</Link>
@@ -160,7 +160,7 @@ export default function TodayPage() {
                   )}
                 </span>
               </div>
-              {othersOpen && <div className="border-t border-line">{rows(data.others)}</div>}
+              {othersOpen && <div>{rows(data.others)}</div>}
             </section>
           )}
         </div>

@@ -549,7 +549,7 @@ function BillingTab() {
               type="button"
               disabled={momoExceedsLimit}
               onClick={() => { if (!momoExceedsLimit) { setMethod("mobile_money"); setError(""); } }}
-              className={`flex items-start gap-3 rounded-control border p-4 text-left ${momoExceedsLimit ? "cursor-not-allowed border-line bg-fill opacity-60" : effectiveMethod === "mobile_money" ? "border-ink bg-fill" : "border-line bg-white hover:bg-fill"}`}
+              className={`flex items-start gap-3 rounded-tile p-4 text-left ${momoExceedsLimit ? "cursor-not-allowed bg-fill opacity-60" : effectiveMethod === "mobile_money" ? "bg-white shadow-[0_0_0_2px_#18181b]" : "bg-white shadow-control hover:bg-canvas"}`}
             >
               <Smartphone className={`mt-0.5 h-4 w-4 shrink-0 ${effectiveMethod === "mobile_money" && !momoExceedsLimit ? "text-[#4b55f6]" : "text-[#5d606e]"}`} />
               <div>
@@ -565,7 +565,7 @@ function BillingTab() {
             <button
               type="button"
               onClick={() => { setMethod("card"); setError(""); }}
-              className={`flex items-start gap-3 rounded-control border p-4 text-left ${effectiveMethod === "card" ? "border-ink bg-fill" : "border-line bg-white hover:bg-fill"}`}
+              className={`flex items-start gap-3 rounded-tile p-4 text-left ${effectiveMethod === "card" ? "bg-white shadow-[0_0_0_2px_#18181b]" : "bg-white shadow-control hover:bg-canvas"}`}
             >
               <CreditCard className={`mt-0.5 h-4 w-4 shrink-0 ${effectiveMethod === "card" ? "text-[#4b55f6]" : "text-[#5d606e]"}`} />
               <div>
@@ -679,7 +679,7 @@ function SettingsContent() {
           <nav className="flex flex-row gap-2 overflow-x-auto sm:w-48 sm:shrink-0 sm:flex-col sm:gap-1">
             {TABS.map(({ key, label, icon: Icon }) => (
               <button key={key} onClick={() => setTab(key)}
-                className={`flex h-9 items-center gap-2.5 whitespace-nowrap rounded-control px-4 text-left text-body font-normal sm:w-full ${tab === key ? "bg-fill font-medium text-ink" : "text-muted hover:bg-fill hover:text-ink"}`}>
+                className={`flex h-9 items-center gap-2.5 whitespace-nowrap rounded-control px-4 text-left text-body font-normal sm:w-full ${tab === key ? "bg-white font-medium text-ink shadow-control" : "text-muted hover:bg-white hover:text-ink"}`}>
                 <Icon className="h-4 w-4 shrink-0" />
                 {label}
               </button>

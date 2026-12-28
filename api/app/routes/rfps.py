@@ -7,6 +7,7 @@ from api.app.billing import flags
 from api.app.billing.access import is_locked
 from api.app.billing.limits import enforce_limit
 from api.app.matching import fit
+from api.app.matching.dedupe import unique
 from api.app.middleware.auth import get_current_user
 from api.db import RLS
 from api.db.client import db
@@ -101,7 +102,7 @@ async def list_rfps(
     next_cursor = rfps[-1].id if len(rfps) == PAGE_SIZE else None
     free_id = await _unlocked_id(user.workspaceId) if locked else None
     return {
-        "data": [_present(r, saved.get(r.id), light=True, locked=locked and r.id != free_id) for r in rfps],
+        "data": [_present(r, saved.get(r.id), light=True, locked=locked and r.id != free_id) for r in unique(rfps, keep=saved)],
         "nextCursor": next_cursor,
     }
 
@@ -171,6 +172,7 @@ async def today(user=Depends(get_current_user)):
     skipped = set(profile.get("skipped") or [])
     open_rfps = [r for r in await RLS.list_open(now) if not fit.is_noise(r.title)]
     saved = await RLS.saved_rows(user.workspaceId, [r.id for r in open_rfps])
+    open_rfps = unique(open_rfps, keep=saved)
 
     scored = [(r, fit.assess(r.title, r.country, r.deadline, profile, now)) for r in open_rfps if r.id not in skipped]
     soonest = lambda pair: pair[1]["daysLeft"] if pair[1]["daysLeft"] is not None else 10**6

@@ -54,7 +54,7 @@ export function Sidebar() {
         key={item.href}
         href={item.href}
         aria-current={on ? "page" : undefined}
-        className={`flex h-9 items-center gap-3 rounded-control px-3.5 text-body ${on ? "bg-fill font-medium text-ink" : "text-muted hover:bg-fill hover:text-ink"}`}
+        className={`flex h-9 items-center gap-3 rounded-control px-3.5 text-body ${on ? "bg-white font-medium text-ink shadow-control" : "text-muted hover:bg-white hover:text-ink"}`}
       >
         <item.icon size={17} strokeWidth={1.75} aria-hidden />
         {item.label}
@@ -70,7 +70,7 @@ export function Sidebar() {
 
   return (
     <>
-      <aside className="hidden w-[216px] shrink-0 flex-col gap-5 overflow-y-auto border-r border-line bg-white px-3 py-3 md:flex">
+      <aside className="hidden w-[216px] shrink-0 flex-col gap-5 overflow-y-auto px-3 py-3 md:flex">
         {brand}
         <nav className="flex flex-col gap-1" aria-label="Main">{MAIN.map(row)}</nav>
         <nav className="mt-auto flex flex-col gap-1" aria-label="Account">
@@ -87,7 +87,7 @@ export function Sidebar() {
             </div>
         </>
       )}
-      <nav className="fixed inset-x-0 bottom-0 z-[100] flex bg-white px-2 pb-[env(safe-area-inset-bottom)] border-t border-line md:hidden" aria-label="Main">
+      <nav className="fixed inset-x-0 bottom-0 z-[100] flex bg-white px-2 pb-[env(safe-area-inset-bottom)] shadow-pop md:hidden" aria-label="Main">
         {MAIN.map((item) => {
           const on = isActive(item.href) && !more;
           return (

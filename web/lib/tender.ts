@@ -63,7 +63,14 @@ export function shortName(title: string, buyer?: string | null): string {
     const cut = name.replace(new RegExp(`\\s+(?:for|at)\\s+(?:the\\s+)?${escaped}$`, "i"), "");
     if (cut.length >= 8) name = cut;
   }
-  name = name.replace(/(\d+)\s*\((?:one|two|three|four|five|six|seven|eight|nine|ten)\)/gi, "$1");
+  name = name.replace(/(\d+)\s*\((?:one|two|three|four|five|six|seven|eight|nine|ten)\)/gi, "$1")
+    .replace(/\b(?:one|two|three|four|five|six|seven|eight|nine|ten)\s*\((\d+)\)/gi, "$1");
+  // Specifications and add-ons are for the tender's own page. Cut them only while the name is long.
+  for (const re of [/\s*\([^)]*\)/g, /\s+\/\s+.*$/, /\s+and\s+(?:a|an)\s+.*$/i, /\s+and\s+(?:technology tools|related \w+|associated \w+|accessories)$/i]) {
+    if (name.length <= 48) break;
+    const cut = name.replace(re, "").trim();
+    if (cut.length >= 16) name = cut;
+  }
   for (const re of LONG_TAIL) {
     if (name.length <= 52) break;
     const cut = name.replace(re, "$1");

@@ -1806,20 +1806,15 @@ table.compare tbody th { color: #111; font-weight: 500; width: 40%; }
 .product {
   --primary: #18181b;
   --primary-dark: #000000;
-  --gray-50: #fbfbfc;
+  --gray-50: #f5f5f7;
   height: 100dvh;
   font-family: var(--font-product), system-ui, sans-serif;
-  background: #fbfbfc;
+  background: #f5f5f7;
   color: #18181b;
 }
 
 .product .main {
-  background: #fbfbfc;
-}
-
-/* The site-wide button reset removes border style, which would hide `border` on buttons. */
-.product button.border {
-  border-style: solid;
+  background: #f5f5f7;
 }
 
 .product :is(a, button, input, select, textarea):focus-visible {

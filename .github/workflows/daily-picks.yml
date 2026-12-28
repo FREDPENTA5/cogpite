@@ -1,0 +1,35 @@
+# Emails each person their new matching tenders, daily at 07:00 Kampala. Sends nothing
+# unless the daily-picks feature flag is on. Run it by hand with test_email for one test.
+name: Daily picks
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      test_email:
+        description: Send one test email to this address only
+        required: false
+
+concurrency:
+  group: daily-picks
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install asyncpg httpx
+      - name: Send picks
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          FRONTEND_URL: https://cogpite.com
+          PICKS_ONLY_TO: ${{ inputs.test_email }}
+          PYTHONPATH: .
+        run: python api/scripts/send_picks.py

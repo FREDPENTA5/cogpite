@@ -7,16 +7,16 @@ import { KIND_LABEL, kindOf, shortName, type Kind } from "@/lib/tender";
 // Surfaces and controls. One solid ink button per view; everything else is a solid grey fill.
 export const PAGE = "mx-auto w-full max-w-[1240px] px-3 pb-10 pt-4 sm:px-6 md:pt-6";
 export const NARROW = "mx-auto w-full max-w-[760px] px-3 pb-10 pt-4 sm:px-6 md:pt-6";
-export const PANEL = "rounded-panel border border-line bg-white p-4 sm:p-5";
+export const PANEL = "rounded-panel bg-white p-5 shadow-card sm:p-6";
 /** A card whose rows run edge to edge. */
-export const TABLE = "overflow-hidden rounded-panel border border-line bg-white";
+export const TABLE = "overflow-hidden rounded-panel bg-white p-2 shadow-card";
 export const H2 = "text-title font-semibold tracking-tight";
 export const BTN = "inline-flex min-h-9 items-center justify-center gap-2 rounded-control px-4 py-2 text-center text-body font-medium disabled:cursor-not-allowed disabled:opacity-40";
 export const PRIMARY = `${BTN} bg-ink text-white hover:bg-ink-soft`;
-export const SECONDARY = `${BTN} border border-line bg-white text-ink hover:bg-fill`;
+export const SECONDARY = `${BTN} bg-white text-ink shadow-control hover:bg-canvas`;
 export const QUIET = "text-body font-medium underline decoration-2 underline-offset-4 hover:text-brand";
-export const INPUT = "h-9 w-full min-w-0 rounded-control border border-line bg-white px-3 text-[16px] sm:text-body font-medium text-ink outline-none placeholder:text-muted focus:border-ink";
-export const chip = (on: boolean) => `h-8 rounded-control border px-3 text-small font-medium ${on ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:bg-fill"}`;
+export const INPUT = "h-9 w-full min-w-0 rounded-control bg-white px-3 shadow-control text-[16px] sm:text-body font-medium text-ink outline-none placeholder:text-muted focus:border-ink";
+export const chip = (on: boolean) => `h-8 rounded-full px-3.5 text-small font-medium ${on ? "bg-ink text-white" : "bg-white text-ink shadow-control hover:bg-canvas"}`;
 
 export const LEVEL: Record<string, string> = { strong: "Strong fit", good: "Good fit", possible: "Possible fit" };
 
@@ -69,7 +69,7 @@ const COLUMNS = "lg:grid lg:grid-cols-[20px_minmax(0,1fr)_minmax(0,220px)_72px]"
 
 export function TableHead() {
   return (
-    <div className={`hidden gap-3 border-b border-line px-4 py-2 text-meta text-muted ${COLUMNS}`} aria-hidden>
+    <div className={`hidden gap-3 px-3 pb-1 pt-2 text-meta text-muted ${COLUMNS}`} aria-hidden>
       <span />
       <span>Tender</span>
       <span>Buyer</span>
@@ -92,11 +92,11 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table }: 
 }) {
   const name = shortName(tender.title, tender.issuingAgency);
   return (
-    <li className={`${wideOnly ? "hidden lg:flex" : "flex"} flex-wrap items-center gap-x-3 border-b border-line px-4 last:border-b-0 ${selected ? "lg:bg-fill" : "hover:bg-fill"}`}>
+    <li className={`${wideOnly ? "hidden lg:flex" : "flex"} flex-wrap items-center gap-x-3 rounded-control px-3 transition-colors ${selected ? "lg:bg-fill" : "hover:bg-canvas"}`}>
       <Link
         href={`/dashboard/tender/${tender.id}`}
         aria-current={selected ? "true" : undefined}
-        className={`flex min-w-0 flex-1 items-center gap-3 py-2.5 ${table ? COLUMNS : ""} ${extra ? "basis-full sm:basis-0" : ""}`}
+        className={`flex min-w-0 flex-1 items-center gap-3 py-3 ${table ? COLUMNS : ""} ${extra ? "basis-full sm:basis-0" : ""}`}
         onClick={(e) => {
           if (onPick && window.matchMedia("(min-width: 1024px)").matches && !e.metaKey && !e.ctrlKey) {
             e.preventDefault();
@@ -119,7 +119,7 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table }: 
 
 /** A band inside a table that names the rows under it. */
 export function GroupLabel({ children }: { children: React.ReactNode }) {
-  return <h2 className="border-b border-line bg-canvas px-4 py-1.5 text-small font-semibold text-muted">{children}</h2>;
+  return <h2 className="px-3 pb-1 pt-4 text-small font-semibold text-ink">{children}</h2>;
 }
 
 const WEEKS = [

@@ -56,16 +56,16 @@ export function TopBar() {
   const item = "flex h-9 w-full items-center gap-2.5 rounded-control px-2.5 text-body text-ink hover:bg-fill";
 
   return (
-    <header className="sticky top-0 z-40 flex h-14 items-center justify-between gap-3 border-b border-line bg-white px-4 sm:px-6">
+    <header className="sticky top-0 z-40 flex h-14 items-center justify-between gap-3 bg-canvas px-4 sm:px-6">
       <p className="flex min-w-0 items-center gap-2.5 text-body">
         <span className="truncate font-medium">{workspace?.name ?? ""}</span>
-        {workspace && <span className="whitespace-nowrap rounded-full border border-line px-2 py-0.5 text-meta text-muted">{planName(workspace)}</span>}
+        {workspace && <span className="whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 shadow-control text-meta text-muted">{planName(workspace)}</span>}
       </p>
 
       <div className="flex shrink-0 items-center gap-2">
         <NotificationBell />
         <div className="relative" ref={menu}>
-          <button type="button" aria-haspopup="true" aria-expanded={open} aria-label="Account menu" onClick={() => setOpen((v) => !v)} className="flex h-10 items-center gap-2.5 rounded-control px-1.5 hover:bg-fill">
+          <button type="button" aria-haspopup="true" aria-expanded={open} aria-label="Account menu" onClick={() => setOpen((v) => !v)} className="flex h-10 items-center gap-2.5 rounded-control px-1.5 hover:bg-white">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-meta font-medium text-white" aria-hidden>{initials(person)}</span>
             <span className="hidden min-w-0 text-left sm:block">
               <span className="block max-w-[160px] truncate text-small font-medium leading-4">{person}</span>
@@ -74,8 +74,8 @@ export function TopBar() {
             <ChevronDown size={16} className="hidden text-muted sm:block" aria-hidden />
           </button>
           {open && (
-            <div className="absolute right-0 top-12 w-60 rounded-panel border border-line bg-white p-1.5 shadow-lg">
-              <div className="border-b border-line px-2.5 pb-2.5 pt-1.5">
+            <div className="absolute right-0 top-12 w-60 rounded-panel bg-white p-1.5 shadow-pop">
+              <div className="px-2.5 pb-2 pt-1.5">
                 <p className="truncate text-body font-medium">{person}</p>
                 <p className="truncate text-small text-muted">{me?.email}</p>
                 <p className="mt-1 text-small text-muted">{[role, planName(workspace)].filter(Boolean).join(", ")}</p>
