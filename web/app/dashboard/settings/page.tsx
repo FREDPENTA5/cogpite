@@ -442,6 +442,9 @@ function BillingTab() {
   const isEnterprise = ws?.plan === "ENTERPRISE_HUNTER";
   const isMarzPayWorkspace = ws?.billingProvider === "MARZPAY";
   const priceUgx = options?.mobileMoney.plans[target]?.amountUgx;
+  const maxMomoUgx = options?.mobileMoney.maxCollectionUgx ?? 200_000;
+  const momoExceedsLimit = typeof priceUgx === "number" && priceUgx > maxMomoUgx;
+  const effectiveMethod: "mobile_money" | "card" = momoExceedsLimit ? "card" : method;
   const priceLabel = priceUgx ? formatUgx(priceUgx) : "UGX ...";
   const priceUsd = target === "ENTERPRISE_HUNTER" ? "$499" : "$99";
   const planName = target === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout";
@@ -511,75 +514,101 @@ function BillingTab() {
           {loading ? "Redirecting..." : "Manage subscription"}
         </button>
       ) : (
-        <div className="space-y-4 rounded-panel border border-fill p-4 sm:p-5">
+        <div className="space-y-5 rounded-[8px] border border-[#e7e9f0] bg-white p-5 sm:p-6">
           <div>
-            <h3 className={H2}>
-              {isEnterprise ? "Renew Enterprise Hunter" : `Choose how to subscribe to ${planName}`}
+            <h3 className="text-[16px] font-medium text-[#0b0c10] tracking-[-0.015em]">
+              {isEnterprise ? "Renew Enterprise Hunter" : `Subscribe to ${planName}`}
             </h3>
-            <p className="text-meta text-muted mt-0.5">
-              Pay locally with Uganda Mobile Money (MTN MoMo or Airtel Money) or with a bank card in USD.
+            <p className="text-[13px] text-[#5d606e] mt-1">
+              Pay locally with Uganda Mobile Money (MTN MoMo or Airtel Money) or by Visa / Mastercard in USD.
             </p>
           </div>
 
           {!isEnterprise && (
-            <div className="flex flex-wrap gap-2">
+            <div className="inline-flex items-center gap-1 rounded-[6px] border border-[#e7e9f0] bg-[#f7f8fb] p-1">
               {(["LOCAL_SCOUT", "ENTERPRISE_HUNTER"] as PlanTier[]).map((p) => (
-                <button key={p} type="button" disabled={!!momoPending} onClick={() => setChoice(p)}
-                  className={chip(target === p)}>
+                <button
+                  key={p}
+                  type="button"
+                  disabled={!!momoPending}
+                  onClick={() => { setChoice(p); setError(""); }}
+                  className={`px-3.5 py-1.5 text-[13px] font-medium rounded-[4px] transition-colors ${
+                    target === p
+                      ? "bg-[#0b0c10] text-white"
+                      : "text-[#5d606e] hover:text-[#0b0c10]"
+                  }`}
+                >
                   {p === "LOCAL_SCOUT" ? "Local Scout" : "Enterprise Hunter"}
                 </button>
               ))}
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               type="button"
-              onClick={() => { setMethod("mobile_money"); setError(""); }}
-              className={`flex items-start gap-3 rounded-control p-4 text-left ${method === "mobile_money" ? "bg-ink text-white" : "bg-fill"}`}
+              disabled={momoExceedsLimit}
+              onClick={() => { if (!momoExceedsLimit) { setMethod("mobile_money"); setError(""); } }}
+              className={`flex items-start gap-3 rounded-[6px] border p-4 text-left transition-colors ${
+                momoExceedsLimit
+                  ? "border-[#e7e9f0] bg-[#f7f8fb] opacity-60 cursor-not-allowed"
+                  : effectiveMethod === "mobile_money"
+                    ? "border-[#4b55f6] bg-[#fafbfe] ring-1 ring-[#4b55f6]"
+                    : "border-[#e7e9f0] bg-white hover:border-[#cbd0dc]"
+              }`}
             >
-              <Smartphone className="mt-0.5 h-5 w-5 shrink-0" />
+              <Smartphone className={`mt-0.5 h-4 w-4 shrink-0 ${effectiveMethod === "mobile_money" && !momoExceedsLimit ? "text-[#4b55f6]" : "text-[#5d606e]"}`} />
               <div>
-                <p className="text-body font-bold">Mobile Money (Uganda)</p>
-                <p className="mt-0.5 text-small">MTN or Airtel, {priceLabel} for 30 days</p>
+                <p className="text-[14px] font-medium text-[#0b0c10]">Mobile Money (Uganda)</p>
+                <p className="mt-0.5 text-[12.5px] text-[#5d606e]">
+                  {momoExceedsLimit
+                    ? `Limit ${formatUgx(maxMomoUgx)} per MoMo tx — use Card below`
+                    : `MTN or Airtel · ${priceLabel} for 30 days`}
+                </p>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => { setMethod("card"); setError(""); }}
-              className={`flex items-start gap-3 rounded-control p-4 text-left ${method === "card" ? "bg-ink text-white" : "bg-fill"}`}
+              className={`flex items-start gap-3 rounded-[6px] border p-4 text-left transition-colors ${
+                effectiveMethod === "card"
+                  ? "border-[#4b55f6] bg-[#fafbfe] ring-1 ring-[#4b55f6]"
+                  : "border-[#e7e9f0] bg-white hover:border-[#cbd0dc]"
+              }`}
             >
-              <CreditCard className="mt-0.5 h-5 w-5 shrink-0" />
+              <CreditCard className={`mt-0.5 h-4 w-4 shrink-0 ${effectiveMethod === "card" ? "text-[#4b55f6]" : "text-[#5d606e]"}`} />
               <div>
-                <p className="text-body font-bold">Card (USD)</p>
-                <p className="mt-0.5 text-small">Visa or Mastercard through Bachs, {priceUsd} a month</p>
+                <p className="text-[14px] font-medium text-[#0b0c10]">Card (USD)</p>
+                <p className="mt-0.5 text-[12.5px] text-[#5d606e]">
+                  Visa or Mastercard via Bachs · {priceUsd}/mo
+                </p>
               </div>
             </button>
           </div>
 
-          {method === "mobile_money" ? (
+          {effectiveMethod === "mobile_money" ? (
             momoPending ? (
-              <div role="status" className="space-y-3 rounded-control bg-ink p-4 text-white">
+              <div role="status" className="space-y-3 rounded-[6px] border border-[#e7e9f0] bg-[#0b0c10] p-4 text-white">
                 <div className="flex items-start gap-2.5">
-                  <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin" />
-                  <div className="text-small">
-                    <p className="font-semibold">Waiting for Mobile Money PIN approval</p>
-                    <p className="text-meta mt-1">{momoMessage}</p>
+                  <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-[#818cf8]" />
+                  <div className="text-[13.5px]">
+                    <p className="font-medium">Waiting for Mobile Money PIN approval</p>
+                    <p className="text-[12.5px] text-white/75 mt-1">{momoMessage}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-4 pt-1">
                   <button
                     type="button"
                     onClick={handleCheckStatusNow}
-                    className="rounded-control bg-white px-4 py-2 text-small font-bold text-ink"
+                    className="rounded-[6px] bg-white px-3.5 py-2 text-[13px] font-medium text-[#0b0c10] hover:bg-slate-100 transition-colors"
                   >
                     Check status now
                   </button>
                   <button
                     type="button"
                     onClick={() => { setMomoPending(null); setMomoMessage(""); }}
-                    className="text-small font-semibold text-white underline underline-offset-4"
+                    className="text-[13px] text-white/80 hover:text-white underline underline-offset-4"
                   >
                     Use another number
                   </button>
@@ -596,7 +625,7 @@ function BillingTab() {
                       placeholder="0772 123 456 or +256701123456"
                     />
                     {detectedNetwork && (
-                      <span className="shrink-0 rounded-full bg-ink px-3 py-1.5 text-small font-bold text-white">
+                      <span className="shrink-0 rounded-[6px] border border-[#e7e9f0] bg-[#f7f8fb] px-3 py-2 text-[12.5px] font-medium text-[#0b0c10]">
                         {detectedNetwork}
                       </span>
                     )}
@@ -606,7 +635,7 @@ function BillingTab() {
                   type="button"
                   onClick={handleMobileMoneyPay}
                   disabled={loading || !phone.trim()}
-                  className={PRIMARY}
+                  className="inline-flex items-center justify-center rounded-[6px] bg-[#4b55f6] hover:bg-[#3b45e6] disabled:opacity-50 px-5 py-2.5 text-[13.5px] font-medium text-white transition-colors"
                 >
                   {loading
                     ? "Sending prompt..."
@@ -614,25 +643,33 @@ function BillingTab() {
                       ? `Add 30 days for ${priceLabel}`
                       : `Pay ${priceLabel} with Mobile Money`}
                 </button>
-                <p className="text-meta text-muted">
+                <p className="text-[12.5px] text-[#5d606e]">
                   Powered by MarzPay. You will receive a USSD PIN prompt on your phone to approve the 30-day subscription.
                 </p>
               </div>
             )
           ) : (
-            <div className="space-y-2">
-              <button onClick={handleUpgrade} disabled={loading}
-                className={PRIMARY}>
-                {loading ? "Redirecting..." : `Pay ${priceUsd} a month by card`}
+            <div className="space-y-3">
+              <button
+                type="button"
+                onClick={handleUpgrade}
+                disabled={loading}
+                className="inline-flex items-center justify-center rounded-[6px] bg-[#0b0c10] hover:bg-black disabled:opacity-50 px-5 py-2.5 text-[13.5px] font-medium text-white transition-colors"
+              >
+                {loading ? "Redirecting..." : `Continue to card checkout (${priceUsd}/mo)`}
               </button>
-              <p className="text-meta text-muted">
+              <p className="text-[12.5px] text-[#5d606e]">
                 Recurring monthly card billing in USD powered by Bachs. Cancel anytime from the billing portal.
               </p>
             </div>
           )}
         </div>
       )}
-      {error && <p role="alert" className="text-small font-semibold text-urgent">{error}</p>}
+      {error && (
+        <div role="alert" className="rounded-[6px] border border-red-200 bg-red-50 px-4 py-3 text-[13.5px] text-red-700">
+          {error}
+        </div>
+      )}
     </div>
   );
 }

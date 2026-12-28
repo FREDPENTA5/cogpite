@@ -218,6 +218,7 @@ export interface BillingOptions {
     provider: string;
     currency: string;
     periodDays: number;
+    maxCollectionUgx?: number;
     networks: string[];
     plans: Record<PlanTier, { amountUgx: number }>;
   };

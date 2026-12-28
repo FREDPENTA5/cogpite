@@ -13,6 +13,7 @@ import httpx
 
 DEFAULT_BASE_URL = "https://wallet.wearemarz.com/api/v1"
 SUBSCRIPTION_PERIOD_DAYS = 30
+DEFAULT_MAX_COLLECTION_UGX = 200_000
 
 DEFAULT_PLAN_AMOUNTS_UGX: dict[str, int] = {
     "LOCAL_SCOUT": 365_000,
@@ -55,6 +56,13 @@ def get_proxy_url() -> str | None:
 def marzpay_configured() -> bool:
     """True when MarzPay API credentials are set in this environment."""
     return bool(get_api_key() and get_api_secret())
+
+
+def get_max_collection_ugx() -> int:
+    env_val = os.environ.get("MARZPAY_MAX_COLLECTION_UGX", "").strip()
+    if env_val.isdigit() and int(env_val) > 0:
+        return int(env_val)
+    return DEFAULT_MAX_COLLECTION_UGX
 
 
 def get_plan_amount_ugx(plan: str) -> int:
@@ -174,7 +182,7 @@ _FRIENDLY_FAILURE_REASONS: dict[str, str] = {
 }
 
 
-def _extract_failure_reason(tx: dict[str, Any], col: dict[str, Any], data: dict[str, Any]) -> str | None:
+def extract_failure_reason(tx: dict[str, Any], col: dict[str, Any], data: dict[str, Any]) -> str | None:
     raw_reason = tx.get("failure_reason") or data.get("failure_reason") or data.get("reason")
     if not raw_reason:
         desc = col.get("description") or data.get("description") or ""
@@ -198,7 +206,7 @@ def _extract_transaction(payload: dict[str, Any]) -> dict[str, Any]:
         "status": map_status(tx.get("status") or data.get("status")),
         "provider_reference": tx.get("provider_reference") or data.get("provider_reference"),
         "provider": col.get("provider") or data.get("provider"),
-        "failure_reason": _extract_failure_reason(tx, col, data),
+        "failure_reason": extract_failure_reason(tx, col, data),
         "raw": payload,
     }
 

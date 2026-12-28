@@ -52,6 +52,7 @@ async def billing_options(user=Depends(get_current_user)):
             "provider": "marzpay",
             "currency": "UGX",
             "periodDays": marzpay.SUBSCRIPTION_PERIOD_DAYS,
+            "maxCollectionUgx": marzpay.get_max_collection_ugx(),
             "networks": ["MTN MoMo", "Airtel Money"],
             "plans": {
                 plan: {"amountUgx": await access.mobile_money_amount(plan, user.workspaceId)}
@@ -174,7 +175,11 @@ async def mobile_money_status(reference: str, user=Depends(require_admin)):
     if not payment or payment.workspaceId != user.workspaceId:
         raise HTTPException(status_code=404, detail="Payment not found.")
 
-    if payment.status in ("PENDING", "PROCESSING") and getattr(payment, "transactionUuid", None) and marzpay.marzpay_configured():
+    needs_remote_check = (
+        payment.status in ("PENDING", "PROCESSING")
+        or (payment.status == "FAILED" and not getattr(payment, "failureReason", None))
+    )
+    if needs_remote_check and getattr(payment, "transactionUuid", None) and marzpay.marzpay_configured():
         try:
             remote = await marzpay.get_collection_status(payment.transactionUuid)
             payment = await marzpay.apply_mobile_money_status(

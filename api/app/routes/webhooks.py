@@ -114,7 +114,7 @@ async def marzpay_webhook(request: Request):
     tx_uuid = tx.get("uuid") or payload.get("uuid")
     provider_ref = tx.get("provider_reference") or payload.get("provider_reference")
     provider = col.get("provider") or payload.get("provider")
-    failure_reason = tx.get("failure_reason") or payload.get("failure_reason") or payload.get("reason")
+    failure_reason = marzpay.extract_failure_reason(tx, col, payload)
 
     if event_type == "collection.completed":
         status = "COMPLETED"
