@@ -186,7 +186,7 @@ export default function AllTendersPage() {
           <div className="flex gap-2">
             <div className="relative flex-1">
               <Search size={16} strokeWidth={2} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
-              <input ref={searchRef} className={`${INPUT} pl-9 pr-9`} placeholder="Search by name or buyer" aria-label="Search tenders" value={query} onChange={(e) => setQuery(e.target.value)} />
+              <input ref={searchRef} className={`${INPUT} pl-9 pr-9`} placeholder={isLocked ? "Search by name" : "Search by name or buyer"} aria-label="Search tenders" value={query} onChange={(e) => setQuery(e.target.value)} />
               {query ? (
                 <button
                   type="button"

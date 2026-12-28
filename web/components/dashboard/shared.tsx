@@ -161,7 +161,8 @@ export function TableHead({ showBudget = true }: { showBudget?: boolean }) {
     <div className={`hidden gap-3 border-b border-[#efefe9] px-3 pb-2 pt-2 text-meta text-muted ${showBudget ? COLS_WITH_BUDGET : COLS_COMPACT}`} aria-hidden>
       <span />
       <span>Tender</span>
-      <span>Buyer</span>
+      {/* Budget is hidden only on locked lists, where this column shows the country. */}
+      <span>{showBudget ? "Buyer" : "Country"}</span>
       {showBudget && <span>Budget</span>}
       <span className="text-right">Closes in</span>
     </div>

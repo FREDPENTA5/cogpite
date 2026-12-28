@@ -54,7 +54,8 @@ export function Focus({ tender, children, heading = "h2" }: { tender: Focused; c
   const specs = [
     budget ? ["Budget", budget] : null,
     tender.complexity ? ["Complexity", titleCase(tender.complexity)] : null,
-    tender.country ? ["Country", tender.country] : null,
+    // Locked, the line under the name already gives the country.
+    tender.country && !tender.locked ? ["Country", tender.country] : null,
     matchScore ? ["AI match", matchScore] : null,
   ].filter((x): x is [string, string] => Boolean(x));
 
@@ -117,7 +118,8 @@ export function Focus({ tender, children, heading = "h2" }: { tender: Focused; c
         </div>
       )}
 
-      {tender.locked && (
+      {/* Beside a list the banner already says this. The tender's own page has only this. */}
+      {tender.locked && heading === "h1" && (
         <div className="mt-3 flex items-start gap-2.5 rounded-control bg-canvas p-3 text-small text-muted">
           <Lock size={15} strokeWidth={2} className="mt-0.5 shrink-0 text-ink" aria-hidden />
           <span>Buyer details, budget, tech stack, complexity, and the official tender notice unlock with a plan.</span>
