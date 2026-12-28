@@ -26,8 +26,11 @@ export function TopBar() {
   const menu = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const loadWorkspace = () => api.getWorkspace().then(setWorkspace).catch(() => {});
     api.getProfile().then(setMe).catch(() => {});
-    api.getWorkspace().then(setWorkspace).catch(() => {});
+    loadWorkspace();
+    window.addEventListener("cogpite:workspace-updated", loadWorkspace);
+    return () => window.removeEventListener("cogpite:workspace-updated", loadWorkspace);
   }, []);
 
   useEffect(() => setOpen(false), [pathname]);

@@ -152,17 +152,38 @@ async def _unlocked_id(workspace_id: str) -> str | None:
 class ProfileBody(BaseModel):
     services: list[str] = Field(default_factory=list, max_length=20)
     countries: list[str] = Field(default_factory=list, max_length=10)
+    budgetTiers: list[str] = Field(default_factory=list, max_length=10)
+    techStack: list[str] = Field(default_factory=list, max_length=30)
 
 
 @router.put("/profile")
 async def set_profile(body: ProfileBody, user=Depends(get_current_user)):
     services = [s for s in fit.SERVICES if s in body.services]
     countries = [c for c in fit.COUNTRIES if c in body.countries]
+    budget_tiers = [b for b in fit.BUDGET_TIERS if b in body.budgetTiers]
+    tech_stack = []
+    seen_tech: set[str] = set()
+    for raw in body.techStack:
+        cleaned = raw.strip()[:40]
+        if cleaned and cleaned.lower() not in seen_tech:
+            seen_tech.add(cleaned.lower())
+            tech_stack.append(cleaned)
     if not services:
         raise _invalid("services", "Pick at least one thing you sell.")
-    profile = {**await _workspace_profile(user.workspaceId), "services": services, "countries": countries}
+    profile = {
+        **await _workspace_profile(user.workspaceId),
+        "services": services,
+        "countries": countries,
+        "budgetTiers": budget_tiers,
+        "techStack": tech_stack,
+    }
     await _save_profile(user.workspaceId, profile)
-    return {"services": services, "countries": countries}
+    return {
+        "services": services,
+        "countries": countries,
+        "budgetTiers": budget_tiers,
+        "techStack": tech_stack,
+    }
 
 
 @router.get("/today")
@@ -175,12 +196,28 @@ async def today(user=Depends(get_current_user)):
     saved = await RLS.saved_rows(user.workspaceId, [r.id for r in open_rfps])
     open_rfps = unique(open_rfps, keep=saved)
 
-    scored = [(r, fit.assess(r.title, r.country, r.deadline, profile, now)) for r in open_rfps if r.id not in skipped]
+    locked = await is_locked(user.workspaceId)
+    scored = [
+        (
+            r,
+            fit.assess(
+                r.title,
+                r.country,
+                r.deadline,
+                profile,
+                now,
+                budget_tier=r.budgetTier,
+                tech_stack=r.techStack,
+                locked=locked,
+            ),
+        )
+        for r in open_rfps
+        if r.id not in skipped
+    ]
     soonest = lambda pair: pair[1]["daysLeft"] if pair[1]["daysLeft"] is not None else 10**6
     matches = sorted((p for p in scored if p[1]["level"]), key=lambda p: (-p[1]["score"], soonest(p)))
     others = sorted((p for p in scored if not p[1]["level"]), key=soonest)
 
-    locked = await is_locked(user.workspaceId)
     free_id = None
     if locked and await flags.flag_on(flags.WEEKLY_UNLOCK, user.workspaceId):
         free_id = await _unlocked_id(user.workspaceId)
@@ -195,9 +232,16 @@ async def today(user=Depends(get_current_user)):
         return {**data, "fit": assessment, "freeThisWeek": rfp.id == free_id}
 
     return {
-        "profile": {"services": profile.get("services", []), "countries": profile.get("countries", [])},
+        "profile": {
+            "services": profile.get("services", []),
+            "countries": profile.get("countries", []),
+            "budgetTiers": profile.get("budgetTiers", []),
+            "techStack": profile.get("techStack", []),
+        },
         "services": [{"id": k, "label": v[0]} for k, v in fit.SERVICES.items()],
         "countries": list(fit.COUNTRIES),
+        "budgetTiers": list(fit.BUDGET_TIERS),
+        "techStacks": list(fit.TECH_STACKS),
         "matches": [card(p) for p in matches[:25]],
         "others": [card(p) for p in others[:10]],
         "counts": {
@@ -244,7 +288,15 @@ async def get_rfp(rfp_id: str, user=Depends(get_current_user)):
     data = _present(rfp, saved.get(rfp.id), locked=locked)
     profile = await _workspace_profile(user.workspaceId)
     data.pop("confidenceScore", None)
-    data["fit"] = fit.assess(rfp.title, rfp.country, rfp.deadline, profile)
+    data["fit"] = fit.assess(
+        rfp.title,
+        rfp.country,
+        rfp.deadline,
+        profile,
+        budget_tier=rfp.budgetTier,
+        tech_stack=rfp.techStack,
+        locked=locked,
+    )
     data["stage"] = getattr(saved.get(rfp.id), "stage", None)
     return data
 

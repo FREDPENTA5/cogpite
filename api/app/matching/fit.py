@@ -17,6 +17,11 @@ SERVICES = {
     "consultancy": ("ICT consultancy", r"consultan\w*|advisory|feasibility|ict audit|systems audit|strategy"),
 }
 COUNTRIES = ("Uganda", "Kenya", "Rwanda", "Tanzania")
+BUDGET_TIERS = ("SMALL", "MEDIUM", "LARGE", "ENTERPRISE")
+TECH_STACKS = (
+    "Cisco", "Fortinet", "Microsoft", "AWS", "Oracle", "SAP",
+    "Linux", "VMware", "Fiber / LAN", "Python", "React", "PostgreSQL",
+)
 
 _patterns = {key: re.compile(rf"\b(?:{words})\b", re.I) for key, (_, words) in SERVICES.items()}
 # Civil works that keyword tagging mistakes for ICT ("last mile connectivity" is water pipes).
@@ -47,7 +52,17 @@ def days_left(deadline, now: datetime | None = None) -> int | None:
     return math.ceil(seconds / 86400)
 
 
-def assess(title: str, country: str | None, deadline, profile: dict | None, now: datetime | None = None) -> dict:
+def assess(
+    title: str,
+    country: str | None,
+    deadline,
+    profile: dict | None,
+    now: datetime | None = None,
+    *,
+    budget_tier: str | None = None,
+    tech_stack: list[str] | None = None,
+    locked: bool = False,
+) -> dict:
     """{level, score, reasons, cautions, daysLeft}. level is None when it is not a match."""
     found = services_in(title)
     left = days_left(deadline, now)
@@ -61,19 +76,41 @@ def assess(title: str, country: str | None, deadline, profile: dict | None, now:
     if not matched:
         return {"level": None, "score": 0, "reasons": reasons, "cautions": cautions, "daysLeft": left}
 
-    score = 60
+    score = 55
     reasons.append("Matches your " + " and ".join(SERVICES[s][0].lower() for s in matched[:2]))
     countries = (profile or {}).get("countries") or []
     if country and country in countries:
-        score += 25
+        score += 20
         reasons.append(f"In {country}, where you bid")
     elif countries and country:
         score -= 20
         cautions.append(f"{country} is outside your markets")
+
+    # Budget & tech stack scoring only run on unlocked tenders so locked fields are never revealed.
+    if not locked:
+        wanted_budgets = [b for b in (profile or {}).get("budgetTiers") or [] if b in BUDGET_TIERS]
+        if wanted_budgets and budget_tier:
+            if budget_tier in wanted_budgets:
+                score += 10
+                reasons.append(f"{budget_tier.capitalize()} budget fits your target")
+            else:
+                score -= 10
+                cautions.append(f"{budget_tier.capitalize()} budget is outside your target")
+
+        wanted_tech = [t.strip() for t in (profile or {}).get("techStack") or [] if isinstance(t, str) and t.strip()]
+        if wanted_tech:
+            haystack = " ".join([title or "", *(tech_stack or [])]).lower()
+            hit_tech = [t for t in wanted_tech if t.lower() in haystack]
+            if hit_tech:
+                score += 15
+                reasons.append("Uses " + ", ".join(hit_tech[:2]))
+
     if left is None or left >= 10:
         score += 15
         reasons.append("Enough time to prepare a bid")
     elif left >= 4:
         score += 8
+
+    score = max(0, min(100, score))
     level = "strong" if score >= 85 else "good" if score >= 60 else "possible"
     return {"level": level, "score": score, "reasons": reasons, "cautions": cautions, "daysLeft": left}

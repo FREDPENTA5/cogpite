@@ -147,12 +147,16 @@ export type TodayTender = Rfp & { fit: Fit; freeThisWeek?: boolean };
 export interface MatchProfile {
   services: string[];
   countries: string[];
+  budgetTiers?: BudgetTier[];
+  techStack?: string[];
 }
 
 export interface TodayResponse {
   profile: MatchProfile;
   services: { id: string; label: string }[];
   countries: string[];
+  budgetTiers?: BudgetTier[];
+  techStacks?: string[];
   matches: TodayTender[];
   others: TodayTender[];
   counts: { matches: number; open: number; closingThisWeek: number };

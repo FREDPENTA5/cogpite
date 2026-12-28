@@ -153,7 +153,7 @@ export default function TodayPage() {
             </p>
           )}
         </div>
-        {hasProfile && !editing && <button type="button" className={SECONDARY} onClick={() => setEditing(true)}>Edit what you sell</button>}
+        {hasProfile && !editing && <button type="button" className={SECONDARY} onClick={() => setEditing(true)}>Edit company profile</button>}
       </header>
 
       {data.locked && <UnlockBanner />}
