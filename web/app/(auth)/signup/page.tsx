@@ -97,8 +97,8 @@ function SignupForm() {
 
   return (
     <AuthShell
-      title="Create your free account"
-      subtitle="Follow East African ICT tenders. No card needed."
+      title="Create your account"
+      subtitle="Track East African ICT tenders in one workspace."
       banner={
         digestMarket ? (
           <Notice tone="info">
