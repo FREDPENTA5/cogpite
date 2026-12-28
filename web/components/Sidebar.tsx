@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { getToken } from "@/lib/auth";
 import { BarChart3, Bell, Columns3, CreditCard, Ellipsis, Search, Settings, Sun, type LucideIcon } from "lucide-react";
 
@@ -25,6 +25,7 @@ const MOBILE_MAIN = MAIN.slice(0, 4);
 const MOBILE_MORE = [MAIN[4], ...ACCOUNT];
 
 export function Sidebar() {
+  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [more, setMore] = useState(false);
@@ -35,11 +36,43 @@ export function Sidebar() {
     sync();
     window.addEventListener("pageshow", sync);
     document.addEventListener("visibilitychange", sync);
+
+    // Quick-jump navigation: press "g" then t/p/a/l/i/s
+    let chordAt = 0;
+    const ROUTES: Record<string, string> = {
+      t: "/dashboard",
+      p: "/dashboard/pipeline",
+      a: "/dashboard/all",
+      l: "/dashboard/alerts",
+      i: "/dashboard/analytics",
+      s: "/dashboard/settings",
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (document.activeElement?.tagName ?? "").toUpperCase();
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      const k = e.key.toLowerCase();
+      const now = Date.now();
+      if (k === "g") {
+        chordAt = now;
+        return;
+      }
+      if (chordAt && now - chordAt < 900 && ROUTES[k]) {
+        chordAt = 0;
+        e.preventDefault();
+        router.push(ROUTES[k]);
+      } else {
+        chordAt = 0;
+      }
+    };
+    window.addEventListener("keydown", onKey);
+
     return () => {
       window.removeEventListener("pageshow", sync);
       document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener("keydown", onKey);
     };
-  }, []);
+  }, [router]);
 
   useEffect(() => setMore(false), [pathname, searchParams]);
 

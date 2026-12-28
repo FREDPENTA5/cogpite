@@ -51,7 +51,7 @@ export default function InsightsPage() {
   if (!data) return <Loading label="Loading insights" />;
 
   return (
-    <div className={NARROW}>
+    <div className={`${NARROW} animate-panel-in`}>
       <header className={PANEL}>
         <BigCount value={data.total_complete}>tenders tracked</BigCount>
         <p className="mt-4 text-body text-muted">

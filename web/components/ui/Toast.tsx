@@ -62,7 +62,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               key={t.id}
               type="button"
               role="status"
-              className={`rounded-control px-4 py-3 text-left text-body font-medium shadow-pop transition-opacity duration-200 ${tone[t.type]} ${t.exiting ? "opacity-0" : "opacity-100"}`}
+              className={`animate-panel-in rounded-control px-4 py-3 text-left text-body font-medium shadow-pop transition-opacity duration-200 ${tone[t.type]} ${t.exiting ? "opacity-0" : "opacity-100"}`}
               onClick={() => remove(t.id)}
             >
               {t.message}

@@ -38,13 +38,16 @@ export default function PipelinePage() {
 
   const move = async (id: string, stage: Stage) => {
     setError("");
+    const previous = rows;
+    const label = STAGES.find((s) => s.id === stage)?.label ?? stage;
+    setRows((list) => list?.map((r) => (r.rfp.id === id ? { ...r, stage } : r)) ?? null);
+    toast(`Moved to ${label}`);
     try {
       await api.setStage(id, stage);
-      setRows((list) => list?.map((r) => (r.rfp.id === id ? { ...r, stage } : r)) ?? null);
-      const label = STAGES.find((s) => s.id === stage)?.label ?? stage;
-      toast(`Moved to ${label}`);
     } catch {
+      setRows(previous);
       setError("That did not save. Try again.");
+      toast("Could not move bid. Try again.", "error");
     }
   };
 
@@ -76,7 +79,7 @@ export default function PipelinePage() {
   const visibleGroups = groups.filter((g) => g.rows.length && (!stageFilter || g.id === stageFilter));
 
   return (
-    <div className={NARROW}>
+    <div className={`${NARROW} animate-panel-in`}>
       <header className={PANEL}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>

@@ -89,7 +89,7 @@ export function TopBar() {
             <ChevronDown size={16} className="hidden text-muted sm:block" aria-hidden />
           </button>
           {open && (
-            <div className="absolute right-0 top-12 w-60 rounded-panel bg-white p-1.5 shadow-pop">
+            <div className="animate-panel-in absolute right-0 top-12 w-60 rounded-panel bg-white p-1.5 shadow-pop">
               <div className="px-2.5 pb-2 pt-1.5">
                 <p className="truncate text-body font-medium">{person}</p>
                 <p className="truncate text-small text-muted">{me?.email}</p>

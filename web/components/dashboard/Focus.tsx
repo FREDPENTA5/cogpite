@@ -62,7 +62,7 @@ export function Focus({ tender, children, heading = "h2" }: { tender: Focused; c
   const posted = publishedAgo(tender.publishedAt);
 
   return (
-    <article className="rounded-panel bg-white p-5 text-ink shadow-card sm:p-6">
+    <article key={tender.id} className="animate-panel-in rounded-panel bg-white p-5 text-ink shadow-card sm:p-6">
       <div className="flex items-start gap-3">
         <span className="mt-0.5"><KindIcon title={tender.title} /></span>
         <div className="min-w-0">

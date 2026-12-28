@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Check, ExternalLink, Lock } from "lucide-react";
+import { ArrowLeft, Check, ExternalLink, Link2, Lock } from "lucide-react";
 import { api, type Fit, type Rfp, type Stage } from "@/lib/api";
 import { tidy } from "@/lib/title";
 import { useToast } from "@/components/ui/Toast";
@@ -37,6 +37,18 @@ export function TenderDetail({ id }: { id: string }) {
   const [notesSaving, setNotesSaving] = useState(false);
   const [notesState, setNotesState] = useState("");
   const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const [copied, setCopied] = useState(false);
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      toast("Link copied");
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      toast("Could not copy link", "error");
+    }
+  };
 
   useEffect(() => {
     if (!id) return;
@@ -138,11 +150,19 @@ export function TenderDetail({ id }: { id: string }) {
     ["Technology", tender.techStack?.length ? tender.techStack.join(", ") : null],
   ].filter((f): f is [string, string] => Boolean(f[1]));
 
+  const readyCount = CHECKS.filter((c) => checked[c.id]).length;
+  const allReady = readyCount === CHECKS.length;
+
   return (
-    <div className={NARROW}>
-      <button type="button" onClick={goBack} className={`${SECONDARY} mb-3 bg-white`}>
-        <ArrowLeft size={18} strokeWidth={2} aria-hidden /> Back
-      </button>
+    <div className={`${NARROW} animate-panel-in`}>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <button type="button" onClick={goBack} className={`${SECONDARY} bg-white`}>
+          <ArrowLeft size={18} strokeWidth={2} aria-hidden /> Back
+        </button>
+        <button type="button" onClick={copyLink} className={`${SECONDARY} bg-white`}>
+          {copied ? <><Check size={15} strokeWidth={2.5} aria-hidden /> Copied</> : <><Link2 size={15} strokeWidth={2} aria-hidden /> Copy link</>}
+        </button>
+      </div>
 
       <Focus heading="h1" tender={{ ...tender, summary: null }}>
         {tender.locked ? (
@@ -237,14 +257,20 @@ export function TenderDetail({ id }: { id: string }) {
         <section className={`${PANEL} mt-4`}>
           <div className="flex items-center justify-between gap-4">
             <h2 className={H2}>Go / No-Go checklist</h2>
-            <span className="text-small font-medium tabular-nums text-muted">
-              {CHECKS.filter((c) => checked[c.id]).length} of {CHECKS.length} ready
-            </span>
+            {allReady ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2.5 py-0.5 text-small font-medium text-brand">
+                <Check size={13} strokeWidth={2.5} aria-hidden /> Ready to bid
+              </span>
+            ) : (
+              <span className="text-small font-medium tabular-nums text-muted">
+                {readyCount} of {CHECKS.length} ready
+              </span>
+            )}
           </div>
           <div className="mt-3 h-1.5 w-full rounded-full bg-fill">
             <div
-              className="h-1.5 rounded-full bg-brand transition-all"
-              style={{ width: `${(CHECKS.filter((c) => checked[c.id]).length / CHECKS.length) * 100}%` }}
+              className="h-1.5 rounded-full bg-brand transition-all duration-300"
+              style={{ width: `${(readyCount / CHECKS.length) * 100}%` }}
             />
           </div>
           <ul className="mt-4 divide-y divide-[#efefe9]">

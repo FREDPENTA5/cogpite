@@ -7,6 +7,7 @@ import { api, ApiError, type TodayResponse, type TodayTender } from "@/lib/api";
 import { useToast } from "@/components/ui/Toast";
 import { ProfileForm } from "@/components/dashboard/ProfileForm";
 import { Focus, UnlockLink } from "@/components/dashboard/Focus";
+import { useListKeyboard } from "@/components/dashboard/useListKeyboard";
 import { BigCount, GroupLabel, H2, Loading, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, TABLE, TableHead, TenderRow, UnlockBanner, byWeek, tenderHref } from "@/components/dashboard/shared";
 
 const list = (words: string[]) => (words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}` : words[0]);
@@ -50,16 +51,22 @@ export default function TodayPage() {
     }
   };
 
-  const quickSave = async (t: TodayTender) => {
+  const quickSave = useCallback(async (t: TodayTender) => {
+    const nextSaved = !(t.saved || t.isSaved);
+    const patch = (arr: TodayTender[], val: boolean) =>
+      arr.map((x) => (x.id === t.id ? { ...x, saved: val, isSaved: val } : x));
+    setData((prev) => (prev ? { ...prev, matches: patch(prev.matches, nextSaved), others: patch(prev.others, nextSaved) } : prev));
+    toast(nextSaved ? "Saved to your pipeline" : "Removed from pipeline", nextSaved ? "success" : "info");
     try {
       const res = await api.saveRfp(t.id);
-      const patch = (arr: TodayTender[]) => arr.map((x) => (x.id === t.id ? { ...x, saved: res.saved, isSaved: res.saved } : x));
-      setData((prev) => (prev ? { ...prev, matches: patch(prev.matches), others: patch(prev.others) } : prev));
-      toast(res.saved ? "Saved to your pipeline" : "Removed from pipeline", res.saved ? "success" : "info");
+      if (res.saved !== nextSaved) {
+        setData((prev) => (prev ? { ...prev, matches: patch(prev.matches, res.saved), others: patch(prev.others, res.saved) } : prev));
+      }
     } catch {
+      setData((prev) => (prev ? { ...prev, matches: patch(prev.matches, !nextSaved), others: patch(prev.others, !nextSaved) } : prev));
       toast("Could not update pipeline. Try again.", "error");
     }
-  };
+  }, [toast]);
 
   const skip = async (id: string, undo = false) => {
     try {
@@ -71,6 +78,22 @@ export default function TodayPage() {
       setNotice({ text: "That did not work. Try again." });
     }
   };
+
+  const hasProfile = Boolean(data && data.profile.services.length > 0);
+  const asking = !hasProfile || editing;
+  const othersOpen = showOthers || !hasProfile || (data?.matches.length ?? 0) === 0;
+  const visible = data ? [...byWeek(data.matches).flatMap((g) => g.rows), ...(othersOpen ? data.others : [])] : [];
+  const best = data?.matches[0];
+  const focused = visible.find((t) => t.id === picked) ?? best ?? visible[0];
+
+  useListKeyboard({
+    items: visible,
+    selectedId: focused?.id,
+    onSelect: setPicked,
+    onOpen: (t) => router.push(tenderHref(t.id)),
+    onSave: quickSave,
+    enabled: Boolean(data) && !asking,
+  });
 
   if (failed) {
     return (
@@ -85,12 +108,6 @@ export default function TodayPage() {
   }
   if (!data) return <Loading label="Finding your tenders" />;
 
-  const hasProfile = data.profile.services.length > 0;
-  const asking = !hasProfile || editing;
-  const othersOpen = showOthers || !hasProfile || data.matches.length === 0;
-  const visible = [...data.matches, ...(othersOpen ? data.others : [])];
-  const best = data.matches[0];
-  const focused = visible.find((t) => t.id === picked) ?? best ?? visible[0];
   // "Hardware & equipment" reads as "hardware" in a sentence.
   const sells = data.services.filter((s) => data.profile.services.includes(s.id)).map((s) => s.label.split(" & ")[0].replace("ICT ", "").toLowerCase());
 
@@ -124,7 +141,7 @@ export default function TodayPage() {
   );
 
   return (
-    <div className={PAGE}>
+    <div className={`${PAGE} animate-panel-in`}>
       <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           {!hasProfile

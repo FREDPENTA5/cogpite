@@ -7,6 +7,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import { api, type BudgetTier, type Complexity, type Rfp, type RfpFilters } from "@/lib/api";
 import { useToast } from "@/components/ui/Toast";
 import { Focus, UnlockLink } from "@/components/dashboard/Focus";
+import { useListKeyboard } from "@/components/dashboard/useListKeyboard";
 import { Loading, PAGE, PRIMARY, QUIET, SECONDARY, INPUT, TenderRow, TABLE, TableHead, GroupLabel, UnlockBanner, byWeek, chip, daysUntil, tenderHref } from "@/components/dashboard/shared";
 
 // Links from Alerts open the list already filtered, e.g. /dashboard/all?country=Kenya
@@ -36,6 +37,7 @@ export default function AllTendersPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [rfps, setRfps] = useState<Rfp[] | null>(null);
+  const [fetching, setFetching] = useState(false);
   const [failed, setFailed] = useState(false);
   const [filters, setFilters] = useState<RfpFilters>({});
   const [cursor, setCursor] = useState<string | null>(null);
@@ -81,9 +83,11 @@ export default function AllTendersPage() {
 
   const load = useCallback((params: RfpFilters) => {
     setFailed(false);
+    setFetching(true);
     api.listRfps(params)
       .then((res) => { setRfps(res.data ?? []); setCursor(res.nextCursor ?? null); })
-      .catch(() => { setRfps([]); setCursor(null); setFailed(true); });
+      .catch(() => { setRfps([]); setCursor(null); setFailed(true); })
+      .finally(() => setFetching(false));
   }, []);
 
   useEffect(() => {
@@ -119,15 +123,20 @@ export default function AllTendersPage() {
     setCountry("All");
   };
 
-  const quickSave = async (r: Rfp) => {
+  const quickSave = useCallback(async (r: Rfp) => {
+    const nextSaved = !(r.saved || r.isSaved);
+    setRfps((prev) => prev?.map((x) => (x.id === r.id ? { ...x, saved: nextSaved, isSaved: nextSaved } : x)) ?? null);
+    toast(nextSaved ? "Saved to your pipeline" : "Removed from pipeline", nextSaved ? "success" : "info");
     try {
       const res = await api.saveRfp(r.id);
-      setRfps((prev) => prev?.map((x) => (x.id === r.id ? { ...x, saved: res.saved, isSaved: res.saved } : x)) ?? null);
-      toast(res.saved ? "Saved to your pipeline" : "Removed from pipeline", res.saved ? "success" : "info");
+      if (res.saved !== nextSaved) {
+        setRfps((prev) => prev?.map((x) => (x.id === r.id ? { ...x, saved: res.saved, isSaved: res.saved } : x)) ?? null);
+      }
     } catch {
+      setRfps((prev) => prev?.map((x) => (x.id === r.id ? { ...x, saved: !nextSaved, isSaved: !nextSaved } : x)) ?? null);
       toast("Could not update pipeline. Try again.", "error");
     }
-  };
+  }, [toast]);
 
   const pursue = async (r: Rfp) => {
     setBusyId(r.id);
@@ -140,11 +149,22 @@ export default function AllTendersPage() {
     }
   };
 
-  if (!rfps) return <Loading label="Loading tenders" />;
+  const shown = (rfps ?? []).filter((r) => (daysUntil(r.deadline) ?? 1) >= 0);
+  const grouped = byWeek(shown);
+  const ordered = grouped.flatMap((g) => g.rows);
+  const isLocked = (rfps ?? []).some((r) => r.locked);
+  const focused = ordered.find((r) => r.id === picked) ?? ordered[0];
 
-  const shown = rfps.filter((r) => (daysUntil(r.deadline) ?? 1) >= 0);
-  const isLocked = rfps.some((r) => r.locked);
-  const focused = shown.find((r) => r.id === picked) ?? byWeek(shown)[0]?.rows[0];
+  useListKeyboard({
+    items: ordered,
+    selectedId: focused?.id,
+    onSelect: setPicked,
+    onOpen: (r) => router.push(tenderHref(r.id)),
+    onSave: quickSave,
+    enabled: Boolean(rfps) && ordered.length > 0,
+  });
+
+  if (!rfps) return <Loading label="Loading tenders" />;
   const activeFilters = FILTER_KEYS.flatMap((key) => {
     const value = key === "country" ? (country !== "All" ? country : undefined) : filters[key];
     const values = Array.isArray(value) ? value : value ? [value] : [];
@@ -155,15 +175,30 @@ export default function AllTendersPage() {
   const hasAnyFilter = Boolean(debouncedQuery || country !== "All" || activeFilters.length > 0);
 
   return (
-    <div className={`${PAGE} lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-4`}>
+    <div className={`${PAGE} animate-panel-in lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-4`}>
       <div className="min-w-0">
-        <h1 className="mb-3 text-page font-semibold tracking-[-0.02em]">All tenders</h1>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h1 className="text-page font-semibold tracking-[-0.02em]">All tenders</h1>
+          {fetching && <span className="text-meta text-muted">Updating...</span>}
+        </div>
         {isLocked && <UnlockBanner />}
         <div>
           <div className="flex gap-2">
             <div className="relative flex-1">
               <Search size={16} strokeWidth={2} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
-              <input ref={searchRef} className={`${INPUT} pl-9`} placeholder="Search by name or buyer" aria-label="Search tenders" value={query} onChange={(e) => setQuery(e.target.value)} />
+              <input ref={searchRef} className={`${INPUT} pl-9 pr-9`} placeholder="Search by name or buyer" aria-label="Search tenders" value={query} onChange={(e) => setQuery(e.target.value)} />
+              {query ? (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => { setQuery(""); searchRef.current?.focus(); }}
+                  className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-muted hover:bg-fill hover:text-ink"
+                >
+                  <X size={14} strokeWidth={2} aria-hidden />
+                </button>
+              ) : (
+                <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-[#e2e2dc] bg-canvas px-1.5 py-0.5 font-mono text-[11px] text-muted sm:inline">/</kbd>
+              )}
             </div>
             <button
               type="button"
@@ -222,9 +257,9 @@ export default function AllTendersPage() {
           )}
 
           {shown.length > 0 && (
-            <section className={`${TABLE} mt-4`} aria-label="Tenders">
+            <section className={`${TABLE} mt-4 transition-opacity duration-150 ${fetching ? "opacity-60" : "opacity-100"}`} aria-label="Tenders">
               <TableHead showBudget={!isLocked} />
-              {byWeek(shown).map((g) => (
+              {grouped.map((g) => (
                 <div key={g.label}>
                   <GroupLabel>{g.label}</GroupLabel>
                   <ul className="divide-y divide-[#efefe9]">

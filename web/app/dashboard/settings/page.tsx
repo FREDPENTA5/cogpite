@@ -774,7 +774,7 @@ function SettingsContent() {
 
   return (
     <div>
-      <div className={PAGE}>
+      <div className={`${PAGE} animate-panel-in`}>
         <div className="mb-4 px-2">
           <h1 className="text-page font-semibold tracking-tight">Settings</h1>
         </div>

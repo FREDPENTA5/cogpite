@@ -11,12 +11,12 @@ export const PANEL = "rounded-panel bg-white p-5 shadow-card sm:p-6";
 /** A card whose rows run edge to edge. */
 export const TABLE = "overflow-hidden rounded-panel bg-white p-2 shadow-card";
 export const H2 = "text-title font-semibold tracking-tight";
-export const BTN = "inline-flex min-h-9 items-center justify-center gap-2 rounded-control px-4 py-2 text-center text-body font-medium disabled:cursor-not-allowed disabled:opacity-40";
+export const BTN = "inline-flex min-h-9 items-center justify-center gap-2 rounded-control px-4 py-2 text-center text-body font-medium transition-all duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100";
 export const PRIMARY = `${BTN} bg-ink text-white hover:bg-ink-soft`;
 export const SECONDARY = `${BTN} bg-white text-ink shadow-control hover:bg-canvas`;
-export const QUIET = "text-body font-medium underline decoration-2 underline-offset-4 hover:text-brand";
-export const INPUT = "h-9 w-full min-w-0 rounded-control bg-white px-3 shadow-control text-[16px] sm:text-body font-medium text-ink outline-none placeholder:text-muted focus:border-ink";
-export const chip = (on: boolean) => `h-8 rounded-full px-3.5 text-small font-medium ${on ? "bg-ink text-white" : "bg-white text-ink shadow-control hover:bg-canvas"}`;
+export const QUIET = "text-body font-medium underline decoration-2 underline-offset-4 transition-colors hover:text-brand";
+export const INPUT = "h-9 w-full min-w-0 rounded-control bg-white px-3 shadow-control text-[16px] sm:text-body font-medium text-ink outline-none transition-shadow placeholder:text-muted focus:ring-2 focus:ring-ink/15";
+export const chip = (on: boolean) => `h-8 rounded-full px-3.5 text-small font-medium transition-all duration-150 active:scale-[0.97] ${on ? "bg-ink text-white" : "bg-white text-ink shadow-control hover:bg-canvas"}`;
 
 export const LEVEL: Record<string, string> = { strong: "Strong fit", good: "Good fit", possible: "Possible fit" };
 
@@ -199,7 +199,10 @@ export function TenderRow({ tender, selected, onPick, onQuickSave, extra, wideOn
   const cols = showBudget ? COLS_WITH_BUDGET : COLS_COMPACT;
 
   return (
-    <li className={`${wideOnly ? "hidden lg:flex" : "flex"} flex-wrap items-center gap-x-2 rounded-control px-3 transition-colors ${selected ? "lg:bg-fill" : "hover:bg-canvas"}`}>
+    <li
+      data-tender-id={tender.id}
+      className={`${wideOnly ? "hidden lg:flex" : "flex"} flex-wrap items-center gap-x-2 rounded-control px-3 transition-colors duration-150 ${selected ? "lg:bg-fill" : "hover:bg-canvas"}`}
+    >
       <Link
         href={tenderHref(tender.id)}
         aria-current={selected ? "true" : undefined}
@@ -264,7 +267,7 @@ export function TenderRow({ tender, selected, onPick, onQuickSave, extra, wideOn
           aria-label={saved ? `Remove ${name} from pipeline` : `Save ${name} to pipeline`}
           aria-pressed={saved}
           title={saved ? "In pipeline (click to remove)" : "Save to pipeline"}
-          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-control transition-colors ${
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-control transition-all duration-150 active:scale-95 ${
             saved
               ? "bg-ink text-white hover:bg-ink-soft"
               : "text-muted hover:bg-white hover:text-ink hover:shadow-control"

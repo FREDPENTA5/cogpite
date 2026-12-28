@@ -189,11 +189,14 @@ export default function AlertsPage() {
 
   const handleToggle = async (alert: Alert) => {
     setError("");
+    const nextActive = !alert.active;
+    setAlerts((prev) => prev.map((a) => (a.id === alert.id ? { ...a, active: nextActive } : a)));
+    toast(nextActive ? "Alert turned on" : "Alert paused", "info");
     try {
-      const updated = await api.toggleAlert(alert.id, !alert.active);
-      setAlerts((prev) => prev.map((a) => a.id === alert.id ? updated : a));
-      toast(updated.active ? "Alert turned on" : "Alert paused", "info");
+      const updated = await api.toggleAlert(alert.id, nextActive);
+      setAlerts((prev) => prev.map((a) => (a.id === alert.id ? updated : a)));
     } catch (err) {
+      setAlerts((prev) => prev.map((a) => (a.id === alert.id ? { ...a, active: !nextActive } : a)));
       fail(err, "Could not update the alert. Try again.");
     }
   };
@@ -227,7 +230,7 @@ export default function AlertsPage() {
   if (loading) return <Loading label="Loading alerts" />;
 
   return (
-    <div className={NARROW}>
+    <div className={`${NARROW} animate-panel-in`}>
       <header className={`${PANEL} flex flex-wrap items-end justify-between gap-4`}>
         <div>
           <BigCount value={on}>{on === 1 ? "alert is on" : "alerts are on"}</BigCount>

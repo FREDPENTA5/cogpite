@@ -90,7 +90,7 @@ export function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-12 z-50 w-[min(360px,calc(100vw-48px))] overflow-hidden rounded-panel bg-white text-ink shadow-pop">
+        <div className="animate-panel-in absolute right-0 top-12 z-50 w-[min(360px,calc(100vw-48px))] overflow-hidden rounded-panel bg-white text-ink shadow-pop">
           <div className="flex items-center justify-between px-5 py-4">
             <span className="text-title font-semibold">Notifications</span>
             {unread > 0 && (
