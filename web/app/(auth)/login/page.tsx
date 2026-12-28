@@ -24,14 +24,9 @@ function LoginForm() {
   const next = safeNext(params.get("next"));
   const errorCode = params.get("error") ?? "";
   const prefillEmail = params.get("email") ?? "";
-  const isNoAccount = errorCode === "google_no_account";
-  const urlError = isNoAccount
-    ? ""
-    : errorCode === "google_account_exists" && prefillEmail
-      ? `An account for ${prefillEmail} already exists. Sign in below.`
-      : URL_ERRORS[errorCode];
+  const urlError = URL_ERRORS[errorCode];
 
-  const [email, setEmail] = useState(isNoAccount ? "" : prefillEmail);
+  const [email, setEmail] = useState(prefillEmail);
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [formError, setFormError] = useState(urlError ?? "");
@@ -103,35 +98,6 @@ function LoginForm() {
     <AuthShell
       title="Welcome back"
       subtitle="Sign in to your Cogpite workspace."
-      banner={
-        isNoAccount ? (
-          <Notice tone="info">
-            <div className="space-y-3">
-              <p>
-                No Cogpite account exists for{" "}
-                {prefillEmail ? <strong className="font-medium text-slate-900 dark:text-white">{prefillEmail}</strong> : "that Google email"}{" "}
-                yet.
-              </p>
-              <div className="flex flex-wrap items-center gap-2.5">
-                {config?.googleEnabled && (
-                  <a
-                    href={api.googleUrl(next, "signup")}
-                    className="inline-flex h-8 items-center justify-center rounded-md bg-slate-900 px-3 text-[13px] font-medium text-white transition-colors hover:bg-black dark:bg-white dark:text-slate-900"
-                  >
-                    Create account with Google
-                  </a>
-                )}
-                <Link
-                  href={signupHref}
-                  className="inline-flex h-8 items-center justify-center rounded-md border border-slate-300 bg-white px-3 text-[13px] font-medium text-slate-800 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-                >
-                  Sign up with email
-                </Link>
-              </div>
-            </div>
-          </Notice>
-        ) : undefined
-      }
       footer={
         <>
           New to Cogpite?{" "}
@@ -179,7 +145,7 @@ function LoginForm() {
           <OrDivider />
           <GoogleButton
             href={api.googleUrl(next, "login")}
-            badge={!isNoAccount && lastMethod === "google" ? "Last used" : undefined}
+            badge={lastMethod === "google" ? "Last used" : undefined}
           />
         </div>
       )}

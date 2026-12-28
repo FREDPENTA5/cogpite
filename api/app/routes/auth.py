@@ -465,14 +465,8 @@ async def google_callback(
     if not profile or not profile.get("email_verified") or not is_valid_email(email):
         return _login_redirect("google_failed")
 
-    intent = payload.get("intent") or "login"
     user = await db.user.find_unique(where={"email": email})
     is_new = user is None
-
-    if intent == "login" and not user:
-        return _login_redirect("google_no_account", email=email)
-    if intent == "signup" and user:
-        return _login_redirect("google_account_exists", email=email)
 
     if not user:
         name = (profile.get("name") or email.split("@")[0]).strip()[:100]
