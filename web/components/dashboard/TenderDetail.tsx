@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ExternalLink, Lock } from "lucide-react";
+import { ArrowLeft, Check, ExternalLink, Lock } from "lucide-react";
 import { api, type Fit, type Rfp, type Stage } from "@/lib/api";
 import { tidy } from "@/lib/title";
 import { useToast } from "@/components/ui/Toast";
@@ -21,6 +21,13 @@ const UNLOCKS = [
   { label: "Official tender notice", desc: "Direct link to the portal notice and bid documents" },
 ];
 
+const CHECKS = [
+  { id: "scope", label: "Technical scope & deliverables match our team" },
+  { id: "eligibility", label: "Eligibility, tax clearance & portal registration ready" },
+  { id: "security", label: "Bid security / tender bond feasible" },
+  { id: "timeline", label: "Submission deadline gives enough time to prepare" },
+] as const;
+
 export function TenderDetail({ id }: { id: string }) {
   const router = useRouter();
   const { toast } = useToast();
@@ -29,6 +36,36 @@ export function TenderDetail({ id }: { id: string }) {
   const [notes, setNotes] = useState("");
   const [notesSaving, setNotesSaving] = useState(false);
   const [notesState, setNotesState] = useState("");
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (!id) return;
+    try {
+      const raw = localStorage.getItem(`cogpite:checks:${id}`);
+      setChecked(raw ? JSON.parse(raw) : {});
+    } catch {
+      setChecked({});
+    }
+  }, [id]);
+
+  const toggleCheck = (key: string) => {
+    setChecked((prev) => {
+      const next = { ...prev, [key]: !prev[key] };
+      try { localStorage.setItem(`cogpite:checks:${id}`, JSON.stringify(next)); } catch {}
+      return next;
+    });
+  };
+
+  const passTender = async () => {
+    if (!tender) return;
+    try {
+      await api.skipRfp(tender.id);
+      toast("Marked as not for us", "info");
+      router.push("/dashboard");
+    } catch {
+      setError("Could not update this tender. Try again.");
+    }
+  };
 
   useEffect(() => {
     if (!id) {
@@ -114,11 +151,16 @@ export function TenderDetail({ id }: { id: string }) {
           </Link>
         ) : (
           <>
-            {!saved && <button type="button" className={PRIMARY} onClick={toggle}>Pursue this</button>}
+            {!saved && <button type="button" className={PRIMARY} onClick={toggle}>Pursue this bid</button>}
             {source && (
               <a href={source} target="_blank" rel="noreferrer" className={saved ? PRIMARY : SECONDARY}>
                 Official notice <ExternalLink size={16} strokeWidth={2} aria-hidden />
               </a>
+            )}
+            {!saved && (
+              <button type="button" onClick={passTender} className={SECONDARY}>
+                Pass
+              </button>
             )}
           </>
         )}
@@ -188,6 +230,44 @@ export function TenderDetail({ id }: { id: string }) {
           )}
           <p className="mt-4 rounded-control bg-fill p-4 text-body font-normal">Before you commit, check the eligibility rules and bid security in the official notice.</p>
           <p className="mt-4 text-small font-medium text-muted">Full title: {tidy(tender.title)}</p>
+        </section>
+      )}
+
+      {!tender.locked && (
+        <section className={`${PANEL} mt-4`}>
+          <div className="flex items-center justify-between gap-4">
+            <h2 className={H2}>Go / No-Go checklist</h2>
+            <span className="text-small font-medium tabular-nums text-muted">
+              {CHECKS.filter((c) => checked[c.id]).length} of {CHECKS.length} ready
+            </span>
+          </div>
+          <div className="mt-3 h-1.5 w-full rounded-full bg-fill">
+            <div
+              className="h-1.5 rounded-full bg-brand transition-all"
+              style={{ width: `${(CHECKS.filter((c) => checked[c.id]).length / CHECKS.length) * 100}%` }}
+            />
+          </div>
+          <ul className="mt-4 divide-y divide-[#efefe9]">
+            {CHECKS.map((c) => {
+              const on = Boolean(checked[c.id]);
+              return (
+                <li key={c.id}>
+                  <button
+                    type="button"
+                    role="checkbox"
+                    aria-checked={on}
+                    onClick={() => toggleCheck(c.id)}
+                    className="flex w-full items-center gap-3 py-2.5 text-left"
+                  >
+                    <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${on ? "border-brand bg-brand text-white" : "border-muted/40 bg-white"}`}>
+                      {on && <Check size={13} strokeWidth={2.5} aria-hidden />}
+                    </span>
+                    <span className={`text-body ${on ? "text-muted line-through" : "text-ink"}`}>{c.label}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </section>
       )}
 

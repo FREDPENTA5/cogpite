@@ -119,6 +119,16 @@ export default function AllTendersPage() {
     setCountry("All");
   };
 
+  const quickSave = async (r: Rfp) => {
+    try {
+      const res = await api.saveRfp(r.id);
+      setRfps((prev) => prev?.map((x) => (x.id === r.id ? { ...x, saved: res.saved, isSaved: res.saved } : x)) ?? null);
+      toast(res.saved ? "Saved to your pipeline" : "Removed from pipeline", res.saved ? "success" : "info");
+    } catch {
+      toast("Could not update pipeline. Try again.", "error");
+    }
+  };
+
   const pursue = async (r: Rfp) => {
     setBusyId(r.id);
     try {
@@ -218,7 +228,17 @@ export default function AllTendersPage() {
                 <div key={g.label}>
                   <GroupLabel>{g.label}</GroupLabel>
                   <ul className="divide-y divide-[#efefe9]">
-                    {g.rows.map((r) => <TenderRow key={r.id} table showBudget={!isLocked} tender={r} selected={focused?.id === r.id} onPick={() => setPicked(r.id)} />)}
+                    {g.rows.map((r) => (
+                      <TenderRow
+                        key={r.id}
+                        table
+                        showBudget={!isLocked}
+                        tender={r}
+                        selected={focused?.id === r.id}
+                        onPick={() => setPicked(r.id)}
+                        onQuickSave={!r.locked ? () => quickSave(r) : undefined}
+                      />
+                    ))}
                   </ul>
                 </div>
               ))}

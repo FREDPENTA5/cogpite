@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { api, ApiError, type TodayResponse, type TodayTender } from "@/lib/api";
+import { useToast } from "@/components/ui/Toast";
 import { ProfileForm } from "@/components/dashboard/ProfileForm";
 import { Focus, UnlockLink } from "@/components/dashboard/Focus";
 import { BigCount, GroupLabel, H2, Loading, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, TABLE, TableHead, TenderRow, UnlockBanner, byWeek, tenderHref } from "@/components/dashboard/shared";
@@ -12,6 +13,7 @@ const list = (words: string[]) => (words.length > 1 ? `${words.slice(0, -1).join
 
 export default function TodayPage() {
   const router = useRouter();
+  const { toast } = useToast();
   const [data, setData] = useState<TodayResponse | null>(null);
   const [failed, setFailed] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -45,6 +47,17 @@ export default function TodayPage() {
     } catch (err) {
       setNotice({ text: err instanceof Error ? err.message : "That did not work. Try again." });
       setBusy(null);
+    }
+  };
+
+  const quickSave = async (t: TodayTender) => {
+    try {
+      const res = await api.saveRfp(t.id);
+      const patch = (arr: TodayTender[]) => arr.map((x) => (x.id === t.id ? { ...x, saved: res.saved, isSaved: res.saved } : x));
+      setData((prev) => (prev ? { ...prev, matches: patch(prev.matches), others: patch(prev.others) } : prev));
+      toast(res.saved ? "Saved to your pipeline" : "Removed from pipeline", res.saved ? "success" : "info");
+    } catch {
+      toast("Could not update pipeline. Try again.", "error");
     }
   };
 
@@ -103,6 +116,7 @@ export default function TodayPage() {
           tender={t}
           selected={!asking && focused?.id === t.id}
           onPick={!asking ? () => setPicked(t.id) : undefined}
+          onQuickSave={!t.locked ? () => quickSave(t) : undefined}
           wideOnly={t.id === shownAbove}
         />
       ))}
@@ -126,6 +140,23 @@ export default function TodayPage() {
       </header>
 
       {data.locked && <UnlockBanner />}
+
+      {!asking && (
+        <div className="mb-4 grid grid-cols-3 gap-3">
+          <div className="rounded-panel bg-white p-4 shadow-card">
+            <p className="text-meta text-muted">Matches for you</p>
+            <p className="mt-1 text-page font-semibold tabular-nums text-ink">{data.counts.matches}</p>
+          </div>
+          <div className="rounded-panel bg-white p-4 shadow-card">
+            <p className="text-meta text-muted">Closing this week</p>
+            <p className={`mt-1 text-page font-semibold tabular-nums ${data.counts.closingThisWeek > 0 ? "text-urgent" : "text-ink"}`}>{data.counts.closingThisWeek}</p>
+          </div>
+          <Link href="/dashboard/all" className="rounded-panel bg-white p-4 shadow-card transition-colors hover:bg-fill/40">
+            <p className="text-meta text-muted">Open tenders</p>
+            <p className="mt-1 text-page font-semibold tabular-nums text-ink">{data.counts.open}</p>
+          </Link>
+        </div>
+      )}
 
       {notice && (
         <p role="status" className="mb-4 flex items-center justify-between gap-4 rounded-control bg-ink px-4 py-3 text-body text-white">

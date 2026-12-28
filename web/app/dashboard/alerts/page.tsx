@@ -249,11 +249,11 @@ export default function AlertsPage() {
       ) : alerts.length === 0 ? (
         !showForm && <p className={`${PANEL} mt-4 text-title font-normal`}>No alerts yet. Create one and stop checking portals by hand.</p>
       ) : (
-        <ul className={`${PANEL} mt-4 space-y-2`}>
+        <ul className={`${PANEL} mt-4 divide-y divide-[#efefe9]`}>
           {alerts.map((alert) => {
             const confirming = confirmDeleteId === alert.id;
             return (
-              <li key={alert.id} className={`flex flex-wrap items-center gap-x-4 gap-y-2 py-2 ${deletingId === alert.id ? "opacity-50" : ""}`}>
+              <li key={alert.id} className={`flex flex-wrap items-center gap-x-4 gap-y-2 py-3 first:pt-0 last:pb-0 ${deletingId === alert.id ? "opacity-50" : ""}`}>
                 <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-control ${alert.active ? "bg-ink text-white" : "bg-fill text-ink"}`} aria-hidden>
                   {alert.active ? <Bell size={18} /> : <BellOff size={18} />}
                 </span>

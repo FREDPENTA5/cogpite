@@ -278,12 +278,12 @@ function TeamTab() {
 
       <div>
         <h2 className={`${H2} mb-3`}>Team members ({members.length})</h2>
-        <div className="space-y-1">
+        <div className="divide-y divide-[#efefe9]">
           {members.map((member) => {
             const confirming = confirmRemoveId === member.id;
             return (
               <div key={member.id}
-                className="flex flex-wrap items-center gap-3 py-2">
+                className="flex flex-wrap items-center gap-3 py-3 first:pt-1 last:pb-1">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-ink text-body font-medium text-white" aria-hidden>
                   {(member.name ?? member.email)[0].toUpperCase()}
                 </div>

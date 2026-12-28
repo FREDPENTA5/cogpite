@@ -30,9 +30,9 @@ export function PastAwards({ title, country }: { title: string; country: string 
       {awards.length > 1 && (
         <p className="mt-4 text-page font-semibold tracking-[-0.03em]">{ugx(Math.min(...amounts))} to {ugx(Math.max(...amounts))}</p>
       )}
-      <ul className="mt-3">
+      <ul className="mt-3 divide-y divide-[#efefe9]">
         {awards.map((a) => (
-          <li key={a.id} className="flex items-center justify-between gap-4 py-3">
+          <li key={a.id} className="flex items-center justify-between gap-4 py-3 first:pt-1 last:pb-1">
             <div className="min-w-0">
               <p className="line-clamp-1 text-body font-medium" title={tidy(a.title)}>{a.supplier || "Supplier not named"}</p>
               <p className="mt-0.5 line-clamp-2 text-small font-medium text-muted">{shortName(a.title, a.buyer)}, {a.buyer}, {new Date(a.date).getFullYear()}</p>

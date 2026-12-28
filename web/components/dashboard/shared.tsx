@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { AppWindow, FileText, Laptop, Lock, MessagesSquare, Network, ScanLine, ShieldCheck, type LucideIcon } from "lucide-react";
+import { AppWindow, Bookmark, FileText, Laptop, Lock, MessagesSquare, Network, ScanLine, ShieldCheck, type LucideIcon } from "lucide-react";
 import { KIND_LABEL, kindOf, shortName, type Kind } from "@/lib/tender";
 
 // Surfaces and controls. One solid ink button per view; everything else is a solid grey fill.
 export const PAGE = "mx-auto w-full max-w-[1240px] px-3 pb-10 pt-4 sm:px-6 md:pt-6";
-export const NARROW = "mx-auto w-full max-w-[760px] px-3 pb-10 pt-4 sm:px-6 md:pt-6";
+export const NARROW = "mx-auto w-full max-w-[920px] px-3 pb-10 pt-4 sm:px-6 md:pt-6";
 export const PANEL = "rounded-panel bg-white p-5 shadow-card sm:p-6";
 /** A card whose rows run edge to edge. */
 export const TABLE = "overflow-hidden rounded-panel bg-white p-2 shadow-card";
@@ -102,6 +102,9 @@ type Listed = {
   country: string | null;
   publishedAt?: string | null;
   deadline: string | null;
+  summary?: string | null;
+  saved?: boolean;
+  isSaved?: boolean;
   locked?: boolean;
   budgetMin?: number | null;
   budgetMax?: number | null;
@@ -162,12 +165,14 @@ export function TableHead({ showBudget = true }: { showBudget?: boolean }) {
   );
 }
 
-/** One tender: what kind, what it is, clean metadata, who is buying, budget (when unlocked), how long is left. */
-export function TenderRow({ tender, selected, onPick, extra, wideOnly, table, showBudget = true }: {
+/** One tender: what kind, what it is, 1-line scope, clean metadata, who is buying, budget (when unlocked), how long is left, and quick save. */
+export function TenderRow({ tender, selected, onPick, onQuickSave, extra, wideOnly, table, showBudget = true }: {
   tender: Listed;
   selected?: boolean;
   /** On wide screens a click shows the tender beside the list. */
   onPick?: () => void;
+  /** Optional 1-click bookmark/pursue toggle right on the row. */
+  onQuickSave?: () => void;
   extra?: React.ReactNode;
   /** Already shown above the list on a phone. */
   wideOnly?: boolean;
@@ -183,6 +188,7 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table, sh
   const sector = sectorOf(tender.categories);
   const tech = (tender.techStack ?? []).slice(0, 3);
   const moreTech = (tender.techStack?.length ?? 0) - tech.length;
+  const saved = Boolean(tender.saved || tender.isSaved);
   const matchLabel = tender.fit?.level
     ? LEVEL[tender.fit.level]
     : tender.confidenceScore != null
@@ -193,7 +199,7 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table, sh
   const cols = showBudget ? COLS_WITH_BUDGET : COLS_COMPACT;
 
   return (
-    <li className={`${wideOnly ? "hidden lg:flex" : "flex"} flex-wrap items-center gap-x-3 rounded-control px-3 transition-colors ${selected ? "lg:bg-fill" : "hover:bg-canvas"}`}>
+    <li className={`${wideOnly ? "hidden lg:flex" : "flex"} flex-wrap items-center gap-x-2 rounded-control px-3 transition-colors ${selected ? "lg:bg-fill" : "hover:bg-canvas"}`}>
       <Link
         href={tenderHref(tender.id)}
         aria-current={selected ? "true" : undefined}
@@ -215,7 +221,15 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table, sh
                 {matchLabel}
               </span>
             )}
+            {saved && !extra && (
+              <span className="hidden shrink-0 rounded-full bg-ink/10 px-2 py-0.5 text-[11px] font-medium leading-none text-ink sm:inline">
+                In pipeline
+              </span>
+            )}
           </span>
+          {tender.summary && !tender.locked && (
+            <span className="mt-0.5 line-clamp-1 text-small text-muted">{tender.summary}</span>
+          )}
           <span className={`mt-0.5 block truncate text-small text-muted ${table ? "lg:hidden" : ""}`}>
             {[buyerOf(tender), budget, sector, posted].filter(Boolean).join(" · ")}
           </span>
@@ -243,6 +257,22 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table, sh
         )}
         <span className="text-right"><Due days={daysUntil(tender.deadline)} /></span>
       </Link>
+      {onQuickSave && !tender.locked && (
+        <button
+          type="button"
+          onClick={onQuickSave}
+          aria-label={saved ? `Remove ${name} from pipeline` : `Save ${name} to pipeline`}
+          aria-pressed={saved}
+          title={saved ? "In pipeline (click to remove)" : "Save to pipeline"}
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-control transition-colors ${
+            saved
+              ? "bg-ink text-white hover:bg-ink-soft"
+              : "text-muted hover:bg-white hover:text-ink hover:shadow-control"
+          }`}
+        >
+          <Bookmark size={15} strokeWidth={2} className={saved ? "fill-current" : ""} aria-hidden />
+        </button>
+      )}
       {extra}
     </li>
   );
