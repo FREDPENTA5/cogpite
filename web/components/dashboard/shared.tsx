@@ -195,9 +195,7 @@ export function TenderRow({ tender, selected, onPick, onQuickSave, extra, wideOn
   const saved = Boolean(tender.saved || tender.isSaved);
   const matchLabel = tender.fit?.level
     ? LEVEL[tender.fit.level]
-    : tender.confidenceScore != null
-      ? `${Math.round(tender.confidenceScore > 1 ? tender.confidenceScore : tender.confidenceScore * 100)}% match`
-      : null;
+    : null;
 
   const metaParts = [sector, tender.complexity ? `${titleCase(tender.complexity)} complexity` : null, posted].filter(Boolean);
   const cols = showBudget ? COLS_WITH_BUDGET : COLS_COMPACT;

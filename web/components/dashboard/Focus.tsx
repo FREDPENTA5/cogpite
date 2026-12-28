@@ -30,7 +30,7 @@ type Focused = {
 
 const titleCase = (v: string) => v.charAt(0) + v.slice(1).toLowerCase();
 
-/** The one tender in front of you, with budget, complexity, tech stack, and fit signals. */
+/** The one tender in front of you, with budget, complexity, tech stack, and why it fits. */
 export function Focus({ tender, children, heading = "h2" }: { tender: Focused; children: React.ReactNode; heading?: "h1" | "h2" }) {
   const days = daysUntil(tender.deadline);
   const name = shortName(tender.title, tender.issuingAgency);
@@ -45,18 +45,11 @@ export function Focus({ tender, children, heading = "h2" }: { tender: Focused; c
   const showOfficial = heading === "h1" && name.toLowerCase() !== tender.title.trim().toLowerCase();
 
   const budget = budgetOf(tender);
-  const matchScore = tender.fit?.score
-    ? `${Math.round(tender.fit.score)}%`
-    : tender.confidenceScore != null
-      ? `${Math.round(tender.confidenceScore > 1 ? tender.confidenceScore : tender.confidenceScore * 100)}%`
-      : null;
-
   const specs = [
     budget ? ["Budget", budget] : null,
     tender.complexity ? ["Complexity", titleCase(tender.complexity)] : null,
     // Locked, the line under the name already gives the country.
     tender.country && !tender.locked ? ["Country", tender.country] : null,
-    matchScore ? ["AI match", matchScore] : null,
   ].filter((x): x is [string, string] => Boolean(x));
 
   const tags = tender.techStack?.length ? tender.techStack : tender.categories ?? [];
@@ -91,7 +84,7 @@ export function Focus({ tender, children, heading = "h2" }: { tender: Focused; c
           {specs.map(([label, value]) => (
             <div key={label} className="min-w-0">
               <dt className="text-meta text-muted">{label}</dt>
-              <dd className={`truncate text-small font-medium ${label === "AI match" ? "text-brand" : "text-ink"}`}>{value}</dd>
+              <dd className="truncate text-small font-medium text-ink">{value}</dd>
             </div>
           ))}
         </dl>
