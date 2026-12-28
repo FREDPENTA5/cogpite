@@ -59,6 +59,7 @@ async function main() {
   const prevEa = read(EA_OUT, { updatedAt: null, countries: {} })
 
   let awards = null
+  let missedYear = false
   const { status, tenders } = await attemptSources(
     prev.tenders,
     [
@@ -74,6 +75,7 @@ async function main() {
               releases.push(...parseReleases(await exportFiscalYear(fy)))
             } catch (err) {
               console.error(`PPDA export for ${fy} failed: ${err.message}`)
+              missedYear = true
             }
           }
           log(`PPDA: read ${releases.length} releases`)
@@ -97,7 +99,10 @@ async function main() {
   writeIfChanged(TENDERS_OUT, prev, { source: TENDER_SOURCE, sources: status, tenders }, now)
   log(`${tenders.length} open Uganda ICT tenders`)
 
-  if (awards) {
+  // A year that failed to download would wipe most of the awards, so keep the fuller list we had.
+  if (awards && missedYear && awards.length < prevAwards.awards.length) {
+    log(`PPDA awards incomplete (${awards.length}), keeping the previous ${prevAwards.awards.length}`)
+  } else if (awards) {
     writeIfChanged(AWARDS_OUT, prevAwards, { source: AWARD_SOURCE, awards }, now)
     log(`${awards.length} awarded Uganda ICT contracts`)
   }
