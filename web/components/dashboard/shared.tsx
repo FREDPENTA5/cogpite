@@ -59,7 +59,10 @@ export function UnlockBanner() {
 }
 
 export function daysUntil(iso: string | null): number | null {
-  return iso ? Math.ceil((new Date(iso).getTime() - Date.now()) / 86_400_000) : null;
+  if (!iso) return null;
+  const left = (new Date(iso).getTime() - Date.now()) / 86_400_000;
+  // A deadline that has passed is closed, even by an hour. Rounding up would call it today.
+  return left < 0 ? Math.floor(left) : Math.ceil(left);
 }
 
 export function dueText(days: number | null): string {
