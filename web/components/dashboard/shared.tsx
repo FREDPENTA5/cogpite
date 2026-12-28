@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AppWindow, FileText, Laptop, MessagesSquare, Network, ScanLine, ShieldCheck, type LucideIcon } from "lucide-react";
+import { AppWindow, FileText, Laptop, Lock, MessagesSquare, Network, ScanLine, ShieldCheck, type LucideIcon } from "lucide-react";
 import { KIND_LABEL, kindOf, shortName, type Kind } from "@/lib/tender";
 
 // Surfaces and controls. One solid ink button per view; everything else is a solid grey fill.
@@ -61,11 +61,39 @@ export function KindIcon({ title }: { title: string }) {
   );
 }
 
-type Listed = { id: string; title: string; issuingAgency: string | null; country: string | null; deadline: string | null; locked?: boolean };
+type Listed = {
+  id: string;
+  title: string;
+  issuingAgency: string | null;
+  country: string | null;
+  deadline: string | null;
+  locked?: boolean;
+  budgetMin?: number | null;
+  budgetMax?: number | null;
+  budgetCurrency?: string;
+  budgetTier?: string | null;
+  complexity?: string | null;
+  techStack?: string[];
+  categories?: string[];
+  confidenceScore?: number | null;
+  fit?: { level: "strong" | "good" | "possible" | null; score: number };
+};
 
 export const buyerOf = (t: Listed) => t.issuingAgency || t.country || "Buyer not stated";
 
-const COLUMNS = "lg:grid lg:grid-cols-[20px_minmax(0,1fr)_minmax(0,220px)_72px]";
+const titleCase = (v: string) => v.charAt(0) + v.slice(1).toLowerCase();
+
+export function budgetOf(t: Listed): string | null {
+  const fmt = (n: number) => new Intl.NumberFormat("en-GB", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+  const cur = t.budgetCurrency || "USD";
+  if (t.budgetMin && t.budgetMax && t.budgetMin !== t.budgetMax) return `${cur} ${fmt(t.budgetMin)}–${fmt(t.budgetMax)}`;
+  if (t.budgetMax) return `${cur} ${fmt(t.budgetMax)}`;
+  if (t.budgetMin) return `${cur} ${fmt(t.budgetMin)}+`;
+  if (t.budgetTier) return titleCase(t.budgetTier);
+  return null;
+}
+
+const COLUMNS = "lg:grid lg:grid-cols-[20px_minmax(0,1fr)_minmax(0,170px)_96px_68px]";
 
 export function TableHead() {
   return (
@@ -73,12 +101,13 @@ export function TableHead() {
       <span />
       <span>Tender</span>
       <span>Buyer</span>
+      <span>Budget</span>
       <span className="text-right">Closes in</span>
     </div>
   );
 }
 
-/** One tender: what kind, what it is, who is buying, how long is left. */
+/** One tender: what kind, what it is, tech stack & fit, who is buying, budget, how long is left. */
 export function TenderRow({ tender, selected, onPick, extra, wideOnly, table }: {
   tender: Listed;
   selected?: boolean;
@@ -91,12 +120,21 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table }: 
   table?: boolean;
 }) {
   const name = shortName(tender.title, tender.issuingAgency);
+  const budget = budgetOf(tender);
+  const tags = (tender.techStack?.length ? tender.techStack : tender.categories ?? []).slice(0, 3);
+  const moreTags = (tender.techStack?.length ? tender.techStack.length : tender.categories?.length ?? 0) - tags.length;
+  const matchLabel = tender.fit?.level
+    ? LEVEL[tender.fit.level]
+    : tender.confidenceScore != null
+      ? `${Math.round(tender.confidenceScore > 1 ? tender.confidenceScore : tender.confidenceScore * 100)}% match`
+      : null;
+
   return (
     <li className={`${wideOnly ? "hidden lg:flex" : "flex"} flex-wrap items-center gap-x-3 rounded-control px-3 transition-colors ${selected ? "lg:bg-fill" : "hover:bg-canvas"}`}>
       <Link
         href={`/dashboard/tender/${tender.id}`}
         aria-current={selected ? "true" : undefined}
-        className={`flex min-w-0 flex-1 items-center gap-3 py-3 ${table ? COLUMNS : ""} ${extra ? "basis-full sm:basis-0" : ""}`}
+        className={`flex min-w-0 flex-1 items-start gap-3 py-3 lg:items-center ${table ? COLUMNS : ""} ${extra ? "basis-full sm:basis-0" : ""}`}
         onClick={(e) => {
           if (onPick && window.matchMedia("(min-width: 1024px)").matches && !e.metaKey && !e.ctrlKey) {
             e.preventDefault();
@@ -104,12 +142,47 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table }: 
           }
         }}
       >
-        <KindIcon title={tender.title} />
+        <span className="mt-0.5 lg:mt-0"><KindIcon title={tender.title} /></span>
         <span className="min-w-0 flex-1">
           <span className={`line-clamp-2 text-body font-medium leading-snug ${table ? "lg:line-clamp-1" : ""}`} title={name}>{name}</span>
-          <span className={`mt-0.5 block truncate text-small text-muted ${table ? "lg:hidden" : ""}`}>{buyerOf(tender)}</span>
+          <span className={`mt-0.5 block truncate text-small text-muted ${table ? "lg:hidden" : ""}`}>
+            {buyerOf(tender)}{budget ? ` · ${budget}` : ""}
+          </span>
+          {(tags.length > 0 || matchLabel || tender.complexity) && (
+            <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              {matchLabel && (
+                <span className="rounded-control bg-brand/10 px-1.5 py-0.5 text-meta font-medium text-brand">
+                  {matchLabel}
+                </span>
+              )}
+              {tender.complexity && (
+                <span className="rounded-control bg-fill px-1.5 py-0.5 text-meta text-muted">
+                  {titleCase(tender.complexity)}
+                </span>
+              )}
+              {tags.map((tag) => (
+                <span key={tag} className="rounded-control bg-canvas px-1.5 py-0.5 text-meta text-ink">
+                  {tag}
+                </span>
+              ))}
+              {moreTags > 0 && <span className="text-meta text-muted">+{moreTags}</span>}
+            </span>
+          )}
         </span>
         {table && <span className="hidden truncate text-small text-muted lg:block" title={buyerOf(tender)}>{buyerOf(tender)}</span>}
+        {table && (
+          <span className="hidden truncate text-small text-ink lg:block" title={budget ?? undefined}>
+            {budget ? (
+              budget
+            ) : tender.locked ? (
+              <span className="inline-flex items-center gap-1 text-meta text-muted">
+                <Lock size={12} strokeWidth={2} aria-hidden /> Locked
+              </span>
+            ) : (
+              <span className="text-muted">—</span>
+            )}
+          </span>
+        )}
         <span className="text-right"><Due days={daysUntil(tender.deadline)} /></span>
       </Link>
       {extra}

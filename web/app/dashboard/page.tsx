@@ -93,7 +93,16 @@ export default function TodayPage() {
 
   const rows = (items: TodayTender[], shownAbove?: string) => (
     <ul>
-      {items.map((t) => <TenderRow key={t.id} table tender={t} selected={focused?.id === t.id} onPick={() => setPicked(t.id)} wideOnly={t.id === shownAbove} />)}
+      {items.map((t) => (
+        <TenderRow
+          key={t.id}
+          table
+          tender={t}
+          selected={!asking && focused?.id === t.id}
+          onPick={!asking ? () => setPicked(t.id) : undefined}
+          wideOnly={t.id === shownAbove}
+        />
+      ))}
     </ul>
   );
 
@@ -160,7 +169,12 @@ export default function TodayPage() {
                   )}
                 </span>
               </div>
-              {othersOpen && <div>{rows(data.others)}</div>}
+              {othersOpen && (
+                <div>
+                  <TableHead />
+                  {rows(data.others)}
+                </div>
+              )}
             </section>
           )}
         </div>
