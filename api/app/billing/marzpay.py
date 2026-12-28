@@ -171,10 +171,10 @@ def describe_failure(result: dict[str, Any]) -> str:
 
 _FRIENDLY_FAILURE_REASONS: dict[str, str] = {
     "LOW_BALANCE_OR_PAYEE_LIMIT_REACHED_OR_NOT_ALLOWED": (
-        "Insufficient Mobile Money balance or wallet transaction limit reached."
+        "Not enough Mobile Money balance on this number. Top up and try again."
     ),
-    "NOT_ENOUGH_FUNDS": "Insufficient Mobile Money balance.",
-    "INSUFFICIENT_FUNDS": "Insufficient Mobile Money balance.",
+    "NOT_ENOUGH_FUNDS": "Not enough Mobile Money balance on this number. Top up and try again.",
+    "INSUFFICIENT_FUNDS": "Not enough Mobile Money balance on this number. Top up and try again.",
     "APPROVAL_REJECTED": "Payment was declined on the Mobile Money prompt.",
     "PAYER_NOT_FOUND": "This phone number is not registered for Mobile Money.",
     "EXPIRED": "Payment prompt timed out before PIN confirmation.",
