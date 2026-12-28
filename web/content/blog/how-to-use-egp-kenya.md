@@ -20,7 +20,7 @@ To bid on Kenyan national or county government tenders, register for free on the
 - **Eight entity types can register.** The portal supports sole proprietorships, partnerships, LLPs, community-based service providers, local individual consultants, local companies (private or public), companies limited by guarantee, and foreign companies.
 - **Help desk contacts are live.** Email `support@egpkenya.go.ke` or `info@egpkenya.go.ke`, call `+254 20 2252299`, submit a ticket at [support.egpkenya.go.ke](https://support.egpkenya.go.ke/), or visit The National Treasury at Treasury Building (Harambee Avenue, Nairobi) or any Huduma Centre.
 
-This guide covers the portal itself. For ICTA accreditation tiers, AGPO's 30% reservation, and what ICT buyers procure, read [ICT Tenders in Kenya: e-GP, ICTA & PPRA Guide](/blog/ict-tenders-in-kenya).
+This guide covers the e-GP bidding portal itself. Looking for **PPIP (`tenders.go.ke`)** open notices and historical contract awards? Read our [PPIP Tenders Kenya (tenders.go.ke) guide](/blog/ppip-tenders-kenya). For ICTA accreditation tiers, AGPO's 30% reservation, and what ICT buyers procure, read [ICT Tenders in Kenya: e-GP, ICTA & PPRA Guide](/blog/ict-tenders-in-kenya).
 
 ## What e-GP Kenya is and how it relates to IFMIS
 

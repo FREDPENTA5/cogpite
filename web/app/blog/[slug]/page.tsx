@@ -102,25 +102,31 @@ export default function PostPage({ params }: { params: { slug: string } }) {
         <aside className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-[#d7e5db] bg-[#f3f7f4] p-4 sm:p-5">
           <div className="min-w-0">
             <p className="text-[14px] font-semibold text-[#111]">
-              Get open {market.name} ICT tenders without checking portals daily
+              {post.slug === 'uganda-ict-contract-awards-data'
+                ? 'Explore the live Uganda PPDA ICT awards database'
+                : `Looking for open ${market.name} tenders right now?`}
             </p>
             <p className="text-[13px] text-slate-600 mt-0.5">
-              Cogpite tracks new notices and sends matching deadlines straight to your inbox.
+              {post.slug === 'uganda-ict-contract-awards-data'
+                ? 'Filter 400+ recent awards by buyer, supplier and contract value, updated daily.'
+                : `Browse live ${market.name} ICT notices or get matching deadlines sent to your inbox free.`}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Link
-              href={`/signup?market=${encodeURIComponent(market.name)}&source=blog_top`}
+              href={post.slug === 'uganda-ict-contract-awards-data' ? '/uganda-tenders/awarded' : market.href}
               className="bg-[#111] text-white text-[13px] font-medium px-4 py-2 rounded-[9px] hover:bg-black transition-colors whitespace-nowrap"
             >
-              Create your account
+              {post.slug === 'uganda-ict-contract-awards-data'
+                ? 'Open live awards database'
+                : `Browse ${market.name} tenders`}
             </Link>
-            <Link
-              href={market.href}
+            <a
+              href="#tender-digest"
               className="text-[13px] font-medium text-[#477a56] hover:underline whitespace-nowrap"
             >
-              Browse {market.name} tenders
-            </Link>
+              Get free alerts
+            </a>
           </div>
         </aside>
 
@@ -142,7 +148,14 @@ export default function PostPage({ params }: { params: { slug: string } }) {
 
       <DigestBox market={market.name} />
 
-      <CtaBox />
+      <CtaBox
+        title={`Stop checking ${market.name} portals by hand`}
+        text={`Cogpite watches ${market.name} and East African procurement portals daily, reads the tender documents and alerts your team to matching ICT bids.`}
+        primaryHref={`/signup?market=${encodeURIComponent(market.name)}&source=blog_bottom`}
+        primaryLabel="Start free account"
+        secondaryHref={market.href}
+        secondaryLabel={`Browse ${market.name} tenders`}
+      />
 
       <FavoriteLink className="mt-6" />
 

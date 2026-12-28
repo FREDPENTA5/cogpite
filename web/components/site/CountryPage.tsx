@@ -63,17 +63,40 @@ export default function CountryPage({ slug }: { slug: string }) {
 
         <aside className="mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-[#d7e5db] bg-[#f3f7f4] p-4 sm:p-5">
           <div className="min-w-0">
-            <p className="text-[14px] font-semibold text-[#111]">Get automatic {c.name} tender alerts with AI summaries</p>
+            <p className="text-[14px] font-semibold text-[#111]">
+              {openTenders.length > 0
+                ? `${openTenders.length} open ${c.name} ICT ${openTenders.length === 1 ? 'tender' : 'tenders'} tracked right now`
+                : `Get free weekly ${c.name} ICT tender alerts`}
+            </p>
             <p className="text-[13px] text-slate-600 mt-0.5">
               Skip manual portal checks — Cogpite extracts scope, tech stack, and deadlines for matching {c.name} RFPs.
             </p>
           </div>
-          <Link
-            href={`/signup?market=${encodeURIComponent(c.name)}&source=country_top`}
-            className="bg-[#111] text-white text-[13px] font-medium px-4 py-2.5 rounded-[9px] hover:bg-black transition-colors whitespace-nowrap shrink-0 text-center"
-          >
-            Create your account
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            {openTenders.length > 0 ? (
+              <a
+                href="#open-tenders"
+                className="bg-[#111] text-white text-[13px] font-medium px-4 py-2.5 rounded-[9px] hover:bg-black transition-colors whitespace-nowrap text-center"
+              >
+                Jump to open tenders
+              </a>
+            ) : (
+              <a
+                href="#tender-digest"
+                className="bg-[#111] text-white text-[13px] font-medium px-4 py-2.5 rounded-[9px] hover:bg-black transition-colors whitespace-nowrap text-center"
+              >
+                Get free alerts
+              </a>
+            )}
+            {openTenders.length > 0 && (
+              <a
+                href="#tender-digest"
+                className="text-[13px] font-medium text-[#477a56] hover:underline whitespace-nowrap"
+              >
+                Get weekly alerts
+              </a>
+            )}
+          </div>
         </aside>
 
         <div className="table-wrap mb-12">
@@ -159,7 +182,14 @@ export default function CountryPage({ slug }: { slug: string }) {
 
       <DigestBox market={c.name} />
 
-      <CtaBox />
+      <CtaBox
+        title={`Stop checking ${c.name} tender portals by hand`}
+        text={`Cogpite tracks ${c.name} and East African government, NGO and donor procurement portals daily and alerts your team to matching ICT bids.`}
+        primaryHref={`/signup?market=${encodeURIComponent(c.name)}&source=country_bottom`}
+        primaryLabel="Start free account"
+        secondaryHref="/demo"
+        secondaryLabel="Book a demo"
+      />
 
       <FavoriteLink className="mt-6" />
 

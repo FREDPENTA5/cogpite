@@ -62,7 +62,21 @@ export default function Page({
   )
 }
 
-export function CtaBox({ title, text }: { title?: string; text?: string }) {
+export function CtaBox({
+  title,
+  text,
+  primaryHref = '/signup',
+  primaryLabel = 'Create your free account',
+  secondaryHref = '/demo',
+  secondaryLabel = 'Book a demo',
+}: {
+  title?: string
+  text?: string
+  primaryHref?: string
+  primaryLabel?: string
+  secondaryHref?: string
+  secondaryLabel?: string
+}) {
   return (
     <aside className="mt-14 rounded-2xl bg-[#f3f7f4] p-6 md:p-8">
       <h2 className="text-[20px] md:text-[22px] font-semibold text-[#111] tracking-tight mb-2">
@@ -73,11 +87,11 @@ export function CtaBox({ title, text }: { title?: string; text?: string }) {
           'Cogpite watches East African procurement portals, reads the tender documents and alerts you to the ICT tenders that match your firm.'}
       </p>
       <div className="flex flex-wrap gap-3">
-        <Link href="/signup" className="bg-[#111] text-white text-[14px] px-5 py-2.5 rounded-[10px] hover:bg-black">
-          Create your account
+        <Link href={primaryHref} className="bg-[#111] text-white text-[14px] px-5 py-2.5 rounded-[10px] hover:bg-black">
+          {primaryLabel}
         </Link>
-        <Link href="/demo" className="bg-white text-[#111] text-[14px] px-5 py-2.5 rounded-[10px] border border-[#d4d4d4] hover:border-[#999]">
-          Book a demo
+        <Link href={secondaryHref} className="bg-white text-[#111] text-[14px] px-5 py-2.5 rounded-[10px] border border-[#d4d4d4] hover:border-[#999]">
+          {secondaryLabel}
         </Link>
       </div>
     </aside>

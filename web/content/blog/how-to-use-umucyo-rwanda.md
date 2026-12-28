@@ -1,10 +1,10 @@
 ---
-title: "Umucyo Rwanda (umucyo.gov.rw): Login & Guides"
-description: "Step-by-step Umucyo (umucyo.gov.rw) guide: register as a supplier, get a GovCA certificate, log in, find tenders under List of advertising all & call 3131."
+title: "Umucyo Rwanda (umucyo.gov.rw): Login, Open Tenders & GovCA Guide"
+description: "How to use Umucyo Rwanda: find open tenders under 'List of advertising all', register with a GovCA digital certificate, fix login errors & call 3131."
 keyword: "how to use umucyo rwanda"
 author: "Fred Mutabazi"
 published: "2026-12-12"
-updated: "2026-12-19"
+updated: "2026-12-29"
 ---
 
 *Last verified: 12 December 2026. This guide summarises the RPPA supplier FAQ, RPPA web pages and press coverage, and is not legal advice. Several of those sources are undated or date from 2016 and 2017, so check each step against what you see on the portal. The portal and each bidding document govern.*

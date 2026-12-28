@@ -1,10 +1,10 @@
 ---
-title: "eGP 2.0 Uganda: Register, Fees & Help Desk"
-description: "Register on eGP 2.0 Uganda (egpuganda.go.ug): documents needed, 10 steps for local firms, fees & PPDA certificate, help desk (0414 707 965) & common errors."
+title: "eGP 2.0 Uganda (egpuganda.go.ug): Registration, Login, Fees & Help Desk"
+description: "Complete eGP 2.0 Uganda guide: supplier registration steps, URSB/TIN checks, PPDA fees, portal login, help desk (0414 707 965) & open tenders today."
 keyword: "egp uganda registration"
 author: "Fred Mutabazi"
 published: "2026-10-10"
-updated: "2026-12-19"
+updated: "2026-12-29"
 ---
 
 *Last verified: 10 October 2026. The help desk contacts and the renewal fee were checked against the eGP supplier FAQ on 10 December 2026. This guide summarises public sources and is not legal advice. The eGP portal and each bidding document govern.*

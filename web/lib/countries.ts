@@ -19,25 +19,26 @@ export const COUNTRIES: Country[] = [
   {
     slug: 'kenya',
     name: 'Kenya',
-    title: 'Kenya Tenders: Find and Bid for Government Contracts',
+    title: 'Kenya Tenders (2026/2027): Open PPIP, e-GP, NGO & UN Contracts',
     description:
-      'Kenya tenders for ICT firms: how the e-GP system works since July 2025, supplier registration, the AGPO 30% reservation and where to find government contracts.',
+      'Open tenders in Kenya for ICT firms: browse live PPIP (tenders.go.ke), e-GP Kenya (egpkenya.go.ke), NGO & UN opportunities, plus AGPO 30% rules and alerts.',
     intro:
-      'Since 1 July 2025, Kenyan national and county government procurement runs through one system: the electronic Government Procurement (e-GP) portal. If you want government work in Kenya, registering there comes first.',
-    guides: ['how-to-use-egp-kenya', 'ict-tenders-in-kenya'],
+      'Kenyan public procurement runs across two official portals: PPIP (tenders.go.ke) for public notices and contract awards, and e-GP Kenya (egpkenya.go.ke) for mandatory electronic supplier registration and bidding since 1 July 2025. Below are live Kenya ICT tenders alongside the rules for government, AGPO, NGO and UN bids.',
+    guides: ['ppip-tenders-kenya', 'how-to-use-egp-kenya', 'ict-tenders-in-kenya'],
     facts: [
       ['Regulator', 'Public Procurement Regulatory Authority (PPRA)'],
       ['Main law', 'Public Procurement and Asset Disposal Act, 2015 and its 2020 Regulations'],
-      ['Where tenders run', 'e-GP portal (egpkenya.go.ke), mandatory for national and county entities from 1 July 2025'],
+      ['Where bids are submitted', 'e-GP portal (egpkenya.go.ke), mandatory for national and county entities from 1 July 2025'],
+      ['Transparency & awards portal', 'PPIP (tenders.go.ke) for open notices, contract awards and debarred supplier records'],
       ['Reserved share', 'At least 30% of procurement spend for youth, women and persons with disabilities (AGPO)'],
       ['Tax rule', 'Only tax-compliant firms can be awarded contracts'],
     ],
     sections: [
       {
-        heading: 'Where to find government tenders in Kenya',
+        heading: 'Where to find government, NGO and UN tenders in Kenya',
         paragraphs: [
           'The National Treasury announced that from 1 July 2025 all procurement by national and county government entities would be conducted exclusively on the e-GP system at egpkenya.go.ke. Regulation 54 of the Public Procurement and Asset Disposal Regulations, 2020 requires the Treasury to make sure every procuring entity is registered on it.',
-          'Adoption grew quickly on the supplier side: by October 2025, 16,045 suppliers and 1,464 procuring entities had registered, according to The Star. Many entities also keep posting notices on their own websites, so firms that bid across several agencies still end up checking a lot of places.',
+          'The Public Procurement Information Portal (PPIP) at tenders.go.ke remains active under PPRA as the national transparency board for open tender notices, contract awards and supplier records. Many agencies—plus UN hubs in Nairobi, international NGOs (Red Cross, World Vision, Plan International) and private firms—publish outside e-GP on their own portals, so firms bidding across Kenya still end up checking multiple sites.',
         ],
       },
       {
@@ -79,8 +80,9 @@ export const COUNTRIES: Country[] = [
       { label: 'The Star (2 October 2025): How e-GP will transform the procurement system', url: 'https://www.the-star.co.ke/news/2025-10-02-how-e-gp-will-transform-procurement-system' },
       { label: 'AGPO: registration requirements', url: 'https://agpo.go.ke/pages/agpo-registration-requirements' },
       { label: 'Public Procurement Regulatory Authority', url: 'https://ppra.go.ke' },
+      { label: 'Public Procurement Information Portal (PPIP)', url: 'https://tenders.go.ke' },
     ],
-    checked: '2026-12-20',
+    checked: '2026-12-29',
   },
   {
     slug: 'rwanda',

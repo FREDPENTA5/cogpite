@@ -1,10 +1,10 @@
 ---
-title: "How to Bid for Government Tenders in Uganda"
-description: "How to bid for government tenders in Uganda: eight steps from eGP registration to bid opening, with bidding periods, fees, security and review clocks."
+title: "How to Bid for Government Tenders in Uganda (eGP 2.0 & PPDA Guide)"
+description: "Step-by-step guide to winning government tenders in Uganda: eGP 2.0 registration, required documents, bid security, PPDA deadlines & how to avoid rejection."
 keyword: "how to bid for government tenders in uganda"
 author: "Fred Mutabazi"
 published: "2026-10-10"
-updated: "2026-10-10"
+updated: "2026-12-29"
 ---
 
 *Last verified: 10 October 2026. This guide summarises public sources and is not legal advice. The bidding document for each tender governs.*

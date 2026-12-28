@@ -14,11 +14,14 @@ import { SITE } from '@/lib/site'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'Uganda Tenders: ICT Tender Opportunities and Guides',
+  title: 'Bids & Tenders in Uganda Today: Open Government & NGO ICT Tenders',
   description:
-    'Uganda tenders for ICT firms: open government and donor-funded opportunities by category, plus guides to eGP registration, bidding, bid security and evaluation.',
+    'Browse open bids and tenders in Uganda today: live eGP 2.0, PPDA, NGO and donor ICT tenders, awarded contracts database, plus free weekly deadline alerts.',
   alternates: { canonical: '/uganda-tenders' },
-  openGraph: { url: '/uganda-tenders', title: 'Uganda tenders for ICT firms' },
+  openGraph: {
+    url: '/uganda-tenders',
+    title: 'Bids & Tenders in Uganda Today: Open Government & NGO ICT Tenders',
+  },
 }
 
 export default function UgandaHub() {
@@ -38,20 +41,23 @@ export default function UgandaHub() {
         }}
       />
       <header className="max-w-3xl mb-10">
-        <h1 className="text-[34px] md:text-[52px] font-light text-[#111] leading-[1.1] tracking-[-0.02em] mb-5">Uganda tenders for ICT firms</h1>
+        <h1 className="text-[34px] md:text-[52px] font-light text-[#111] leading-[1.1] tracking-[-0.02em] mb-5">Bids &amp; tenders in Uganda today</h1>
         <p className="text-[16px] md:text-[17px] text-slate-600 font-light leading-relaxed mb-6">
-          Government and donor-funded ICT tenders in Uganda, and everything you need to bid for them: registering on eGP, reading the
-          bidding document, bid security, local content rules and how evaluation works.
+          Open government (eGP 2.0 &amp; PPDA), NGO, and donor-funded ICT tenders in Uganda—updated hourly—plus live contract awards and
+          practical guides to registration, bid security, local content rules and evaluation.
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <Link
-            href="/signup?market=Uganda&source=uganda_hub_top"
+          <a
+            href="#tender-digest"
             className="bg-[#111] text-white text-[14px] font-medium px-5 py-2.5 rounded-[10px] hover:bg-black transition-colors"
           >
-            Get Uganda tender alerts
-          </Link>
-          <Link href="/ai-tender-intelligence" className="text-[14px] font-medium text-[#477a56] hover:underline">
-            See how Cogpite AI qualifies tenders →
+            Get free Uganda tender alerts
+          </a>
+          <a href="#closing-soon" className="text-[14px] font-medium text-[#477a56] hover:underline">
+            Jump to open tenders today →
+          </a>
+          <Link href="/uganda-tenders/awarded" className="text-[14px] font-medium text-slate-600 hover:text-black hover:underline">
+            View awarded contracts
           </Link>
         </div>
       </header>
@@ -82,8 +88,8 @@ export default function UgandaHub() {
       </section>
 
       {latest.length > 0 && (
-        <section className="mb-16 max-w-3xl">
-          <h2 className="text-[24px] md:text-[30px] font-normal tracking-tight mb-6">Closing soon: ICT tenders</h2>
+        <section id="closing-soon" className="mb-16 max-w-3xl scroll-mt-28">
+          <h2 className="text-[24px] md:text-[30px] font-normal tracking-tight mb-6">Closing soon: open tenders in Uganda today</h2>
           <TenderList tenders={latest} emptyText="" />
           <p className="mt-4 text-[14px]">
             <Link href="/uganda-tenders/ict" className="text-[#477a56] hover:underline">See all open ICT tenders in Uganda</Link>
@@ -121,7 +127,14 @@ export default function UgandaHub() {
 
       <div className="max-w-3xl">
         <DigestBox market="Uganda" />
-        <CtaBox />
+        <CtaBox
+          title="Stop checking eGP 2.0 and NGO portals by hand"
+          text="Cogpite tracks Uganda government, PPDA, NGO and donor tenders daily, extracts the technical requirements and alerts your team before deadlines."
+          primaryHref="/signup?market=Uganda&source=uganda_hub_bottom"
+          primaryLabel="Start free account"
+          secondaryHref="/uganda-tenders/awarded"
+          secondaryLabel="Explore awarded contracts"
+        />
         <FavoriteLink className="mt-6" />
       </div>
     </Page>
