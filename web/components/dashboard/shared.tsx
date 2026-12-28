@@ -128,22 +128,42 @@ export function budgetOf(t: Listed): string | null {
   return null;
 }
 
-const COLUMNS = "lg:grid lg:grid-cols-[20px_minmax(0,1fr)_minmax(0,170px)_96px_68px]";
+const NOISE_CATEGORIES = new Set([
+  "ict & digital",
+  "non consultancy services",
+  "non-consulting services",
+  "non-consultancy services",
+  "consultancy services",
+  "goods",
+  "supplies",
+  "works",
+  "services",
+  "other",
+]);
 
-export function TableHead() {
+function sectorOf(categories?: string[]): string | null {
+  if (!categories?.length) return null;
+  const meaningful = categories.find((c) => !NOISE_CATEGORIES.has(c.trim().toLowerCase()));
+  return meaningful ?? null;
+}
+
+const COLS_WITH_BUDGET = "lg:grid lg:grid-cols-[20px_minmax(0,1fr)_minmax(0,170px)_96px_68px]";
+const COLS_COMPACT = "lg:grid lg:grid-cols-[20px_minmax(0,1fr)_minmax(0,180px)_72px]";
+
+export function TableHead({ showBudget = true }: { showBudget?: boolean }) {
   return (
-    <div className={`hidden gap-3 px-3 pb-1 pt-2 text-meta text-muted ${COLUMNS}`} aria-hidden>
+    <div className={`hidden gap-3 border-b border-[#efefe9] px-3 pb-2 pt-2 text-meta text-muted ${showBudget ? COLS_WITH_BUDGET : COLS_COMPACT}`} aria-hidden>
       <span />
       <span>Tender</span>
       <span>Buyer</span>
-      <span>Budget</span>
+      {showBudget && <span>Budget</span>}
       <span className="text-right">Closes in</span>
     </div>
   );
 }
 
-/** One tender: what kind, what it is, tech stack & fit, who is buying, budget, how long is left. */
-export function TenderRow({ tender, selected, onPick, extra, wideOnly, table }: {
+/** One tender: what kind, what it is, clean metadata, who is buying, budget (when unlocked), how long is left. */
+export function TenderRow({ tender, selected, onPick, extra, wideOnly, table, showBudget = true }: {
   tender: Listed;
   selected?: boolean;
   /** On wide screens a click shows the tender beside the list. */
@@ -153,25 +173,31 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table }: 
   wideOnly?: boolean;
   /** Line up in columns under a TableHead. */
   table?: boolean;
+  /** Hide Budget column when list is locked to avoid repeating Lock on every row. */
+  showBudget?: boolean;
 }) {
   const name = shortName(tender.title, tender.issuingAgency);
   const budget = budgetOf(tender);
   const fresh = isFresh(tender.publishedAt);
   const posted = publishedAgo(tender.publishedAt);
-  const tags = (tender.techStack?.length ? tender.techStack : tender.categories ?? []).slice(0, 3);
-  const moreTags = (tender.techStack?.length ? tender.techStack.length : tender.categories?.length ?? 0) - tags.length;
+  const sector = sectorOf(tender.categories);
+  const tech = (tender.techStack ?? []).slice(0, 3);
+  const moreTech = (tender.techStack?.length ?? 0) - tech.length;
   const matchLabel = tender.fit?.level
     ? LEVEL[tender.fit.level]
     : tender.confidenceScore != null
       ? `${Math.round(tender.confidenceScore > 1 ? tender.confidenceScore : tender.confidenceScore * 100)}% match`
       : null;
 
+  const metaParts = [sector, tender.complexity ? `${titleCase(tender.complexity)} complexity` : null, posted].filter(Boolean);
+  const cols = showBudget ? COLS_WITH_BUDGET : COLS_COMPACT;
+
   return (
     <li className={`${wideOnly ? "hidden lg:flex" : "flex"} flex-wrap items-center gap-x-3 rounded-control px-3 transition-colors ${selected ? "lg:bg-fill" : "hover:bg-canvas"}`}>
       <Link
         href={tenderHref(tender.id)}
         aria-current={selected ? "true" : undefined}
-        className={`flex min-w-0 flex-1 items-start gap-3 py-3 lg:items-center ${table ? COLUMNS : ""} ${extra ? "basis-full sm:basis-0" : ""}`}
+        className={`flex min-w-0 flex-1 items-start gap-3 py-3 lg:items-center ${table ? cols : ""} ${extra ? "basis-full sm:basis-0" : ""}`}
         onClick={(e) => {
           if (onPick && window.matchMedia("(min-width: 1024px)").matches && !e.metaKey && !e.ctrlKey) {
             e.preventDefault();
@@ -184,44 +210,35 @@ export function TenderRow({ tender, selected, onPick, extra, wideOnly, table }: 
           <span className="flex items-center gap-2">
             <span className={`line-clamp-2 text-body font-medium leading-snug ${table ? "lg:line-clamp-1" : ""}`} title={name}>{name}</span>
             {fresh && <span className="shrink-0 rounded-full bg-brand px-1.5 py-0.5 text-[11px] font-medium leading-none text-white">New</span>}
+            {matchLabel && (
+              <span className="hidden shrink-0 rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-medium leading-none text-brand sm:inline">
+                {matchLabel}
+              </span>
+            )}
           </span>
           <span className={`mt-0.5 block truncate text-small text-muted ${table ? "lg:hidden" : ""}`}>
-            {buyerOf(tender)}{budget ? ` · ${budget}` : ""}{posted ? ` · ${posted}` : ""}
+            {[buyerOf(tender), budget, sector, posted].filter(Boolean).join(" · ")}
           </span>
-          {(tags.length > 0 || matchLabel || tender.complexity || posted) && (
+          {table && metaParts.length > 0 && (
+            <span className="mt-0.5 hidden truncate text-meta text-muted lg:block">
+              {metaParts.join(" · ")}
+            </span>
+          )}
+          {tech.length > 0 && (
             <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
-              {matchLabel && (
-                <span className="rounded-control bg-brand/10 px-1.5 py-0.5 text-meta font-medium text-brand">
-                  {matchLabel}
-                </span>
-              )}
-              {tender.complexity && (
-                <span className="rounded-control bg-fill px-1.5 py-0.5 text-meta text-muted">
-                  {titleCase(tender.complexity)}
-                </span>
-              )}
-              {tags.map((tag) => (
-                <span key={tag} className="rounded-control bg-canvas px-1.5 py-0.5 text-meta text-ink">
+              {tech.map((tag) => (
+                <span key={tag} className="rounded-control bg-fill px-1.5 py-0.5 text-meta text-ink">
                   {tag}
                 </span>
               ))}
-              {moreTags > 0 && <span className="text-meta text-muted">+{moreTags}</span>}
-              {posted && <span className="hidden text-meta text-muted lg:inline">· {posted}</span>}
+              {moreTech > 0 && <span className="text-meta text-muted">+{moreTech}</span>}
             </span>
           )}
         </span>
         {table && <span className="hidden truncate text-small text-muted lg:block" title={buyerOf(tender)}>{buyerOf(tender)}</span>}
-        {table && (
+        {table && showBudget && (
           <span className="hidden truncate text-small text-ink lg:block" title={budget ?? undefined}>
-            {budget ? (
-              budget
-            ) : tender.locked ? (
-              <span className="inline-flex items-center gap-1 text-meta text-muted" title="Subscribe to unlock budget">
-                <Lock size={12} strokeWidth={2} aria-hidden /> Unlock
-              </span>
-            ) : (
-              <span className="text-muted">—</span>
-            )}
+            {budget ?? <span className="text-muted">—</span>}
           </span>
         )}
         <span className="text-right"><Due days={daysUntil(tender.deadline)} /></span>

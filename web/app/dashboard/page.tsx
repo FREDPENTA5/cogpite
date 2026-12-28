@@ -91,12 +91,15 @@ export default function TodayPage() {
     </>
   );
 
+  const showBudget = !data.locked;
+
   const rows = (items: TodayTender[], shownAbove?: string) => (
-    <ul>
+    <ul className="divide-y divide-[#efefe9]">
       {items.map((t) => (
         <TenderRow
           key={t.id}
           table
+          showBudget={showBudget}
           tender={t}
           selected={!asking && focused?.id === t.id}
           onPick={!asking ? () => setPicked(t.id) : undefined}
@@ -144,7 +147,7 @@ export default function TodayPage() {
 
           {hasProfile && data.matches.length > 0 && (
             <section className={TABLE} aria-label="Your matches">
-              {!asking && <TableHead />}
+              {!asking && <TableHead showBudget={showBudget} />}
               {byWeek(data.matches).map((g) => (
                 <div key={g.label} className={g.rows.every((t) => t.id === best?.id) ? "hidden lg:block" : ""}>
                   <GroupLabel>{g.label}</GroupLabel>
@@ -173,7 +176,7 @@ export default function TodayPage() {
               </div>
               {othersOpen && (
                 <div>
-                  <TableHead />
+                  <TableHead showBudget={showBudget} />
                   {rows(data.others)}
                 </div>
               )}

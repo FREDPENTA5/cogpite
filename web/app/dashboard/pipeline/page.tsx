@@ -140,7 +140,7 @@ export default function PipelinePage() {
       {visibleGroups.map((g) => (
         <section key={g.id} className={`${TABLE} mt-4`}>
           <GroupLabel>{g.label}</GroupLabel>
-          <ul>
+          <ul className="divide-y divide-[#efefe9]">
             {g.rows.map((r) => {
               const expired = OPEN.includes(g.id) && (daysUntil(r.rfp.deadline) ?? 1) < 0;
               const confirming = confirmRemoveId === r.rfp.id;

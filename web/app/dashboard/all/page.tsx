@@ -213,12 +213,12 @@ export default function AllTendersPage() {
 
           {shown.length > 0 && (
             <section className={`${TABLE} mt-4`} aria-label="Tenders">
-              <TableHead />
+              <TableHead showBudget={!isLocked} />
               {byWeek(shown).map((g) => (
                 <div key={g.label}>
                   <GroupLabel>{g.label}</GroupLabel>
-                  <ul>
-                    {g.rows.map((r) => <TenderRow key={r.id} table tender={r} selected={focused?.id === r.id} onPick={() => setPicked(r.id)} />)}
+                  <ul className="divide-y divide-[#efefe9]">
+                    {g.rows.map((r) => <TenderRow key={r.id} table showBudget={!isLocked} tender={r} selected={focused?.id === r.id} onPick={() => setPicked(r.id)} />)}
                   </ul>
                 </div>
               ))}
