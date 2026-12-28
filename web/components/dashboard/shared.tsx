@@ -156,6 +156,15 @@ function sectorOf(categories?: string[]): string | null {
 const COLS_WITH_BUDGET = "lg:grid lg:grid-cols-[20px_minmax(0,1fr)_minmax(0,170px)_96px_68px]";
 const COLS_COMPACT = "lg:grid lg:grid-cols-[20px_minmax(0,1fr)_minmax(0,180px)_72px]";
 
+/** How much of the company profile a tender meets, as a number and a bar. */
+export function MatchBar({ score, className = "w-9" }: { score: number; className?: string }) {
+  return (
+    <span className={`block h-1 overflow-hidden rounded-full bg-line ${className}`} aria-hidden>
+      <span className={`block h-full rounded-full ${score >= 85 ? "bg-brand" : "bg-ink"}`} style={{ width: `${score}%` }} />
+    </span>
+  );
+}
+
 export function TableHead({ showBudget = true }: { showBudget?: boolean }) {
   return (
     <div className={`hidden gap-3 border-b border-[#efefe9] px-3 pb-2 pt-2 text-meta text-muted ${showBudget ? COLS_WITH_BUDGET : COLS_COMPACT}`} aria-hidden>
@@ -193,9 +202,7 @@ export function TenderRow({ tender, selected, onPick, onQuickSave, extra, wideOn
   const tech = (tender.techStack ?? []).slice(0, 3);
   const moreTech = (tender.techStack?.length ?? 0) - tech.length;
   const saved = Boolean(tender.saved || tender.isSaved);
-  const matchLabel = tender.fit?.level
-    ? LEVEL[tender.fit.level]
-    : null;
+  const score = tender.fit?.level ? Math.round(tender.fit.score) : null;
 
   const metaParts = [sector, tender.complexity ? `${titleCase(tender.complexity)} complexity` : null, posted].filter(Boolean);
   const cols = showBudget ? COLS_WITH_BUDGET : COLS_COMPACT;
@@ -221,9 +228,10 @@ export function TenderRow({ tender, selected, onPick, onQuickSave, extra, wideOn
           <span className="flex items-center gap-2">
             <span className={`line-clamp-2 text-body font-medium leading-snug ${table ? "lg:line-clamp-1" : ""}`} title={name}>{name}</span>
             {fresh && <span className="shrink-0 rounded-full bg-brand px-1.5 py-0.5 text-[11px] font-medium leading-none text-white">New</span>}
-            {matchLabel && (
-              <span className="hidden shrink-0 rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-medium leading-none text-brand sm:inline">
-                {matchLabel}
+            {score !== null && (
+              <span className="flex shrink-0 items-center gap-1.5 text-meta font-medium tabular-nums" title={`${score}% profile match`}>
+                <MatchBar score={score} />
+                {score}%
               </span>
             )}
             {saved && !extra && (

@@ -5,7 +5,7 @@ import { Lock } from "lucide-react";
 import type { Fit } from "@/lib/api";
 import { shortName } from "@/lib/tender";
 import { tidy } from "@/lib/title";
-import { KindIcon, LEVEL, SECONDARY, budgetOf, buyerOf, daysUntil, dueText, formatDay, publishedAgo, tenderHref } from "./shared";
+import { KindIcon, LEVEL, MatchBar, SECONDARY, budgetOf, buyerOf, daysUntil, dueText, formatDay, publishedAgo, tenderHref } from "./shared";
 
 type Focused = {
   id: string;
@@ -91,9 +91,16 @@ export function Focus({ tender, children, heading = "h2" }: { tender: Focused; c
       )}
 
       {tender.fit?.level && (
-        <p className="mt-3 text-body font-medium">
-          <span className="font-medium text-brand">{LEVEL[tender.fit.level]}.</span> {why}
-        </p>
+        <div className="mt-3">
+          <p className="flex items-baseline gap-2">
+            <span className="text-page font-semibold tabular-nums">{Math.round(tender.fit.score)}%</span>
+            <span className="text-small text-muted">profile match</span>
+          </p>
+          <MatchBar score={tender.fit.score} className="mt-1.5 w-full" />
+          <p className="mt-2 text-body font-medium">
+            <span className="text-brand">{LEVEL[tender.fit.level]}.</span> {why}
+          </p>
+        </div>
       )}
       {warnings.map((w) => <p key={w} className="mt-1 text-body font-medium text-urgent">{w}</p>)}
       {tender.summary && <p className="mt-3 line-clamp-4 text-body leading-relaxed text-muted">{tender.summary}</p>}
