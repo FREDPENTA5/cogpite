@@ -2,8 +2,9 @@
 
 import { Suspense, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { safeNext, setSession } from "@/lib/auth";
+import { safeNext, setLastAuthMethod, setSession } from "@/lib/auth";
 import { track } from "@/lib/analytics";
+import { askForProfile } from "@/components/WelcomeCard";
 import { Spinner } from "@/components/auth/ui";
 
 // Google sign in lands here as /oauth/callback?next=/path#token=...
@@ -27,6 +28,10 @@ function Finish() {
       return;
     }
     setSession(token);
+    setLastAuthMethod("google");
+    if (isNew) {
+      askForProfile();
+    }
     track(isNew ? "sign_up" : "login", { method: "google" });
     router.replace(next);
   }, [router, next, isNew]);

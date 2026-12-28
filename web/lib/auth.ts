@@ -9,7 +9,27 @@
 
 export const SESSION_COOKIE = "session_token";
 const STORAGE_KEY = "cogpite_session_token";
+const LAST_METHOD_KEY = "cogpite_last_auth_method";
 const SESSION_DAYS = 30;
+
+export type AuthMethod = "email" | "google";
+
+export function setLastAuthMethod(method: AuthMethod): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(LAST_METHOD_KEY, method);
+  } catch { /* ignore */ }
+}
+
+export function getLastAuthMethod(): AuthMethod | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const v = window.localStorage.getItem(LAST_METHOD_KEY);
+    return v === "email" || v === "google" ? v : null;
+  } catch {
+    return null;
+  }
+}
 
 function cookieDomainAttr(): string {
   if (typeof window === "undefined") return "";

@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api, ApiError, type AuthConfig } from "@/lib/api";
-import { clearSession, getToken, safeNext, setSession } from "@/lib/auth";
+import { clearSession, getToken, safeNext, setLastAuthMethod, setSession } from "@/lib/auth";
 import { track } from "@/lib/analytics";
 import { askForProfile } from "@/components/WelcomeCard";
 import { AuthShell } from "@/components/auth/AuthShell";
@@ -79,6 +79,7 @@ function SignupForm() {
         password: form.password,
       });
       setSession(session.token);
+      setLastAuthMethod("email");
       askForProfile();
       track("sign_up", { method: "email" });
       router.replace(next);
@@ -114,7 +115,7 @@ function SignupForm() {
     >
       {config?.googleEnabled && (
         <div className="mb-6 auth-fade">
-          <GoogleButton href={api.googleUrl(next)}>Sign up with Google</GoogleButton>
+          <GoogleButton href={api.googleUrl(next, "signup")}>Sign up with Google</GoogleButton>
           <OrDivider />
         </div>
       )}

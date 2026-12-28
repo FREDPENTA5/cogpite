@@ -409,7 +409,11 @@ export const api = {
     apiFetch<void>("/auth/forgot", { method: "POST", body: JSON.stringify({ email }) }),
   resetPassword: (token: string, password: string) =>
     apiFetch<AuthSession>("/auth/reset", { method: "POST", body: JSON.stringify({ token, password }) }),
-  googleUrl: (next?: string) => `${BASE}/auth/google${next ? `?next=${encodeURIComponent(next)}` : ""}`,
+  googleUrl: (next?: string, intent: "login" | "signup" = "login") => {
+    const qs = new URLSearchParams({ intent });
+    if (next) qs.set("next", next);
+    return `${BASE}/auth/google?${qs.toString()}`;
+  },
 
   // Public digest signup (no account needed)
   subscribeDigest: (email: string, market: string) =>

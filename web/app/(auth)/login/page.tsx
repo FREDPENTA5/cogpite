@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api, ApiError, type AuthConfig } from "@/lib/api";
-import { clearSession, getToken, safeNext, setSession } from "@/lib/auth";
+import { clearSession, getLastAuthMethod, getToken, safeNext, setLastAuthMethod, setSession, type AuthMethod } from "@/lib/auth";
 import { track } from "@/lib/analytics";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { CogpiteLoader } from "@/components/ui/CogpiteLoader";
@@ -14,21 +14,35 @@ const URL_ERRORS: Record<string, string> = {
   google_unavailable: "Google sign in is not available right now. Use your email and password.",
   google_cancelled: "Google sign in was cancelled.",
   google_failed: "We could not sign you in with Google. Try again or use your email and password.",
+  google_no_account: "No Cogpite account exists for that Google email yet. Create an account to get started.",
+  google_account_exists: "An account with that email already exists. Sign in below.",
 };
 
 function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
   const next = safeNext(params.get("next"));
-  const urlError = URL_ERRORS[params.get("error") ?? ""];
+  const errorCode = params.get("error") ?? "";
+  const prefillEmail = params.get("email") ?? "";
+  const urlError =
+    errorCode === "google_no_account" && prefillEmail
+      ? `No Cogpite account exists for ${prefillEmail} yet. Create an account to get started.`
+      : errorCode === "google_account_exists" && prefillEmail
+        ? `An account for ${prefillEmail} already exists. Sign in below.`
+        : URL_ERRORS[errorCode];
 
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(prefillEmail);
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [formError, setFormError] = useState(urlError ?? "");
   const [loading, setLoading] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
   const [config, setConfig] = useState<AuthConfig | null>(null);
+  const [lastMethod, setLastMethod] = useState<AuthMethod | null>(null);
+
+  useEffect(() => {
+    setLastMethod(getLastAuthMethod());
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -69,6 +83,7 @@ function LoginForm() {
     try {
       const session = await api.login(email.trim(), password);
       setSession(session.token);
+      setLastAuthMethod("email");
       track("login", { method: "email" });
       router.replace(next);
     } catch (err) {
@@ -77,7 +92,12 @@ function LoginForm() {
     }
   };
 
-  const signupHref = next === "/dashboard" ? "/signup" : `/signup?next=${encodeURIComponent(next)}`;
+  const signupHref =
+    next === "/dashboard"
+      ? prefillEmail
+        ? `/signup?email=${encodeURIComponent(prefillEmail)}`
+        : "/signup"
+      : `/signup?next=${encodeURIComponent(next)}${prefillEmail ? `&email=${encodeURIComponent(prefillEmail)}` : ""}`;
 
   return (
     <AuthShell
@@ -120,13 +140,18 @@ function LoginForm() {
             ) : undefined
           }
         />
-        <SubmitButton loading={loading} loadingText="Signing in">Sign in</SubmitButton>
+        <SubmitButton loading={loading} loadingText="Signing in" badge={lastMethod === "email" ? "Last used" : undefined}>
+          Sign in
+        </SubmitButton>
       </form>
 
       {config?.googleEnabled && (
         <div className="auth-fade">
           <OrDivider />
-          <GoogleButton href={api.googleUrl(next)} />
+          <GoogleButton
+            href={api.googleUrl(next, "login")}
+            badge={lastMethod === "google" ? "Last used" : undefined}
+          />
         </div>
       )}
     </AuthShell>

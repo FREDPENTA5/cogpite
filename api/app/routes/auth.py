@@ -377,8 +377,11 @@ def _redirect_uri(request: Request) -> str:
     return f"{base}/auth/google/callback"
 
 
-def _login_redirect(error: str) -> RedirectResponse:
-    response = RedirectResponse(f"{mailer.frontend_url()}/login?error={error}", status_code=302)
+def _login_redirect(error: str, email: Optional[str] = None) -> RedirectResponse:
+    params = {"error": error}
+    if email:
+        params["email"] = email
+    response = RedirectResponse(f"{mailer.frontend_url()}/login?{urlencode(params)}", status_code=302)
     response.delete_cookie(OAUTH_COOKIE, path="/auth/google")
     return response
 
@@ -410,12 +413,18 @@ async def google_exchange(code: str, redirect_uri: str) -> Optional[dict]:
 
 
 @router.get("/google")
-async def google_start(request: Request, next: Optional[str] = None):
+async def google_start(request: Request, next: Optional[str] = None, intent: Optional[str] = None):
     secret = auth_secret()
     if not google_enabled() or not secret:
         return _login_redirect("google_unavailable")
+    normalized_intent = "signup" if (intent or "").strip().lower() == "signup" else "login"
     nonce = secrets.token_urlsafe(16)
-    state = sign_token("oauth", {"n": nonce, "next": safe_next_path(next)}, 600, secret)
+    state = sign_token(
+        "oauth",
+        {"n": nonce, "next": safe_next_path(next), "intent": normalized_intent},
+        600,
+        secret,
+    )
     params = urlencode(
         {
             "client_id": os.environ["GOOGLE_CLIENT_ID"],
@@ -456,8 +465,15 @@ async def google_callback(
     if not profile or not profile.get("email_verified") or not is_valid_email(email):
         return _login_redirect("google_failed")
 
+    intent = payload.get("intent") or "login"
     user = await db.user.find_unique(where={"email": email})
     is_new = user is None
+
+    if intent == "login" and not user:
+        return _login_redirect("google_no_account", email=email)
+    if intent == "signup" and user:
+        return _login_redirect("google_account_exists", email=email)
+
     if not user:
         name = (profile.get("name") or email.split("@")[0]).strip()[:100]
         try:

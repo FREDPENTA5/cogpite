@@ -233,8 +233,8 @@ def enable_google(monkeypatch):
     monkeypatch.setenv("API_PUBLIC_URL", "http://localhost:8000")
 
 
-def start_google(client):
-    res = client.get("/auth/google?next=/dashboard/alerts")
+def start_google(client, intent="login"):
+    res = client.get(f"/auth/google?next=/dashboard/alerts&intent={intent}")
     assert res.status_code == 302
     url = urlparse(res.headers["location"])
     assert url.netloc == "accounts.google.com"
@@ -252,7 +252,7 @@ def callback(client, params, nonce):
     return client.get("/auth/google/callback", params=params)
 
 
-def test_google_sign_in_creates_account_and_hands_token_in_fragment(client, db, monkeypatch):
+def test_google_sign_up_creates_account_and_hands_token_in_fragment(client, db, monkeypatch):
     enable_google(monkeypatch)
     assert client.get("/auth/config").json()["googleEnabled"] is True
 
@@ -261,7 +261,7 @@ def test_google_sign_in_creates_account_and_hands_token_in_fragment(client, db, 
         return {"email": "New.User@Example.com", "email_verified": True, "name": "New User"}
 
     monkeypatch.setattr(auth_routes, "google_exchange", fake_exchange)
-    state, nonce = start_google(client)
+    state, nonce = start_google(client, intent="signup")
     res = callback(client, {"code": "abc", "state": state}, nonce)
     assert res.status_code == 302
     loc = urlparse(res.headers["location"])
@@ -273,6 +273,22 @@ def test_google_sign_in_creates_account_and_hands_token_in_fragment(client, db, 
     assert me["email"] == "new.user@example.com" and me["role"] == "OWNER" and me["hasPassword"] is False
 
 
+def test_google_login_rejects_unknown_account(client, db, monkeypatch):
+    enable_google(monkeypatch)
+
+    async def fake_exchange(code, redirect_uri):
+        return {"email": "ghost@example.com", "email_verified": True, "name": "Ghost"}
+
+    monkeypatch.setattr(auth_routes, "google_exchange", fake_exchange)
+    state, nonce = start_google(client, intent="login")
+    res = callback(client, {"code": "abc", "state": state}, nonce)
+    assert res.status_code == 302
+    loc = urlparse(res.headers["location"])
+    assert loc.path == "/login"
+    assert parse_qs(loc.query)["error"] == ["google_no_account"]
+    assert len(db.user.rows) == 0
+
+
 def test_google_links_to_existing_account_by_verified_email(client, make_account, db, monkeypatch):
     enable_google(monkeypatch)
     make_account("ada@example.com")
@@ -281,7 +297,7 @@ def test_google_links_to_existing_account_by_verified_email(client, make_account
         return {"email": "ada@example.com", "email_verified": True, "name": "Ada"}
 
     monkeypatch.setattr(auth_routes, "google_exchange", fake_exchange)
-    state, nonce = start_google(client)
+    state, nonce = start_google(client, intent="login")
     res = callback(client, {"code": "abc", "state": state}, nonce)
     assert len(db.user.rows) == 1
     assert "new" not in parse_qs(urlparse(res.headers["location"]).query)  # returning login, not a sign up
