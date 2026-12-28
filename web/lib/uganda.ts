@@ -10,7 +10,7 @@ export const PILLAR_SLUG = 'ict-tenders-in-uganda'
 
 export const GUIDE_GROUPS: { title: string; slugs: string[] }[] = [
   { title: 'Get registered', slugs: ['egp-2-0-supplier-registration-uganda', 'nita-u-n7-approval', 'egp-vs-ppda-gpp-uganda'] },
-  { title: 'Find tenders', slugs: ['how-to-find-ict-tenders-in-uganda', 'ppda-tenders-uganda', 'government-ict-procurement-uganda', 'world-bank-ict-tenders-uganda'] },
+  { title: 'Find tenders', slugs: ['how-to-find-ict-tenders-in-uganda', 'ngo-and-un-tenders-in-uganda', 'ppda-tenders-uganda', 'government-ict-procurement-uganda', 'world-bank-ict-tenders-uganda'] },
   { title: 'Prepare and submit a bid', slugs: ['qualify-a-government-tender-in-30-minutes', 'how-to-bid-for-government-tenders-in-uganda', 'bid-security-uganda', 'ppda-local-content-requirements'] },
   { title: 'After you submit', slugs: ['government-tender-evaluation-uganda', 'why-government-tenders-are-rejected-uganda'] },
 ]
@@ -119,7 +119,7 @@ export const LANDINGS: Landing[] = [
     keyword: 'donor funded tenders uganda',
     description: 'Open donor-funded tenders in Uganda financed by the World Bank, African Development Bank, EU, UN agencies and other partners, updated daily.',
     intro: 'Open tenders in Uganda whose notices mention a development partner: the World Bank, African Development Bank, European Union, UN agencies and others.',
-    guides: ['world-bank-ict-tenders-uganda', 'ppda-local-content-requirements', 'government-tender-evaluation-uganda'],
+    guides: ['ngo-and-un-tenders-in-uganda', 'world-bank-ict-tenders-uganda', 'ppda-local-content-requirements', 'government-tender-evaluation-uganda'],
   },
   {
     slug: 'hardware',

@@ -64,7 +64,7 @@ Monitoring PPIP and e-GP alone leaves out a major share of Kenya's high-value pr
 - **International and local NGOs.** Organisations such as Kenya Red Cross, World Vision Kenya, Plan International, CARE Kenya, Islamic Relief, and Habitat for Humanity publish RFPs on their own websites rather than PPIP.
 - **Private sector and commercial parastatals.** Kenyan commercial banks, telecoms, SACCOs, and energy companies run their own vendor prequalification and e-sourcing portals.
 
-To track live government, donor, and multilateral ICT notices without checking dozens of sites manually, browse our [open Kenya tenders feed](/kenya-tenders).
+To track live government, donor, and multilateral ICT notices without checking dozens of sites manually, browse our [open Kenya tenders feed](/kenya-tenders) or read our dedicated [NGO & UN Tenders in Kenya guide](/blog/ngo-and-un-tenders-in-kenya).
 
 ## Official PPRA, PPIP & e-GP support contacts
 
@@ -136,6 +136,7 @@ Checking PPIP, e-GP Kenya, agency websites, and donor portals every morning take
 
 ## Related guides
 
+- [NGO & UN Tenders in Kenya: Portals, UNGM Tiers & How to Win](/blog/ngo-and-un-tenders-in-kenya)
 - [e-GP Kenya (egpkenya.go.ke): Login & Bidding](/blog/how-to-use-egp-kenya)
 - [ICT Tenders in Kenya: e-GP, ICTA & PPRA Guide](/blog/ict-tenders-in-kenya)
 - [How to Qualify a Government Tender in 30 Minutes](/blog/qualify-a-government-tender-in-30-minutes)

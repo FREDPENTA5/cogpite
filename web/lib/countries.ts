@@ -24,7 +24,7 @@ export const COUNTRIES: Country[] = [
       'Open tenders in Kenya for ICT firms: browse live PPIP (tenders.go.ke), e-GP Kenya (egpkenya.go.ke), NGO & UN opportunities, plus AGPO 30% rules and alerts.',
     intro:
       'Kenyan public procurement runs across two official portals: PPIP (tenders.go.ke) for public notices and contract awards, and e-GP Kenya (egpkenya.go.ke) for mandatory electronic supplier registration and bidding since 1 July 2025. Below are live Kenya ICT tenders alongside the rules for government, AGPO, NGO and UN bids.',
-    guides: ['ppip-tenders-kenya', 'how-to-use-egp-kenya', 'ict-tenders-in-kenya'],
+    guides: ['ppip-tenders-kenya', 'ngo-and-un-tenders-in-kenya', 'how-to-use-egp-kenya', 'ict-tenders-in-kenya'],
     facts: [
       ['Regulator', 'Public Procurement Regulatory Authority (PPRA)'],
       ['Main law', 'Public Procurement and Asset Disposal Act, 2015 and its 2020 Regulations'],
