@@ -4,10 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { api, ApiError, type TodayResponse, type TodayTender } from "@/lib/api";
-import { NotificationBell } from "@/components/NotificationBell";
 import { ProfileForm } from "@/components/dashboard/ProfileForm";
 import { Focus, UnlockLink } from "@/components/dashboard/Focus";
-import { BigCount, H2, Loading, NARROW, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, TenderRow, byWeek } from "@/components/dashboard/shared";
+import { BigCount, GroupLabel, H2, Loading, NARROW, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, TABLE, TableHead, TenderRow, byWeek } from "@/components/dashboard/shared";
 
 const list = (words: string[]) => (words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}` : words[0]);
 
@@ -64,7 +63,7 @@ export default function TodayPage() {
     return (
       <div className={PAGE}>
         <div className={PANEL}>
-          <p className="text-title font-bold">Could not load your tenders.</p>
+          <p className="text-title font-semibold">Could not load your tenders.</p>
           <p className="mt-1 font-medium text-muted">Check your connection, then try again.</p>
           <button type="button" className={`${PRIMARY} mt-5`} onClick={load}>Try again</button>
         </div>
@@ -88,87 +87,90 @@ export default function TodayPage() {
         {t.saved ? "Continue the bid" : "Pursue this"}
       </button>
       {t.locked ? <UnlockLink /> : <Link href={`/dashboard/tender/${t.id}`} className={SECONDARY}>Read the brief</Link>}
-      {t.fit.level && <button type="button" className="!flex-none !basis-full py-1 text-center text-small font-semibold text-muted hover:text-ink" onClick={() => skip(t.id)}>Not for us</button>}
+      {t.fit.level && <button type="button" className="!flex-none !basis-full py-1 text-center text-small font-normal text-muted hover:text-ink" onClick={() => skip(t.id)}>Not for us</button>}
     </>
   );
 
   const rows = (items: TodayTender[], shownAbove?: string) => (
-    <ul className="mt-2">
-      {items.map((t) => <TenderRow key={t.id} tender={t} selected={focused?.id === t.id} onPick={() => setPicked(t.id)} wideOnly={t.id === shownAbove} />)}
+    <ul>
+      {items.map((t) => <TenderRow key={t.id} table tender={t} selected={focused?.id === t.id} onPick={() => setPicked(t.id)} wideOnly={t.id === shownAbove} />)}
     </ul>
   );
 
   return (
-    <div className={asking ? NARROW : `${PAGE} lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-4`}>
-      <div className="min-w-0">
-        <section className={PANEL}>
-          <header>
-            <div className="flex items-center justify-between gap-4">
-              <p className="text-body font-semibold text-muted">{new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p>
-              <NotificationBell />
-            </div>
-            <div className="mt-3">
-              {!hasProfile
-                ? <h1 className="text-page font-bold leading-tight tracking-[-0.03em]">Let&rsquo;s find your tenders</h1>
-                : <BigCount value={data.counts.matches}>{data.counts.matches === 1 ? "tender fits your company" : "tenders fit your company"}</BigCount>}
-            </div>
-            {hasProfile && !editing && (
-              <p className="mt-4 text-body font-medium leading-relaxed text-muted">
-                You sell {list(sells)}{data.profile.countries.length > 0 && ` in ${list(data.profile.countries)}`}.{" "}
-                <button type="button" className={`${QUIET} text-ink`} onClick={() => setEditing(true)}>Change</button>
-              </p>
-            )}
-          </header>
-
-          {notice && (
-            <p role="status" className="mt-5 flex items-center justify-between gap-4 rounded-control bg-ink px-4 py-3 text-body font-semibold text-white">
-              {notice.text}
-              {notice.undo && <button type="button" className="font-bold underline decoration-2 underline-offset-4" onClick={() => skip(notice.undo!, true)}>Undo</button>}
+    <div className={asking ? NARROW : PAGE}>
+      <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0">
+          {!hasProfile
+            ? <h1 className="text-page font-semibold tracking-[-0.02em]">Let&rsquo;s find your tenders</h1>
+            : <BigCount value={data.counts.matches}>{data.counts.matches === 1 ? "tender fits your company" : "tenders fit your company"}</BigCount>}
+          {hasProfile && !editing && (
+            <p className="mt-0.5 text-body text-muted">
+              You sell {list(sells)}{data.profile.countries.length > 0 && ` in ${list(data.profile.countries)}`}.
             </p>
           )}
+        </div>
+        {hasProfile && !editing && <button type="button" className={SECONDARY} onClick={() => setEditing(true)}>Edit what you sell</button>}
+      </header>
 
-          {asking && (
-            <div className="mt-5">
-              <ProfileForm data={data} onCancel={hasProfile ? () => setEditing(false) : undefined} onSaved={() => { setEditing(false); load(); }} />
-            </div>
-          )}
+      {notice && (
+        <p role="status" className="mb-4 flex items-center justify-between gap-4 rounded-control bg-ink px-4 py-3 text-body text-white">
+          {notice.text}
+          {notice.undo && <button type="button" className="font-medium underline underline-offset-4" onClick={() => skip(notice.undo!, true)}>Undo</button>}
+        </p>
+      )}
 
+      {asking && (
+        <section className={`${PANEL} mb-4`}>
+          <ProfileForm data={data} onCancel={hasProfile ? () => setEditing(false) : undefined} onSaved={() => { setEditing(false); load(); }} />
+        </section>
+      )}
+
+      <div className={asking ? "" : "lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-4"}>
+        <div className="min-w-0">
           {/* On a phone there is no side panel, so the best match leads. */}
-          {hasProfile && best && !asking && <div className="mt-5 lg:hidden"><Focus tender={best}>{actions(best)}</Focus></div>}
+          {hasProfile && best && !asking && <div className="mb-4 lg:hidden"><Focus tender={best}>{actions(best)}</Focus></div>}
 
-          {hasProfile && byWeek(data.matches).map((g) => (
-            <section key={g.label} className={`mt-5 ${g.rows.every((t) => t.id === best?.id) ? "hidden lg:block" : ""}`}>
-              <h2 className={H2}>{g.label}</h2>
-              {rows(g.rows, best?.id)}
+          {hasProfile && data.matches.length > 0 && (
+            <section className={TABLE} aria-label="Your matches">
+              {!asking && <TableHead />}
+              {byWeek(data.matches).map((g) => (
+                <div key={g.label} className={g.rows.every((t) => t.id === best?.id) ? "hidden lg:block" : ""}>
+                  <GroupLabel>{g.label}</GroupLabel>
+                  {rows(g.rows, best?.id)}
+                </div>
+              ))}
             </section>
-          ))}
+          )}
 
           {hasProfile && data.matches.length === 0 && !asking && (
-            <p className="mt-4 text-title font-bold">Nothing open fits right now. New tenders show up here as they are published.</p>
+            <p className={`${PANEL} text-body`}>Nothing open fits right now. New tenders show up here as they are published.</p>
           )}
-        </section>
 
-        {data.others.length > 0 && (
-          <section className={`${PANEL} mt-4`}>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className={H2}>Other open tenders</h2>
-              {hasProfile && data.matches.length > 0 && (
-                <button type="button" className={SECONDARY} aria-expanded={showOthers} onClick={() => setShowOthers((v) => !v)}>
-                  {showOthers ? "Hide them" : "Show them"}
-                </button>
-              )}
-            </div>
-            {othersOpen && <div className="mt-2">{rows(data.others)}</div>}
-            <p className="mt-4"><Link href="/dashboard/all" className={QUIET}>Search all tenders</Link></p>
-          </section>
+          {data.others.length > 0 && (
+            <section className={`${TABLE} mt-4`}>
+              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                <h2 className={H2}>Other open tenders</h2>
+                <span className="flex items-center gap-4">
+                  <Link href="/dashboard/all" className={QUIET}>Search all</Link>
+                  {hasProfile && data.matches.length > 0 && (
+                    <button type="button" className={SECONDARY} aria-expanded={showOthers} onClick={() => setShowOthers((v) => !v)}>
+                      {showOthers ? "Hide them" : "Show them"}
+                    </button>
+                  )}
+                </span>
+              </div>
+              {othersOpen && <div className="border-t border-line">{rows(data.others)}</div>}
+            </section>
+          )}
+        </div>
+
+        {focused && !asking && (
+          <aside className="sticky top-[72px] hidden max-h-[calc(100dvh-88px)] overflow-y-auto rounded-panel lg:block" aria-label="Selected tender">
+            <Focus tender={focused}>{actions(focused)}</Focus>
+          </aside>
         )}
       </div>
-
-      {focused && !asking && (
-        <aside className="sticky top-5 hidden max-h-[calc(100dvh-40px)] overflow-y-auto rounded-panel lg:block" aria-label="Selected tender">
-          <Focus tender={focused}>{actions(focused)}</Focus>
-        </aside>
-      )}
     </div>
   );
 }

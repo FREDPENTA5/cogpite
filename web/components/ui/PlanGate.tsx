@@ -28,10 +28,10 @@ export function PlanGate({ feature, requiredPlan, children }: PlanGateProps) {
   return (
     <div className="flex flex-wrap items-center gap-4 rounded-panel bg-ink p-5 text-white">
       <div className="min-w-0 flex-1">
-        <p className="text-body font-bold">{feature} needs Enterprise Hunter</p>
+        <p className="text-body font-medium">{feature} needs Enterprise Hunter</p>
         <p className="mt-0.5 text-small text-onink">It includes unlimited alerts, seats and API access.</p>
       </div>
-      <button type="button" onClick={() => router.push("/dashboard/settings?tab=billing")} className="h-9 rounded-control bg-white px-5 text-body font-bold text-ink">
+      <button type="button" onClick={() => router.push("/dashboard/settings?tab=billing")} className="h-9 rounded-control bg-white px-5 text-body font-medium text-ink">
         See plans
       </button>
     </div>

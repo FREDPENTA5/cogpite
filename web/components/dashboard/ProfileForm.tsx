@@ -44,7 +44,7 @@ export function ProfileForm({ data, onSaved, onCancel }: { data: TodayResponse; 
           </button>
         ))}
       </div>
-      {error && <p className="mt-4 text-body font-bold text-urgent">{error}</p>}
+      {error && <p className="mt-4 text-body font-medium text-urgent">{error}</p>}
       <div className="mt-5 flex items-center gap-5">
         <button type="button" className={PRIMARY} disabled={saving || !services.length} onClick={save}>
           {saving ? "Saving" : "Show my matches"}

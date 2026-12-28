@@ -2,6 +2,7 @@
 
 import { Suspense } from "react";
 import { Sidebar } from "@/components/Sidebar";
+import { TopBar } from "@/components/TopBar";
 import { ToastProvider } from "@/components/ui/Toast";
 import { WelcomeCard } from "@/components/WelcomeCard";
 import { productFont } from "@/app/fonts/product";
@@ -18,6 +19,7 @@ export default function DashboardLayout({
           <Sidebar />
         </Suspense>
         <main className="main">
+          <TopBar />
           <WelcomeCard />
           {children}
         </main>

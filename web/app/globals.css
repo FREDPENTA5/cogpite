@@ -1804,17 +1804,22 @@ table.compare tbody th { color: #111; font-weight: 500; width: 40%; }
 /* ── Product (signed in) ──────────────────────────────────────
    The dashboard has its own type and palette. The website is untouched. */
 .product {
-  --primary: #0b0c10;
+  --primary: #18181b;
   --primary-dark: #000000;
-  --gray-50: #ededea;
+  --gray-50: #fbfbfc;
   height: 100dvh;
   font-family: var(--font-product), system-ui, sans-serif;
-  background: #ededea;
-  color: #0b0c10;
+  background: #fbfbfc;
+  color: #18181b;
 }
 
 .product .main {
-  background: #ededea;
+  background: #fbfbfc;
+}
+
+/* The site-wide button reset removes border style, which would hide `border` on buttons. */
+.product button.border {
+  border-style: solid;
 }
 
 .product :is(a, button, input, select, textarea):focus-visible {

@@ -26,7 +26,7 @@ export default function TenderPage({ params }: { params: { id: string } }) {
 
   if (!tender) {
     return error
-      ? <div className={NARROW}><div className={PANEL}><p className="text-title font-bold">{error}</p><Link href="/dashboard" className={`${SECONDARY} mt-5`}>Back to Today</Link></div></div>
+      ? <div className={NARROW}><div className={PANEL}><p className="text-title font-semibold">{error}</p><Link href="/dashboard" className={`${SECONDARY} mt-5`}>Back to Today</Link></div></div>
       : <Loading label="Opening tender" />;
   }
 
@@ -71,19 +71,19 @@ export default function TenderPage({ params }: { params: { id: string } }) {
   return (
     <div className={NARROW}>
       <Link href="/dashboard" className={`${SECONDARY} mb-3 bg-white`}>
-        <ArrowLeft size={18} strokeWidth={2.5} aria-hidden /> Today
+        <ArrowLeft size={18} strokeWidth={2} aria-hidden /> Today
       </Link>
 
       <Focus heading="h1" tender={{ ...tender, summary: null }}>
         {!saved && <button type="button" className={PRIMARY} onClick={toggle}>Pursue this</button>}
         {source && !tender.locked && (
           <a href={source} target="_blank" rel="noreferrer" className={saved ? PRIMARY : SECONDARY}>
-            Official notice <ExternalLink size={16} strokeWidth={2.5} aria-hidden />
+            Official notice <ExternalLink size={16} strokeWidth={2} aria-hidden />
           </a>
         )}
         {tender.locked && <UnlockLink />}
       </Focus>
-      {error && <p className="mt-3 rounded-control bg-urgent px-4 py-3 font-bold text-white">{error}</p>}
+      {error && <p className="mt-3 rounded-control bg-urgent px-4 py-3 font-medium text-white">{error}</p>}
 
       {saved && (
         <section className={`${PANEL} mt-4`}>
@@ -94,7 +94,7 @@ export default function TenderPage({ params }: { params: { id: string } }) {
               return <button key={s.id} type="button" aria-pressed={on} className={chip(on)} onClick={() => run(() => api.setStage(tender.id, s.id))}>{s.label}</button>;
             })}
           </div>
-          <button type="button" className="mt-5 text-body font-bold text-urgent underline decoration-2 underline-offset-4" onClick={toggle}>Remove from pipeline</button>
+          <button type="button" className="mt-5 text-body font-medium text-urgent underline decoration-2 underline-offset-4" onClick={toggle}>Remove from pipeline</button>
         </section>
       )}
 
@@ -106,13 +106,13 @@ export default function TenderPage({ params }: { params: { id: string } }) {
             <dl className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
               {facts.map(([label, value]) => (
                 <div key={label}>
-                  <dt className="text-small font-semibold text-muted">{label}</dt>
-                  <dd className="mt-0.5 text-title font-bold">{value}</dd>
+                  <dt className="text-small font-normal text-muted">{label}</dt>
+                  <dd className="mt-0.5 text-title font-semibold">{value}</dd>
                 </div>
               ))}
             </dl>
           )}
-          <p className="mt-4 rounded-control bg-fill p-4 text-body font-semibold">Before you commit, check the eligibility rules and bid security in the official notice.</p>
+          <p className="mt-4 rounded-control bg-fill p-4 text-body font-normal">Before you commit, check the eligibility rules and bid security in the official notice.</p>
           <p className="mt-4 text-small font-medium text-muted">Full title: {tidy(tender.title)}</p>
         </section>
       )}
@@ -131,7 +131,7 @@ export default function TenderPage({ params }: { params: { id: string } }) {
             onChange={(e) => { setNotes(e.target.value); setNotesState(""); }}
             onBlur={saveNotes}
           />
-          <p className="mt-2 text-small font-semibold text-muted" aria-live="polite">{notesState}</p>
+          <p className="mt-2 text-small font-normal text-muted" aria-live="polite">{notesState}</p>
         </section>
       )}
     </div>

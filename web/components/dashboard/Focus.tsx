@@ -27,26 +27,26 @@ export function Focus({ tender, children, heading = "h2" }: { tender: Focused; c
   const showOfficial = heading === "h1" && name.toLowerCase() !== tender.title.trim().toLowerCase();
 
   return (
-    <article className="rounded-panel border border-fill bg-white p-4 text-ink sm:p-5">
+    <article className="rounded-panel border border-line bg-white p-4 text-ink sm:p-5">
       <div className="flex items-start gap-3">
         <span className="mt-0.5"><KindIcon title={tender.title} /></span>
         <div className="min-w-0">
-          <Title className="text-lead font-bold leading-tight tracking-[-0.02em]">{name}</Title>
+          <Title className="text-lead font-semibold leading-tight tracking-[-0.02em]">{name}</Title>
           <p className="mt-1 text-body font-medium text-muted">{buyerOf(tender)}</p>
         </div>
       </div>
 
-      <p className={`mt-3 text-body font-bold ${urgent ? "text-urgent" : ""}`}>
+      <p className={`mt-3 text-body font-medium ${urgent ? "text-urgent" : ""}`}>
         {days === null ? "No deadline given" : `${dueText(days)}${days > 0 ? " left" : ""}, closes ${formatDay(tender.deadline)}`}
       </p>
       {tender.fit?.level && (
         <p className="mt-1 text-body font-medium">
-          <span className="font-bold text-brand">{LEVEL[tender.fit.level]}.</span> {why}
+          <span className="font-medium text-brand">{LEVEL[tender.fit.level]}.</span> {why}
         </p>
       )}
-      {warnings.map((w) => <p key={w} className="mt-1 text-body font-bold text-urgent">{w}</p>)}
+      {warnings.map((w) => <p key={w} className="mt-1 text-body font-medium text-urgent">{w}</p>)}
       {tender.summary && <p className="mt-3 line-clamp-4 text-body leading-relaxed text-muted">{tender.summary}</p>}
-      {tender.freeThisWeek && <p className="mt-3 text-small font-bold">Free to read this week.</p>}
+      {tender.freeThisWeek && <p className="mt-3 text-small font-medium">Free to read this week.</p>}
 
       <div className="mt-4 flex flex-wrap items-center gap-2 [&>a]:flex-1 [&>a]:whitespace-nowrap [&>button]:flex-1 [&>button]:whitespace-nowrap">{children}</div>
       {showOfficial && (

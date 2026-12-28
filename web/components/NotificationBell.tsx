@@ -65,24 +65,24 @@ export function NotificationBell() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="relative flex h-9 w-9 items-center justify-center rounded-control bg-fill text-ink hover:bg-[#d8d8d2]"
+        className="relative flex h-9 w-9 items-center justify-center rounded-control text-ink hover:bg-fill"
         aria-label={unread > 0 ? `Notifications, ${unread} unread` : "Notifications"}
         aria-expanded={open}
       >
-        <Bell size={18} strokeWidth={2.25} />
+        <Bell size={18} strokeWidth={1.75} />
         {unread > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-urgent px-1 text-meta font-bold text-white">
+          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-urgent px-1 text-meta font-medium text-white">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 top-14 z-50 w-[min(360px,calc(100vw-48px))] overflow-hidden rounded-panel bg-white text-ink shadow-[0_0_0_2px_#0b0c10]">
+        <div className="absolute right-0 top-12 z-50 w-[min(360px,calc(100vw-48px))] overflow-hidden rounded-panel border border-line bg-white text-ink shadow-lg">
           <div className="flex items-center justify-between px-5 py-4">
-            <span className="text-title font-bold">Notifications</span>
+            <span className="text-title font-semibold">Notifications</span>
             {unread > 0 && (
-              <button type="button" onClick={handleMarkAll} className="text-small font-semibold underline underline-offset-4">Mark all read</button>
+              <button type="button" onClick={handleMarkAll} className="text-small font-normal underline underline-offset-4">Mark all read</button>
             )}
           </div>
           <div className="max-h-[60dvh] overflow-y-auto px-2 pb-2">
@@ -93,7 +93,7 @@ export function NotificationBell() {
                 <button key={n.id} type="button" onClick={() => handleClick(n)} className="flex w-full items-start gap-3 rounded-control p-3 text-left hover:bg-fill">
                   <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${n.read ? "bg-fill" : "bg-urgent"}`} aria-hidden />
                   <span className="min-w-0">
-                    <span className="block text-body font-semibold leading-snug">{n.title}</span>
+                    <span className="block text-body font-normal leading-snug">{n.title}</span>
                     {n.body && <span className="mt-0.5 line-clamp-2 text-small text-muted">{n.body}</span>}
                     <span className="mt-1 block text-small text-muted">{formatDistanceToNow(new Date(n.createdAt), { addSuffix: true })}</span>
                   </span>

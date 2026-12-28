@@ -4,9 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
 import { api, type Rfp, type RfpFilters } from "@/lib/api";
-import { NotificationBell } from "@/components/NotificationBell";
 import { Focus, UnlockLink } from "@/components/dashboard/Focus";
-import { Loading, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, INPUT, TenderRow, byWeek, chip, daysUntil, H2 } from "@/components/dashboard/shared";
+import { Loading, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, INPUT, TenderRow, TABLE, TableHead, GroupLabel, byWeek, chip, daysUntil, H2 } from "@/components/dashboard/shared";
 
 // Links from Alerts open the list already filtered, e.g. /dashboard/all?country=Kenya
 const FILTER_KEYS = ["budgetTier", "complexity", "country", "categories", "techStack"] as const;
@@ -96,15 +95,12 @@ export default function AllTendersPage() {
   });
 
   return (
-    <div className={`${PAGE} lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-4`}>
+    <div className={`${PAGE} lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-4`}>
       <div className="min-w-0">
-        <section className={PANEL}>
-          <header className="flex items-center justify-between gap-4">
-            <h1 className="text-page font-bold tracking-tight">All tenders</h1>
-            <NotificationBell />
-          </header>
-          <div className="relative mt-5">
-            <Search size={16} strokeWidth={2.5} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden />
+        <h1 className="mb-3 text-page font-semibold tracking-[-0.02em]">All tenders</h1>
+        <div>
+          <div className="relative">
+            <Search size={16} strokeWidth={2} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden />
             <input ref={searchRef} className={`${INPUT} pl-9`} placeholder="Search by name or buyer" aria-label="Search tenders" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Country">
@@ -113,26 +109,31 @@ export default function AllTendersPage() {
             ))}
           </div>
           {activeFilters.length > 0 && (
-            <p className="mt-4 flex flex-wrap items-center gap-2 text-small font-bold">
+            <p className="mt-4 flex flex-wrap items-center gap-2 text-small font-medium">
               {activeFilters.map((label) => (
                 <span key={label} className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-white">{label}</span>
               ))}
-              <button type="button" className={`${QUIET} inline-flex items-center gap-1`} onClick={clear}><X size={15} strokeWidth={2.5} aria-hidden />Clear filters</button>
+              <button type="button" className={`${QUIET} inline-flex items-center gap-1`} onClick={clear}><X size={15} strokeWidth={2} aria-hidden />Clear filters</button>
             </p>
           )}
 
-          {byWeek(shown).map((g) => (
-            <section key={g.label} className="mt-5">
-              <h2 className={H2}>{g.label}</h2>
-              <ul className="mt-2">
-                {g.rows.map((r) => <TenderRow key={r.id} tender={r} selected={focused?.id === r.id} onPick={() => setPicked(r.id)} />)}
-              </ul>
+          {shown.length > 0 && (
+            <section className={`${TABLE} mt-4`} aria-label="Tenders">
+              <TableHead />
+              {byWeek(shown).map((g) => (
+                <div key={g.label}>
+                  <GroupLabel>{g.label}</GroupLabel>
+                  <ul>
+                    {g.rows.map((r) => <TenderRow key={r.id} table tender={r} selected={focused?.id === r.id} onPick={() => setPicked(r.id)} />)}
+                  </ul>
+                </div>
+              ))}
             </section>
-          ))}
+          )}
 
           {shown.length === 0 && (
             <div className="mt-5">
-              <p className="text-title font-bold">{failed ? "Could not load tenders." : q || country !== "All" || activeFilters.length ? "Nothing matches that." : "No open tenders yet."}</p>
+              <p className="text-title font-semibold">{failed ? "Could not load tenders." : q || country !== "All" || activeFilters.length ? "Nothing matches that." : "No open tenders yet."}</p>
               {failed
                 ? <button type="button" className={`${PRIMARY} mt-4`} onClick={() => load(filters)}>Try again</button>
                 : (q || country !== "All" || activeFilters.length > 0) && <button type="button" className={`${PRIMARY} mt-4`} onClick={clear}>Show everything</button>}
@@ -143,11 +144,11 @@ export default function AllTendersPage() {
               {loadingMore ? "Loading" : "Load more"}
             </button>
           )}
-        </section>
+        </div>
       </div>
 
       {focused && (
-        <aside className="sticky top-5 hidden max-h-[calc(100dvh-40px)] overflow-y-auto rounded-panel lg:block" aria-label="Selected tender">
+        <aside className="sticky top-[72px] hidden max-h-[calc(100dvh-88px)] overflow-y-auto rounded-panel lg:block" aria-label="Selected tender">
           <Focus tender={focused}>
             <button type="button" className={PRIMARY} onClick={() => save(focused.id)}>
               {focused.saved || focused.isSaved ? "Remove from pipeline" : "Pursue this"}

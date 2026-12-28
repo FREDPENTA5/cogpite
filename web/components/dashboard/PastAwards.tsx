@@ -28,16 +28,16 @@ export function PastAwards({ title, country }: { title: string; country: string 
     <section className={`${PANEL} mt-4`}>
       <h2 className={H2}>Who won similar work</h2>
       {awards.length > 1 && (
-        <p className="mt-4 text-page font-bold tracking-[-0.03em]">{ugx(Math.min(...amounts))} to {ugx(Math.max(...amounts))}</p>
+        <p className="mt-4 text-page font-semibold tracking-[-0.03em]">{ugx(Math.min(...amounts))} to {ugx(Math.max(...amounts))}</p>
       )}
       <ul className="mt-3">
         {awards.map((a) => (
           <li key={a.id} className="flex items-center justify-between gap-4 py-3">
             <div className="min-w-0">
-              <p className="line-clamp-1 text-body font-bold" title={tidy(a.title)}>{a.supplier || "Supplier not named"}</p>
+              <p className="line-clamp-1 text-body font-medium" title={tidy(a.title)}>{a.supplier || "Supplier not named"}</p>
               <p className="mt-0.5 line-clamp-2 text-small font-medium text-muted">{shortName(a.title, a.buyer)}, {a.buyer}, {new Date(a.date).getFullYear()}</p>
             </div>
-            <span className="shrink-0 text-body font-bold">{ugx(a.amount)}</span>
+            <span className="shrink-0 text-body font-medium">{ugx(a.amount)}</span>
           </li>
         ))}
       </ul>

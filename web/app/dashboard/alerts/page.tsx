@@ -42,7 +42,7 @@ function TagInput({ label, values, onChange }: { label: string; values: string[]
   };
   return (
     <div>
-      <label className="mb-2 block text-small font-semibold">{label}</label>
+      <label className="mb-2 block text-small font-normal">{label}</label>
       {values.length > 0 && (
         <div className="mb-2 flex flex-wrap gap-2">
           {values.map((v) => (
@@ -65,11 +65,11 @@ function AlertForm({ onSubmit, onCancel }: { onSubmit: (d: AlertFormData) => voi
     <section className={`${PANEL} mt-4 space-y-6`}>
       <h2 className={H2}>New alert</h2>
       <div>
-        <label htmlFor="alert-name" className="mb-2 block text-small font-semibold">Name</label>
+        <label htmlFor="alert-name" className="mb-2 block text-small font-normal">Name</label>
         <input id="alert-name" className={INPUT} value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="Uganda network tenders" />
       </div>
       <div>
-        <p className="mb-2 text-small font-semibold">Country</p>
+        <p className="mb-2 text-small font-normal">Country</p>
         <div className="flex flex-wrap gap-2">
           {["", "Uganda", "Kenya", "Rwanda", "Tanzania"].map((c) => (
             <button key={c} type="button" aria-pressed={form.country === c} className={chip(form.country === c)} onClick={() => set("country", c)}>{c || "Any"}</button>
@@ -79,7 +79,7 @@ function AlertForm({ onSubmit, onCancel }: { onSubmit: (d: AlertFormData) => voi
       <TagInput label="Categories" values={form.categories} onChange={(v) => set("categories", v)} />
       <TagInput label="Technology" values={form.techStack} onChange={(v) => set("techStack", v)} />
       <div>
-        <p className="mb-2 text-small font-semibold">Budget</p>
+        <p className="mb-2 text-small font-normal">Budget</p>
         <div className="flex flex-wrap gap-2">
           {(["SMALL", "MEDIUM", "LARGE", "ENTERPRISE"] as BudgetTier[]).map((t) => {
             const on = form.budgetTier.includes(t);
@@ -88,7 +88,7 @@ function AlertForm({ onSubmit, onCancel }: { onSubmit: (d: AlertFormData) => voi
         </div>
       </div>
       <div>
-        <p className="mb-2 text-small font-semibold">Complexity</p>
+        <p className="mb-2 text-small font-normal">Complexity</p>
         <div className="flex flex-wrap gap-2">
           {(["", "LOW", "MEDIUM", "HIGH", "CRITICAL"] as (Complexity | "")[]).map((c) => (
             <button key={c} type="button" aria-pressed={form.complexity === c} className={chip(form.complexity === c)} onClick={() => set("complexity", c)}>{c ? titleCase(c) : "Any"}</button>
@@ -183,20 +183,20 @@ export default function AlertsPage() {
           <p className="mt-3 text-body text-muted">When a new tender matches, it lands in your notifications.</p>
         </div>
         <button type="button" className={PRIMARY} onClick={() => setShowForm(true)}>
-          <Plus size={18} strokeWidth={2.5} aria-hidden /> New alert
+          <Plus size={18} strokeWidth={2} aria-hidden /> New alert
         </button>
       </header>
 
       {alerts.length >= 3 && (
         <div className="mt-4"><PlanGate feature="More than 3 alerts" requiredPlan="ENTERPRISE_HUNTER"><span /></PlanGate></div>
       )}
-      {error && <p role="alert" className="mt-3 rounded-control bg-urgent px-4 py-3 font-semibold text-white">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-control bg-urgent px-4 py-3 font-normal text-white">{error}</p>}
       {showForm && <AlertForm onSubmit={handleCreate} onCancel={() => setShowForm(false)} />}
 
       {loadFailed ? (
-        <p className={`${PANEL} mt-4 text-title font-semibold`}>Could not load your alerts. Refresh the page to try again.</p>
+        <p className={`${PANEL} mt-4 text-title font-normal`}>Could not load your alerts. Refresh the page to try again.</p>
       ) : alerts.length === 0 ? (
-        !showForm && <p className={`${PANEL} mt-4 text-title font-semibold`}>No alerts yet. Create one and stop checking portals by hand.</p>
+        !showForm && <p className={`${PANEL} mt-4 text-title font-normal`}>No alerts yet. Create one and stop checking portals by hand.</p>
       ) : (
         <ul className={`${PANEL} mt-4 space-y-2`}>
           {alerts.map((alert) => (
@@ -205,9 +205,9 @@ export default function AlertsPage() {
                 {alert.active ? <Bell size={18} /> : <BellOff size={18} />}
               </span>
               <div className="min-w-0 flex-1 basis-[calc(100%-68px)] sm:basis-0">
-                <p className="truncate text-body font-semibold">{alert.name}</p>
+                <p className="truncate text-body font-normal">{alert.name}</p>
                 <p className="truncate text-small text-muted">{summary(alert.filters)}</p>
-                <Link href={buildMatchUrl(alert.filters)} className="text-small font-semibold underline decoration-2 underline-offset-4">
+                <Link href={buildMatchUrl(alert.filters)} className="text-small font-normal underline decoration-2 underline-offset-4">
                   {alert.recentMatches} {alert.recentMatches === 1 ? "match" : "matches"}
                 </Link>
               </div>
