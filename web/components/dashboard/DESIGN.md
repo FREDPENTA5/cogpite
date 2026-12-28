@@ -15,11 +15,13 @@ Signed-in screens only. The website has its own.
 
 ## Shape and size
 - Radius: rounded-control (8), rounded-tile (10), rounded-panel (14). Status badges and switches are rounded-full.
-- Controls are 36px tall. Kind tiles are 36px in lists, 44px on the selected tender.
+- The selected tender sits on a white panel like everything else. No dark slabs.
+- Controls are 36px tall. Kind icons are 20px, coloured, with no block behind them.
 - Panel padding 20px (16px on phones). Sections are 20px apart.
 
 ## Colour
 - ink for text and the one primary action, fill for other controls, canvas behind panels.
 - brand (green) means it fits or it is on. urgent (red) means 3 days or less, an error, or unread.
 - Solid colours only. No tints.
-- Kind colours appear only on kind tiles.
+- Kind colours appear only on kind icons.
+- Say a thing once: one line for the fit, one for the deadline.

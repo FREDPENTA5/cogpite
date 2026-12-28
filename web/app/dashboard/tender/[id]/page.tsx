@@ -5,10 +5,10 @@ import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { api, type Fit, type Rfp, type Stage } from "@/lib/api";
 import { tidy } from "@/lib/title";
-import { Focus, ON_INK, UnlockLink } from "@/components/dashboard/Focus";
+import { Focus, UnlockLink } from "@/components/dashboard/Focus";
 import { PastAwards } from "@/components/dashboard/PastAwards";
 import { STAGES } from "@/components/dashboard/stages";
-import { H2, Loading, NARROW, PANEL, SECONDARY, chip } from "@/components/dashboard/shared";
+import { H2, Loading, NARROW, PANEL, SECONDARY, chip, PRIMARY } from "@/components/dashboard/shared";
 
 type Detail = Rfp & { fit?: Fit; stage?: Stage | null; notes?: string | null; sourceUrl?: string };
 
@@ -75,9 +75,9 @@ export default function TenderPage({ params }: { params: { id: string } }) {
       </Link>
 
       <Focus heading="h1" tender={{ ...tender, summary: null }}>
-        {!saved && <button type="button" className={ON_INK.primary} onClick={toggle}>Pursue this</button>}
+        {!saved && <button type="button" className={PRIMARY} onClick={toggle}>Pursue this</button>}
         {source && !tender.locked && (
-          <a href={source} target="_blank" rel="noreferrer" className={saved ? ON_INK.primary : ON_INK.secondary}>
+          <a href={source} target="_blank" rel="noreferrer" className={saved ? PRIMARY : SECONDARY}>
             Official notice <ExternalLink size={16} strokeWidth={2.5} aria-hidden />
           </a>
         )}

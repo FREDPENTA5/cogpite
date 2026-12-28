@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { api, ApiError, type TodayResponse, type TodayTender } from "@/lib/api";
 import { NotificationBell } from "@/components/NotificationBell";
 import { ProfileForm } from "@/components/dashboard/ProfileForm";
-import { Focus, ON_INK, UnlockLink } from "@/components/dashboard/Focus";
+import { Focus, UnlockLink } from "@/components/dashboard/Focus";
 import { BigCount, H2, Loading, NARROW, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, TenderRow, byWeek } from "@/components/dashboard/shared";
 
 const list = (words: string[]) => (words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}` : words[0]);
@@ -84,17 +84,17 @@ export default function TodayPage() {
 
   const actions = (t: TodayTender) => (
     <>
-      <button type="button" className={ON_INK.primary} disabled={busy === t.id} onClick={() => pursue(t)}>
+      <button type="button" className={PRIMARY} disabled={busy === t.id} onClick={() => pursue(t)}>
         {t.saved ? "Continue the bid" : "Pursue this"}
       </button>
-      {t.locked ? <UnlockLink /> : <Link href={`/dashboard/tender/${t.id}`} className={ON_INK.secondary}>Read the brief</Link>}
-      {t.fit.level && <button type="button" className={`${ON_INK.quiet} !flex-none !basis-full py-1 text-center`} onClick={() => skip(t.id)}>Not for us</button>}
+      {t.locked ? <UnlockLink /> : <Link href={`/dashboard/tender/${t.id}`} className={SECONDARY}>Read the brief</Link>}
+      {t.fit.level && <button type="button" className="!flex-none !basis-full py-1 text-center text-small font-semibold text-muted hover:text-ink" onClick={() => skip(t.id)}>Not for us</button>}
     </>
   );
 
-  const rows = (items: TodayTender[]) => (
+  const rows = (items: TodayTender[], shownAbove?: string) => (
     <ul className="mt-2">
-      {items.map((t) => <TenderRow key={t.id} tender={t} selected={focused?.id === t.id} onPick={() => setPicked(t.id)} />)}
+      {items.map((t) => <TenderRow key={t.id} tender={t} selected={focused?.id === t.id} onPick={() => setPicked(t.id)} wideOnly={t.id === shownAbove} />)}
     </ul>
   );
 
@@ -123,7 +123,7 @@ export default function TodayPage() {
           {notice && (
             <p role="status" className="mt-5 flex items-center justify-between gap-4 rounded-control bg-ink px-4 py-3 text-body font-semibold text-white">
               {notice.text}
-              {notice.undo && <button type="button" className={ON_INK.quiet} onClick={() => skip(notice.undo!, true)}>Undo</button>}
+              {notice.undo && <button type="button" className="font-bold underline decoration-2 underline-offset-4" onClick={() => skip(notice.undo!, true)}>Undo</button>}
             </p>
           )}
 
@@ -137,9 +137,9 @@ export default function TodayPage() {
           {hasProfile && best && !asking && <div className="mt-5 lg:hidden"><Focus tender={best}>{actions(best)}</Focus></div>}
 
           {hasProfile && byWeek(data.matches).map((g) => (
-            <section key={g.label} className="mt-5">
+            <section key={g.label} className={`mt-5 ${g.rows.every((t) => t.id === best?.id) ? "hidden lg:block" : ""}`}>
               <h2 className={H2}>{g.label}</h2>
-              {rows(g.rows)}
+              {rows(g.rows, best?.id)}
             </section>
           ))}
 

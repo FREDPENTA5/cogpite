@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AppWindow, Check, FileText, Laptop, MessagesSquare, Network, ScanLine, ShieldCheck, TriangleAlert, type LucideIcon } from "lucide-react";
+import { AppWindow, FileText, Laptop, MessagesSquare, Network, ScanLine, ShieldCheck, type LucideIcon } from "lucide-react";
 import { KIND_LABEL, kindOf, shortName, type Kind } from "@/lib/tender";
 
 // Surfaces and controls. One solid ink button per view; everything else is a solid grey fill.
@@ -45,23 +45,18 @@ const ICONS: Record<Kind, LucideIcon> = {
   cybersecurity: ShieldCheck, networking: Network, digitisation: ScanLine,
   software: AppWindow, hardware: Laptop, consultancy: MessagesSquare, other: FileText,
 };
-const TILE: Record<Kind, string> = {
-  cybersecurity: "bg-kind-cybersecurity", networking: "bg-kind-networking", digitisation: "bg-kind-digitisation",
-  software: "bg-kind-software", hardware: "bg-kind-hardware", consultancy: "bg-kind-consultancy", other: "bg-kind-other",
+const KIND_TEXT: Record<Kind, string> = {
+  cybersecurity: "text-kind-cybersecurity", networking: "text-kind-networking", digitisation: "text-kind-digitisation",
+  software: "text-kind-software", hardware: "text-kind-hardware", consultancy: "text-kind-consultancy", other: "text-kind-other",
 };
 
-/** The kind of work, readable before a word is: one colour and one icon per kind. */
-export function KindTile({ title, large }: { title: string; large?: boolean }) {
+/** The kind of work: a small coloured icon that never outweighs the name. */
+export function KindIcon({ title }: { title: string }) {
   const kind = kindOf(title);
   const Icon = ICONS[kind];
   return (
-    <span
-      role="img"
-      aria-label={KIND_LABEL[kind]}
-      title={KIND_LABEL[kind]}
-      className={`flex shrink-0 items-center justify-center text-white ${TILE[kind]} ${large ? "h-11 w-11 rounded-tile" : "h-9 w-9 rounded-tile"} ${kind === "cybersecurity" ? "ring-1 ring-inset ring-white/25" : ""}`}
-    >
-      <Icon size={large ? 22 : 18} strokeWidth={2} aria-hidden />
+    <span role="img" aria-label={KIND_LABEL[kind]} title={KIND_LABEL[kind]} className={`flex shrink-0 ${KIND_TEXT[kind]}`}>
+      <Icon size={20} strokeWidth={2} aria-hidden />
     </span>
   );
 }
@@ -71,15 +66,17 @@ type Listed = { id: string; title: string; issuingAgency: string | null; country
 export const buyerOf = (t: Listed) => t.issuingAgency || t.country || "Buyer not stated";
 
 /** One tender: what kind, what it is, who is buying, how long is left. */
-export function TenderRow({ tender, selected, onPick, extra }: {
+export function TenderRow({ tender, selected, onPick, extra, wideOnly }: {
   tender: Listed;
   selected?: boolean;
   /** On wide screens a click shows the tender beside the list. */
   onPick?: () => void;
   extra?: React.ReactNode;
+  /** Already shown above the list on a phone. */
+  wideOnly?: boolean;
 }) {
   return (
-    <li className={`-mx-3 flex flex-wrap items-center gap-x-3 rounded-control px-3 ${selected ? "lg:bg-fill" : "hover:bg-[#f4f4f1]"}`}>
+    <li className={`-mx-3 ${wideOnly ? "hidden lg:flex" : "flex"} flex-wrap items-center gap-x-3 rounded-control px-3 ${selected ? "lg:bg-fill" : "hover:bg-[#f4f4f1]"}`}>
       <Link
         href={`/dashboard/tender/${tender.id}`}
         aria-current={selected ? "true" : undefined}
@@ -91,7 +88,7 @@ export function TenderRow({ tender, selected, onPick, extra }: {
           }
         }}
       >
-        <KindTile title={tender.title} />
+        <KindIcon title={tender.title} />
         <span className="min-w-0 flex-1">
           <span className="line-clamp-2 text-body font-semibold leading-snug tracking-[-0.01em]">{shortName(tender.title, tender.issuingAgency)}</span>
           <span className="mt-0.5 block truncate text-small text-muted">{buyerOf(tender)}</span>
@@ -115,21 +112,6 @@ export function byWeek<T extends Listed>(list: T[]): { label: string; rows: T[] 
   return WEEKS.map((w) => ({ label: w.label, rows: sorted.filter((t) => w.test(daysUntil(t.deadline))) })).filter((g) => g.rows.length);
 }
 
-export function Reasons({ reasons, cautions, onInk }: { reasons: string[]; cautions: string[]; onInk?: boolean }) {
-  return (
-    <ul className="space-y-3">
-      {[...cautions.map((text) => ({ text, bad: true })), ...reasons.map((text) => ({ text, bad: false }))].map((r) => (
-        <li key={r.text} className={`flex items-center gap-3 text-body font-semibold ${onInk ? "text-white" : "text-ink"}`}>
-          <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white ${r.bad ? "bg-urgent" : "bg-brand"}`} aria-hidden>
-            {r.bad ? <TriangleAlert size={12} strokeWidth={2.5} /> : <Check size={12} strokeWidth={3} />}
-          </span>
-          {r.text}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /** A page's headline: the number that matters, with its sentence beside it. */
 export function BigCount({ value, children }: { value: number; children: React.ReactNode }) {
   return (
@@ -147,7 +129,7 @@ export function Loading({ label }: { label: string }) {
         <div className="h-20 w-32 rounded-control bg-fill" />
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="mt-4 flex items-center gap-4">
-            <div className="h-9 w-9 rounded-control bg-fill" />
+            <div className="h-5 w-5 rounded bg-fill" />
             <div className="flex-1 space-y-2">
               <div className="h-4 w-3/5 rounded bg-fill" />
               <div className="h-3 w-2/5 rounded bg-fill" />

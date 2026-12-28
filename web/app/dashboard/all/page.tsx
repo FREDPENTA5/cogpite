@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Search, X } from "lucide-react";
 import { api, type Rfp, type RfpFilters } from "@/lib/api";
 import { NotificationBell } from "@/components/NotificationBell";
-import { Focus, ON_INK, UnlockLink } from "@/components/dashboard/Focus";
+import { Focus, UnlockLink } from "@/components/dashboard/Focus";
 import { Loading, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, INPUT, TenderRow, byWeek, chip, daysUntil, H2 } from "@/components/dashboard/shared";
 
 // Links from Alerts open the list already filtered, e.g. /dashboard/all?country=Kenya
@@ -149,10 +149,10 @@ export default function AllTendersPage() {
       {focused && (
         <aside className="sticky top-5 hidden max-h-[calc(100dvh-40px)] overflow-y-auto rounded-panel lg:block" aria-label="Selected tender">
           <Focus tender={focused}>
-            <button type="button" className={ON_INK.primary} onClick={() => save(focused.id)}>
+            <button type="button" className={PRIMARY} onClick={() => save(focused.id)}>
               {focused.saved || focused.isSaved ? "Remove from pipeline" : "Pursue this"}
             </button>
-            {focused.locked ? <UnlockLink /> : <Link href={`/dashboard/tender/${focused.id}`} className={ON_INK.secondary}>Read the brief</Link>}
+            {focused.locked ? <UnlockLink /> : <Link href={`/dashboard/tender/${focused.id}`} className={SECONDARY}>Read the brief</Link>}
           </Focus>
         </aside>
       )}

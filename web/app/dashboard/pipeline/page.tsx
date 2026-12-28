@@ -93,7 +93,7 @@ export default function PipelinePage() {
                 extra={
                   <select
                     aria-label={`Stage of ${r.rfp.title}`}
-                    className="mb-2 ml-12 h-9 rounded-control border-0 bg-fill px-3 text-body font-bold text-ink sm:mb-0 sm:ml-0 sm:text-small"
+                    className="mb-2 ml-8 h-9 rounded-control border-0 bg-fill px-3 text-body font-bold text-ink sm:mb-0 sm:ml-0 sm:text-small"
                     value={g.id}
                     onChange={(e) => move(r.rfp.id, e.target.value as Stage)}
                   >
