@@ -13,12 +13,16 @@ const MAIN: Item[] = [
   { label: "Pipeline", href: "/dashboard/pipeline", icon: Columns3 },
   { label: "All tenders", short: "Search", href: "/dashboard/all", icon: Search },
   { label: "Alerts", href: "/dashboard/alerts", icon: Bell },
-];
-const MORE: Item[] = [
   { label: "Insights", href: "/dashboard/analytics", icon: BarChart3 },
+];
+
+const ACCOUNT: Item[] = [
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
   { label: "Billing", href: "/dashboard/settings?tab=billing", icon: CreditCard },
 ];
+
+const MOBILE_MAIN = MAIN.slice(0, 4);
+const MOBILE_MORE = [MAIN[4], ...ACCOUNT];
 
 export function Sidebar() {
   const pathname = usePathname();
@@ -54,16 +58,20 @@ export function Sidebar() {
         key={item.href}
         href={item.href}
         aria-current={on ? "page" : undefined}
-        className={`flex h-9 items-center gap-3 rounded-control px-3.5 text-body ${on ? "bg-white font-medium text-ink shadow-control" : "text-muted hover:bg-white hover:text-ink"}`}
+        className={`flex h-9 items-center gap-3 rounded-control px-3 text-body transition-colors ${
+          on
+            ? "bg-ink font-medium text-white"
+            : "text-muted hover:bg-canvas hover:text-ink"
+        }`}
       >
-        <item.icon size={17} strokeWidth={1.75} aria-hidden />
+        <item.icon size={17} strokeWidth={on ? 2 : 1.75} aria-hidden />
         {item.label}
       </Link>
     );
   };
 
   const brand = (
-    <Link href="/dashboard" className="flex items-center gap-2.5 px-2.5 py-1" aria-label="Cogpite — AI for Procurement, go to Today">
+    <Link href="/dashboard" className="flex h-14 shrink-0 items-center gap-2.5 border-b border-[#e6e6e1] px-4" aria-label="Cogpite — AI for Procurement, go to Today">
       <img src="/cogpite-icon.png" alt="" width={26} height={26} className="h-[26px] w-[26px] shrink-0" />
       <span className="flex flex-col leading-none">
         <span className="text-[15px] font-semibold tracking-[-0.02em] text-ink">COGPITE</span>
@@ -76,11 +84,18 @@ export function Sidebar() {
 
   return (
     <>
-      <aside className="hidden w-[216px] shrink-0 flex-col gap-5 overflow-y-auto px-3 py-3 md:flex">
+      <aside className="hidden w-[224px] shrink-0 flex-col border-r border-[#e6e6e1] bg-white md:flex">
         {brand}
-        <nav className="flex flex-col gap-1" aria-label="Main">{MAIN.map(row)}</nav>
-        <nav className="mt-auto flex flex-col gap-1" aria-label="Account">
-          {MORE.map(row)}
+        <div className="flex flex-1 flex-col overflow-y-auto px-3 py-4">
+          <p className="px-3 pb-2 text-[11px] font-medium uppercase tracking-[0.08em] text-muted">
+            Workspace
+          </p>
+          <nav className="flex flex-col gap-0.5" aria-label="Main">
+            {MAIN.map(row)}
+          </nav>
+        </div>
+        <nav className="border-t border-[#e6e6e1] p-3 flex flex-col gap-0.5" aria-label="Account">
+          {ACCOUNT.map(row)}
         </nav>
       </aside>
 
@@ -88,23 +103,23 @@ export function Sidebar() {
       {more && (
         <>
           <button type="button" className="fixed inset-0 z-[95] bg-black/60 md:hidden" aria-label="Close menu" onClick={() => setMore(false)} />
-          <div className="fixed inset-x-3 bottom-[calc(84px+env(safe-area-inset-bottom))] z-[96] flex flex-col gap-1 rounded-panel bg-white p-3 md:hidden">
-            {MORE.map(row)}
-            </div>
+          <div className="fixed inset-x-3 bottom-[calc(84px+env(safe-area-inset-bottom))] z-[96] flex flex-col gap-1 rounded-panel bg-white p-3 shadow-pop md:hidden">
+            {MOBILE_MORE.map(row)}
+          </div>
         </>
       )}
-      <nav className="fixed inset-x-0 bottom-0 z-[100] flex bg-white px-2 pb-[env(safe-area-inset-bottom)] shadow-pop md:hidden" aria-label="Main">
-        {MAIN.map((item) => {
+      <nav className="fixed inset-x-0 bottom-0 z-[100] flex border-t border-[#e6e6e1] bg-white px-2 pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Main">
+        {MOBILE_MAIN.map((item) => {
           const on = isActive(item.href) && !more;
           return (
             <Link key={item.href} href={item.href} aria-current={on ? "page" : undefined} className="flex flex-1 flex-col items-center gap-1 py-2">
-              <span className={`flex h-8 w-14 items-center justify-center rounded-full ${on ? "bg-fill text-ink" : "text-muted"}`}><item.icon size={20} strokeWidth={1.75} aria-hidden /></span>
+              <span className={`flex h-8 w-14 items-center justify-center rounded-full ${on ? "bg-ink text-white" : "text-muted"}`}><item.icon size={19} strokeWidth={on ? 2 : 1.75} aria-hidden /></span>
               <span className={`text-meta ${on ? "font-medium text-ink" : "font-normal text-muted"}`}>{item.short ?? item.label}</span>
             </Link>
           );
         })}
         <button type="button" aria-expanded={more} onClick={() => setMore((v) => !v)} className="flex flex-1 flex-col items-center gap-1 py-2">
-          <span className={`flex h-8 w-14 items-center justify-center rounded-full ${more ? "bg-fill text-ink" : "text-muted"}`}><Ellipsis size={20} strokeWidth={1.75} aria-hidden /></span>
+          <span className={`flex h-8 w-14 items-center justify-center rounded-full ${more ? "bg-ink text-white" : "text-muted"}`}><Ellipsis size={19} strokeWidth={1.75} aria-hidden /></span>
           <span className={`text-meta ${more ? "font-medium text-ink" : "font-normal text-muted"}`}>More</span>
         </button>
       </nav>

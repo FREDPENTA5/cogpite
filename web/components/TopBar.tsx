@@ -56,7 +56,7 @@ export function TopBar() {
   const item = "flex h-9 w-full items-center gap-2.5 rounded-control px-2.5 text-body text-ink hover:bg-fill";
 
   return (
-    <header className="sticky top-0 z-40 flex h-14 items-center justify-between gap-3 bg-canvas px-4 sm:px-6">
+    <header className="sticky top-0 z-40 flex h-14 items-center justify-between gap-3 border-b border-[#e6e6e1] bg-canvas/95 px-4 backdrop-blur-sm sm:px-6">
       <div className="flex min-w-0 items-center gap-3">
         <Link href="/dashboard" className="flex shrink-0 items-center gap-2 md:hidden" aria-label="Cogpite — AI for Procurement">
           <img src="/cogpite-icon.png" alt="" width={24} height={24} className="h-6 w-6 shrink-0" />
