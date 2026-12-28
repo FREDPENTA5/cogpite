@@ -259,6 +259,10 @@ export interface UserProfile {
   role: WorkspaceRole;
   workspaceId: string;
   hasPassword?: boolean;
+  notificationPrefs?: {
+    digest?: "off" | "daily" | "weekly";
+    alertEmails?: boolean;
+  } | null;
   workspace?: { id: string; name: string; slug: string; plan: PlanTier | null } | null;
 }
 

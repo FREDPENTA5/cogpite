@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { Bell, BellOff, Plus, Trash2 } from "lucide-react";
 import { api, ApiError, type Alert, type BudgetTier, type Complexity } from "@/lib/api";
 import { PlanGate } from "@/components/ui/PlanGate";
+import { useToast } from "@/components/ui/Toast";
 import { BigCount, H2, INPUT, Loading, NARROW, PANEL, PRIMARY, QUIET, chip } from "@/components/dashboard/shared";
 
 interface AlertFormData {
@@ -33,16 +34,27 @@ function summary(filters: Alert["filters"]): string {
   return parts.length ? parts.join(", ") : "Every new tender";
 }
 
-function TagInput({ label, values, onChange }: { label: string; values: string[]; onChange: (v: string[]) => void }) {
+function TagInput({ label, values, suggestions, onChange }: {
+  label: string;
+  values: string[];
+  suggestions: string[];
+  onChange: (v: string[]) => void;
+}) {
+  const inputId = useId();
+  const listId = useId();
   const [text, setText] = useState("");
-  const add = () => {
-    const v = text.trim();
+
+  const add = (raw?: string) => {
+    const v = (raw ?? text).trim();
     if (v && !values.includes(v)) onChange([...values, v]);
     setText("");
   };
+
+  const quickPicks = suggestions.filter((s) => !values.includes(s)).slice(0, 6);
+
   return (
     <div>
-      <label className="mb-2 block text-small font-normal">{label}</label>
+      <label htmlFor={inputId} className="mb-2 block text-small font-normal">{label}</label>
       {values.length > 0 && (
         <div className="mb-2 flex flex-wrap gap-2">
           {values.map((v) => (
@@ -50,15 +62,49 @@ function TagInput({ label, values, onChange }: { label: string; values: string[]
           ))}
         </div>
       )}
-      <input className={INPUT} value={text} placeholder="Type, then press Enter" aria-label={label}
-        onChange={(e) => setText(e.target.value)} onBlur={add}
-        onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }} />
+      <input
+        id={inputId}
+        list={suggestions.length ? listId : undefined}
+        className={INPUT}
+        value={text}
+        placeholder={suggestions.length ? "Pick a suggestion or type, then press Enter" : "Type, then press Enter"}
+        onChange={(e) => setText(e.target.value)}
+        onBlur={() => add()}
+        onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }}
+      />
+      {suggestions.length > 0 && (
+        <datalist id={listId}>
+          {suggestions.map((s) => <option key={s} value={s} />)}
+        </datalist>
+      )}
+      {quickPicks.length > 0 && (
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {quickPicks.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => add(s)}
+              className="rounded-control bg-fill px-2.5 py-1 text-meta font-medium text-ink hover:bg-[#d8d8d2]"
+            >
+              + {s}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
 function AlertForm({ onSubmit, onCancel }: { onSubmit: (d: AlertFormData) => void; onCancel: () => void }) {
   const [form, setForm] = useState<AlertFormData>(EMPTY_FORM);
+  const [categorySuggestions, setCategorySuggestions] = useState<string[]>([]);
+  const [techSuggestions, setTechSuggestions] = useState<string[]>([]);
+
+  useEffect(() => {
+    api.listCategories().then((rows) => setCategorySuggestions(rows.map((r) => r.category))).catch(() => {});
+    api.listTechStacks().then((rows) => setTechSuggestions(rows.map((r) => r.tech))).catch(() => {});
+  }, []);
+
   const set = <K extends keyof AlertFormData>(key: K, value: AlertFormData[K]) => setForm((f) => ({ ...f, [key]: value }));
 
   return (
@@ -76,8 +122,8 @@ function AlertForm({ onSubmit, onCancel }: { onSubmit: (d: AlertFormData) => voi
           ))}
         </div>
       </div>
-      <TagInput label="Categories" values={form.categories} onChange={(v) => set("categories", v)} />
-      <TagInput label="Technology" values={form.techStack} onChange={(v) => set("techStack", v)} />
+      <TagInput label="Categories" values={form.categories} suggestions={categorySuggestions} onChange={(v) => set("categories", v)} />
+      <TagInput label="Technology" values={form.techStack} suggestions={techSuggestions} onChange={(v) => set("techStack", v)} />
       <div>
         <p className="mb-2 text-small font-normal">Budget</p>
         <div className="flex flex-wrap gap-2">
@@ -104,9 +150,11 @@ function AlertForm({ onSubmit, onCancel }: { onSubmit: (d: AlertFormData) => voi
 }
 
 export default function AlertsPage() {
+  const { toast } = useToast();
   const [alerts, setAlerts] = useState<Alert[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [loadFailed, setLoadFailed] = useState(false);
@@ -133,6 +181,7 @@ export default function AlertsPage() {
       const created = await api.createAlert({ name: form.name, filters });
       setAlerts((prev) => [created, ...prev]);
       setShowForm(false);
+      toast("Alert created");
     } catch (err) {
       fail(err, "Could not create the alert. Try again.");
     }
@@ -143,18 +192,20 @@ export default function AlertsPage() {
     try {
       const updated = await api.toggleAlert(alert.id, !alert.active);
       setAlerts((prev) => prev.map((a) => a.id === alert.id ? updated : a));
+      toast(updated.active ? "Alert turned on" : "Alert paused", "info");
     } catch (err) {
       fail(err, "Could not update the alert. Try again.");
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Delete this alert? This cannot be undone.")) return;
     setError("");
     setDeletingId(id);
     try {
       await api.deleteAlert(id);
       setAlerts((prev) => prev.filter((a) => a.id !== id));
+      setConfirmDeleteId(null);
+      toast("Alert deleted", "info");
     } catch (err) {
       fail(err, "Could not delete the alert. Try again.");
     } finally {
@@ -190,7 +241,7 @@ export default function AlertsPage() {
       {alerts.length >= 3 && (
         <div className="mt-4"><PlanGate feature="More than 3 alerts" requiredPlan="ENTERPRISE_HUNTER"><span /></PlanGate></div>
       )}
-      {error && <p role="alert" className="mt-3 rounded-control bg-urgent px-4 py-3 font-normal text-white">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-control bg-urgent px-4 py-3 font-medium text-white">{error}</p>}
       {showForm && <AlertForm onSubmit={handleCreate} onCancel={() => setShowForm(false)} />}
 
       {loadFailed ? (
@@ -199,28 +250,49 @@ export default function AlertsPage() {
         !showForm && <p className={`${PANEL} mt-4 text-title font-normal`}>No alerts yet. Create one and stop checking portals by hand.</p>
       ) : (
         <ul className={`${PANEL} mt-4 space-y-2`}>
-          {alerts.map((alert) => (
-            <li key={alert.id} className={`flex flex-wrap items-center gap-x-4 gap-y-2 py-2 ${deletingId === alert.id ? "opacity-50" : ""}`}>
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-control ${alert.active ? "bg-ink text-white" : "bg-fill text-ink"}`} aria-hidden>
-                {alert.active ? <Bell size={18} /> : <BellOff size={18} />}
-              </span>
-              <div className="min-w-0 flex-1 basis-[calc(100%-68px)] sm:basis-0">
-                <p className="truncate text-body font-normal">{alert.name}</p>
-                <p className="truncate text-small text-muted">{summary(alert.filters)}</p>
-                <Link href={buildMatchUrl(alert.filters)} className="text-small font-normal underline decoration-2 underline-offset-4">
-                  {alert.recentMatches} {alert.recentMatches === 1 ? "match" : "matches"}
-                </Link>
-              </div>
-              <button type="button" role="switch" aria-checked={alert.active} aria-label={`${alert.name} alert`} onClick={() => handleToggle(alert)}
-                className={`relative ml-12 inline-flex h-7 w-12 shrink-0 rounded-full sm:ml-0 ${alert.active ? "bg-brand" : "bg-muted"}`}>
-                <span className={`mt-1 inline-block h-5 w-5 rounded-full bg-white transition-transform ${alert.active ? "translate-x-6" : "translate-x-1"}`} />
-              </button>
-              <button type="button" aria-label={`Delete ${alert.name}`} onClick={() => handleDelete(alert.id)}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-fill hover:bg-urgent hover:text-white">
-                <Trash2 size={18} />
-              </button>
-            </li>
-          ))}
+          {alerts.map((alert) => {
+            const confirming = confirmDeleteId === alert.id;
+            return (
+              <li key={alert.id} className={`flex flex-wrap items-center gap-x-4 gap-y-2 py-2 ${deletingId === alert.id ? "opacity-50" : ""}`}>
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-control ${alert.active ? "bg-ink text-white" : "bg-fill text-ink"}`} aria-hidden>
+                  {alert.active ? <Bell size={18} /> : <BellOff size={18} />}
+                </span>
+                <div className="min-w-0 flex-1 basis-[calc(100%-68px)] sm:basis-0">
+                  <p className="truncate text-body font-medium">{alert.name}</p>
+                  <p className="truncate text-small text-muted">{summary(alert.filters)}</p>
+                  <Link href={buildMatchUrl(alert.filters)} className="text-small font-normal underline decoration-2 underline-offset-4 hover:text-brand">
+                    {alert.recentMatches} {alert.recentMatches === 1 ? "match" : "matches"}
+                  </Link>
+                </div>
+                {confirming ? (
+                  <div className="ml-12 flex items-center gap-2 sm:ml-0">
+                    <button
+                      type="button"
+                      disabled={deletingId === alert.id}
+                      onClick={() => handleDelete(alert.id)}
+                      className="inline-flex h-9 items-center justify-center rounded-control bg-urgent px-3 text-small font-medium text-white disabled:opacity-40"
+                    >
+                      {deletingId === alert.id ? "Deleting..." : "Delete"}
+                    </button>
+                    <button type="button" onClick={() => setConfirmDeleteId(null)} className={QUIET}>
+                      Cancel
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <button type="button" role="switch" aria-checked={alert.active} aria-label={`${alert.name} alert`} onClick={() => handleToggle(alert)}
+                      className={`relative ml-12 inline-flex h-7 w-12 shrink-0 rounded-full sm:ml-0 ${alert.active ? "bg-brand" : "bg-muted"}`}>
+                      <span className={`mt-1 inline-block h-5 w-5 rounded-full bg-white transition-transform ${alert.active ? "translate-x-6" : "translate-x-1"}`} />
+                    </button>
+                    <button type="button" aria-label={`Delete ${alert.name}`} onClick={() => setConfirmDeleteId(alert.id)}
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-fill hover:bg-urgent hover:text-white">
+                      <Trash2 size={18} />
+                    </button>
+                  </>
+                )}
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

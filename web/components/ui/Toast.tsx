@@ -43,20 +43,33 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     [remove]
   );
 
+  const tone: Record<ToastType, string> = {
+    success: "bg-brand text-white",
+    error: "bg-urgent text-white",
+    info: "bg-ink text-white",
+  };
+
   return (
     <ToastContext.Provider value={{ toast }}>
       {children}
-      <div className="toast-container">
-        {toasts.map((t) => (
-          <div
-            key={t.id}
-            className={`toast ${t.type}${t.exiting ? " exiting" : ""}`}
-            onClick={() => remove(t.id)}
-          >
-            {t.message}
-          </div>
-        ))}
-      </div>
+      {toasts.length > 0 && (
+        <div
+          aria-live="polite"
+          className="fixed bottom-[calc(84px+env(safe-area-inset-bottom))] right-4 z-[110] flex max-w-sm flex-col gap-2 md:bottom-5"
+        >
+          {toasts.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="status"
+              className={`rounded-control px-4 py-3 text-left text-body font-medium shadow-pop transition-opacity duration-200 ${tone[t.type]} ${t.exiting ? "opacity-0" : "opacity-100"}`}
+              onClick={() => remove(t.id)}
+            >
+              {t.message}
+            </button>
+          ))}
+        </div>
+      )}
     </ToastContext.Provider>
   );
 }

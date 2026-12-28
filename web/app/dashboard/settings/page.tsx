@@ -1,7 +1,7 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useId, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { User, Building2, Users, Bell, CreditCard, Smartphone, Loader2, Trash2, Check } from "lucide-react";
 import {
   api,
@@ -14,9 +14,11 @@ import {
   type WorkspaceRole,
 } from "@/lib/api";
 import { track } from "@/lib/analytics";
-import { H2, INPUT, PAGE, PANEL, PRIMARY, SECONDARY, chip } from "@/components/dashboard/shared";
+import { useToast } from "@/components/ui/Toast";
+import { H2, INPUT, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, chip } from "@/components/dashboard/shared";
 
 type Tab = "profile" | "workspace" | "team" | "notifications" | "billing";
+const VALID_TABS: Tab[] = ["profile", "workspace", "team", "notifications", "billing"];
 
 const TABS: { key: Tab; label: string; icon: React.ElementType }[] = [
   { key: "profile",       label: "Profile",       icon: User },
@@ -26,27 +28,31 @@ const TABS: { key: Tab; label: string; icon: React.ElementType }[] = [
   { key: "billing",       label: "Billing",       icon: CreditCard },
 ];
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({ label, htmlFor, children }: { label: string; htmlFor?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="mb-2 block text-small font-normal">{label}</label>
+      {htmlFor ? (
+        <label htmlFor={htmlFor} className="mb-2 block text-small font-normal">{label}</label>
+      ) : (
+        <p className="mb-2 text-small font-normal">{label}</p>
+      )}
       {children}
     </div>
   );
 }
 
-function Input({ value, onChange, placeholder, type = "text", disabled = false }: {
-  value: string; onChange?: (v: string) => void; placeholder?: string; type?: string; disabled?: boolean;
+function Input({ id, value, onChange, placeholder, type = "text", disabled = false }: {
+  id?: string; value: string; onChange?: (v: string) => void; placeholder?: string; type?: string; disabled?: boolean;
 }) {
   return (
-    <input type={type} value={value} onChange={(e) => onChange?.(e.target.value)} placeholder={placeholder} disabled={disabled}
+    <input id={id} type={type} value={value} onChange={(e) => onChange?.(e.target.value)} placeholder={placeholder} disabled={disabled}
       className={`${INPUT} disabled:cursor-not-allowed disabled:bg-fill disabled:text-muted`} />
   );
 }
 
 function SaveButton({ onClick, saving, saved }: { onClick: () => void; saving: boolean; saved: boolean }) {
   return (
-    <button onClick={onClick} disabled={saving}
+    <button type="button" onClick={onClick} disabled={saving}
       className={PRIMARY}>
       {saved ? <><Check className="h-3.5 w-3.5" /> Saved</> : saving ? "Saving..." : "Save changes"}
     </button>
@@ -54,23 +60,42 @@ function SaveButton({ onClick, saving, saved }: { onClick: () => void; saving: b
 }
 
 function ProfileTab() {
+  const { toast } = useToast();
+  const nameId = useId();
+  const emailId = useId();
+  const curPwId = useId();
+  const newPwId = useId();
+  const confPwId = useId();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState("");
   const [currentPw, setCurrentPw] = useState("");
   const [newPw, setNewPw] = useState("");
   const [confirmPw, setConfirmPw] = useState("");
   const [pwError, setPwError] = useState("");
   const [pwSaving, setPwSaving] = useState(false);
 
-  useEffect(() => { api.getProfile().then((p) => { setProfile(p); setName(p.name ?? ""); }); }, []);
+  useEffect(() => {
+    api.getProfile()
+      .then((p) => { setProfile(p); setName(p.name ?? ""); })
+      .catch(() => setSaveError("Could not load your profile."));
+  }, []);
 
   const handleSave = async () => {
+    setSaveError("");
     setSaving(true);
-    await api.updateProfile({ name });
-    setSaving(false); setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
+    try {
+      await api.updateProfile({ name });
+      setSaved(true);
+      toast("Profile saved");
+      setTimeout(() => setSaved(false), 2000);
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : "Could not save your profile. Try again.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handlePasswordChange = async () => {
@@ -81,18 +106,20 @@ function ProfileTab() {
     try {
       await api.changePassword({ current_password: currentPw, new_password: newPw });
       setCurrentPw(""); setNewPw(""); setConfirmPw("");
+      toast("Password updated");
     } catch (err) { setPwError(err instanceof Error ? err.message : "Could not update your password"); }
     finally { setPwSaving(false); }
   };
 
-  if (!profile) return <div className="h-32 animate-pulse rounded-control bg-fill motion-reduce:animate-none" />;
+  if (!profile && !saveError) return <div className="h-32 animate-pulse rounded-control bg-fill motion-reduce:animate-none" />;
 
   return (
     <div className="space-y-8">
       <div className="space-y-4 max-w-md">
         <h2 className={H2}>Personal information</h2>
-        <Field label="Full name"><Input value={name} onChange={setName} placeholder="Your name" /></Field>
-        <Field label="Email"><Input value={profile.email} disabled /></Field>
+        <Field label="Full name" htmlFor={nameId}><Input id={nameId} value={name} onChange={setName} placeholder="Your name" /></Field>
+        <Field label="Email" htmlFor={emailId}><Input id={emailId} value={profile?.email ?? ""} disabled /></Field>
+        {saveError && <p role="alert" className="text-small font-normal text-urgent">{saveError}</p>}
         <SaveButton onClick={handleSave} saving={saving} saved={saved} />
       </div>
 
@@ -100,11 +127,11 @@ function ProfileTab() {
 
       <div className="space-y-4 max-w-md">
         <h2 className={H2}>Change password</h2>
-        <Field label="Current password"><Input type="password" value={currentPw} onChange={setCurrentPw} /></Field>
-        <Field label="New password"><Input type="password" value={newPw} onChange={setNewPw} /></Field>
-        <Field label="Confirm new password"><Input type="password" value={confirmPw} onChange={setConfirmPw} /></Field>
-        {pwError && <p className="text-meta font-normal text-urgent">{pwError}</p>}
-        <button onClick={handlePasswordChange} disabled={!currentPw || !newPw || pwSaving}
+        <Field label="Current password" htmlFor={curPwId}><Input id={curPwId} type="password" value={currentPw} onChange={setCurrentPw} /></Field>
+        <Field label="New password" htmlFor={newPwId}><Input id={newPwId} type="password" value={newPw} onChange={setNewPw} /></Field>
+        <Field label="Confirm new password" htmlFor={confPwId}><Input id={confPwId} type="password" value={confirmPw} onChange={setConfirmPw} /></Field>
+        {pwError && <p role="alert" className="text-meta font-normal text-urgent">{pwError}</p>}
+        <button type="button" onClick={handlePasswordChange} disabled={!currentPw || !newPw || pwSaving}
           className={PRIMARY}>
           {pwSaving ? "Updating..." : "Update password"}
         </button>
@@ -114,44 +141,64 @@ function ProfileTab() {
 }
 
 function WorkspaceTab() {
+  const { toast } = useToast();
+  const wsNameId = useId();
+  const slugId = useId();
   const [ws, setWs] = useState<Workspace | null>(null);
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
 
-  useEffect(() => { api.getWorkspace().then((w) => { setWs(w); setName(w.name); setSlug(w.slug); }); }, []);
+  useEffect(() => {
+    api.getWorkspace()
+      .then((w) => { setWs(w); setName(w.name); setSlug(w.slug); })
+      .catch(() => setError("Could not load workspace details."));
+  }, []);
 
   const handleSave = async () => {
+    setError("");
     setSaving(true);
-    await api.updateWorkspace({ name, slug });
-    setSaving(false); setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
+    try {
+      await api.updateWorkspace({ name, slug });
+      setSaved(true);
+      toast("Workspace saved");
+      setTimeout(() => setSaved(false), 2000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save workspace settings. Try again.");
+    } finally {
+      setSaving(false);
+    }
   };
 
-  if (!ws) return <div className="h-32 animate-pulse rounded-control bg-fill motion-reduce:animate-none" />;
+  if (!ws && !error) return <div className="h-32 animate-pulse rounded-control bg-fill motion-reduce:animate-none" />;
 
   return (
     <div className="space-y-4 max-w-md">
       <h2 className={H2}>Workspace settings</h2>
-      <Field label="Workspace name"><Input value={name} onChange={setName} /></Field>
-      <Field label="Slug (URL identifier)">
+      <Field label="Workspace name" htmlFor={wsNameId}><Input id={wsNameId} value={name} onChange={setName} /></Field>
+      <Field label="Slug (URL identifier)" htmlFor={slugId}>
         <div className="flex items-center gap-2">
           <span className="text-small text-muted shrink-0">cogpite.com/</span>
-          <Input value={slug} onChange={(v) => setSlug(v.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} />
+          <Input id={slugId} value={slug} onChange={(v) => setSlug(v.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} />
         </div>
       </Field>
-      <Field label="Plan">
-        <span className={`inline-flex items-center rounded-full px-3 py-1.5 text-small font-medium text-white ${ws.plan === "ENTERPRISE_HUNTER" ? "bg-brand" : "bg-ink"}`}>
-          {ws.plan === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout"}
-        </span>
-      </Field>
+      {ws && (
+        <Field label="Plan">
+          <span className={`inline-flex items-center rounded-full px-3 py-1.5 text-small font-medium text-white ${ws.plan === "ENTERPRISE_HUNTER" ? "bg-brand" : "bg-ink"}`}>
+            {ws.plan === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout"}
+          </span>
+        </Field>
+      )}
+      {error && <p role="alert" className="text-small font-normal text-urgent">{error}</p>}
       <SaveButton onClick={handleSave} saving={saving} saved={saved} />
     </div>
   );
 }
 
 function TeamTab() {
+  const { toast } = useToast();
   const [members, setMembers] = useState<Member[]>([]);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [email, setEmail] = useState("");
@@ -160,9 +207,13 @@ function TeamTab() {
   const [error, setError] = useState("");
   const [inviteLink, setInviteLink] = useState("");
   const [inviteNote, setInviteNote] = useState("");
+  const [confirmRemoveId, setConfirmRemoveId] = useState<string | null>(null);
+  const [removingId, setRemovingId] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([api.listMembers(), api.getProfile()]).then(([m, p]) => { setMembers(m); setProfile(p); });
+    Promise.all([api.listMembers(), api.getProfile()])
+      .then(([m, p]) => { setMembers(m); setProfile(p); })
+      .catch(() => setError("Could not load team members."));
   }, []);
 
   const handleInvite = async () => {
@@ -176,6 +227,7 @@ function TeamTab() {
         setInviteNote(`No email service is set up, so share this link with ${invited.email}. It works for 7 days.`);
       } else {
         setInviteNote(`Invitation sent to ${invited.email}.`);
+        toast(`Invitation sent to ${invited.email}`);
       }
       setEmail(""); setRole("MEMBER");
     } catch (err) { setError(err instanceof Error ? err.message : "Failed to invite. Check the email address."); }
@@ -183,39 +235,43 @@ function TeamTab() {
   };
 
   const handleRemove = async (userId: string) => {
-    if (!confirm("Remove this team member?")) return;
+    setError("");
+    setRemovingId(userId);
     try {
       await api.removeMember(userId);
       setMembers((prev) => prev.filter((m) => m.id !== userId));
+      setConfirmRemoveId(null);
+      toast("Team member removed", "info");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not remove this member.");
+    } finally {
+      setRemovingId(null);
     }
   };
 
   const canManage = profile?.role === "OWNER" || profile?.role === "ADMIN";
 
-
   return (
     <div className="space-y-6 max-w-2xl">
       {canManage && <div className="space-y-3">
         <h2 className={H2}>Invite team member</h2>
-        <div className="flex gap-2">
-          <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="colleague@company.com" type="email"
+        <div className="flex flex-wrap gap-2 sm:flex-nowrap">
+          <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="colleague@company.com" type="email" aria-label="Colleague email"
             className={`${INPUT} flex-1`} />
-          <select value={role} onChange={(e) => setRole(e.target.value as WorkspaceRole)}
+          <select value={role} onChange={(e) => setRole(e.target.value as WorkspaceRole)} aria-label="Role"
             className="h-9 rounded-control border-0 bg-fill px-3 text-body font-normal">
             <option value="MEMBER">Member</option>
             <option value="ADMIN">Admin</option>
           </select>
-          <button onClick={handleInvite} disabled={!email || inviting}
+          <button type="button" onClick={handleInvite} disabled={!email || inviting}
             className={PRIMARY}>
             {inviting ? "Inviting..." : "Invite"}
           </button>
         </div>
-        {error && <p className="text-meta font-normal text-urgent">{error}</p>}
+        {error && <p role="alert" className="text-meta font-normal text-urgent">{error}</p>}
         {inviteNote && <p className="text-meta text-muted">{inviteNote}</p>}
         {inviteLink && (
-          <input readOnly value={inviteLink} onFocus={(e) => e.currentTarget.select()}
+          <input readOnly value={inviteLink} aria-label="Invite link" onFocus={(e) => e.currentTarget.select()}
             className="w-full rounded-control bg-fill px-4 py-3 font-mono text-meta" />
         )}
       </div>}
@@ -223,27 +279,40 @@ function TeamTab() {
       <div>
         <h2 className={`${H2} mb-3`}>Team members ({members.length})</h2>
         <div className="space-y-1">
-          {members.map((member, i) => (
-            <div key={member.id}
-              className="flex items-center gap-3 py-2">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-ink text-body font-medium text-white">
-                {(member.name ?? member.email)[0].toUpperCase()}
+          {members.map((member) => {
+            const confirming = confirmRemoveId === member.id;
+            return (
+              <div key={member.id}
+                className="flex flex-wrap items-center gap-3 py-2">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-ink text-body font-medium text-white" aria-hidden>
+                  {(member.name ?? member.email)[0].toUpperCase()}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-small font-medium text-ink truncate">{member.name ?? "No name yet"}</p>
+                  <p className="text-meta text-muted truncate">{member.email}</p>
+                </div>
+                <span className="text-small font-normal capitalize text-muted">
+                  {member.role.toLowerCase()}
+                </span>
+                {canManage && profile?.id !== member.id && member.role !== "OWNER" && (
+                  confirming ? (
+                    <div className="flex items-center gap-2">
+                      <button type="button" disabled={removingId === member.id} onClick={() => handleRemove(member.id)}
+                        className="inline-flex h-9 items-center justify-center rounded-control bg-urgent px-3 text-small font-medium text-white disabled:opacity-40">
+                        {removingId === member.id ? "Removing..." : "Remove"}
+                      </button>
+                      <button type="button" onClick={() => setConfirmRemoveId(null)} className={QUIET}>Cancel</button>
+                    </div>
+                  ) : (
+                    <button type="button" onClick={() => setConfirmRemoveId(member.id)}
+                      aria-label={`Remove ${member.name ?? member.email}`} className="flex h-9 w-9 items-center justify-center rounded-control bg-fill hover:bg-urgent hover:text-white">
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  )
+                )}
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-small font-medium text-ink truncate">{member.name ?? "No name yet"}</p>
-                <p className="text-meta text-muted truncate">{member.email}</p>
-              </div>
-              <span className="text-small font-normal capitalize text-muted">
-                {member.role.toLowerCase()}
-              </span>
-              {canManage && profile?.id !== member.id && member.role !== "OWNER" && (
-                <button onClick={() => handleRemove(member.id)}
-                  aria-label="Remove member" className="flex h-9 w-9 items-center justify-center rounded-control bg-fill hover:bg-urgent hover:text-white">
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>
@@ -251,17 +320,45 @@ function TeamTab() {
 }
 
 function NotificationsTab() {
+  const { toast } = useToast();
+  const [loaded, setLoaded] = useState(false);
   const [digest, setDigest] = useState<"off" | "daily" | "weekly">("daily");
   const [alertEmails, setAlertEmails] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    api.getProfile()
+      .then((p) => {
+        const prefs = p.notificationPrefs;
+        if (prefs?.digest === "off" || prefs?.digest === "daily" || prefs?.digest === "weekly") {
+          setDigest(prefs.digest);
+        }
+        if (typeof prefs?.alertEmails === "boolean") {
+          setAlertEmails(prefs.alertEmails);
+        }
+      })
+      .catch(() => {})
+      .finally(() => setLoaded(true));
+  }, []);
 
   const handleSave = async () => {
+    setError("");
     setSaving(true);
-    await api.updateProfile({ notificationPrefs: { digest, alertEmails } });
-    setSaving(false); setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
+    try {
+      await api.updateProfile({ notificationPrefs: { digest, alertEmails } });
+      setSaved(true);
+      toast("Email preferences saved");
+      setTimeout(() => setSaved(false), 2000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save preferences. Try again.");
+    } finally {
+      setSaving(false);
+    }
   };
+
+  if (!loaded) return <div className="h-32 animate-pulse rounded-control bg-fill motion-reduce:animate-none" />;
 
   return (
     <div className="space-y-6 max-w-md">
@@ -283,14 +380,15 @@ function NotificationsTab() {
       <div className="flex items-center justify-between gap-4 rounded-control bg-fill p-4">
         <div>
           <p className="text-small font-medium text-ink">Alert match emails</p>
-          <p className="text-meta text-muted">Get emailed when an alert matches a new RFP</p>
+          <p className="text-meta text-muted">Get emailed when an alert matches a new tender</p>
         </div>
-        <button onClick={() => setAlertEmails((v) => !v)}
+        <button type="button" onClick={() => setAlertEmails((v) => !v)}
           role="switch" aria-checked={alertEmails} aria-label="Alert match emails" className={`relative inline-flex h-7 w-12 shrink-0 rounded-full ${alertEmails ? "bg-brand" : "bg-muted"}`}>
           <span className={`mt-1 inline-block h-5 w-5 rounded-full bg-white transition-transform ${alertEmails ? "translate-x-6" : "translate-x-1"}`} />
         </button>
       </div>
 
+      {error && <p role="alert" className="text-small font-normal text-urgent">{error}</p>}
       <SaveButton onClick={handleSave} saving={saving} saved={saved} />
     </div>
   );
@@ -454,9 +552,9 @@ function BillingTab() {
     : null;
 
   const features = [
-    { label: "RFP alerts", local: "3", enterprise: "Unlimited" },
+    { label: "Tender alerts", local: "3", enterprise: "Unlimited" },
     { label: "Team seats", local: "2", enterprise: "Unlimited" },
-    { label: "Saved RFPs", local: "50", enterprise: "Unlimited" },
+    { label: "Saved tenders", local: "50", enterprise: "Unlimited" },
     { label: "API access", local: "✕", enterprise: "✓" },
     { label: "Priority support", local: "✕", enterprise: "✓" },
   ];
@@ -655,11 +753,20 @@ function BillingTab() {
 }
 
 function SettingsContent() {
+  const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [tab, setTab] = useState<Tab>(() => {
-    const t = searchParams.get("tab");
-    return (t as Tab) || "profile";
-  });
+  const rawTab = searchParams.get("tab") as Tab | null;
+  const tab: Tab = rawTab && VALID_TABS.includes(rawTab) ? rawTab : "profile";
+
+  const selectTab = (next: Tab) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (next === "profile") params.delete("tab");
+    else params.set("tab", next);
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+
   const CONTENT: Record<Tab, React.ReactNode> = {
     profile: <ProfileTab />, workspace: <WorkspaceTab />, team: <TeamTab />,
     notifications: <NotificationsTab />, billing: <BillingTab />,
@@ -672,11 +779,11 @@ function SettingsContent() {
           <h1 className="text-page font-semibold tracking-tight">Settings</h1>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <nav className="flex flex-row gap-2 overflow-x-auto sm:w-48 sm:shrink-0 sm:flex-col sm:gap-1">
+          <nav className="flex flex-row gap-2 overflow-x-auto sm:w-48 sm:shrink-0 sm:flex-col sm:gap-1" aria-label="Settings sections">
             {TABS.map(({ key, label, icon: Icon }) => (
-              <button key={key} onClick={() => setTab(key)}
+              <button key={key} type="button" aria-current={tab === key ? "page" : undefined} onClick={() => selectTab(key)}
                 className={`flex h-9 items-center gap-2.5 whitespace-nowrap rounded-control px-4 text-left text-body font-normal sm:w-full ${tab === key ? "bg-white font-medium text-ink shadow-control" : "text-muted hover:bg-white hover:text-ink"}`}>
-                <Icon className="h-4 w-4 shrink-0" />
+                <Icon className="h-4 w-4 shrink-0" aria-hidden />
                 {label}
               </button>
             ))}

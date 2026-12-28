@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Search, X } from "lucide-react";
-import { api, type Rfp, type RfpFilters } from "@/lib/api";
+import { useRouter } from "next/navigation";
+import { Search, SlidersHorizontal, X } from "lucide-react";
+import { api, type BudgetTier, type Complexity, type Rfp, type RfpFilters } from "@/lib/api";
+import { useToast } from "@/components/ui/Toast";
 import { Focus, UnlockLink } from "@/components/dashboard/Focus";
-import { Loading, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, INPUT, TenderRow, TABLE, TableHead, GroupLabel, byWeek, chip, daysUntil, H2 } from "@/components/dashboard/shared";
+import { Loading, PAGE, PRIMARY, QUIET, SECONDARY, INPUT, TenderRow, TABLE, TableHead, GroupLabel, byWeek, chip, daysUntil } from "@/components/dashboard/shared";
 
 // Links from Alerts open the list already filtered, e.g. /dashboard/all?country=Kenya
 const FILTER_KEYS = ["budgetTier", "complexity", "country", "categories", "techStack"] as const;
@@ -13,17 +15,26 @@ const FILTER_LABELS: Record<(typeof FILTER_KEYS)[number], string> = {
   budgetTier: "Budget", complexity: "Complexity", country: "Country", categories: "Category", techStack: "Tech",
 };
 
-function filtersFromUrl(): RfpFilters {
+const BUDGETS: BudgetTier[] = ["SMALL", "MEDIUM", "LARGE", "ENTERPRISE"];
+const COMPLEXITIES: Complexity[] = ["LOW", "MEDIUM", "HIGH", "CRITICAL"];
+const titleCase = (v: string) => v.charAt(0) + v.slice(1).toLowerCase();
+
+function filtersFromUrl(): { filters: RfpFilters; q: string; country: string } {
   const params = new URLSearchParams(window.location.search);
-  const out: RfpFilters = {};
+  const filters: RfpFilters = {};
   for (const key of FILTER_KEYS) {
+    if (key === "country") continue;
     const values = params.getAll(key).filter(Boolean);
-    if (values.length) out[key] = values;
+    if (values.length) filters[key] = values;
   }
-  return out;
+  const country = params.get("country") || "All";
+  const q = params.get("q") || "";
+  return { filters, q, country };
 }
 
 export default function AllTendersPage() {
+  const router = useRouter();
+  const { toast } = useToast();
   const [rfps, setRfps] = useState<Rfp[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [filters, setFilters] = useState<RfpFilters>({});
@@ -31,21 +42,21 @@ export default function AllTendersPage() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [country, setCountry] = useState("All");
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [initialized, setInitialized] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
 
-  const load = (active: RfpFilters) => {
-    setRfps(null);
-    setFailed(false);
-    api.listRfps(active)
-      .then((res) => { setRfps(res.data ?? []); setCursor(res.nextCursor ?? null); })
-      .catch(() => { setRfps([]); setCursor(null); setFailed(true); });
-  };
-
   useEffect(() => {
-    const fromUrl = filtersFromUrl();
-    setFilters(fromUrl);
-    load(fromUrl);
+    const { filters: initialFilters, q, country: initialCountry } = filtersFromUrl();
+    setFilters(initialFilters);
+    setQuery(q);
+    setDebouncedQuery(q);
+    setCountry(initialCountry);
+    setInitialized(true);
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName ?? "")) {
         e.preventDefault();
@@ -56,58 +67,133 @@ export default function AllTendersPage() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedQuery(query.trim()), 280);
+    return () => clearTimeout(t);
+  }, [query]);
+
+  const buildRequestParams = useCallback((): RfpFilters => {
+    const params: RfpFilters = { ...filters };
+    if (debouncedQuery) params.q = debouncedQuery;
+    if (country !== "All") params.country = country;
+    return params;
+  }, [filters, debouncedQuery, country]);
+
+  const load = useCallback((params: RfpFilters) => {
+    setFailed(false);
+    api.listRfps(params)
+      .then((res) => { setRfps(res.data ?? []); setCursor(res.nextCursor ?? null); })
+      .catch(() => { setRfps([]); setCursor(null); setFailed(true); });
+  }, []);
+
+  useEffect(() => {
+    if (!initialized) return;
+    load(buildRequestParams());
+  }, [initialized, buildRequestParams, load]);
+
   const loadMore = () => {
     if (!cursor) return;
     setLoadingMore(true);
-    api.listRfps({ ...filters, cursor })
+    api.listRfps({ ...buildRequestParams(), cursor })
       .then((res) => { setRfps((prev) => [...(prev ?? []), ...(res.data ?? [])]); setCursor(res.nextCursor ?? null); })
-      .catch(() => {})
+      .catch(() => toast("Could not load more tenders.", "error"))
       .finally(() => setLoadingMore(false));
+  };
+
+  const toggleFilterValue = (key: "budgetTier" | "complexity", value: string) => {
+    setFilters((prev) => {
+      const current = Array.isArray(prev[key]) ? prev[key] : prev[key] ? [prev[key] as string] : [];
+      const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
+      const updated = { ...prev };
+      if (next.length) updated[key] = next;
+      else delete updated[key];
+      return updated;
+    });
   };
 
   const clear = () => {
     window.history.replaceState(null, "", window.location.pathname);
     setFilters({});
     setQuery("");
+    setDebouncedQuery("");
     setCountry("All");
-    load({});
   };
 
-  const save = async (id: string) => {
+  const pursue = async (r: Rfp) => {
+    setBusyId(r.id);
     try {
-      const res = await api.saveRfp(id);
-      setRfps((prev) => prev?.map((r) => (r.id === id ? { ...r, saved: res.saved, isSaved: res.saved } : r)) ?? null);
-    } catch { /* the button keeps its old label, which is still true */ }
+      if (!r.saved && !r.isSaved) await api.saveRfp(r.id);
+      router.push(`/dashboard/tender/${r.id}`);
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "That did not work. Try again.", "error");
+      setBusyId(null);
+    }
   };
 
   if (!rfps) return <Loading label="Loading tenders" />;
 
-  const q = query.trim().toLowerCase();
-  const shown = rfps.filter((r) =>
-    (!q || [r.title, r.summary, r.issuingAgency].some((v) => v?.toLowerCase().includes(q))) &&
-    (country === "All" || r.country?.toLowerCase() === country.toLowerCase()) &&
-    (daysUntil(r.deadline) ?? 1) >= 0);
+  const shown = rfps.filter((r) => (daysUntil(r.deadline) ?? 1) >= 0);
   const focused = shown.find((r) => r.id === picked) ?? byWeek(shown)[0]?.rows[0];
   const activeFilters = FILTER_KEYS.flatMap((key) => {
-    const value = filters[key];
+    const value = key === "country" ? (country !== "All" ? country : undefined) : filters[key];
     const values = Array.isArray(value) ? value : value ? [value] : [];
     return values.length ? [`${FILTER_LABELS[key]}: ${values.join(", ")}`] : [];
   });
+  const selectedBudgets = Array.isArray(filters.budgetTier) ? filters.budgetTier : filters.budgetTier ? [filters.budgetTier] : [];
+  const selectedComplexities = Array.isArray(filters.complexity) ? filters.complexity : filters.complexity ? [filters.complexity] : [];
+  const hasAnyFilter = Boolean(debouncedQuery || country !== "All" || activeFilters.length > 0);
 
   return (
     <div className={`${PAGE} lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-4`}>
       <div className="min-w-0">
         <h1 className="mb-3 text-page font-semibold tracking-[-0.02em]">All tenders</h1>
         <div>
-          <div className="relative">
-            <Search size={16} strokeWidth={2} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden />
-            <input ref={searchRef} className={`${INPUT} pl-9`} placeholder="Search by name or buyer" aria-label="Search tenders" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <div className="flex gap-2">
+            <div className="relative flex-1">
+              <Search size={16} strokeWidth={2} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
+              <input ref={searchRef} className={`${INPUT} pl-9`} placeholder="Search by name or buyer" aria-label="Search tenders" value={query} onChange={(e) => setQuery(e.target.value)} />
+            </div>
+            <button
+              type="button"
+              aria-expanded={showMoreFilters}
+              onClick={() => setShowMoreFilters((v) => !v)}
+              className={chip(showMoreFilters || selectedBudgets.length > 0 || selectedComplexities.length > 0)}
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <SlidersHorizontal size={14} strokeWidth={2} aria-hidden />
+                Filters
+              </span>
+            </button>
           </div>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Country">
             {["All", "Uganda", "Kenya", "Rwanda", "Tanzania"].map((c) => (
               <button key={c} type="button" aria-pressed={country === c} className={chip(country === c)} onClick={() => setCountry(c)}>{c}</button>
             ))}
           </div>
+          {showMoreFilters && (
+            <div className="mt-3 space-y-3 rounded-panel bg-white p-4 shadow-card">
+              <div>
+                <p className="mb-2 text-small font-medium text-muted">Budget</p>
+                <div className="flex flex-wrap gap-2">
+                  {BUDGETS.map((b) => (
+                    <button key={b} type="button" aria-pressed={selectedBudgets.includes(b)} className={chip(selectedBudgets.includes(b))} onClick={() => toggleFilterValue("budgetTier", b)}>
+                      {titleCase(b)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="mb-2 text-small font-medium text-muted">Complexity</p>
+                <div className="flex flex-wrap gap-2">
+                  {COMPLEXITIES.map((c) => (
+                    <button key={c} type="button" aria-pressed={selectedComplexities.includes(c)} className={chip(selectedComplexities.includes(c))} onClick={() => toggleFilterValue("complexity", c)}>
+                      {titleCase(c)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
           {activeFilters.length > 0 && (
             <p className="mt-4 flex flex-wrap items-center gap-2 text-small font-medium">
               {activeFilters.map((label) => (
@@ -133,10 +219,10 @@ export default function AllTendersPage() {
 
           {shown.length === 0 && (
             <div className="mt-5">
-              <p className="text-title font-semibold">{failed ? "Could not load tenders." : q || country !== "All" || activeFilters.length ? "Nothing matches that." : "No open tenders yet."}</p>
+              <p className="text-title font-semibold">{failed ? "Could not load tenders." : hasAnyFilter ? "Nothing matches that." : "No open tenders yet."}</p>
               {failed
-                ? <button type="button" className={`${PRIMARY} mt-4`} onClick={() => load(filters)}>Try again</button>
-                : (q || country !== "All" || activeFilters.length > 0) && <button type="button" className={`${PRIMARY} mt-4`} onClick={clear}>Show everything</button>}
+                ? <button type="button" className={`${PRIMARY} mt-4`} onClick={() => load(buildRequestParams())}>Try again</button>
+                : hasAnyFilter && <button type="button" className={`${PRIMARY} mt-4`} onClick={clear}>Show everything</button>}
             </div>
           )}
           {cursor && (
@@ -150,8 +236,8 @@ export default function AllTendersPage() {
       {focused && (
         <aside className="sticky top-[72px] hidden max-h-[calc(100dvh-88px)] overflow-y-auto rounded-panel lg:block" aria-label="Selected tender">
           <Focus tender={focused}>
-            <button type="button" className={PRIMARY} onClick={() => save(focused.id)}>
-              {focused.saved || focused.isSaved ? "Remove from pipeline" : "Pursue this"}
+            <button type="button" className={PRIMARY} disabled={busyId === focused.id} onClick={() => pursue(focused)}>
+              {focused.saved || focused.isSaved ? "Continue the bid" : "Pursue this"}
             </button>
             {focused.locked ? <UnlockLink /> : <Link href={`/dashboard/tender/${focused.id}`} className={SECONDARY}>Read the brief</Link>}
           </Focus>

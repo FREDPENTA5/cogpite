@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { api, type Fit, type Rfp, type Stage } from "@/lib/api";
 import { tidy } from "@/lib/title";
+import { useToast } from "@/components/ui/Toast";
 import { Focus, UnlockLink } from "@/components/dashboard/Focus";
 import { PastAwards } from "@/components/dashboard/PastAwards";
 import { STAGES } from "@/components/dashboard/stages";
@@ -13,9 +15,12 @@ import { H2, Loading, NARROW, PANEL, SECONDARY, chip, PRIMARY } from "@/componen
 type Detail = Rfp & { fit?: Fit; stage?: Stage | null; notes?: string | null; sourceUrl?: string };
 
 export default function TenderPage({ params }: { params: { id: string } }) {
+  const router = useRouter();
+  const { toast } = useToast();
   const [tender, setTender] = useState<Detail | null>(null);
   const [error, setError] = useState("");
   const [notes, setNotes] = useState("");
+  const [notesSaving, setNotesSaving] = useState(false);
   const [notesState, setNotesState] = useState("");
 
   useEffect(() => {
@@ -23,6 +28,14 @@ export default function TenderPage({ params }: { params: { id: string } }) {
       .then((t) => { setTender(t as Detail); setNotes((t as Detail).notes ?? ""); })
       .catch((e) => setError(e instanceof Error ? e.message : "Could not load this tender."));
   }, [params.id]);
+
+  const goBack = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      router.back();
+    } else {
+      router.push("/dashboard");
+    }
+  };
 
   if (!tender) {
     return error
@@ -32,12 +45,14 @@ export default function TenderPage({ params }: { params: { id: string } }) {
 
   const saved = Boolean(tender.saved || tender.isSaved);
   const source = tender.sourceUrl;
+  const notesDirty = notes !== (tender.notes ?? "");
 
-  const run = async (action: () => Promise<Partial<Detail>>) => {
+  const run = async (action: () => Promise<Partial<Detail>>, message?: string) => {
     setError("");
     try {
       const change = await action();
       setTender((t) => (t ? { ...t, ...change } : t));
+      if (message) toast(message);
     } catch (e) {
       setError(e instanceof Error ? e.message : "That did not work. Try again.");
     }
@@ -46,18 +61,23 @@ export default function TenderPage({ params }: { params: { id: string } }) {
   const toggle = () => run(async () => {
     const res = await api.saveRfp(tender.id);
     if (!res.saved) setNotes("");
+    toast(res.saved ? "Added to your pipeline" : "Removed from pipeline", res.saved ? "success" : "info");
     return { saved: res.saved, isSaved: res.saved, stage: res.saved ? "REVIEWING" : null };
   });
 
   const saveNotes = async () => {
-    if (notes === (tender.notes ?? "")) return;
-    setNotesState("Saving");
+    if (!notesDirty || notesSaving) return;
+    setNotesSaving(true);
+    setNotesState("Saving...");
     try {
       await api.updateNotes(tender.id, notes);
-      setTender({ ...tender, notes });
+      setTender((t) => (t ? { ...t, notes } : t));
       setNotesState("Saved");
+      toast("Notes saved");
     } catch {
       setNotesState("Could not save your notes. Try again.");
+    } finally {
+      setNotesSaving(false);
     }
   };
 
@@ -70,9 +90,9 @@ export default function TenderPage({ params }: { params: { id: string } }) {
 
   return (
     <div className={NARROW}>
-      <Link href="/dashboard" className={`${SECONDARY} mb-3 bg-white`}>
-        <ArrowLeft size={18} strokeWidth={2} aria-hidden /> Today
-      </Link>
+      <button type="button" onClick={goBack} className={`${SECONDARY} mb-3 bg-white`}>
+        <ArrowLeft size={18} strokeWidth={2} aria-hidden /> Back
+      </button>
 
       <Focus heading="h1" tender={{ ...tender, summary: null }}>
         {!saved && <button type="button" className={PRIMARY} onClick={toggle}>Pursue this</button>}
@@ -83,7 +103,7 @@ export default function TenderPage({ params }: { params: { id: string } }) {
         )}
         {tender.locked && <UnlockLink />}
       </Focus>
-      {error && <p className="mt-3 rounded-control bg-urgent px-4 py-3 font-medium text-white">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-control bg-urgent px-4 py-3 font-medium text-white">{error}</p>}
 
       {saved && (
         <section className={`${PANEL} mt-4`}>
@@ -91,7 +111,17 @@ export default function TenderPage({ params }: { params: { id: string } }) {
           <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Stage">
             {STAGES.map((s) => {
               const on = (tender.stage ?? "REVIEWING") === s.id;
-              return <button key={s.id} type="button" aria-pressed={on} className={chip(on)} onClick={() => run(() => api.setStage(tender.id, s.id))}>{s.label}</button>;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-pressed={on}
+                  className={chip(on)}
+                  onClick={() => run(() => api.setStage(tender.id, s.id), `Stage set to ${s.label}`)}
+                >
+                  {s.label}
+                </button>
+              );
             })}
           </div>
           <button type="button" className="mt-5 text-body font-medium text-urgent underline decoration-2 underline-offset-4" onClick={toggle}>Remove from pipeline</button>
@@ -124,14 +154,19 @@ export default function TenderPage({ params }: { params: { id: string } }) {
           <label htmlFor="notes" className={H2}>Team notes</label>
           <textarea
             id="notes"
-            className="mt-4 min-h-[130px] w-full rounded-control border border-fill p-4 text-body font-medium outline-none placeholder:text-muted focus:border-ink"
+            className="mt-4 min-h-[130px] w-full rounded-control border border-fill p-4 text-body font-normal outline-none placeholder:text-muted focus:border-ink"
             placeholder="Who is preparing the bid, what is missing, questions to ask the buyer"
             value={notes}
             maxLength={10000}
             onChange={(e) => { setNotes(e.target.value); setNotesState(""); }}
             onBlur={saveNotes}
           />
-          <p className="mt-2 text-small font-normal text-muted" aria-live="polite">{notesState}</p>
+          <div className="mt-3 flex items-center justify-between gap-4">
+            <p className="text-small font-normal text-muted" aria-live="polite">{notesState || (notesDirty ? "Unsaved changes" : "")}</p>
+            <button type="button" onClick={saveNotes} disabled={!notesDirty || notesSaving} className={PRIMARY}>
+              {notesSaving ? "Saving..." : "Save notes"}
+            </button>
+          </div>
         </section>
       )}
     </div>

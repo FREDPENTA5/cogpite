@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { api, type SavedRfp, type Stage } from "@/lib/api";
+import { useToast } from "@/components/ui/Toast";
 import { STAGES } from "@/components/dashboard/stages";
-import { BigCount, GroupLabel, TABLE, Loading, NARROW, PANEL, PRIMARY, SECONDARY, TenderRow } from "@/components/dashboard/shared";
+import { BigCount, GroupLabel, TABLE, Loading, NARROW, PANEL, PRIMARY, QUIET, SECONDARY, TenderRow } from "@/components/dashboard/shared";
 
 const OPEN: Stage[] = ["REVIEWING", "PREPARING"];
 
@@ -24,7 +25,9 @@ function exportCsv(rows: SavedRfp[]) {
 }
 
 export default function PipelinePage() {
+  const { toast } = useToast();
   const [rows, setRows] = useState<SavedRfp[] | null>(null);
+  const [stageFilter, setStageFilter] = useState<Stage | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -36,6 +39,8 @@ export default function PipelinePage() {
     try {
       await api.setStage(id, stage);
       setRows((list) => list?.map((r) => (r.rfp.id === id ? { ...r, stage } : r)) ?? null);
+      const label = STAGES.find((s) => s.id === stage)?.label ?? stage;
+      toast(`Moved to ${label}`);
     } catch {
       setError("That did not save. Try again.");
     }
@@ -50,6 +55,7 @@ export default function PipelinePage() {
       .filter((r) => (r.stage ?? "REVIEWING") === s.id)
       .sort((a, b) => (a.rfp.deadline ?? "9").localeCompare(b.rfp.deadline ?? "9")),
   }));
+  const visibleGroups = groups.filter((g) => g.rows.length && (!stageFilter || g.id === stageFilter));
 
   return (
     <div className={NARROW}>
@@ -63,17 +69,35 @@ export default function PipelinePage() {
           )}
         </div>
         {rows.length > 0 && (
-          <ul className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5" aria-label="Bids by stage">
-            {groups.map((g) => (
-              <li key={g.id} className="rounded-tile bg-canvas p-3">
-                <span className={`block text-lead font-semibold tabular-nums leading-none ${g.id === "WON" && g.rows.length ? "text-brand" : g.rows.length ? "" : "text-muted"}`}>{g.rows.length}</span>
-                <span className="mt-1 block truncate text-meta text-muted">{g.label.replace(" bid", "")}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-4">
+            <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5" aria-label="Filter bids by stage">
+              {groups.map((g) => {
+                const selected = stageFilter === g.id;
+                return (
+                  <li key={g.id}>
+                    <button
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setStageFilter((prev) => (prev === g.id ? null : g.id))}
+                      className={`w-full rounded-tile p-3 text-left transition-colors ${selected ? "bg-ink text-white" : "bg-canvas hover:bg-fill"}`}
+                    >
+                      <span className={`block text-lead font-semibold tabular-nums leading-none ${selected ? "text-white" : g.id === "WON" && g.rows.length ? "text-brand" : g.rows.length ? "" : "text-muted"}`}>{g.rows.length}</span>
+                      <span className={`mt-1 block truncate text-meta ${selected ? "text-white/80" : "text-muted"}`}>{g.label.replace(" bid", "")}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            {stageFilter && (
+              <p className="mt-3 text-small text-muted">
+                Showing {STAGES.find((s) => s.id === stageFilter)?.label.toLowerCase()} only.{" "}
+                <button type="button" className={`${QUIET} text-small text-ink`} onClick={() => setStageFilter(null)}>Show all stages</button>
+              </p>
+            )}
+          </div>
         )}
       </header>
-      {error && <p className="mt-3 rounded-control bg-urgent px-4 py-3 font-medium text-white">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-control bg-urgent px-4 py-3 font-medium text-white">{error}</p>}
 
       {rows.length === 0 && !error && (
         <div className={`${PANEL} mt-4`}>
@@ -82,7 +106,13 @@ export default function PipelinePage() {
         </div>
       )}
 
-      {groups.filter((g) => g.rows.length).map((g) => (
+      {rows.length > 0 && stageFilter && visibleGroups.length === 0 && (
+        <div className={`${PANEL} mt-4`}>
+          <p className="text-body text-muted">No bids in this stage yet.</p>
+        </div>
+      )}
+
+      {visibleGroups.map((g) => (
         <section key={g.id} className={`${TABLE} mt-4`}>
           <GroupLabel>{g.label}</GroupLabel>
           <ul>

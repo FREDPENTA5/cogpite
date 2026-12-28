@@ -45,19 +45,21 @@ export function WelcomeCard() {
   };
 
   return (
-    <form onSubmit={save} className="relative m-3 rounded-panel bg-white p-5 md:ml-2">
-      <button type="button" onClick={dismiss} aria-label="Dismiss" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-control bg-fill">
-        <X size={18} />
-      </button>
-      <p className="pr-12 text-title font-semibold tracking-tight">What should we call you?</p>
-      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-        <input className={`${INPUT} shrink-0 sm:flex-1 sm:shrink`} value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" aria-label="Full name" autoComplete="name" maxLength={100} />
-        <input className={`${INPUT} shrink-0 sm:flex-1 sm:shrink`} value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Company (optional)" aria-label="Company" autoComplete="organization" maxLength={80} />
-        <button type="submit" disabled={saving || (!name.trim() && !company.trim())} className={PRIMARY}>
-          {saving ? "Saving" : "Save"}
+    <div className="mx-auto w-full max-w-[1240px] px-3 pt-3 sm:px-5 md:pl-2 md:pt-5">
+      <form onSubmit={save} className="relative rounded-panel bg-white p-5 shadow-card">
+        <button type="button" onClick={dismiss} aria-label="Dismiss" className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-control bg-fill hover:bg-[#d8d8d2]">
+          <X size={18} />
         </button>
-      </div>
-      {error && <p className="mt-2 text-small font-normal text-urgent">{error}</p>}
-    </form>
+        <p className="pr-12 text-title font-semibold tracking-tight">What should we call you?</p>
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+          <input className={`${INPUT} shrink-0 sm:flex-1 sm:shrink`} value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" aria-label="Full name" autoComplete="name" maxLength={100} />
+          <input className={`${INPUT} shrink-0 sm:flex-1 sm:shrink`} value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Company (optional)" aria-label="Company" autoComplete="organization" maxLength={80} />
+          <button type="submit" disabled={saving || (!name.trim() && !company.trim())} className={PRIMARY}>
+            {saving ? "Saving" : "Save"}
+          </button>
+        </div>
+        {error && <p className="mt-2 text-small font-normal text-urgent">{error}</p>}
+      </form>
+    </div>
   );
 }
