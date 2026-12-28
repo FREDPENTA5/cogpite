@@ -184,7 +184,7 @@ function WorkspaceTab() {
           <Input id={slugId} value={slug} onChange={(v) => setSlug(v.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} />
         </div>
       </Field>
-      {ws && (
+      {ws && !ws.locked && (
         <Field label="Plan">
           <span className={`inline-flex items-center rounded-full px-3 py-1.5 text-small font-medium text-white ${ws.plan === "ENTERPRISE_HUNTER" ? "bg-brand" : "bg-ink"}`}>
             {ws.plan === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout"}
@@ -575,7 +575,7 @@ function BillingTab() {
         <h2 className={`${H2} mb-3`}>Current plan</h2>
         <div className="flex flex-wrap items-center gap-2">
           <span className={`text-page font-semibold tracking-tight ${isEnterprise ? "text-brand" : "text-ink"}`}>
-            {isEnterprise ? "Enterprise Hunter" : ws?.paid ? "Local Scout" : "No active plan"}
+            {isEnterprise ? "Enterprise Hunter" : ws?.paid ? "Local Scout" : "Not subscribed"}
           </span>
           {isEnterprise && formattedExpiry && (
             <span className="text-meta text-muted">

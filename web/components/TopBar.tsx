@@ -11,7 +11,7 @@ import { NotificationBell } from "@/components/NotificationBell";
 const ROLE: Record<string, string> = { OWNER: "Owner", ADMIN: "Admin", MEMBER: "Member" };
 
 const planName = (w: Workspace | null) =>
-  !w ? "" : w.locked ? "No active plan" : w.plan === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout";
+  !w || w.locked ? "" : w.plan === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout";
 
 const initials = (value: string) =>
   value.split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
@@ -69,19 +69,10 @@ export function TopBar() {
         </Link>
         <p className="flex min-w-0 items-center gap-2.5 text-body">
           <span className="hidden truncate font-medium md:inline">{workspace?.name ?? ""}</span>
-          {workspace && (
-            workspace.locked ? (
-              <Link
-                href="/dashboard/settings?tab=billing"
-                className="whitespace-nowrap rounded-full bg-ink px-2.5 py-0.5 text-meta font-medium text-white hover:bg-black"
-              >
-                Activate plan
-              </Link>
-            ) : (
-              <span className="whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 shadow-control text-meta text-muted">
-                {planName(workspace)}
-              </span>
-            )
+          {planName(workspace) && (
+            <span className="whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 shadow-control text-meta text-muted">
+              {planName(workspace)}
+            </span>
           )}
         </p>
       </div>
