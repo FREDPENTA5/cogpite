@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 export function AuthShell({
@@ -17,9 +16,14 @@ export function AuthShell({
   return (
     <main className="flex min-h-screen flex-1 flex-col px-6 py-8 sm:px-10 lg:px-14">
         <header>
-          <Link href="/" className="inline-flex" aria-label="Cogpite home">
-            <Image src="/logo-horizontal.svg" alt="Cogpite" width={120} height={34} priority className="h-8 w-auto dark:hidden" />
-            <Image src="/logo-horizontal-white.svg" alt="" width={120} height={34} priority className="hidden h-8 w-auto dark:block" />
+          <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Cogpite — AI for Procurement">
+            <img src="/cogpite-icon.png" alt="" width={26} height={26} className="h-[26px] w-[26px] shrink-0" />
+            <span className="flex flex-col leading-none">
+              <span className="text-[16px] font-semibold tracking-[-0.02em] text-[#0b0c10] dark:text-white">COGPITE</span>
+              <span className="mt-[3px] text-[8.5px] font-medium uppercase tracking-[0.16em] text-[#5d606e] dark:text-slate-400">
+                AI for Procurement
+              </span>
+            </span>
           </Link>
         </header>
 

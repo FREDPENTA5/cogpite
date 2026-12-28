@@ -575,7 +575,7 @@ function BillingTab() {
         <h2 className={`${H2} mb-3`}>Current plan</h2>
         <div className="flex flex-wrap items-center gap-2">
           <span className={`text-page font-semibold tracking-tight ${isEnterprise ? "text-brand" : "text-ink"}`}>
-            {isEnterprise ? "Enterprise Hunter" : ws?.paid ? "Local Scout" : "Local Scout (not paid)"}
+            {isEnterprise ? "Enterprise Hunter" : ws?.paid ? "Local Scout" : "No active plan"}
           </span>
           {isEnterprise && formattedExpiry && (
             <span className="text-meta text-muted">

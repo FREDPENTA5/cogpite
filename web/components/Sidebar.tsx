@@ -63,8 +63,14 @@ export function Sidebar() {
   };
 
   const brand = (
-    <Link href="/dashboard" className="flex h-8 items-center px-2.5" aria-label="Cogpite, go to Today">
-      <img src="/logo-horizontal.svg" alt="Cogpite" className="h-6 w-auto" />
+    <Link href="/dashboard" className="flex items-center gap-2.5 px-2.5 py-1" aria-label="Cogpite — AI for Procurement, go to Today">
+      <img src="/cogpite-icon.png" alt="" width={26} height={26} className="h-[26px] w-[26px] shrink-0" />
+      <span className="flex flex-col leading-none">
+        <span className="text-[15px] font-semibold tracking-[-0.02em] text-ink">COGPITE</span>
+        <span className="mt-[3px] text-[8.5px] font-medium uppercase tracking-[0.16em] text-muted">
+          AI for Procurement
+        </span>
+      </span>
     </Link>
   );
 

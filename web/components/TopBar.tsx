@@ -11,7 +11,7 @@ import { NotificationBell } from "@/components/NotificationBell";
 const ROLE: Record<string, string> = { OWNER: "Owner", ADMIN: "Admin", MEMBER: "Member" };
 
 const planName = (w: Workspace | null) =>
-  !w ? "" : w.locked ? "Free plan" : w.plan === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout";
+  !w ? "" : w.locked ? "No active plan" : w.plan === "ENTERPRISE_HUNTER" ? "Enterprise Hunter" : "Local Scout";
 
 const initials = (value: string) =>
   value.split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
@@ -57,10 +57,34 @@ export function TopBar() {
 
   return (
     <header className="sticky top-0 z-40 flex h-14 items-center justify-between gap-3 bg-canvas px-4 sm:px-6">
-      <p className="flex min-w-0 items-center gap-2.5 text-body">
-        <span className="truncate font-medium">{workspace?.name ?? ""}</span>
-        {workspace && <span className="whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 shadow-control text-meta text-muted">{planName(workspace)}</span>}
-      </p>
+      <div className="flex min-w-0 items-center gap-3">
+        <Link href="/dashboard" className="flex shrink-0 items-center gap-2 md:hidden" aria-label="Cogpite — AI for Procurement">
+          <img src="/cogpite-icon.png" alt="" width={24} height={24} className="h-6 w-6 shrink-0" />
+          <span className="flex flex-col leading-none">
+            <span className="text-[14px] font-semibold tracking-[-0.02em] text-ink">COGPITE</span>
+            <span className="mt-[2px] text-[8px] font-medium uppercase tracking-[0.14em] text-muted">
+              AI for Procurement
+            </span>
+          </span>
+        </Link>
+        <p className="flex min-w-0 items-center gap-2.5 text-body">
+          <span className="hidden truncate font-medium md:inline">{workspace?.name ?? ""}</span>
+          {workspace && (
+            workspace.locked ? (
+              <Link
+                href="/dashboard/settings?tab=billing"
+                className="whitespace-nowrap rounded-full bg-ink px-2.5 py-0.5 text-meta font-medium text-white hover:bg-black"
+              >
+                Activate plan
+              </Link>
+            ) : (
+              <span className="whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 shadow-control text-meta text-muted">
+                {planName(workspace)}
+              </span>
+            )
+          )}
+        </p>
+      </div>
 
       <div className="flex shrink-0 items-center gap-2">
         <NotificationBell />
