@@ -2,18 +2,19 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Page, { JsonLd } from '@/components/site/Page'
 import PricingSection from '@/components/pricing/PricingSection'
-import { PLANS, SITE } from '@/lib/site'
+import { DEFAULT_OG_IMAGES, PLANS, SITE } from '@/lib/site'
 import { ChevronRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Pricing — Cogpite',
+  title: { absolute: 'Pricing | Cogpite' },
   description:
     'Cogpite pricing for East Africa tender intelligence: Local Scout ($99/mo or UGX 365,000) and Enterprise Hunter ($499/mo or UGX 1,850,000). Pay by card or Mobile Money.',
   alternates: { canonical: '/pricing' },
   openGraph: {
     url: '/pricing',
-    title: 'Pricing — Cogpite',
+    title: 'Pricing | Cogpite',
     description: 'Local Scout $99/month. Enterprise Hunter $499/month. Pay with USD cards or MTN & Airtel Mobile Money.',
+    images: DEFAULT_OG_IMAGES,
   },
 }
 

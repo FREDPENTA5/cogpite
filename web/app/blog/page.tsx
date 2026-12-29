@@ -3,14 +3,14 @@ import Page, { JsonLd } from '@/components/site/Page'
 import FavoriteLink from '@/components/site/FavoriteLink'
 import BlogHub, { type BlogCardPost, type BlogCategory } from '@/components/blog/BlogHub'
 import { getAllPosts, formatDate } from '@/lib/blog'
-import { SITE } from '@/lib/site'
+import { DEFAULT_OG_IMAGES, SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Tender Guides & Playbooks for East African ICT Firms',
   description:
     'Structured, source-checked guides to finding, qualifying, and winning government and donor ICT tenders across Uganda, Kenya, Rwanda, and Tanzania.',
   alternates: { canonical: '/blog', types: { 'application/rss+xml': `${SITE.url}/blog/rss.xml` } },
-  openGraph: { url: '/blog', title: 'Cogpite tender guides & playbooks' },
+  openGraph: { url: '/blog', title: 'Cogpite tender guides & playbooks', images: DEFAULT_OG_IMAGES },
 }
 
 function classifyPost(slug: string, title: string): BlogCategory {

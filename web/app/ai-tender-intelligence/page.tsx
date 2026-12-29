@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Sparkles, Radar, FileSearch, Target, BellRing, BarChart3, Code2, CheckCircle2 } from 'lucide-react'
 import Page, { JsonLd, CtaBox } from '@/components/site/Page'
-import { SITE } from '@/lib/site'
+import { DEFAULT_OG_IMAGES, SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'AI Tender Intelligence & RFP Software',
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     title: 'AI Tender Intelligence & RFP Software | Cogpite',
     description:
       'Discover government and donor tenders automatically, extract scope, tech stack and deadlines with AI, and receive high-confidence match alerts.',
+    images: DEFAULT_OG_IMAGES,
   },
 }
 

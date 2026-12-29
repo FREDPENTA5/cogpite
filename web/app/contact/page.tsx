@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Page, { JsonLd } from '@/components/site/Page'
 import RequestForm from '@/components/site/RequestForm'
-import { SITE } from '@/lib/site'
+import { DEFAULT_OG_IMAGES, SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Contact Sales, Support & Partnerships',
   description: `Contact Cogpite in ${SITE.city}, ${SITE.country}: questions about AI tender alerts, plans, billing, API access, or partnerships. Email ${SITE.email}.`,
   alternates: { canonical: '/contact' },
-  openGraph: { url: '/contact', title: 'Contact Sales, Support & Partnerships | Cogpite' },
+  openGraph: { url: '/contact', title: 'Contact Sales, Support & Partnerships | Cogpite', images: DEFAULT_OG_IMAGES },
 }
 
 export default function ContactPage() {

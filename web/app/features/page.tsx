@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Search, FileText, Target, Bell, Bookmark, BarChart3, Users, Code2 } from 'lucide-react'
 import Page, { JsonLd, CtaBox } from '@/components/site/Page'
-import { SITE } from '@/lib/site'
+import { DEFAULT_OG_IMAGES, SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'AI Tender & RFP Intelligence Software',
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     url: '/features',
     title: 'AI Tender & RFP Intelligence Software | Cogpite',
     description: 'Automated tender discovery, AI document extraction, match scoring and alerts for B2B and ICT bid teams.',
+    images: DEFAULT_OG_IMAGES,
   },
 }
 

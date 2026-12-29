@@ -1,9 +1,10 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import Page, { JsonLd } from '@/components/site/Page'
+import { DEFAULT_OG_IMAGES } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'About — Applied AI & Procurement Intelligence',
+  title: 'About | Applied AI & Procurement Intelligence',
   description:
     'Cogpite is an applied AI company in Kampala, Uganda turning fragmented public and enterprise records into actionable intelligence—today powering tender intelligence across East Africa.',
   openGraph: {
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     description:
       'Applied AI company in Kampala, Uganda turning fragmented public and enterprise records into actionable intelligence.',
     url: 'https://cogpite.com/about',
+    images: DEFAULT_OG_IMAGES,
   },
   alternates: { canonical: 'https://cogpite.com/about' },
 }

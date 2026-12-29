@@ -3,7 +3,7 @@ import LandingPage from '@/components/LandingPage'
 import { JsonLd } from '@/components/site/Page'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Cogpite — AI Tender & RFP Intelligence Platform' },
+  title: { absolute: 'Cogpite | AI Tender & RFP Intelligence Platform' },
   description:
     'Cogpite is an AI tender and RFP intelligence platform. Automatically monitor government and donor portals across East Africa, extract tender requirements with AI, and win more bids.',
   alternates: { canonical: '/' },

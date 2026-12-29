@@ -6,7 +6,7 @@ import DigestBox from '@/components/site/DigestBox'
 import TenderList from '@/components/site/TenderList'
 import { LANDINGS, getLanding, openTenders, isIndexable, feedUpdatedAt, sourcesLabel, PILLAR_SLUG } from '@/lib/uganda'
 import { getPost } from '@/lib/blog'
-import { SITE } from '@/lib/site'
+import { DEFAULT_OG_IMAGES, SITE } from '@/lib/site'
 
 export const dynamicParams = false
 // Re-check hourly so tenders that close drop off the page, and the page
@@ -25,7 +25,7 @@ export function generateMetadata({ params }: { params: { topic: string } }): Met
     title: l.title,
     description: l.description,
     alternates: { canonical: url },
-    openGraph: { url, title: l.title, description: l.description },
+    openGraph: { url, title: l.title, description: l.description, images: DEFAULT_OG_IMAGES },
     robots: isIndexable(l.slug) ? undefined : { index: false, follow: true },
   }
 }

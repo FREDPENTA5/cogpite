@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Page, { JsonLd } from '@/components/site/Page'
 import ReadinessChecker from '@/components/site/ReadinessChecker'
-import { SITE } from '@/lib/site'
+import { DEFAULT_OG_IMAGES, SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Free East Africa Tender Readiness Checker',
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     title: 'Free East Africa Tender Readiness Checker | Cogpite',
     description:
       'Interactive go/no-go compliance checklist for Uganda, Kenya, Rwanda, and Tanzania government ICT tenders.',
+    images: DEFAULT_OG_IMAGES,
   },
 }
 

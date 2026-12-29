@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Sparkles, SearchCheck, FileText, Gauge, Bell, Layers, CheckCircle2 } from 'lucide-react'
 import Page, { JsonLd, CtaBox } from '@/components/site/Page'
-import { SITE } from '@/lib/site'
+import { DEFAULT_OG_IMAGES, SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'AI RFP Software for Government & B2B Bids',
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     title: 'AI RFP Software for Government & B2B Bids | Cogpite',
     description:
       'Purpose-built AI RFP software: automated portal discovery, AI requirement extraction, confidence match scoring, and real-time bid alerts.',
+    images: DEFAULT_OG_IMAGES,
   },
 }
 

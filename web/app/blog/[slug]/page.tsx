@@ -5,7 +5,7 @@ import Page, { JsonLd, CtaBox } from '@/components/site/Page'
 import FavoriteLink from '@/components/site/FavoriteLink'
 import DigestBox from '@/components/site/DigestBox'
 import { getAllPosts, getPost, formatDate } from '@/lib/blog'
-import { SITE } from '@/lib/site'
+import { DEFAULT_OG_IMAGES, SITE } from '@/lib/site'
 
 export const dynamicParams = false
 
@@ -30,8 +30,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       publishedTime: post.published,
       modifiedTime: post.updated,
       authors: [post.author],
+      images: DEFAULT_OG_IMAGES,
     },
-    twitter: { card: 'summary_large_image', title: post.title, description: post.description },
+    twitter: { card: 'summary_large_image', title: post.title, description: post.description, images: ['/og-image.png'] },
   }
 }
 

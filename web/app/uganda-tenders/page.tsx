@@ -8,7 +8,7 @@ import AwardList from '@/components/site/AwardList'
 import { allAwards } from '@/lib/awards'
 import { GUIDE_GROUPS, LANDINGS, PILLAR_SLUG, openTenders } from '@/lib/uganda'
 import { getPost } from '@/lib/blog'
-import { SITE } from '@/lib/site'
+import { DEFAULT_OG_IMAGES, SITE } from '@/lib/site'
 
 // Re-check hourly so closed tenders drop off the list.
 export const revalidate = 3600
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     url: '/uganda-tenders',
     title: 'Bids & Tenders in Uganda Today: Open Government & NGO ICT Tenders',
+    images: DEFAULT_OG_IMAGES,
   },
 }
 

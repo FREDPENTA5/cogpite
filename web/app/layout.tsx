@@ -35,20 +35,20 @@ export const metadata: Metadata = {
     locale: 'en_UG',
     url: 'https://cogpite.com/',
     siteName: 'Cogpite',
-    title: 'Cogpite — AI Tender & RFP Intelligence Platform',
+    title: 'Cogpite | AI Tender & RFP Intelligence Platform',
     description: 'AI-powered tender & RFP intelligence platform. Automatically monitor government and donor portals, extract requirements with AI, and get matching tender alerts.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Cogpite — AI Procurement Intelligence Platform',
+        alt: 'Cogpite | AI Procurement Intelligence Platform',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Cogpite — AI Procurement Intelligence for East Africa',
+    title: 'Cogpite | AI Procurement Intelligence for East Africa',
     description: 'Track and win government tenders across Uganda, Kenya, Rwanda, and Tanzania with AI-powered RFP alerts.',
     images: ['/og-image.png'],
     creator: '@cogpite',

@@ -2,13 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Page from '@/components/site/Page'
 import RequestForm from '@/components/site/RequestForm'
+import { DEFAULT_OG_IMAGES } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Book a Live Demo: AI Tender & RFP Platform',
   description:
     'Book a Cogpite demo and see live government and donor ICT tenders matching your firm in Uganda, Kenya, Rwanda, or Tanzania before subscribing.',
   alternates: { canonical: '/demo' },
-  openGraph: { url: '/demo', title: 'Book a Live Demo: AI Tender & RFP Platform | Cogpite' },
+  openGraph: { url: '/demo', title: 'Book a Live Demo: AI Tender & RFP Platform | Cogpite', images: DEFAULT_OG_IMAGES },
 }
 
 export default function DemoPage() {

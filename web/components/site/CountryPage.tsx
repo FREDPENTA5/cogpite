@@ -7,7 +7,7 @@ import DigestBox from '@/components/site/DigestBox'
 import { getCountry } from '@/lib/countries'
 import { countryOpenTenders, countryFeedUpdatedAt, countrySourcesLabel } from '@/lib/east-africa'
 import { formatDate, getPost } from '@/lib/blog'
-import { SITE } from '@/lib/site'
+import { DEFAULT_OG_IMAGES, SITE } from '@/lib/site'
 
 export function countryMetadata(slug: string): Metadata {
   const c = getCountry(slug)
@@ -16,7 +16,7 @@ export function countryMetadata(slug: string): Metadata {
     title: c.title,
     description: c.description,
     alternates: { canonical: url },
-    openGraph: { url, title: c.title, description: c.description },
+    openGraph: { url, title: c.title, description: c.description, images: DEFAULT_OG_IMAGES },
   }
 }
 

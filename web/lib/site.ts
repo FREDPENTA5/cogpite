@@ -28,6 +28,15 @@ export const SITE = {
     'AI-powered procurement intelligence for East African ICT firms. Discover, qualify and win government and donor tenders in Uganda, Kenya, Rwanda and Tanzania.',
 } as const
 
+export const DEFAULT_OG_IMAGES = [
+  {
+    url: '/og-image.png',
+    width: 1200,
+    height: 630,
+    alt: 'Cogpite | AI for Procurement',
+  },
+]
+
 export const PLANS = [
   {
     id: 'LOCAL_SCOUT',

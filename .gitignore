@@ -3,6 +3,7 @@ node_modules/
 .venv/
 __pycache__/
 .pytest_cache/
+.vercel/
 cloudflared.exe
 
 # Secrets and local settings: never commit these. Copy .env.example to .env instead.

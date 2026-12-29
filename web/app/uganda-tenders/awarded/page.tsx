@@ -5,7 +5,7 @@ import AwardExplorer from '@/components/site/AwardExplorer'
 import DigestBox from '@/components/site/DigestBox'
 import { allAwards, awardStats, awardsIndexable, awardsSource, awardsUpdatedAt } from '@/lib/awards'
 import { getPost } from '@/lib/blog'
-import { SITE } from '@/lib/site'
+import { DEFAULT_OG_IMAGES, SITE } from '@/lib/site'
 
 export const revalidate = 3600
 
@@ -19,7 +19,7 @@ export function generateMetadata(): Metadata {
     title,
     description,
     alternates: { canonical: '/uganda-tenders/awarded' },
-    openGraph: { url: '/uganda-tenders/awarded', title, description },
+    openGraph: { url: '/uganda-tenders/awarded', title, description, images: DEFAULT_OG_IMAGES },
     robots: awardsIndexable() ? undefined : { index: false, follow: true },
   }
 }
