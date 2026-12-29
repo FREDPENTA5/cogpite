@@ -20,6 +20,7 @@ import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import PricingSection from "@/components/pricing/PricingSection";
 import PhoneHero from "@/components/landing/PhoneHero";
+import ProductShowcase from "@/components/landing/ProductShowcase";
 import Reveal from "@/components/landing/Reveal";
 import SourceStrip from "@/components/landing/SourceStrip";
 
@@ -121,112 +122,76 @@ export default function LandingPage() {
 
       <SourceStrip />
 
-      {/* Feature Showcase — Bachs Architectural Hairline Grid */}
+      {/* Feature Showcase — Clean Editorial Asymmetric Split */}
       <section id="features" className="py-16 md:py-24 bg-white border-t border-[#e7e9f0]">
         <Reveal>
         <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10">
-          <div className="max-w-2xl mb-12 md:mb-16">
-            <h2 className="text-[28px] sm:text-[38px] md:text-[44px] font-normal text-[#0b0c10] mb-4 leading-[1.1] tracking-[-0.03em]">
-              Everything you need to win government contracts.
-            </h2>
-            <p className="text-[15.5px] sm:text-[16.5px] text-[#5d606e] leading-[1.65]">
-              Discover opportunities, extract tender requirements with AI, and manage your bid pipeline across East Africa in one clean workspace.
-            </p>
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            {/* Left anchor: headline, copy, and primary CTA */}
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <h2 className="text-[28px] sm:text-[38px] md:text-[42px] font-normal text-[#0b0c10] mb-4 leading-[1.08] tracking-[-0.03em]">
+                Everything you need to win government contracts.
+              </h2>
+              <p className="text-[15.5px] text-[#5d606e] leading-[1.65] mb-8">
+                Discover opportunities, extract tender requirements with AI, and manage your bid pipeline across East Africa in one clean workspace.
+              </p>
+              <Link
+                href="/signup"
+                className="inline-flex items-center gap-2 bg-[#0b0c10] text-white font-medium text-[14px] px-6 py-2.5 rounded-[6px] hover:bg-black transition-colors"
+              >
+                Start finding contracts
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e7e9f0] bg-white">
-            {/* 01 — Discover */}
-            <div className="py-7 md:px-8 md:py-2 md:first:pl-0 md:last:pr-0 flex flex-col justify-between">
-              <div>
-                <div className="text-[12px] font-medium text-[#5d606e] tracking-[0.06em] mb-6">01 · DISCOVERY</div>
-                <div className="text-[32px] font-normal text-[#0b0c10] tracking-[-0.03em] mb-2">15+ portals</div>
-                <h3 className="text-[15.5px] font-medium text-[#0b0c10] mb-2">Continuous portal scraping</h3>
-                <p className="text-[14px] text-[#5d606e] leading-[1.65]">
-                  e-GP Uganda, Kenya PPIP, RPPA Rwanda, World Bank, and PPDA open data, monitored automatically every day.
-                </p>
-              </div>
-            </div>
-            
-            {/* 02 — Extract */}
-            <div className="py-7 md:px-8 md:py-2 md:first:pl-0 md:last:pr-0 flex flex-col justify-between">
-              <div>
-                <div className="text-[12px] font-medium text-[#5d606e] tracking-[0.06em] mb-6">02 · AI EXTRACTION</div>
-                <div className="text-[32px] font-normal text-[#0b0c10] tracking-[-0.03em] mb-2 tabular-nums">Seconds</div>
-                <h3 className="text-[15.5px] font-medium text-[#0b0c10] mb-2">Structured bid qualification</h3>
-                <p className="text-[14px] text-[#5d606e] leading-[1.65]">
-                  Our AI reads tender notices to surface required tech stack, budget tier, complexity, and executive summaries instantly.
-                </p>
-              </div>
-            </div>
-            
-            {/* 03 — Alerts */}
-            <div className="py-7 md:px-8 md:py-2 md:first:pl-0 md:last:pr-0 flex flex-col justify-between">
-              <div>
-                <div className="text-[12px] font-medium text-[#5d606e] tracking-[0.06em] mb-6">03 · ALERTS &amp; PIPELINE</div>
-                <div className="text-[32px] font-normal text-[#0b0c10] tracking-[-0.03em] mb-2">Real-time</div>
-                <h3 className="text-[15.5px] font-medium text-[#0b0c10] mb-2">Instant team alerts</h3>
-                <p className="text-[14px] text-[#5d606e] leading-[1.65]">
-                  Set custom country, category, and stack rules. Save tenders, add team notes, and never miss a submission deadline.
-                </p>
-              </div>
-            </div>
-          </div>
+            {/* Right column: pure editorial list separated by quiet hairlines */}
+            <ol className="lg:col-span-7 divide-y divide-[#e7e9f0] border-t border-b border-[#e7e9f0]">
+              <li className="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-[40px_1fr] gap-2 sm:gap-5 items-baseline">
+                <span className="text-[13px] font-medium tabular-nums text-[#8b8e9b]">01</span>
+                <div>
+                  <h3 className="text-[18px] font-medium text-[#0b0c10] tracking-[-0.02em] mb-2">
+                    15+ portals monitored daily
+                  </h3>
+                  <p className="text-[14.5px] text-[#5d606e] leading-[1.65]">
+                    Continuous tracking across e-GP Uganda, Kenya PPIP, RPPA Rwanda, PPRA Tanzania, World Bank, and PPDA open data—deduplicated into one searchable feed.
+                  </p>
+                </div>
+              </li>
 
-          <div className="mt-10">
-            <Link href="/signup" className="inline-flex items-center gap-2 bg-[#0b0c10] text-white font-medium text-[14px] px-6 py-2.5 rounded-[6px] hover:bg-black transition-colors">
-              Start finding contracts
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+              <li className="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-[40px_1fr] gap-2 sm:gap-5 items-baseline">
+                <span className="text-[13px] font-medium tabular-nums text-[#8b8e9b]">02</span>
+                <div>
+                  <h3 className="text-[18px] font-medium text-[#0b0c10] tracking-[-0.02em] mb-2">
+                    Structured bid qualification in seconds
+                  </h3>
+                  <p className="text-[14.5px] text-[#5d606e] leading-[1.65]">
+                    Cogpite reads every tender notice to surface the required tech stack, budget tier, delivery complexity, and executive summary before you open a 90-page PDF.
+                  </p>
+                </div>
+              </li>
+
+              <li className="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-[40px_1fr] gap-2 sm:gap-5 items-baseline">
+                <span className="text-[13px] font-medium tabular-nums text-[#8b8e9b]">03</span>
+                <div>
+                  <h3 className="text-[18px] font-medium text-[#0b0c10] tracking-[-0.02em] mb-2">
+                    Instant alerts &amp; bid pipeline
+                  </h3>
+                  <p className="text-[14.5px] text-[#5d606e] leading-[1.65]">
+                    Set custom country, category, and stack rules. Save tenders to your pipeline, assign stages, share team notes, and stay ahead of every submission deadline.
+                  </p>
+                </div>
+              </li>
+            </ol>
           </div>
         </div>
         </Reveal>
       </section>
 
-      {/* Problem / Solution Image-text block — Bachs Hairline Canvas */}
+      {/* Problem / Solution Interactive Real-Product Showcase */}
       <section className="py-16 md:py-24 bg-[#f7f8fb] border-t border-[#e7e9f0]">
         <Reveal>
         <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-5">
-              <h2 className="text-[28px] sm:text-[36px] font-normal text-[#0b0c10] mb-4 tracking-[-0.03em] leading-[1.12]">
-                The operating system for East African GovCon.
-              </h2>
-              <p className="text-[15px] text-[#5d606e] mb-8 leading-[1.65]">
-                Stop managing your pipeline in fragmented spreadsheets and disconnected folders. Cogpite brings your entire capture process into one clean, structured workspace.
-              </p>
-              <ul className="divide-y divide-[#e7e9f0] border-t border-b border-[#e7e9f0]">
-                <li className="py-4 flex items-start gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-[#4b55f6] flex-shrink-0 mt-1" />
-                  <div>
-                    <h3 className="text-[14.5px] font-medium text-[#0b0c10]">Single source of truth</h3>
-                    <p className="text-[13.5px] text-[#5d606e] mt-0.5 leading-[1.55]">All East African tenders in one unified, searchable dashboard.</p>
-                  </div>
-                </li>
-                <li className="py-4 flex items-start gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-[#4b55f6] flex-shrink-0 mt-1" />
-                  <div>
-                    <h3 className="text-[14.5px] font-medium text-[#0b0c10]">AI extraction</h3>
-                    <p className="text-[13.5px] text-[#5d606e] mt-0.5 leading-[1.55]">We parse notices instantly and surface budget tier, tech stack, and complexity.</p>
-                  </div>
-                </li>
-                <li className="py-4 flex items-start gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-[#4b55f6] flex-shrink-0 mt-1" />
-                  <div>
-                    <h3 className="text-[14.5px] font-medium text-[#0b0c10]">Real-time alerts</h3>
-                    <p className="text-[13.5px] text-[#5d606e] mt-0.5 leading-[1.55]">Get notified the moment a contract matching your criteria is published.</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-            
-            <div className="lg:col-span-7">
-              <div className="rounded-[8px] bg-white p-1.5 border border-[#e7e9f0] shadow-[0_12px_36px_rgba(11,12,16,0.06)]">
-                <div className="rounded-[6px] overflow-hidden bg-[#f7f8fb]">
-                  <img width={1440} height={900} src="/screenshots/dashboard-detail.png" alt="Cogpite AI tender dashboard showing extracted budget, tech stack, and match score" className="w-full h-auto block" loading="lazy" />
-                </div>
-              </div>
-            </div>
-          </div>
+          <ProductShowcase />
         </div>
         </Reveal>
       </section>
