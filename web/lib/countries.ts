@@ -24,7 +24,7 @@ export const COUNTRIES: Country[] = [
       'Open tenders in Kenya for ICT firms: browse live PPIP (tenders.go.ke), e-GP Kenya (egpkenya.go.ke), NGO & UN opportunities, plus AGPO 30% rules and alerts.',
     intro:
       'Kenyan public procurement runs across two official portals: PPIP (tenders.go.ke) for public notices and contract awards, and e-GP Kenya (egpkenya.go.ke) for mandatory electronic supplier registration and bidding since 1 July 2025. Below are live Kenya ICT tenders alongside the rules for government, AGPO, NGO and UN bids.',
-    guides: ['ppip-tenders-kenya', 'ngo-and-un-tenders-in-kenya', 'how-to-use-egp-kenya', 'ict-tenders-in-kenya'],
+    guides: ['ppip-tenders-kenya', 'ngo-and-un-tenders-in-kenya', 'private-and-parastatal-tenders-in-kenya', 'how-to-use-egp-kenya', 'ict-tenders-in-kenya'],
     facts: [
       ['Regulator', 'Public Procurement Regulatory Authority (PPRA)'],
       ['Main law', 'Public Procurement and Asset Disposal Act, 2015 and its 2020 Regulations'],
@@ -87,17 +87,18 @@ export const COUNTRIES: Country[] = [
   {
     slug: 'rwanda',
     name: 'Rwanda',
-    title: 'Rwanda Tenders: Find and Bid for Government Contracts',
+    title: 'Rwanda Tenders (2026/2027): Open Umucyo Government & ICT Contracts',
     description:
-      'Rwanda tenders for ICT firms: how Umucyo e-procurement works, registering as a local or foreign bidder, the 2022 procurement law and local preference rules.',
+      'Open Rwanda tenders for ICT firms (2026/2027): browse live notices, use Umucyo (umucyo.gov.rw) List of advertising all, GovCA certificates & Law No. 031/2022.',
     intro:
-      'Rwanda was early to e-procurement: public tenders are advertised, submitted and signed on Umucyo, the national e-procurement system. Local and foreign firms register on the same platform.',
-    guides: ['ict-tenders-in-rwanda'],
+      'All public tenders in Rwanda are advertised, submitted and signed electronically on Umucyo (umucyo.gov.rw), run by the Rwanda Public Procurement Authority (RPPA). Local and foreign firms register on the same platform using a GovCA digital certificate. Below are live Rwanda ICT tenders and the rules you need to bid.',
+    guides: ['how-to-use-umucyo-rwanda', 'ict-tenders-in-rwanda'],
     facts: [
-      ['Regulator', 'Rwanda Public Procurement Authority (RPPA)'],
+      ['Regulator', 'Rwanda Public Procurement Authority (RPPA) — toll-free call centre 3131'],
       ['Main law', 'Law No. 031/2022 of 21 November 2022 governing public procurement'],
-      ['Where tenders run', 'Umucyo e-procurement (umucyo.gov.rw), piloted in 2016 and rolled out nationally from July 2017'],
-      ['Who can bid', 'National and foreign bidders; registration is checked against Rwanda Development Board records'],
+      ['Where tenders run', 'Umucyo e-procurement (umucyo.gov.rw) → Bidding → List of advertising all'],
+      ['Digital certificate', 'Mandatory GovCA certificate (govca.rw) mapped to your Umucyo supplier user'],
+      ['Who can bid', 'National and foreign bidders; registration is checked against Rwanda Development Board (RDB) records'],
       ['Preference', 'Exclusive and local preference under Article 73 of the 2022 law'],
     ],
     sections: [
@@ -143,22 +144,24 @@ export const COUNTRIES: Country[] = [
       { label: 'KT Press (November 2022): Rwanda passes new public procurement bill', url: 'https://www.ktpress.rw/2022/11/rwanda-passes-new-public-procurement-bill/' },
       { label: 'FAOLEX: Law No. 031/2022 governing public procurement', url: 'https://leap.unep.org/en/countries/rw/national-legislation/law-ndeg-0312022-governing-public-procurement' },
       { label: 'AllAfrica (April 2026): Lawmakers demand swift overhaul of procurement rules', url: 'https://allafrica.com/stories/202604030280.html' },
+      { label: 'Umucyo Rwanda e-Procurement Portal', url: 'https://www.umucyo.gov.rw' },
     ],
-    checked: '2026-12-06',
+    checked: '2026-12-29',
   },
   {
     slug: 'tanzania',
     name: 'Tanzania',
-    title: 'Tanzania Tenders: Find and Bid for Government Contracts',
+    title: 'Tanzania Tenders (2026/2027): Open NeST Government & ICT Contracts',
     description:
-      'Tanzania tenders for ICT firms: how NeST replaced TANePS, registering to bid, the Public Procurement Act 2023 and the 30% allocation for special groups.',
+      'Open Tanzania tenders online (2026/2027): browse live ICT bids, register on NeST (nest.go.tz, replacing TANePS), fund your GePG e-wallet & 30% special groups rules.',
     intro:
-      'Tanzanian public procurement moved to a new home-grown platform in 2023: NeST, the National e-Procurement System of Tanzania. It replaced TANePS, and every procuring entity now runs its tenders there.',
-    guides: ['ict-tenders-in-tanzania'],
+      'Tanzanian public tenders run exclusively on NeST (nest.go.tz), the National e-Procurement System of Tanzania managed by PPRA. NeST replaced TANePS at the end of 2023, and every procuring entity now publishes notices, receives encrypted bids and manages contracts online there.',
+    guides: ['how-to-use-nest-tanzania', 'ict-tenders-in-tanzania'],
     facts: [
       ['Regulator', 'Public Procurement Regulatory Authority (PPRA)'],
-      ['Main law', 'Public Procurement Act, 2023'],
-      ['Where tenders run', 'NeST (nest.go.tz), used by all procuring entities from 31 October 2023; TANePS closed on 31 December 2023'],
+      ['Main law', 'Public Procurement Act, 2023 and 2024 Regulations'],
+      ['Where tenders run', 'NeST (nest.go.tz), mandatory for all procuring entities (TANePS closed 31 December 2023)'],
+      ['Payments & signatures', 'Fees paid from a GePG-funded e-wallet; digital signature required per user'],
       ['Special groups', '30% of each entity\'s annual procurement budget for youth, women, persons with disabilities and the elderly'],
       ['Appeals', 'Public Procurement Appeals Authority (PPAA)'],
     ],
@@ -193,8 +196,9 @@ export const COUNTRIES: Country[] = [
       { label: 'PPRA: New e-procurement system operational, government urges stakeholders to register', url: 'https://www.ppra.go.tz/news/new-e-procurement-system-operational-govt-urges-stakeholders-to-register' },
       { label: 'Daily News: PPRA steps up drive to empower special groups in public procurement', url: 'https://dailynews.co.tz/ppra-steps-up-drive-to-empower-special-groups-in-public-procurement/' },
       { label: 'Public Procurement Regulatory Authority', url: 'https://www.ppra.go.tz' },
+      { label: 'NeST Tanzania e-Procurement Portal', url: 'https://nest.go.tz' },
     ],
-    checked: '2026-12-06',
+    checked: '2026-12-29',
   },
 ]
 
