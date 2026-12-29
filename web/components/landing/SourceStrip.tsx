@@ -25,7 +25,7 @@ export default function SourceStrip() {
           </div>
         </Reveal>
 
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-b border-[#e7e9f0] py-6 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-5 pt-1 lg:grid-cols-4">
           {PORTALS.map((p, i) => {
             const inner = (
               <>
