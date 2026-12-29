@@ -8,7 +8,7 @@ import { useToast } from "@/components/ui/Toast";
 import { ProfileForm } from "@/components/dashboard/ProfileForm";
 import { Focus, UnlockLink } from "@/components/dashboard/Focus";
 import { useListKeyboard } from "@/components/dashboard/useListKeyboard";
-import { BigCount, GroupLabel, H2, Loading, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, TABLE, TableHead, TenderRow, UnlockBanner, byWeek, tenderHref } from "@/components/dashboard/shared";
+import { BigCount, GroupLabel, H2, Loading, PAGE, PANEL, PRIMARY, QUIET, SECONDARY, TABLE, TableHead, budgetOf, TenderRow, UnlockBanner, byWeek, tenderHref } from "@/components/dashboard/shared";
 
 const list = (words: string[]) => (words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}` : words[0]);
 
@@ -121,7 +121,7 @@ export default function TodayPage() {
     </>
   );
 
-  const showBudget = !data.locked;
+  const showBudget = !data.locked && [...data.matches, ...data.others].some((t) => budgetOf(t));
 
   const rows = (items: TodayTender[], shownAbove?: string) => (
     <ul className="divide-y divide-[#efefe9]">
@@ -195,7 +195,7 @@ export default function TodayPage() {
 
           {hasProfile && data.matches.length > 0 && (
             <section className={TABLE} aria-label="Your matches">
-              {!asking && <TableHead showBudget={showBudget} />}
+              {!asking && <TableHead showBudget={showBudget} locked={data.locked} />}
               {byWeek(data.matches).map((g) => (
                 <div key={g.label} className={g.rows.every((t) => t.id === best?.id) ? "hidden lg:block" : ""}>
                   <GroupLabel>{g.label}</GroupLabel>
@@ -224,7 +224,7 @@ export default function TodayPage() {
               </div>
               {othersOpen && (
                 <div>
-                  <TableHead showBudget={showBudget} />
+                  <TableHead showBudget={showBudget} locked={data.locked} />
                   {rows(data.others)}
                 </div>
               )}

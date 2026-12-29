@@ -8,7 +8,7 @@ import { api, type BudgetTier, type Complexity, type Rfp, type RfpFilters } from
 import { useToast } from "@/components/ui/Toast";
 import { Focus, UnlockLink } from "@/components/dashboard/Focus";
 import { useListKeyboard } from "@/components/dashboard/useListKeyboard";
-import { Loading, PAGE, PRIMARY, QUIET, SECONDARY, INPUT, TenderRow, TABLE, TableHead, GroupLabel, UnlockBanner, byWeek, chip, daysUntil, tenderHref } from "@/components/dashboard/shared";
+import { Loading, PAGE, PRIMARY, QUIET, SECONDARY, INPUT, TenderRow, TABLE, TableHead, budgetOf, GroupLabel, UnlockBanner, byWeek, chip, daysUntil, tenderHref } from "@/components/dashboard/shared";
 
 // Links from Alerts open the list already filtered, e.g. /dashboard/all?country=Kenya
 const FILTER_KEYS = ["budgetTier", "complexity", "country", "categories", "techStack"] as const;
@@ -175,6 +175,7 @@ export default function AllTendersPage() {
   const grouped = byWeek(shown);
   const ordered = grouped.flatMap((g) => g.rows);
   const isLocked = (rfps ?? []).some((r) => r.locked);
+  const showBudget = !isLocked && shown.some((r) => budgetOf(r));
   const focused = ordered.find((r) => r.id === picked) ?? ordered[0];
 
   useListKeyboard({
@@ -282,7 +283,7 @@ export default function AllTendersPage() {
 
           {shown.length > 0 && (
             <section className={`${TABLE} mt-4 transition-opacity duration-150 ${fetching ? "opacity-60" : "opacity-100"}`} aria-label="Tenders">
-              <TableHead showBudget={!isLocked} />
+              <TableHead showBudget={showBudget} locked={isLocked} />
               {grouped.map((g) => (
                 <div key={g.label}>
                   <GroupLabel>{g.label}</GroupLabel>
@@ -291,7 +292,7 @@ export default function AllTendersPage() {
                       <TenderRow
                         key={r.id}
                         table
-                        showBudget={!isLocked}
+                        showBudget={showBudget}
                         tender={r}
                         selected={focused?.id === r.id}
                         onPick={() => setPicked(r.id)}

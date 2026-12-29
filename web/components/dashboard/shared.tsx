@@ -155,13 +155,13 @@ function sectorOf(categories?: string[]): string | null {
 const COLS_WITH_BUDGET = "lg:grid lg:grid-cols-[20px_minmax(0,1fr)_minmax(0,170px)_96px_68px]";
 const COLS_COMPACT = "lg:grid lg:grid-cols-[20px_minmax(0,1fr)_minmax(0,180px)_72px]";
 
-export function TableHead({ showBudget = true }: { showBudget?: boolean }) {
+export function TableHead({ showBudget = true, locked = false }: { showBudget?: boolean; locked?: boolean }) {
   return (
     <div className={`hidden gap-3 border-b border-[#efefe9] px-3 pb-2 pt-2 text-meta text-muted ${showBudget ? COLS_WITH_BUDGET : COLS_COMPACT}`} aria-hidden>
       <span />
       <span>Tender</span>
-      {/* Budget is hidden only on locked lists, where this column shows the country. */}
-      <span>{showBudget ? "Buyer" : "Country"}</span>
+      {/* On locked lists this column shows the country. */}
+      <span>{locked ? "Country" : "Buyer"}</span>
       {showBudget && <span>Budget</span>}
       <span className="text-right">Closes in</span>
     </div>
@@ -181,7 +181,7 @@ export function TenderRow({ tender, selected, onPick, onQuickSave, extra, wideOn
   wideOnly?: boolean;
   /** Line up in columns under a TableHead. */
   table?: boolean;
-  /** Hide Budget column when list is locked to avoid repeating Lock on every row. */
+  /** Off when no tender in the list states a budget, so there is never an empty column. */
   showBudget?: boolean;
 }) {
   const name = shortName(tender.title, tender.issuingAgency);
@@ -247,7 +247,7 @@ export function TenderRow({ tender, selected, onPick, onQuickSave, extra, wideOn
         {table && <span className="hidden truncate text-small text-muted lg:block" title={buyerOf(tender)}>{buyerOf(tender)}</span>}
         {table && showBudget && (
           <span className="hidden truncate text-small text-ink lg:block" title={budget ?? undefined}>
-            {budget ?? <span className="text-muted">—</span>}
+            {budget}
           </span>
         )}
         <span className="text-right"><Due days={daysUntil(tender.deadline)} /></span>
