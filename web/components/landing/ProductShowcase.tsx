@@ -1,37 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { CheckCircle2, ChevronLeft, ChevronRight, Maximize2, Minimize2 } from "lucide-react";
 
-const DURATION_MS = 5500;
+const DURATION_MS = 8500;
 
 const VIEWS = [
   {
     id: "today",
     title: "Single source of truth",
     desc: "All East African tenders in one unified, searchable dashboard.",
-    src: "/screenshots/dashboard-today.png",
+    src: "/screenshots/dashboard-today.webp",
     alt: "Cogpite Today dashboard showing matched East African ICT tenders, budgets, tech stack, and selected tender brief",
+    zoomOrigin: "62% 62%",
+    zoomScale: 1.24,
   },
   {
     id: "detail",
     title: "AI extraction",
     desc: "We parse notices instantly and surface budget tier, tech stack, and complexity.",
-    src: "/screenshots/dashboard-detail.png",
+    src: "/screenshots/dashboard-detail.webp",
     alt: "Cogpite tender detail page showing extracted budget, complexity, tech stack, bid stage, and brief",
+    zoomOrigin: "58% 36%",
+    zoomScale: 1.38,
   },
   {
     id: "alerts",
     title: "Real-time alerts",
     desc: "Get notified the moment a contract matching your criteria is published.",
-    src: "/screenshots/dashboard-alerts.png",
+    src: "/screenshots/dashboard-alerts.webp",
     alt: "Cogpite Alerts screen showing custom country, category, budget, and tech-stack alert rules",
+    zoomOrigin: "58% 34%",
+    zoomScale: 1.44,
   },
 ] as const;
 
 export default function ProductShowcase() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [fullView, setFullView] = useState(false);
 
   useEffect(() => {
     if (paused) return;
@@ -102,7 +109,7 @@ export default function ProductShowcase() {
 
       <div className="lg:col-span-7">
         <div className="rounded-[10px] bg-white p-1.5 border border-[#e7e9f0] shadow-[0_16px_44px_rgba(11,12,16,0.08)]">
-          {/* Clickable real screenshot stage with smooth directional glide */}
+          {/* Clickable real screenshot stage with smooth Screen-Studio-style focus zoom */}
           <button
             type="button"
             onClick={() => step(1)}
@@ -111,30 +118,55 @@ export default function ProductShowcase() {
           >
             {VIEWS.map((view, idx) => {
               const isCurrent = idx === active;
+              const zoomStyle: CSSProperties = {
+                transformOrigin: view.zoomOrigin,
+                ["--zoom-scale" as string]: String(view.zoomScale),
+                animationPlayState: paused ? "paused" : "running",
+              };
               return (
-                <img
+                <div
                   key={view.id}
-                  src={view.src}
-                  alt={view.alt}
-                  width={1440}
-                  height={900}
-                  loading={idx === 0 ? "eager" : "lazy"}
-                  className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-500 ease-out ${
-                    isCurrent
-                      ? "opacity-100 translate-y-0 scale-100"
-                      : "opacity-0 translate-y-1.5 scale-[0.992] pointer-events-none"
+                  className={`absolute inset-0 transition-opacity duration-500 ease-out ${
+                    isCurrent ? "opacity-100" : "opacity-0 pointer-events-none"
                   }`}
-                />
+                >
+                  <img
+                    key={isCurrent ? `${view.id}-${fullView ? "full" : "zoom"}` : view.id}
+                    src={view.src}
+                    alt={view.alt}
+                    width={1440}
+                    height={900}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                    style={fullView ? undefined : zoomStyle}
+                    className={`h-full w-full object-cover object-top transition-transform duration-500 ease-out ${
+                      !fullView && isCurrent ? "animate-showcase-zoom" : "scale-100"
+                    }`}
+                  />
+                </div>
               );
             })}
           </button>
         </div>
 
-        {/* Quiet counter + prev/next tucked cleanly below the frame */}
+        {/* Quiet counter + zoom toggle + prev/next tucked cleanly below the frame */}
         <div className="mt-3 flex items-center justify-between px-1">
-          <span className="text-[12px] tabular-nums text-[#8b8e9b]">
-            0{active + 1} / 0{VIEWS.length}
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="text-[12px] tabular-nums text-[#8b8e9b]">
+              0{active + 1} / 0{VIEWS.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => setFullView((v) => !v)}
+              className="inline-flex items-center gap-1 text-[12px] text-[#5d606e] hover:text-[#0b0c10] transition-colors"
+            >
+              {fullView ? (
+                <><Minimize2 className="w-3 h-3" aria-hidden /> Focus zoom</>
+              ) : (
+                <><Maximize2 className="w-3 h-3" aria-hidden /> Full screen</>
+              )}
+            </button>
+          </div>
           <div className="flex items-center gap-1.5">
             <button
               type="button"
