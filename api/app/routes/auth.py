@@ -270,7 +270,9 @@ async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
     if data.notificationPrefs is not None:
         if len(str(data.notificationPrefs)) > 4000:
             raise field_error("notificationPrefs", "Preferences are too large.")
-        update["notificationPrefs"] = data.notificationPrefs
+        from prisma import Json
+
+        update["notificationPrefs"] = Json(data.notificationPrefs)
     if update:
         user = await db.user.update(where={"id": user.id}, data=update)
     return await get_profile(user)

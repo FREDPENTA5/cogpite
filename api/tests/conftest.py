@@ -21,12 +21,28 @@ if "prisma.models" not in sys.modules:
         sys.modules["prisma.models"] = _models
 
 
-# The fake stores JSON columns as plain dicts.
+class _FakeJson:
+    """Fallback wrapper matching prisma.Json when the generated client is absent."""
+
+    def __init__(self, data):
+        self.data = data
+
+
+# Prisma Json columns must be written as prisma.Json(...) (or JSON strings), never bare dicts.
 try:
     import prisma as _prisma
+    if not hasattr(_prisma, "Json"):
+        _prisma.Json = _FakeJson
 except ImportError:
     _prisma = sys.modules.setdefault("prisma", types.ModuleType("prisma"))
-_prisma.Json = lambda value: value
+    _prisma.Json = _FakeJson
+
+JSON_COLUMNS = {
+    "alert": ("filters",),
+    "user": ("notificationPrefs",),
+    "workspace": ("matchProfile",),
+    "rfp": ("extractedJson",),
+}
 
 
 class Row:
@@ -91,8 +107,23 @@ class Table:
             row.rfp = next((r for r in self.db.rfp.rows if r.id == row.rfpId), None)
         return row
 
+    def _coerce_json(self, data):
+        out = dict(data)
+        for col in JSON_COLUMNS.get(self.name, ()):
+            if col in out and out[col] is not None:
+                val = out[col]
+                if isinstance(val, str):
+                    continue
+                if isinstance(val, _FakeJson) or (type(val).__name__ == "Json" and hasattr(val, "data")):
+                    out[col] = copy.deepcopy(val.data)
+                else:
+                    raise TypeError(
+                        f"{self.name}.{col} is a Prisma Json column; wrap dicts/lists with prisma.Json(...)"
+                    )
+        return out
+
     async def create(self, data):
-        fields = {**DEFAULTS.get(self.name, {}), **data}
+        fields = {**DEFAULTS.get(self.name, {}), **self._coerce_json(data)}
         if self.name in ("user", "workspace"):
             key = "email" if self.name == "user" else "slug"
             if any(getattr(r, key) == fields[key] for r in self.rows):
@@ -124,13 +155,14 @@ class Table:
     async def update(self, where, data):
         row = await self.find_unique(where)
         if row:
-            row.__dict__.update(copy.deepcopy(data))
+            row.__dict__.update(copy.deepcopy(self._coerce_json(data)))
         return row
 
     async def update_many(self, where, data):
+        coerced = self._coerce_json(data)
         rows = await self.find_many(where)
         for r in rows:
-            r.__dict__.update(data)
+            r.__dict__.update(copy.deepcopy(coerced))
         return len(rows)
 
     async def delete(self, where):

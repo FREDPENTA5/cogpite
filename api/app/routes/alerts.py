@@ -78,12 +78,14 @@ async def create_alert(
     alert_data: AlertCreate,
     workspace_id: str = Depends(get_workspace_id)
 ):
+    from prisma import Json
+
     await enforce_limit("alert", workspace_id)
     alert = await db.alert.create(
         data={
             "workspaceId": workspace_id,
             "name": alert_data.name,
-            "filters": alert_data.filters.model_dump(exclude_none=True)
+            "filters": Json(alert_data.filters.model_dump(exclude_none=True))
         }
     )
     return await _present(alert)
@@ -95,12 +97,14 @@ async def toggle_alert(
     active: bool = Body(..., embed=True),
     workspace_id: str = Depends(get_workspace_id)
 ):
+    from prisma import Json
+
     alert = await db.alert.find_first(where={"id": alert_id, "workspaceId": workspace_id})
     if not alert:
         raise HTTPException(status_code=404, detail="Alert not found")
     filters = _filters_of(alert)
     filters["active"] = active
-    updated = await db.alert.update(where={"id": alert_id}, data={"filters": filters})
+    updated = await db.alert.update(where={"id": alert_id}, data={"filters": Json(filters)})
     return await _present(updated or alert)
 
 

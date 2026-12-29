@@ -1,8 +1,10 @@
+import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 # Import DB client lazily inside lifespan to avoid startup failure when prisma client isn't generated yet
 from api.app.routes.rfps import router as rfps_router
 from api.app.routes.webhooks import router as webhooks_router
@@ -55,6 +57,41 @@ async def lifespan(app: FastAPI):
                 pass
 
 
+logger = logging.getLogger(__name__)
+
+
+class JsonErrorMiddleware:
+    """Catch unhandled HTTP errors inside CORSMiddleware so browsers still receive CORS headers and JSON."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        response_started = False
+
+        async def send_wrapper(message):
+            nonlocal response_started
+            if message["type"] == "http.response.start":
+                response_started = True
+            await send(message)
+
+        try:
+            await self.app(scope, receive, send_wrapper)
+        except Exception:
+            logger.exception("Unhandled error on %s %s", scope.get("method"), scope.get("path"))
+            if response_started:
+                raise
+            response = JSONResponse(
+                status_code=500,
+                content={"detail": "Something went wrong on our side. Try again in a moment."},
+            )
+            await response(scope, receive, send)
+
+
 app = FastAPI(title="Cogpite API", lifespan=lifespan)
 
 # CORS — allow local dev + production Vercel frontend
@@ -72,6 +109,7 @@ if frontend_url:
     elif frontend_url.startswith("https://"):
         ALLOWED_ORIGINS.append("https://www." + frontend_url[len("https://"):])
 
+app.add_middleware(JsonErrorMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,

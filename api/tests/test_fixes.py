@@ -28,3 +28,48 @@ def test_failure_reason_falls_back_to_marzpay_message():
     from api.app.billing.marzpay import describe_failure
 
     assert describe_failure({"raw": {"message": "MTN unavailable"}}) == "MTN unavailable"
+
+
+def test_fake_db_rejects_unwrapped_json_column(db):
+    import asyncio
+    import pytest
+
+    with pytest.raises(TypeError, match="prisma.Json"):
+        asyncio.run(db.alert.create({"workspaceId": "w1", "name": "bad", "filters": {"techStack": ["ICT"]}}))
+
+
+def test_unhandled_500_keeps_cors_headers_and_returns_json():
+    from fastapi import FastAPI, HTTPException
+    from fastapi.middleware.cors import CORSMiddleware
+    from fastapi.testclient import TestClient
+
+    from api.app.main import JsonErrorMiddleware
+
+    app = FastAPI()
+    app.add_middleware(JsonErrorMiddleware)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["https://cogpite.com"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    @app.get("/boom")
+    async def boom():
+        raise RuntimeError("unexpected db failure")
+
+    @app.get("/missing")
+    async def missing():
+        raise HTTPException(status_code=404, detail="Not here")
+
+    tc = TestClient(app, raise_server_exceptions=False)
+    err = tc.get("/boom", headers={"Origin": "https://cogpite.com"})
+    assert err.status_code == 500
+    assert err.json() == {"detail": "Something went wrong on our side. Try again in a moment."}
+    assert err.headers.get("access-control-allow-origin") == "https://cogpite.com"
+
+    not_found = tc.get("/missing", headers={"Origin": "https://cogpite.com"})
+    assert not_found.status_code == 404
+    assert not_found.json() == {"detail": "Not here"}
+    assert not_found.headers.get("access-control-allow-origin") == "https://cogpite.com"

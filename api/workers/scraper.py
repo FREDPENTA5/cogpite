@@ -96,13 +96,15 @@ def scrape_source(self, source_id: str):
                 if dup:
                     continue
 
+                from prisma import Json
+
                 rfp = await db.rfp.create(data={
                     "sourceUrl": url,
                     "sourceHash": source_hash,
                     "title": url.split("/")[-1][:120],
                     "rawText": raw_text,
                     "status": "PENDING",
-                    "extractedJson": {},
+                    "extractedJson": Json({}),
                 })
 
                 extract_rfp.delay(rfp.id, raw_text)

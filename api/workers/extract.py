@@ -77,6 +77,8 @@ def extract_rfp(self, rfp_id: str, raw_text: str):
         data = json.loads(msg.content[0].text)
 
         async def _save():
+            from prisma import Json
+
             await db.connect()
             await db.rfp.update(
                 where={"id": rfp_id},
@@ -97,7 +99,7 @@ def extract_rfp(self, rfp_id: str, raw_text: str):
                     "categories": data.get("categories", []),
                     "languagesRequired": data.get("languages_required", []),
                     "confidenceScore": data.get("confidence_score"),
-                    "extractedJson": data,
+                    "extractedJson": Json(data),
                 },
             )
             await db.execute_raw('SELECT pg_notify($1, $2)', 'rfp_channel', rfp_id)

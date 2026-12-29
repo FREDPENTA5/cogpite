@@ -5,7 +5,9 @@ from api.tests.test_auth_routes import enable_email, token_from_link
 
 
 def seed_alert(db, workspace_id, name="Alerts"):
-    return asyncio.run(db.alert.create({"workspaceId": workspace_id, "name": name, "filters": {"country": "UG"}}))
+    from prisma import Json
+
+    return asyncio.run(db.alert.create({"workspaceId": workspace_id, "name": name, "filters": Json({"country": "UG"})}))
 
 
 def seed_notification(db, workspace_id):
