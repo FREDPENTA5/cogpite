@@ -10,7 +10,6 @@ const VIEWS = [
     id: "today",
     title: "Single source of truth",
     desc: "All East African tenders in one unified, searchable dashboard.",
-    url: "cogpite.com/dashboard",
     src: "/screenshots/dashboard-today.png",
     alt: "Cogpite Today dashboard showing matched East African ICT tenders, budgets, tech stack, and selected tender brief",
   },
@@ -18,7 +17,6 @@ const VIEWS = [
     id: "detail",
     title: "AI extraction",
     desc: "We parse notices instantly and surface budget tier, tech stack, and complexity.",
-    url: "cogpite.com/dashboard/tender",
     src: "/screenshots/dashboard-detail.png",
     alt: "Cogpite tender detail page showing extracted budget, complexity, tech stack, bid stage, and brief",
   },
@@ -26,7 +24,6 @@ const VIEWS = [
     id: "alerts",
     title: "Real-time alerts",
     desc: "Get notified the moment a contract matching your criteria is published.",
-    url: "cogpite.com/dashboard/alerts",
     src: "/screenshots/dashboard-alerts.png",
     alt: "Cogpite Alerts screen showing custom country, category, budget, and tech-stack alert rules",
   },
@@ -104,48 +101,13 @@ export default function ProductShowcase() {
       </div>
 
       <div className="lg:col-span-7">
-        <div className="rounded-[12px] bg-white border border-[#e3e5ec] shadow-[0_18px_48px_rgba(11,12,16,0.08)] overflow-hidden">
-          {/* Minimal browser chrome with live route & step controls */}
-          <div className="flex items-center justify-between gap-3 border-b border-[#eceef3] bg-[#fafbfc] px-3.5 py-2">
-            <div className="flex items-center gap-1.5" aria-hidden>
-              <span className="h-2.5 w-2.5 rounded-full bg-[#e2e4ea]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#e2e4ea]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#e2e4ea]" />
-            </div>
-
-            <div className="min-w-0 truncate rounded-[6px] bg-white px-3 py-0.5 text-[11.5px] text-[#5d606e] border border-[#eceef3]">
-              {current.url}
-            </div>
-
-            <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-[11px] tabular-nums text-[#8b8e9b] mr-0.5">
-                {active + 1} / {VIEWS.length}
-              </span>
-              <button
-                type="button"
-                aria-label="Previous screen"
-                onClick={() => step(-1)}
-                className="flex h-6 w-6 items-center justify-center rounded-[5px] text-[#5d606e] hover:bg-[#eceef3] hover:text-[#0b0c10] transition-colors"
-              >
-                <ChevronLeft className="w-3.5 h-3.5" aria-hidden />
-              </button>
-              <button
-                type="button"
-                aria-label="Next screen"
-                onClick={() => step(1)}
-                className="flex h-6 w-6 items-center justify-center rounded-[5px] text-[#5d606e] hover:bg-[#eceef3] hover:text-[#0b0c10] transition-colors"
-              >
-                <ChevronRight className="w-3.5 h-3.5" aria-hidden />
-              </button>
-            </div>
-          </div>
-
+        <div className="rounded-[10px] bg-white p-1.5 border border-[#e7e9f0] shadow-[0_16px_44px_rgba(11,12,16,0.08)]">
           {/* Clickable real screenshot stage with smooth directional glide */}
           <button
             type="button"
             onClick={() => step(1)}
             aria-label={`Viewing ${current.title}. Click to view next screen.`}
-            className="relative block aspect-[16/10] w-full overflow-hidden bg-[#f5f5f7] text-left cursor-pointer"
+            className="relative block aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-[#f5f5f7] text-left cursor-pointer"
           >
             {VIEWS.map((view, idx) => {
               const isCurrent = idx === active;
@@ -166,6 +128,31 @@ export default function ProductShowcase() {
               );
             })}
           </button>
+        </div>
+
+        {/* Quiet counter + prev/next tucked cleanly below the frame */}
+        <div className="mt-3 flex items-center justify-between px-1">
+          <span className="text-[12px] tabular-nums text-[#8b8e9b]">
+            0{active + 1} / 0{VIEWS.length}
+          </span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              aria-label="Previous screen"
+              onClick={() => step(-1)}
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-[#e3e5ec] bg-white text-[#5d606e] hover:border-[#0b0c10] hover:text-[#0b0c10] transition-colors"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" aria-hidden />
+            </button>
+            <button
+              type="button"
+              aria-label="Next screen"
+              onClick={() => step(1)}
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-[#e3e5ec] bg-white text-[#5d606e] hover:border-[#0b0c10] hover:text-[#0b0c10] transition-colors"
+            >
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden />
+            </button>
+          </div>
         </div>
       </div>
     </div>
