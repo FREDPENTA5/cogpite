@@ -1,7 +1,23 @@
 {
-  "updatedAt": "2026-12-27T10:58:01.117Z",
+  "updatedAt": "2026-12-29T12:01:53.707Z",
   "source": "PPDA Government Procurement Portal, open contracting data (ODC-By)",
   "awards": [
+    {
+      "id": "ocds-rdvc92-711784095354/174695",
+      "title": "Laptop computers",
+      "buyer": "Electricity Regulatory Authority",
+      "suppliers": [
+        "Lakhi Hightech Limited"
+      ],
+      "amount": 61844460,
+      "currency": "UGX",
+      "date": "2026-12-28T09:02:22.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
     {
       "id": "ocds-rdvc92-341797928825/174666",
       "title": "PREVENTIVE AND CORRECTIVE MAINTENANCE OF ICT CORE INFRASTRUCTURE",
@@ -6180,21 +6196,6 @@
       "tags": [
         "ict",
         "hardware"
-      ]
-    },
-    {
-      "id": "ocds-rdvc92-1445035a3445/166335",
-      "title": "Photocopying and binding of contracts for ERP system",
-      "buyer": "Uganda Electricity Transmission Company",
-      "suppliers": [
-        "Nissi General Supply Co Ltd"
-      ],
-      "amount": 2757000,
-      "currency": "UGX",
-      "date": "2026-02-12T12:41:22.000Z",
-      "tags": [
-        "ict",
-        "software-development"
       ]
     }
   ]
