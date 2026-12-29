@@ -1850,15 +1850,30 @@ table.compare tbody th { color: #111; font-weight: 500; width: 40%; }
   }
 }
 
+@keyframes showcase-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .animate-panel-in {
   animation: product-fade-in 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-showcase-progress {
+  transform-origin: left;
+  animation: showcase-progress 5.5s linear forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .product .main {
     scroll-behavior: auto;
   }
-  .animate-panel-in {
+  .animate-panel-in,
+  .animate-showcase-progress {
     animation: none;
   }
 }
