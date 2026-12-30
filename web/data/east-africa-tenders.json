@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-28T12:50:09.566Z",
+  "updatedAt": "2026-12-30T11:36:03.720Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-28T12:50:09.566Z",
+      "updatedAt": "2026-12-30T11:36:03.720Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
           "ok": false,
-          "count": 25
+          "count": 23
         },
         "wb": {
           "ok": true,
@@ -15,36 +15,6 @@
         }
       },
       "tenders": [
-        {
-          "id": "ppip:317112",
-          "title": "SUPPLY, INSTALLATION, CONFIGURATION AND COMMISSIONING OF NETWORK SWITCHES AND WIRELESS ACCESS POINTS FOR KENYATTA NATIONAL HOSPITAL",
-          "buyer": "Kenyatta National Hospital",
-          "method": "Open Tender",
-          "category": "Goods",
-          "deadline": "2026-12-30T07:00:00.000Z",
-          "published": "2026-12-10T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317112",
-          "tags": [
-            "ict",
-            "networking"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:317763",
-          "title": "DESIGN, IMPLEMENTATION, DEPLOYMENT, CONFIGURATION, OPTIMIZATION, AND SUPPORT OF ENTERPRISE-GRADE FIREWALL SOLUTION FOR THE CENTRAL BANK OF KENYA-INSTITUTE OF MONETARY STUDIES TIER IV DATA CENTRE.",
-          "buyer": "Central Bank of Kenya",
-          "method": "Open Tender",
-          "category": "Non Consultancy Services",
-          "deadline": "2026-12-30T07:30:00.000Z",
-          "published": "2026-12-17T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/317763",
-          "tags": [
-            "ict",
-            "cybersecurity"
-          ],
-          "source": "ppip"
-        },
         {
           "id": "ppip:318581",
           "title": "Tender for the supply and delivery of assorted modest ICT Equipment",

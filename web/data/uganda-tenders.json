@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-28T12:50:09.566Z",
+  "updatedAt": "2026-12-30T11:36:03.720Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
       "ok": true,
-      "count": 7
+      "count": 8
     },
     "wb": {
       "ok": true,
@@ -99,6 +99,20 @@
         "software-development",
         "hardware",
         "e-government"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:217367",
+      "title": "Electronic hardware and component parts and accessories - Data Center Power Backup",
+      "buyer": "Uganda National Bureau of Standards",
+      "category": "Supplies",
+      "deadline": "2027-01-21T20:59:59.000Z",
+      "published": "2026-12-30T08:02:49.000Z",
+      "url": "https://egpuganda.go.ug/index/440385542_egp",
+      "tags": [
+        "ict",
+        "hardware"
       ],
       "source": "egp"
     },
