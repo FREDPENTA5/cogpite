@@ -59,10 +59,10 @@ export default function AwardedPage() {
               'Recently awarded government ICT contracts in Uganda compiled from PPDA open contracting data (ODC-By), including winning suppliers, procuring entities, values, and award dates.',
             url,
             license: 'https://opendatacommons.org/licenses/by/1-0/',
-            spatialCoverage: { '@type': 'Country', name: 'Uganda' },
+            spatialCoverage: { '@type': 'Place', name: 'Uganda' },
             ...(stats.from && stats.to ? { temporalCoverage: `${stats.from.slice(0, 10)}/${stats.to.slice(0, 10)}` } : {}),
-            creator: { '@id': `${SITE.url}/#organization` },
-            publisher: { '@id': `${SITE.url}/#organization` },
+            creator: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url },
+            publisher: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url },
           },
         ]}
       />
