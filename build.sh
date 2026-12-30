@@ -23,9 +23,18 @@ print(f'Copied query engine: {src} -> {dst}')
 "
 
 echo "Running database migrations..."
-prisma migrate deploy
+attempt=1
+until prisma migrate deploy; do
+  if [ "$attempt" -ge 3 ]; then
+    echo "Database migrations failed after $attempt attempts."
+    exit 1
+  fi
+  echo "Migration attempt $attempt failed; retrying in 5s..."
+  attempt=$((attempt + 1))
+  sleep 5
+done
 
 echo "Refreshing live East Africa tender feed in database..."
-python api/scripts/seed_live_tenders.py || true
+PYTHONPATH=. python api/scripts/seed_live_tenders.py || true
 
 echo "Build complete!"

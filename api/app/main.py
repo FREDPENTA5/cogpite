@@ -50,6 +50,11 @@ async def lifespan(app: FastAPI):
     try:
         yield
     finally:
+        try:
+            from api.app.routes.ws import shutdown_listener
+            await shutdown_listener()
+        except Exception:
+            pass
         if db_module is not None:
             try:
                 await db_module.disconnect()

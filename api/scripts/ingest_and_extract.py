@@ -131,7 +131,9 @@ def _matches_alert(rfp: dict[str, Any], filters: dict[str, Any]) -> bool:
 
 async def run_pipeline(database_url: str, gemini_api_key: str = "") -> dict[str, int]:
     records = _load_tenders()
-    conn = await asyncpg.connect(database_url)
+    from api.db.url import asyncpg_database_url
+
+    conn = await asyncpg.connect(asyncpg_database_url(database_url), statement_cache_size=0)
     now = datetime.now(timezone.utc).replace(tzinfo=None)
 
     stats = {"processed": 0, "ai_extracted": 0, "notifications_created": 0}

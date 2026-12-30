@@ -132,7 +132,15 @@ async def import_tenders(database_url: str) -> int:
         print("No tender records found in web/data/*.json")
         return 0
 
-    conn = await asyncpg.connect(database_url)
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+    parts = urlsplit(database_url)
+    clean_query = urlencode(
+        [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
+         if k not in {"connection_limit", "pool_timeout", "pgbouncer", "schema", "connect_timeout", "socket_timeout"}]
+    )
+    clean_url = urlunsplit((parts.scheme, parts.netloc, parts.path, clean_query, parts.fragment))
+    conn = await asyncpg.connect(clean_url, statement_cache_size=0)
     upserted = 0
     now = datetime.now(timezone.utc).replace(tzinfo=None)
 

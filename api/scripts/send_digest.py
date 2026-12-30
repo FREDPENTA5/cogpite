@@ -84,7 +84,9 @@ async def main() -> None:
     url = os.environ.get("DATABASE_URL", "").strip()
     if not url or not mailer.email_enabled():
         raise SystemExit("DATABASE_URL, RESEND_API_KEY and EMAIL_FROM are required")
-    conn = await asyncpg.connect(url, statement_cache_size=0)
+    from api.db.url import asyncpg_database_url
+
+    conn = await asyncpg.connect(asyncpg_database_url(url), statement_cache_size=0)
     try:
         await run(conn, only_to=os.environ.get("DIGEST_ONLY_TO", "").strip().lower())
     finally:
