@@ -1,7 +1,22 @@
 {
-  "updatedAt": "2026-12-29T12:01:53.707Z",
+  "updatedAt": "2026-12-31T11:57:28.820Z",
   "source": "PPDA Government Procurement Portal, open contracting data (ODC-By)",
   "awards": [
+    {
+      "id": "ocds-rdvc92-561798619085/174741",
+      "title": "Supply of cooling fans for UPS equipement",
+      "buyer": "Uganda Printing & Publishing Corporation",
+      "suppliers": [
+        "Jb It Services Ltd"
+      ],
+      "amount": 630000,
+      "currency": "UGX",
+      "date": "2026-12-30T08:39:31.000Z",
+      "tags": [
+        "ict",
+        "hardware"
+      ]
+    },
     {
       "id": "ocds-rdvc92-711784095354/174695",
       "title": "Laptop computers",
@@ -6176,22 +6191,6 @@
       "amount": 420189726,
       "currency": "UGX",
       "date": "2026-02-23T08:17:27.000Z",
-      "method": "open",
-      "tags": [
-        "ict",
-        "hardware"
-      ]
-    },
-    {
-      "id": "ocds-rdvc92-894f72c00dd7/166391",
-      "title": "Supply and Delivery of two units of core server rack display screens",
-      "buyer": "Uganda Communications Commission",
-      "suppliers": [
-        "Kata technologies and logistics limited"
-      ],
-      "amount": 10974000,
-      "currency": "UGX",
-      "date": "2026-02-19T07:17:30.000Z",
       "method": "open",
       "tags": [
         "ict",

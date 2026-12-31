@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-30T11:36:03.720Z",
+  "updatedAt": "2026-12-31T11:57:28.820Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
       "ok": true,
-      "count": 8
+      "count": 9
     },
     "wb": {
       "ok": true,
@@ -40,6 +40,20 @@
       "url": "https://egpuganda.go.ug/index/432939992_egp",
       "tags": [
         "ict"
+      ],
+      "source": "egp"
+    },
+    {
+      "id": "egp:216892",
+      "title": "Computer Hardware for Data Collection, Analysis and MIS for Research Services",
+      "buyer": "Parliament of Uganda",
+      "category": "Supplies",
+      "deadline": "2027-01-07T20:59:59.000Z",
+      "published": "2026-12-30T14:59:46.000Z",
+      "url": "https://egpuganda.go.ug/index/439423192_egp",
+      "tags": [
+        "ict",
+        "hardware"
       ],
       "source": "egp"
     },

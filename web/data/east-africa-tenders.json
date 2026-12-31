@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-30T11:36:03.720Z",
+  "updatedAt": "2026-12-31T11:57:28.820Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-30T11:36:03.720Z",
+      "updatedAt": "2026-12-31T11:57:28.820Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
-          "ok": false,
-          "count": 23
+          "ok": true,
+          "count": 19
         },
         "wb": {
           "ok": true,
@@ -31,36 +31,6 @@
           "source": "ppip"
         },
         {
-          "id": "ppip:318087",
-          "title": "Procurement of works for Rehabilitation, Civil Works And Last Mile Connectivity For Nyandiwa Spring Water Supply Project",
-          "buyer": "Lake Victoria South Water Services Board",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2027-01-05T07:00:00.000Z",
-          "published": "2026-12-21T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/318087",
-          "tags": [
-            "networking",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:318084",
-          "title": "Procurement of works for Pipeline Extension, Civil Works And Last Mile Connectivity For Kasgunga Water Supply Project Phase Iii",
-          "buyer": "Lake Victoria South Water Services Board",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2027-01-05T07:00:00.000Z",
-          "published": "2026-12-21T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/318084",
-          "tags": [
-            "networking",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
           "id": "ppip:317307",
           "title": "SUPPLY, INSTALLATION, CONFIGURATION AND COMMISSIONING OF PERIMETER FIREWALL FOR KENYATTA NATIONAL HOSPITAL.",
           "buyer": "Kenyatta National Hospital",
@@ -76,92 +46,17 @@
           "source": "ppip"
         },
         {
-          "id": "ppip:316074",
-          "title": "CHEMUSUSU WATER SUPPLY PROJECT LAST MILE CONNECTIVITY FOR RONGAI LOT 1 EMGWEN-KOISAMO WATER SUPPLY PROJECT",
-          "buyer": "Central Rift Valley Water Works Development Agency",
+          "id": "ppip:317112",
+          "title": "SUPPLY, INSTALLATION, CONFIGURATION AND COMMISSIONING OF NETWORK SWITCHES AND WIRELESS ACCESS POINTS FOR KENYATTA NATIONAL HOSPITAL",
+          "buyer": "Kenyatta National Hospital",
           "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2027-01-06T09:00:00.000Z",
-          "published": "2026-12-02T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/316074",
+          "category": "Goods",
+          "deadline": "2027-01-07T07:00:00.000Z",
+          "published": "2026-12-10T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317112",
           "tags": [
-            "networking",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:316069",
-          "title": "CHEMUSUSU WATER SUPPLY PROJECT LAST MILE CONNECTIVITY FOR MOGOTIO LOT 4",
-          "buyer": "Central Rift Valley Water Works Development Agency",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2027-01-06T09:00:00.000Z",
-          "published": "2026-12-02T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/316069",
-          "tags": [
-            "networking",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:316060",
-          "title": "CHEMUSUSU WATER SUPPLY PROJECT- LAST MILE CONNECTIVITY FOR MOGOTIO LOT 1",
-          "buyer": "Central Rift Valley Water Works Development Agency",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2027-01-06T09:00:00.000Z",
-          "published": "2026-12-02T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/316060",
-          "tags": [
-            "networking",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:316056",
-          "title": "CHEMUSUSU WATER SUPPLY PROJECT LAST MILE CONNECTIVITY FOR MOGOTIO LOT 3",
-          "buyer": "Central Rift Valley Water Works Development Agency",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2027-01-06T09:00:00.000Z",
-          "published": "2026-12-02T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/316056",
-          "tags": [
-            "networking",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:316055",
-          "title": "CHEMUSUSU WATER SUPPLY PROJECT LAST MILE CONNECTIVITY FOR MOGOTIO LOT 2",
-          "buyer": "Central Rift Valley Water Works Development Agency",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2027-01-06T09:00:00.000Z",
-          "published": "2026-12-02T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/316055",
-          "tags": [
-            "networking",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:316051",
-          "title": "CONSTRUCTION WORKS FOR CHEMUSUSU LAST MILE CONNECTIVITY-RONGAI LOT 2",
-          "buyer": "Central Rift Valley Water Works Development Agency",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2027-01-06T09:00:00.000Z",
-          "published": "2026-12-03T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/316051",
-          "tags": [
-            "networking",
-            "ict"
+            "ict",
+            "networking"
           ],
           "source": "ppip"
         },
@@ -198,6 +93,49 @@
             "donor-funded"
           ],
           "source": "wb"
+        },
+        {
+          "id": "ppip:318605",
+          "title": "SUPPLY, INSTALLATION OF SECURITY INFORMATION EVENT MANAGEMENT (SIEM) SOLUTION WITH REAL TIME MONITORING AS AN OUTSOURCED SERVICE.",
+          "buyer": "Kenya Reinsurance Corporation Ltd",
+          "method": "Open Tender",
+          "category": "Non Consultancy Services",
+          "deadline": "2027-01-08T07:00:00.000Z",
+          "published": "2026-12-23T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/318605",
+          "tags": [
+            "cybersecurity",
+            "ict"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:318683",
+          "title": "PROPOSED CONSTRUCTION OF UTHIRU ICT HUB -PHASE 2",
+          "buyer": "KABETE NG-CDF",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2027-01-11T07:00:00.000Z",
+          "published": "2026-12-27T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/318683",
+          "tags": [
+            "ict"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:318639",
+          "title": "PROPOSED SUPPLY, DELIVERY, INSTALLATION, CONFIGURATION AND COMMISSIONING OF ICT INFRASTRUCTURE, SYSTEMS AND EQUIPMENT FOR GARISSA COUNTY ASSEMBLY",
+          "buyer": "County Assembly Of Garissa",
+          "method": "Open Tender",
+          "category": "Goods",
+          "deadline": "2027-01-11T07:00:00.000Z",
+          "published": "2026-12-27T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/318639",
+          "tags": [
+            "ict"
+          ],
+          "source": "ppip"
         },
         {
           "id": "ppip:313367",
@@ -247,51 +185,6 @@
           "source": "ppip"
         },
         {
-          "id": "ppip:318088",
-          "title": "Procurement of works for Solarization Of Atemo Intake, Civil Works And Last Mile Connectivity For Oyugis Water Supply – Got Sengre",
-          "buyer": "Lake Victoria South Water Services Board",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2027-01-12T07:00:00.000Z",
-          "published": "2026-12-21T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/318088",
-          "tags": [
-            "networking",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:318081",
-          "title": "Procurement of works for Improvement Of Gwasi Cluster Water Supply And Last Mile Connectivity – Lot 1",
-          "buyer": "Lake Victoria South Water Services Board",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2027-01-12T07:00:00.000Z",
-          "published": "2026-12-21T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/318081",
-          "tags": [
-            "networking",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
-          "id": "ppip:318063",
-          "title": "Procurement of works for Solarization and Last Mile Connectivity for Sindo Water Supply Project.",
-          "buyer": "Lake Victoria South Water Services Board",
-          "method": "Open Tender",
-          "category": "Works",
-          "deadline": "2027-01-12T07:00:00.000Z",
-          "published": "2026-12-21T21:00:00.000Z",
-          "url": "https://tenders.go.ke/tenders/318063",
-          "tags": [
-            "networking",
-            "ict"
-          ],
-          "source": "ppip"
-        },
-        {
           "id": "ppip:316028",
           "title": "SUPPLY OF GLOBAL POSITIONING SYSTEM (GPS) HARDWARE FOR FLEET TRACKING AND MONITORING SYSTEM",
           "buyer": "Kenya Power & Lighting Company",
@@ -315,6 +208,21 @@
           "deadline": "2027-01-12T07:30:00.000Z",
           "published": "2026-12-17T21:00:00.000Z",
           "url": "https://tenders.go.ke/tenders/317765",
+          "tags": [
+            "ict",
+            "cybersecurity"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:317763",
+          "title": "DESIGN, IMPLEMENTATION, DEPLOYMENT, CONFIGURATION, OPTIMIZATION, AND SUPPORT OF ENTERPRISE-GRADE FIREWALL SOLUTION FOR THE CENTRAL BANK OF KENYA-INSTITUTE OF MONETARY STUDIES TIER IV DATA CENTRE.",
+          "buyer": "Central Bank of Kenya",
+          "method": "Open Tender",
+          "category": "Non Consultancy Services",
+          "deadline": "2027-01-13T07:30:00.000Z",
+          "published": "2026-12-17T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/317763",
           "tags": [
             "ict",
             "cybersecurity"
@@ -352,6 +260,21 @@
             "donor-funded"
           ],
           "source": "wb"
+        },
+        {
+          "id": "ppip:318858",
+          "title": "SUPPLY, DELIVERY, IMPLEMENTATION, SUPPORT AND MAINTENANCE OF DATABASE ACTIVITY MONITORING (DAM) SOLUTION FOR A PERIOD OF ONE YEAR",
+          "buyer": "Kenya Revenue Authority",
+          "method": "Open Tender",
+          "category": "Non Consultancy Services",
+          "deadline": "2027-01-14T08:00:00.000Z",
+          "published": "2026-11-30T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/318858",
+          "tags": [
+            "ict",
+            "software-development"
+          ],
+          "source": "ppip"
         },
         {
           "id": "ppip:315533",
@@ -445,6 +368,21 @@
             "donor-funded"
           ],
           "source": "wb"
+        },
+        {
+          "id": "ppip:318941",
+          "title": "SUPPLY INSTALLATION & COMMISSIONING OF UPS'S AT CENTRAL STORES & FORKLIFT WORKSHOP",
+          "buyer": "Kenya Ports Authority",
+          "method": "Restricted Tendering",
+          "category": "Non Consultancy Services",
+          "deadline": "2027-04-09T07:00:00.000Z",
+          "published": "2026-03-18T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/318941",
+          "tags": [
+            "ict",
+            "hardware"
+          ],
+          "source": "ppip"
         }
       ]
     },
