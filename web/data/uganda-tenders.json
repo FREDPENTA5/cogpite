@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-31T11:57:28.820Z",
+  "updatedAt": "2027-01-01T12:13:48.682Z",
   "source": "Uganda e-GP portal (egpuganda.go.ug), World Bank procurement notices and PPDA open contracting data (ODC-By)",
   "sources": {
     "egp": {
       "ok": true,
-      "count": 9
+      "count": 8
     },
     "wb": {
       "ok": true,
@@ -17,27 +17,13 @@
   },
   "tenders": [
     {
-      "id": "egp:215024",
-      "title": "Supply, Installation and Commissioning of Network Core Switches for the Main ICT Data Center",
-      "buyer": "Parliament of Uganda",
-      "category": "Supplies",
-      "deadline": "2026-12-31T20:59:59.000Z",
-      "published": "2026-12-16T14:51:11.000Z",
-      "url": "https://egpuganda.go.ug/index/435638624_egp",
-      "tags": [
-        "ict",
-        "networking"
-      ],
-      "source": "egp"
-    },
-    {
       "id": "egp:213692",
       "title": "Information Technology Service Delivery - Information and Communication Technology Services - ICT MAINTENANCE UNDER FRAMEWORK CONTRACT",
       "buyer": "Ministry of Tourism, Wildlife and Antiquities",
       "category": "Non Consultancy Services",
       "deadline": "2027-01-06T20:59:59.000Z",
       "published": "2026-12-15T07:25:56.000Z",
-      "url": "https://egpuganda.go.ug/index/432939992_egp",
+      "url": "https://egpuganda.go.ug/index/433153684_egp",
       "tags": [
         "ict"
       ],
@@ -50,7 +36,7 @@
       "category": "Supplies",
       "deadline": "2027-01-07T20:59:59.000Z",
       "published": "2026-12-30T14:59:46.000Z",
-      "url": "https://egpuganda.go.ug/index/439423192_egp",
+      "url": "https://egpuganda.go.ug/index/439640084_egp",
       "tags": [
         "ict",
         "hardware"
@@ -64,7 +50,7 @@
       "category": "Supplies",
       "deadline": "2027-01-11T20:59:59.000Z",
       "published": "2026-12-15T08:48:04.000Z",
-      "url": "https://egpuganda.go.ug/index/435624442_egp",
+      "url": "https://egpuganda.go.ug/index/435839459_egp",
       "tags": [
         "ict",
         "hardware"
@@ -78,7 +64,7 @@
       "category": "Consultancy Services",
       "deadline": "2027-01-14T20:59:59.000Z",
       "published": "2026-12-22T11:36:31.000Z",
-      "url": "https://egpuganda.go.ug/index/433487012_egp",
+      "url": "https://egpuganda.go.ug/index/433700974_egp",
       "tags": [
         "ict",
         "ict-consultancy"
@@ -92,7 +78,7 @@
       "category": "Non Consultancy Services",
       "deadline": "2027-01-14T20:59:59.000Z",
       "published": "2026-12-10T10:43:54.000Z",
-      "url": "https://egpuganda.go.ug/index/432992668_egp",
+      "url": "https://egpuganda.go.ug/index/433206386_egp",
       "tags": [
         "ict",
         "software-development",
@@ -107,7 +93,7 @@
       "category": "Non Consultancy Services",
       "deadline": "2027-01-15T20:59:59.000Z",
       "published": "2026-12-23T13:16:35.000Z",
-      "url": "https://egpuganda.go.ug/index/438703962_egp",
+      "url": "https://egpuganda.go.ug/index/438920499_egp",
       "tags": [
         "ict",
         "software-development",
@@ -123,7 +109,7 @@
       "category": "Supplies",
       "deadline": "2027-01-21T20:59:59.000Z",
       "published": "2026-12-30T08:02:49.000Z",
-      "url": "https://egpuganda.go.ug/index/440385542_egp",
+      "url": "https://egpuganda.go.ug/index/440602909_egp",
       "tags": [
         "ict",
         "hardware"
@@ -137,7 +123,7 @@
       "category": "Supplies",
       "deadline": "2027-02-12T20:59:59.000Z",
       "published": "2026-12-10T18:45:48.000Z",
-      "url": "https://egpuganda.go.ug/index/432354478_egp",
+      "url": "https://egpuganda.go.ug/index/432567881_egp",
       "tags": [
         "ict",
         "software-development",

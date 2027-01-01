@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-31T11:57:28.820Z",
+  "updatedAt": "2027-01-01T12:13:48.682Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2026-12-31T11:57:28.820Z",
+      "updatedAt": "2027-01-01T12:13:48.682Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
-          "ok": true,
+          "ok": false,
           "count": 19
         },
         "wb": {
