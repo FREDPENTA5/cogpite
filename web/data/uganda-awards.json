@@ -1,7 +1,86 @@
 {
-  "updatedAt": "2026-12-31T11:57:28.820Z",
+  "updatedAt": "2027-01-02T11:07:18.955Z",
   "source": "PPDA Government Procurement Portal, open contracting data (ODC-By)",
   "awards": [
+    {
+      "id": "ocds-rdvc92-101798717756/174777",
+      "title": "PRIMARY DATA CENTRE RELOCATION, COLOCATION, HOSTING AND POST DEPLOYMENT SUPPORT",
+      "buyer": "Pride Bank Limited",
+      "suppliers": [
+        "Mtn uganda limited"
+      ],
+      "amount": 318024991,
+      "currency": "UGX",
+      "date": "2026-12-31T12:16:54.000Z",
+      "method": "limited",
+      "tags": [
+        "ict"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-411798710751/174772",
+      "title": "ANNUAL RENEWAL OF FORTIGATE AND CISCO LICENSES AND LOCAL SUPPORT FOR NETWORK DEVICES",
+      "buyer": "Pride Bank Limited",
+      "suppliers": [
+        "Dimension Data U Ltd"
+      ],
+      "amount": 311281279,
+      "currency": "UGX",
+      "date": "2026-12-31T10:05:39.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-311798703719/174771",
+      "title": "Local Area Network Structured Cabling Works for Bugiri, Lira and Iganga branches",
+      "buyer": "Pride Bank Limited",
+      "suppliers": [
+        "Perfect Multiple Engineering & Consultancy services (u) Ltd"
+      ],
+      "amount": 47874512,
+      "currency": "UGX",
+      "date": "2026-12-31T10:03:28.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-311798703719/174769",
+      "title": "Local Area Network Structured Cabling Works for Bugiri, Lira and Iganga branches",
+      "buyer": "Pride Bank Limited",
+      "suppliers": [
+        "Perfect Multiple Engineering & Consultancy services (u) Ltd"
+      ],
+      "amount": 47874512,
+      "currency": "UGX",
+      "date": "2026-12-31T09:23:56.000Z",
+      "method": "open",
+      "tags": [
+        "ict",
+        "networking"
+      ]
+    },
+    {
+      "id": "ocds-rdvc92-921798697530/174765",
+      "title": "Renewal of the License, Local Support and Maintenance of CyberArk PAM Solution",
+      "buyer": "Pride Bank Limited",
+      "suppliers": [
+        "ISolutions Associates Ltd"
+      ],
+      "amount": 150587807,
+      "currency": "UGX",
+      "date": "2026-12-31T07:26:11.000Z",
+      "method": "limited",
+      "tags": [
+        "ict",
+        "cybersecurity"
+      ]
+    },
     {
       "id": "ocds-rdvc92-561798619085/174741",
       "title": "Supply of cooling fans for UPS equipement",
@@ -6113,85 +6192,6 @@
       "amount": 1520000,
       "currency": "UGX",
       "date": "2026-02-26T08:58:41.000Z",
-      "tags": [
-        "ict",
-        "hardware"
-      ]
-    },
-    {
-      "id": "ocds-rdvc92-159ff638e388/166495",
-      "title": "Dedicated 50Mbps Internet Link",
-      "buyer": "Electricity Regulatory Authority",
-      "suppliers": [
-        "Roke Telkom Limited"
-      ],
-      "amount": 2616768,
-      "currency": "UGX",
-      "date": "2026-02-26T08:03:52.000Z",
-      "method": "open",
-      "tags": [
-        "ict",
-        "networking"
-      ]
-    },
-    {
-      "id": "ocds-rdvc92-3058531a9369/166436",
-      "title": "Procurement of Expansion WAN Interface Cards for the network routers in Nakawa, Entebbe, Soroti and Hoima.",
-      "buyer": "National Drug Authority",
-      "suppliers": [
-        "Aircom systems limited"
-      ],
-      "amount": 9414323,
-      "currency": "UGX",
-      "date": "2026-02-25T07:32:04.000Z",
-      "tags": [
-        "ict",
-        "networking"
-      ]
-    },
-    {
-      "id": "ocds-rdvc92-56b108de3468/166412",
-      "title": "Supply and Delivery of a Laptop for a Software Developer.",
-      "buyer": "National Drug Authority",
-      "suppliers": [
-        "Millennium infosys"
-      ],
-      "amount": 7552000,
-      "currency": "UGX",
-      "date": "2026-02-23T08:58:51.000Z",
-      "tags": [
-        "ict",
-        "software-development",
-        "hardware"
-      ]
-    },
-    {
-      "id": "ocds-rdvc92-741cd35b6f74/166410",
-      "title": "Procurement of three (3) single-domain SSL certificates to secure the NDA online portal for the KPI module and servers.",
-      "buyer": "National Drug Authority",
-      "suppliers": [
-        "Nodes Host Systems Limited"
-      ],
-      "amount": 4500000,
-      "currency": "UGX",
-      "date": "2026-02-23T08:51:25.000Z",
-      "tags": [
-        "ict",
-        "cybersecurity",
-        "hardware"
-      ]
-    },
-    {
-      "id": "ocds-rdvc92-30b1f87a5094/166408",
-      "title": "Supply of Bess Storage Server",
-      "buyer": "Uganda Revenue Authority",
-      "suppliers": [
-        "Cyber Security Africa (U) Ltd"
-      ],
-      "amount": 420189726,
-      "currency": "UGX",
-      "date": "2026-02-23T08:17:27.000Z",
-      "method": "open",
       "tags": [
         "ict",
         "hardware"

@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2027-01-01T12:13:48.682Z",
+  "updatedAt": "2027-01-02T11:07:18.955Z",
   "countries": {
     "kenya": {
-      "updatedAt": "2027-01-01T12:13:48.682Z",
+      "updatedAt": "2027-01-02T11:07:18.955Z",
       "source": "Kenya Public Procurement Information Portal (tenders.go.ke) and World Bank procurement notices",
       "sources": {
         "ppip": {
-          "ok": false,
-          "count": 19
+          "ok": true,
+          "count": 20
         },
         "wb": {
           "ok": true,
@@ -41,6 +41,20 @@
           "url": "https://tenders.go.ke/tenders/317307",
           "tags": [
             "cybersecurity",
+            "ict"
+          ],
+          "source": "ppip"
+        },
+        {
+          "id": "ppip:319268",
+          "title": "PROPOSED ERECTION AND COMPLETION OF NGENYILEL BASIC ICT DIGITAL HUB AT OSORONGAI CHIEF'S OFFICE",
+          "buyer": "NG-CDF TURBO",
+          "method": "Open Tender",
+          "category": "Works",
+          "deadline": "2027-01-07T07:00:00.000Z",
+          "published": "2026-12-28T21:00:00.000Z",
+          "url": "https://tenders.go.ke/tenders/319268",
+          "tags": [
             "ict"
           ],
           "source": "ppip"
